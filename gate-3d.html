@@ -2869,6 +2869,606 @@
                 [15.3, 19.7].forEach(function (lx) { world.add(put(new THREE.Mesh(lanternGeo, M.streetLamp), lx, y0 + 0.62, cz)); });
             })();
 
+            /* ══════════ 街头小剧场：广场舞 / 风筝 / 街头歌手 / 香蕉猫 / 鸽子 / 井盖 / 贩卖机 / 夜间彩蛋 ══════════ */
+            const cityLife = (function () {
+                const CY = 0.15;    // 中央沙盘地面
+                const SY = -0.12;   // 街区地坪（小吃街一带）
+                const rnd = Math.random;
+                const state = { kiteSpin: 0, bcSad: 0, grannySpin: 0 };
+                const UP = new THREE.Vector3(0, 1, 0);
+                const _v1 = new THREE.Vector3(), _v2 = new THREE.Vector3();
+
+                /* 给小人加两条手臂，圆柱几何上移让旋转轴落在肩膀上 */
+                function withArms(g, spread) {
+                    const arms = [];
+                    [-1, 1].forEach(function (s) {
+                        const arm = cyl(0.018, 0.02, 0.3, g.children[0].material, 6);
+                        arm.geometry.translate(0, -0.15, 0);
+                        arm.position.set(s * (spread || 0.085), 0.34, 0);
+                        arm.castShadow = false;
+                        g.add(arm);
+                        arms.push(arm);
+                    });
+                    return arms;
+                }
+
+                /* 广场舞天团：五位大妈在东南街角空地同步起舞 */
+                const GRX = 12.6, GRZ = 8.8;
+                const grannies = [];
+                (function grannieSquad() {
+                    const cols = [0xE86A5C, 0xF2C4CE, 0xE9C46A, 0xC79BE0, 0x8FBF7F];
+                    for (let i = 0; i < 5; i++) {
+                        const a = (i / 5) * Math.PI * 2;
+                        const g = person(GRX + Math.cos(a) * 0.78, GRZ + Math.sin(a) * 0.78, mat(cols[i]));
+                        const base = Math.atan2(-Math.cos(a), -Math.sin(a));
+                        g.rotation.y = base;
+                        const arms = withArms(g, 0.09);
+                        g.userData.clickable = { type: 'granny' };
+                        grannies.push({ g: g, arms: arms, base: base, ph: i * 0.7 });
+                    }
+                    // 圆心一台小音箱
+                    const spk = box(0.34, 0.22, 0.24, mat(0x3A3A44));
+                    spk.position.set(GRX, CY + 0.11, GRZ);
+                    spk.castShadow = false;
+                    world.add(spk);
+                })();
+
+                /* 放风筝的小孩：风筝随风雨飘摇，点一下翻个跟头 */
+                const kid = person(4.6, 7.2, mat(0x6E9BC7));
+                const kidArms = withArms(kid, 0.085);
+                kidArms[0].rotation.z = -2.35;
+                kidArms[1].rotation.z = 2.35;
+                kid.userData.clickable = { type: 'kite' };
+                const kite = new THREE.Group();
+                const kiteBody = mesh(new THREE.OctahedronGeometry(0.4, 0), mat(0xFFC93C));
+                kiteBody.scale.set(1, 1.4, 0.16);
+                kite.add(kiteBody);
+                const spar1 = box(0.05, 1.05, 0.02, mat(0xE86A5C)); spar1.castShadow = false; kite.add(spar1);
+                const spar2 = box(0.72, 0.05, 0.02, mat(0xE86A5C)); spar2.castShadow = false; kite.add(spar2);
+                const tailBows = [];
+                for (let i = 0; i < 3; i++) {
+                    const b = sph(0.05, M.pink, 6); b.castShadow = false;
+                    b.position.set(0, -0.5 - i * 0.18, 0);
+                    kite.add(b); tailBows.push(b);
+                }
+                kite.position.set(5.7, 4.6, 7.9);
+                kite.userData.clickable = { type: 'kite' };
+                world.add(kite);
+                const kstring = mesh(new THREE.CylinderGeometry(0.008, 0.008, 1, 4), mat(0xDDDDE2));
+                kstring.castShadow = false;
+                world.add(kstring);
+                function updateString() {
+                    _v1.set(4.75, CY + 0.72, 7.35);
+                    _v2.copy(kite.position);
+                    _v2.y -= 0.25;
+                    _v2.sub(_v1);
+                    const len = Math.max(0.01, _v2.length());
+                    kstring.position.copy(_v1).addScaledVector(_v2, 0.5);
+                    kstring.scale.set(1, len, 1);
+                    kstring.quaternion.setFromUnitVectors(UP, _v2.normalize());
+                }
+
+                /* 街头歌手：小吃街门口弹吉他，音符自己往上飘，点一下来一段五声音阶小调 */
+                const BKX = -20.9, BKZ = 1.3;
+                const singer = person(BKX, BKZ, mat(0xC0392B));
+                singer.position.y = SY + 0.22;
+                singer.rotation.y = -Math.PI / 2;
+                singer.userData.clickable = { type: 'busker' };
+                const guitar = box(0.1, 0.34, 0.26, mat(0x8A5A44));
+                guitar.rotation.x = 0.5;
+                guitar.position.set(0, 0.28, 0.16);
+                guitar.castShadow = false;
+                singer.add(guitar);
+                const stage = box(1.15, 0.22, 1.0, M.wood);
+                stage.position.set(BKX, SY + 0.11, BKZ);
+                stage.castShadow = false;
+                world.add(stage);
+                const hat = cyl(0.16, 0.18, 0.1, mat(0xEDE3D0), 12);
+                hat.position.set(BKX + 0.5, SY + 0.05, BKZ + 0.42);
+                hat.castShadow = false;
+                world.add(hat);
+                // 音符贴图（一张画布全体共用，透明度各自独立）
+                const noteCv = document.createElement('canvas');
+                noteCv.width = 64; noteCv.height = 64;
+                const nctx = noteCv.getContext('2d');
+                nctx.fillStyle = '#E86A8C';
+                nctx.font = 'bold 44px sans-serif';
+                nctx.textAlign = 'center'; nctx.textBaseline = 'middle';
+                nctx.fillText('♪', 32, 34);
+                const noteTex = new THREE.CanvasTexture(noteCv);
+                if ('colorSpace' in noteTex) noteTex.colorSpace = THREE.SRGBColorSpace;
+                const notes = [];
+                for (let i = 0; i < 8; i++) {
+                    const m = new THREE.Mesh(new THREE.PlaneGeometry(0.16, 0.16),
+                        new THREE.MeshBasicMaterial({ map: noteTex, transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide }));
+                    m.visible = false; m.renderOrder = 5;
+                    world.add(m);
+                    notes.push({ m: m, t: -1, sp: 0.55 + rnd() * 0.25, ph: rnd() * 6.28 });
+                }
+                function emitNote() {
+                    for (let i = 0; i < notes.length; i++) {
+                        if (notes[i].t < 0) {
+                            notes[i].t = 0;
+                            notes[i].m.position.set(BKX + (rnd() - 0.5) * 0.3, SY + 0.85, BKZ + (rnd() - 0.5) * 0.3);
+                            notes[i].m.visible = true;
+                            return;
+                        }
+                    }
+                }
+                let buskerCtx = null;
+                function playTune() {
+                    const AC = window.AudioContext || window.webkitAudioContext;
+                    if (!AC) return;
+                    if (!buskerCtx) buskerCtx = new AC();
+                    const ctx = buskerCtx;
+                    if (ctx.state === 'suspended') ctx.resume().catch(function () {});
+                    const base = ctx.currentTime + 0.02;
+                    const seq = [523.25, 659.25, 783.99, 880.0, 783.99, 659.25, 1046.5];
+                    for (let i = 0; i < seq.length; i++) {
+                        const at = base + i * 0.15;
+                        const env = ctx.createGain();
+                        env.gain.setValueAtTime(0.0001, at);
+                        env.gain.exponentialRampToValueAtTime(0.1, at + 0.012);
+                        env.gain.exponentialRampToValueAtTime(0.0001, at + 0.34);
+                        env.connect(ctx.destination);
+                        const osc = ctx.createOscillator();
+                        osc.type = 'triangle';
+                        osc.frequency.value = seq[i];
+                        osc.connect(env);
+                        osc.start(at);
+                        osc.stop(at + 0.36);
+                        osc.onended = (function (e) {
+                            return function () { osc.disconnect(); e.disconnect(); };
+                        })(env);
+                    }
+                }
+
+                /* 香蕉猫本猫：奶茶店门口的镇店神兽，点了会委屈地扭来扭去还掉眼泪 */
+                const BCX = -22.0, BCZ = 6.2;
+                const bc = new THREE.Group();
+                const bcBase = cyl(0.42, 0.48, 0.12, M.cream, 14);
+                bcBase.position.y = 0.06; bcBase.castShadow = false;
+                bc.add(bcBase);
+                const banana = mesh(new THREE.TorusGeometry(0.24, 0.095, 8, 14, Math.PI * 1.25), mat(0xFFD23F));
+                banana.rotation.z = Math.PI * 0.86;
+                banana.position.y = 0.34;
+                banana.castShadow = false;
+                bc.add(banana);
+                const bcHead = sph(0.17, M.cream, 12);
+                bcHead.position.y = 0.78; bcHead.castShadow = false;
+                bc.add(bcHead);
+                [-1, 1].forEach(function (s) {
+                    const ear = cone(0.055, 0.1, M.yellow, 4);
+                    ear.rotation.z = s * -0.25;
+                    ear.position.set(s * 0.1, 0.94, 0);
+                    ear.castShadow = false;
+                    bc.add(ear);
+                    const eye = sph(0.02, M.ink, 6);
+                    eye.position.set(s * 0.06, 0.8, 0.15);
+                    bc.add(eye);
+                    const cheek = sph(0.026, M.pink, 6);
+                    cheek.position.set(s * 0.1, 0.75, 0.13);
+                    bc.add(cheek);
+                });
+                const tear = sph(0.028, mat(0x7FB7E8, { transparent: true, opacity: 0.9 }), 8);
+                tear.position.set(0.08, 0.72, 0.15);
+                tear.scale.setScalar(0.001);
+                bc.add(tear);
+                bc.position.set(BCX, SY, BCZ);
+                bc.rotation.y = 0.4;
+                bc.userData.clickable = { type: 'banana' };
+                world.add(bc);
+                // 点赞小心心
+                const hearts = [];
+                for (let i = 0; i < 4; i++) {
+                    const s = sph(0.05, mat(0xF26D9A, { transparent: true, opacity: 0 }), 8);
+                    s.visible = false;
+                    world.add(s);
+                    hearts.push({ s: s, t: -1, bx: 0 });
+                }
+                function emitHearts() {
+                    for (let i = 0; i < hearts.length; i++) {
+                        if (hearts[i].t < 0) {
+                            hearts[i].t = 0;
+                            hearts[i].bx = BCX + (rnd() - 0.5) * 0.3;
+                            hearts[i].s.position.set(hearts[i].bx, SY + 1.05, BCZ + 0.12);
+                            hearts[i].s.visible = true;
+                            return;
+                        }
+                    }
+                }
+
+                /* 井盖：偶尔冒蒸汽，点一下猛地喷一大股还会蹦一下 */
+                const manholes = [];
+                [[-6, -11.4], [5, 11.4], [15.5, 3.0]].forEach(function (p) {
+                    const g = new THREE.Group();
+                    const cover = cyl(0.3, 0.32, 0.05, mat(0x55555E), 12);
+                    cover.position.y = 0.025;
+                    cover.castShadow = false;
+                    g.add(cover);
+                    g.position.set(p[0], -0.045, p[1]);
+                    g.userData.clickable = { type: 'manhole' };
+                    world.add(g);
+                    const puffs = [];
+                    for (let i = 0; i < 3; i++) {
+                        const pm = new THREE.MeshStandardMaterial({ color: 0xFFFFFF, transparent: true, opacity: 0, roughness: 1 });
+                        const s = new THREE.Mesh(new THREE.SphereGeometry(0.12, 8, 8), pm);
+                        s.visible = false;
+                        world.add(s);
+                        puffs.push({ s: s, ph: i / 3 });
+                    }
+                    manholes.push({ g: g, cover: cover, puffs: puffs, burst: 0, bounce: 0, ph: rnd() * 10 });
+                });
+
+                /* 自动贩卖机：点一下掉一罐汽水，罐子弹两下才躺平 */
+                const VMX = -20.0, VMZ = -5.6;
+                const vm = new THREE.Group();
+                const vmBody = box(0.85, 1.6, 0.65, mat(0xC0392B));
+                vmBody.position.y = 0.8; vmBody.castShadow = false;
+                vm.add(vmBody);
+                const vmWin = box(0.62, 0.92, 0.05, M.windowLight);
+                vmWin.position.set(0.02, 1.05, 0.34); vmWin.castShadow = false;
+                vm.add(vmWin);
+                const vmFlap = box(0.5, 0.28, 0.06, mat(0x3A3A44));
+                vmFlap.position.set(0.02, 0.35, 0.34); vmFlap.castShadow = false;
+                vm.add(vmFlap);
+                const vmTop = box(0.85, 0.1, 0.7, M.wallDark);
+                vmTop.position.y = 1.66; vmTop.castShadow = false;
+                vm.add(vmTop);
+                vm.position.set(VMX, SY, VMZ);
+                vm.rotation.y = -Math.PI / 2;
+                vm.userData.clickable = { type: 'vending' };
+                world.add(vm);
+                const cans = [];
+                function dropCan() {
+                    const col = [0xE86A5C, 0x6E9BC7, 0xE9C46A][Math.floor(rnd() * 3)];
+                    const m = cyl(0.055, 0.055, 0.16, mat(col, { transparent: true, opacity: 1 }), 10);
+                    m.position.set(VMX - 0.42, SY + 1.0, VMZ);
+                    m.castShadow = false;
+                    world.add(m);
+                    cans.push({ m: m, y: SY + 1.0, vy: 0, b: 2, t: 4.5 });
+                }
+
+                /* 鸽子：东边街角踱步啄食，点一下呼啦啦全飞走，过一阵自己飞回来 */
+                const PGX = 11.2, PGZ = 2.4;
+                const pigeons = [];
+                for (let i = 0; i < 6; i++) {
+                    const g = new THREE.Group();
+                    const fur = mat(0x9C9A92);
+                    const body = sph(0.055, fur, 8);
+                    body.scale.set(1, 0.85, 1.3); body.castShadow = false;
+                    g.add(body);
+                    const hd = sph(0.032, fur, 8);
+                    hd.position.set(0, 0.055, 0.075); hd.castShadow = false;
+                    g.add(hd);
+                    const bk = cone(0.014, 0.035, mat(0xE8A13C), 5);
+                    bk.rotation.x = Math.PI / 2;
+                    bk.position.set(0, 0.05, 0.11); bk.castShadow = false;
+                    g.add(bk);
+                    g.position.set(PGX + (rnd() - 0.5) * 1.6, CY + 0.06, PGZ + (rnd() - 0.5) * 1.6);
+                    g.rotation.y = rnd() * 6.28;
+                    g.userData.clickable = { type: 'pigeon' };
+                    world.add(g);
+                    pigeons.push({ g: g, home: g.position.clone(), ph: rnd() * 6.28, mode: 0, t: 0, dx: 0, dz: 0 });
+                }
+                function scarePigeons() {
+                    for (let i = 0; i < pigeons.length; i++) {
+                        const p = pigeons[i];
+                        if (p.mode === 0) {
+                            p.mode = 1; p.t = 0;
+                            const a = rnd() * 6.28;
+                            p.dx = Math.cos(a); p.dz = Math.sin(a);
+                        }
+                    }
+                }
+
+                /* 夜间彩蛋 UFO：只在深夜出没，点一下进入狂暴模式加速逃走 */
+                const ufo = new THREE.Group();
+                const ufoDisc = cyl(0.85, 1.25, 0.3, mat(0x9AA7B0, { metalness: 0.35 }), 14);
+                ufoDisc.castShadow = false;
+                ufo.add(ufoDisc);
+                const ufoDome = sph(0.5, mat(0x8FE8B0, { transparent: true, opacity: 0.55, roughness: 0.2 }), 12);
+                ufoDome.scale.set(1, 0.7, 1);
+                ufoDome.position.y = 0.18; ufoDome.castShadow = false;
+                ufo.add(ufoDome);
+                for (let i = 0; i < 5; i++) {
+                    const a = (i / 5) * 6.28;
+                    const bulb = sph(0.07, M.screen, 6);
+                    bulb.position.set(Math.cos(a) * 0.95, -0.08, Math.sin(a) * 0.95);
+                    bulb.castShadow = false;
+                    ufo.add(bulb);
+                }
+                ufo.visible = false;
+                ufo.userData.clickable = { type: 'ufo' };
+                world.add(ufo);
+                const ufoS = { on: false, timer: 12 + rnd() * 16, x: 0, y: 0, z: 0, vx: 0, hyper: 0 };
+
+                /* 流星：深夜偶尔划过天际 */
+                const streaks = [];
+                for (let i = 0; i < 3; i++) {
+                    const s = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.035, 0.035),
+                        new THREE.MeshBasicMaterial({ color: 0xFFF8E0, transparent: true, opacity: 0 }));
+                    s.visible = false;
+                    world.add(s);
+                    streaks.push({ m: s, t: -1, dx: 0, dy: 0, dz: 0 });
+                }
+                let starTimer = 5;
+
+                /* 说话气泡：点击居民或他们心血来潮时冒一句 */
+                const LINES = ['哎哟！', '干嘛啦！', '别追我呀！', '奶茶救我', '今天也想下班', '风好大啊', '前面在卖糖炒栗子！', '嘿嘿'];
+                const bubbles = [];
+                function say(g, text) {
+                    if (!g || !g.parent) return;
+                    const cv = document.createElement('canvas');
+                    cv.width = 256; cv.height = 96;
+                    const c = cv.getContext('2d');
+                    c.strokeStyle = '#3A3A44'; c.lineWidth = 5; c.lineJoin = 'round';
+                    c.fillStyle = 'rgba(255,255,255,0.96)';
+                    c.beginPath();
+                    c.moveTo(118, 58); c.lineTo(128, 76); c.lineTo(138, 58); c.closePath();
+                    c.fill();
+                    c.strokeRect(14, 8, 228, 52);
+                    c.fillStyle = '#3A3A44';
+                    c.font = 'bold 30px "PingFang SC","Microsoft YaHei",sans-serif';
+                    c.textAlign = 'center'; c.textBaseline = 'middle';
+                    c.fillText(text || LINES[Math.floor(rnd() * LINES.length)], 128, 33);
+                    const tex = new THREE.CanvasTexture(cv);
+                    if ('colorSpace' in tex) tex.colorSpace = THREE.SRGBColorSpace;
+                    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true }));
+                    sp.scale.set(1.7, 0.64, 1);
+                    sp.renderOrder = 6;
+                    world.add(sp);
+                    bubbles.push({ sp: sp, g: g, t: 1.6 });
+                }
+
+                let noteTimer = 1.2, chatTimer = 8;
+                function update(dt, t, nightK, wNow) {
+                    // 广场舞：同步弹跳 + 挥臂，点过之后集体转圈
+                    const dance = Math.sin(t * 4.2);
+                    for (let i = 0; i < grannies.length; i++) {
+                        const q = grannies[i];
+                        q.g.position.y = CY + Math.max(0, dance) * 0.07;
+                        if (state.grannySpin > 0) {
+                            q.g.rotation.y += dt * 9;
+                        } else {
+                            q.g.rotation.y = q.base + Math.sin(t * 1.1 + q.ph) * 0.45;
+                        }
+                        q.arms[0].rotation.z = -(0.55 + dance * 0.75);
+                        q.arms[1].rotation.z = 0.55 + dance * 0.75;
+                    }
+                    if (state.grannySpin > 0) state.grannySpin -= dt;
+
+                    // 风筝：随风摆动 + 上下浮动，风力越大摆得越疯
+                    const windK = 0.6 + (wNow ? wNow.wind : 1) * 0.5;
+                    kite.position.set(
+                        5.7 + Math.sin(t * 0.7) * 0.3 * windK,
+                        4.6 + Math.sin(t * 0.9) * 0.4,
+                        7.9 + Math.cos(t * 0.6) * 0.25 * windK
+                    );
+                    kite.rotation.z = Math.sin(t * 1.3) * 0.18 * windK;
+                    kite.rotation.x = Math.cos(t * 1.1) * 0.12 * windK;
+                    for (let i = 0; i < tailBows.length; i++) {
+                        tailBows[i].position.x = Math.sin(t * 2.2 + i * 1.3) * 0.09;
+                    }
+                    if (state.kiteSpin > 0) {
+                        state.kiteSpin -= dt;
+                        kiteBody.rotation.x += dt * 9;
+                        if (state.kiteSpin <= 0) kiteBody.rotation.x = 0;
+                    }
+                    updateString();
+
+                    // 歌手：轻微打拍子，音符定时冒，被点了就连冒一串
+                    singer.position.y = SY + 0.22 + Math.abs(Math.sin(t * 4)) * 0.02;
+                    noteTimer -= dt;
+                    if (noteTimer <= 0) { emitNote(); noteTimer = 1.4 + rnd() * 0.8; }
+                    for (let i = 0; i < notes.length; i++) {
+                        const n = notes[i];
+                        if (n.t < 0) continue;
+                        n.t += dt;
+                        const p = n.t / 2.2;
+                        if (p >= 1) { n.t = -1; n.m.visible = false; n.sp = 0.55 + rnd() * 0.25; continue; }
+                        n.m.position.y += n.sp * dt;
+                        n.m.position.x += Math.sin(t * 3 + n.ph) * 0.12 * dt;
+                        n.m.rotation.y = t * 1.6 + n.ph;
+                        n.m.material.opacity = (1 - p) * 0.9;
+                    }
+
+                    // 香蕉猫：平时轻轻晃，被点了就委屈扭动 + 掉眼泪 + 冒爱心
+                    bcHead.position.y = 0.78 + Math.sin(t * 2) * 0.01;
+                    if (state.bcSad > 0) {
+                        state.bcSad -= dt;
+                        bc.rotation.z = Math.sin(t * 16) * 0.09;
+                        const tp = Math.max(0, Math.sin(state.bcSad * 2.4));
+                        tear.scale.setScalar(0.001 + tp * 1.6);
+                        tear.position.y = 0.72 - tp * 0.05;
+                        if (state.bcSad <= 0) { bc.rotation.z = 0; tear.scale.setScalar(0.001); }
+                    }
+                    for (let i = 0; i < hearts.length; i++) {
+                        const h = hearts[i];
+                        if (h.t < 0) continue;
+                        h.t += dt;
+                        const p = h.t / 1.4;
+                        if (p >= 1) { h.t = -1; h.s.visible = false; continue; }
+                        h.s.position.y += 0.5 * dt;
+                        h.s.position.x = h.bx + Math.sin(h.t * 4) * 0.08;
+                        h.s.scale.setScalar(1 + Math.sin(h.t * 6) * 0.2);
+                        h.s.material.opacity = 1 - p;
+                    }
+
+                    // 井盖蒸汽：平时小股慢冒，被点了就是大股快喷 + 盖子蹦一下
+                    for (let i = 0; i < manholes.length; i++) {
+                        const mh = manholes[i];
+                        if (mh.burst > 0) mh.burst -= dt;
+                        if (mh.bounce > 0) {
+                            mh.bounce -= dt;
+                            mh.cover.position.y = 0.025 + Math.max(0, Math.sin(mh.bounce * 10)) * 0.12;
+                            if (mh.bounce <= 0) mh.cover.position.y = 0.025;
+                        }
+                        const period = mh.burst > 0 ? 0.45 : 2.2;
+                        for (let j = 0; j < mh.puffs.length; j++) {
+                            const pf = mh.puffs[j];
+                            const p = ((t / period) + pf.ph + mh.ph) % 1;
+                            const op = Math.sin(p * Math.PI) * (mh.burst > 0 ? 0.75 : 0.4);
+                            if (op < 0.02) { pf.s.visible = false; continue; }
+                            pf.s.visible = true;
+                            pf.s.position.set(mh.g.position.x, -0.02 + p * 1.25, mh.g.position.z);
+                            pf.s.scale.setScalar((0.5 + p * 1.8) * (mh.burst > 0 ? 1.5 : 1));
+                            pf.s.material.opacity = op;
+                        }
+                    }
+
+                    // 汽水罐：掉落 + 弹跳 + 淡出
+                    for (let i = cans.length - 1; i >= 0; i--) {
+                        const k = cans[i];
+                        k.t -= dt;
+                        if (k.t <= 0) {
+                            world.remove(k.m);
+                            k.m.geometry.dispose();
+                            k.m.material.dispose();
+                            cans.splice(i, 1);
+                            continue;
+                        }
+                        if (k.vy !== 0) {
+                            k.vy -= 7 * dt;
+                            k.y += k.vy * dt;
+                            k.m.rotation.x += dt * 6;
+                            if (k.y <= SY + 0.08) {
+                                k.y = SY + 0.08;
+                                if (k.b > 0) { k.vy = 2.0; k.b--; } else { k.vy = 0; }
+                            }
+                            k.m.position.y = k.y;
+                        }
+                        k.m.material.opacity = Math.min(1, k.t / 1.2);
+                    }
+
+                    // 鸽子：啄食踱步 / 起飞滑翔 / 藏起来等回场
+                    for (let i = 0; i < pigeons.length; i++) {
+                        const p = pigeons[i];
+                        if (p.mode === 0) {
+                            p.g.rotation.x = Math.sin(t * 3 + p.ph) > 0.55 ? -0.5 : 0.12;
+                            p.g.position.x = p.home.x + Math.sin(t * 0.22 + p.ph) * 0.35;
+                            p.g.position.z = p.home.z + Math.cos(t * 0.17 + p.ph * 2) * 0.35;
+                            p.g.rotation.y += Math.sin(t * 0.3 + p.ph) * dt * 0.4;
+                        } else if (p.mode === 1) {
+                            p.t += dt;
+                            p.g.position.y += 2.4 * dt;
+                            p.g.position.x += (p.dx + 0.25 * (wNow ? wNow.wind : 1)) * 2.0 * dt;
+                            p.g.position.z += p.dz * 2.0 * dt;
+                            p.g.rotation.x = -0.25;
+                            if (p.t > 3.2) { p.mode = 2; p.t = 10 + rnd() * 12; p.g.visible = false; }
+                        } else {
+                            p.t -= dt;
+                            if (p.t <= 0) {
+                                p.mode = 0;
+                                p.g.visible = true;
+                                p.g.position.set(p.home.x + (rnd() - 0.5) * 0.8, CY + 0.06, p.home.z + (rnd() - 0.5) * 0.8);
+                            }
+                        }
+                    }
+
+                    // UFO：夜深才出门，点一下狂暴加速
+                    if (!ufoS.on) {
+                        if (nightK > 0.65) {
+                            ufoS.timer -= dt;
+                            if (ufoS.timer <= 0) {
+                                ufoS.on = true; ufoS.hyper = 0;
+                                ufoS.x = -55; ufoS.z = -24 + rnd() * 48; ufoS.y = 15 + rnd() * 4;
+                                ufoS.vx = 13 + rnd() * 5;
+                                ufo.visible = true;
+                            }
+                        }
+                    } else {
+                        ufoS.x += ufoS.vx * (ufoS.hyper > 0 ? 3 : 1) * dt;
+                        ufoS.y += Math.sin(t * 0.8) * dt * 0.6;
+                        ufo.position.set(ufoS.x, ufoS.y, ufoS.z);
+                        ufo.rotation.y += dt * (ufoS.hyper > 0 ? 9 : 1.6);
+                        ufo.rotation.z = Math.sin(t * 2) * 0.1;
+                        if (ufoS.hyper > 0) ufoS.hyper -= dt;
+                        if (ufoS.x > 58 || nightK < 0.45) {
+                            ufoS.on = false;
+                            ufo.visible = false;
+                            ufoS.timer = 26 + rnd() * 40;
+                        }
+                    }
+
+                    // 流星：夜空随机划过
+                    starTimer -= dt;
+                    if (nightK > 0.7 && starTimer <= 0) {
+                        starTimer = 4 + rnd() * 8;
+                        for (let i = 0; i < streaks.length; i++) {
+                            const s = streaks[i];
+                            if (s.t >= 0) continue;
+                            s.t = 0;
+                            s.m.position.set((rnd() - 0.5) * 70, 16 + rnd() * 9, (rnd() - 0.5) * 70);
+                            const l = Math.hypot(1.4 + rnd(), 0.7 + rnd() * 0.3, (rnd() - 0.5) * 0.8);
+                            s.dx = -(1.4 + rnd()) / l; s.dy = -(0.7 + rnd() * 0.3) / l; s.dz = (rnd() - 0.5) * 0.8 / l;
+                            s.m.quaternion.setFromUnitVectors(UP, _v1.set(s.dx, s.dy, s.dz).normalize());
+                            s.m.visible = true;
+                            break;
+                        }
+                    }
+                    for (let i = 0; i < streaks.length; i++) {
+                        const s = streaks[i];
+                        if (s.t < 0) continue;
+                        s.t += dt;
+                        const p = s.t / 0.8;
+                        if (p >= 1) { s.t = -1; s.m.visible = false; continue; }
+                        s.m.position.x += s.dx * 26 * dt;
+                        s.m.position.y += s.dy * 26 * dt;
+                        s.m.position.z += s.dz * 26 * dt;
+                        s.m.material.opacity = (1 - p) * 0.9;
+                    }
+
+                    // 居民心血来潮：隔一阵随机找个人冒一句话
+                    chatTimer -= dt;
+                    if (chatTimer <= 0) {
+                        chatTimer = 11 + rnd() * 9;
+                        const pool = [];
+                        for (let i = 0; i < swChatters.length; i++) pool.push(swChatters[i].g);
+                        for (let i = 0; i < crowd.length; i++) pool.push(crowd[i].g);
+                        for (let i = 0; i < swWalkers.length; i++) pool.push(swWalkers[i].g);
+                        if (pool.length) say(pool[Math.floor(rnd() * pool.length)]);
+                    }
+                    for (let i = bubbles.length - 1; i >= 0; i--) {
+                        const b = bubbles[i];
+                        b.t -= dt;
+                        if (b.t <= 0 || !b.g.parent) {
+                            world.remove(b.sp);
+                            b.sp.material.map.dispose();
+                            b.sp.material.dispose();
+                            bubbles.splice(i, 1);
+                            continue;
+                        }
+                        b.sp.position.set(b.g.position.x, b.g.position.y + 0.85 + (1.6 - b.t) * 0.12, b.g.position.z);
+                        b.sp.material.opacity = Math.min(1, b.t / 0.4);
+                    }
+                }
+
+                /* 点击分派：返回 true 表示这个类型由小剧场处理 */
+                function trigger(c) {
+                    if (c.type === 'granny') { state.grannySpin = 1.2; return true; }
+                    if (c.type === 'kite') { state.kiteSpin = 1.5; return true; }
+                    if (c.type === 'busker') { playTune(); for (let i = 0; i < 4; i++) emitNote(); return true; }
+                    if (c.type === 'banana') {
+                        state.bcSad = 2.4;
+                        for (let i = 0; i < 3; i++) emitHearts();
+                        return true;
+                    }
+                    if (c.type === 'manhole') {
+                        for (let i = 0; i < manholes.length; i++) {
+                            if (manholes[i].g === c.ref) { manholes[i].burst = 1.4; manholes[i].bounce = 0.8; }
+                        }
+                        return true;
+                    }
+                    if (c.type === 'vending') { if (cans.length < 4) dropCan(); return true; }
+                    if (c.type === 'pigeon') { scarePigeons(); return true; }
+                    if (c.type === 'ufo') { if (ufoS.on) ufoS.hyper = 1.6; return true; }
+                    return false;
+                }
+
+                return { update: update, trigger: trigger, say: say };
+            })();
+
             /* ══════════ 天气系统：晴 / 暴晒 / 秋 / 春雨 / 雪 / 风 ══════════ */
             const WEATHER = {
                 clear:  { label: '晴',   fog: 0.000, sun: 1.00, tint: 0xFFF6E6, rain: 0, snow: 0, wind: 1.0 },
@@ -4970,6 +5570,7 @@
                             });
                         }
                     }
+                    cityLife.say(c.ref);
                 } else if (c.type === 'tree') {
                     if (!clickState.trees.has(c.ref)) clickState.trees.set(c.ref, { t: 1.6 });
                 } else if (c.type === 'fountain') {
@@ -5008,6 +5609,8 @@
                         rig.head.material = lampMat;
                         clickState.lamps.set(rig, { t: 1.25, duration: 1.25, mat: lampMat });
                     }
+                } else if (cityLife.trigger(c)) {
+                    // 街头小剧场的各类彩蛋：广场舞/风筝/歌手/香蕉猫/井盖/贩卖机/鸽子/UFO
                 }
             }
 
@@ -5440,6 +6043,9 @@
 
                 // 城市新景：摩天轮/云霄飞车/邮轮起伏、气象台风速计、电视台警示灯
                 if (cityWonders.update) cityWonders.update(dt, t);
+
+                // 街头小剧场：广场舞/风筝/歌手/香蕉猫/鸽子/井盖/贩卖机，夜间还有 UFO 和流星
+                if (cityLife.update) cityLife.update(dt, t, nightK, wNow);
 
                 // 车辆：沿棋盘格路网行驶，到路口自动转弯
                 const traffic = world.userData.traffic;

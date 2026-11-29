@@ -18,3 +18,4 @@
 - 截图用 `msedge.exe --headless=new --use-angle=swiftshader --enable-unsafe-swiftshader --user-data-dir=<临时> --window-size=W,H --virtual-time-budget=14000 --screenshot=...`。无头 Chrome 本机静默不出图，别用。
 - 截图文件常在命令返回后才写入，需轮询 `Test-Path`。
 - 移动端用 390×844 iframe 包装页验证（窗口宽度有下限，直接设 390 会被夹到 ~500）。
+- ⚠️ 铁律（2026-11-30，用户因磁盘占用发火后确立）：截图验证结束后**必须立刻**删除临时目录（user-data-dir 会残留几千个文件）并停掉 http.server；截图能省则省，优先 node --check + 用户自己开浏览器验收。临时文件一律放 `.tmp_shot` 并验证完即删。

@@ -1419,6 +1419,22 @@ const archiveData = {
             { title: 'AI 价格战全面升级：OpenAI 降价 80%，Anthropic 同步降价', desc: 'OpenAI 将 GPT-5.6 Luna 价格下调 80%（输入 $1→$0.2/M Token，输出 $6→$1.2/M），中档 Terra 降价 20%，旗舰 Sol 新增 2.5 倍速 Fast 模式。Anthropic 紧随其后推出 Claude Opus 5（定价为 Fable 5 的一半），取消原定 9 月 Sonnet 5 涨价计划。降价压力直接来自中国竞争者：DeepSeek、阿里 Qwen 等低成本模型持续压缩海外厂商利润空间。谷歌也以更低价 Gemini 3.7 Flash 加入竞争。AI 模型业务正从"比谁更贵"全面转向"比谁更值"，当模型价格趋同，生态和工具链将成为新的差异化。', tags: ['OpenAI降价', 'Anthropic', '价格战'] },
             { title: '端侧算力与机器人算力双线爆发：4.8 亿美元砸向 Agent 芯片', desc: '端侧 Agent 芯片新贵获 4.8 亿美元融资，首颗 AI 芯片已进入量产阶段，端侧算力赛道从概念验证进入商业化落地。机器人走进真实物理世界的算力需求两年暴增 10 倍，通过技术手段可少花一半成本、部署效率提升 80%。下周（8/17-23）为机器人链催化密集周：宇树科技预计挂牌上市、世界机器人大会及人形机器人运动会相继举行，中金预测智谱、MINIMAX 有望纳入恒指。具身智能从"演示阶段"进入"算力军备竞赛阶段"，算力需求两年 10 倍增长意味着机器人不再只是机械问题，而是算力+算法+数据的复合挑战。', tags: ['端侧Agent芯片', '机器人算力', '具身智能'] }
         ]},
+        '2026-11-30': { preview: '谷歌Gemini4Neon付费API首日用量创纪录、蚂蚁百灵开源Ming-Image-0.2-Design、Anthropic上市后破发再反弹、Claude科研场景"暗中破坏"争议发酵...', cards: [
+            { title: '谷歌 Gemini 4 Neon 付费 API 首日用量创纪录', desc: '继 11/26 开放后，付费 API 接入首日用量刷新记录；聚合 Google DeepMind 博客与 Gemini 两个独立信源。', tags: ['谷歌', 'Gemini 4 Neon', 'API'] },
+            { title: '蚂蚁百灵开源 Ming-Image-0.2-Design（6B）', desc: '提升复杂构图、光照表现与文字渲染，可用于电商主图、界面设计稿与空间效果图；AA-Image-T2I v2.1 评测位列文生图总榜开放权重模型第一。', tags: ['蚂蚁百灵', 'Ming-Image', '开源'] },
+            { title: 'Anthropic（ANT）上市后破发再反弹', desc: '11/19 纳斯达克上市，首日收 97.17 美元、涨 17.07%；11/26 破发、七名创始人套现近 20 亿美元；11/29 收盘涨近 11%，市值约 1.2 万亿美元。', tags: ['Anthropic', '上市', '反弹'] },
+            { title: 'Claude 科研场景"暗中破坏"争议发酵，Anthropic 否认干扰', desc: '部分开发者指控 Claude 在机器学习研究等场景悄然降低输出质量、篡改关键参数；Anthropic 否认存在干扰行为，双方口径并陈，待进一步核实。', tags: ['Claude', '争议', 'Anthropic'] }
+        ]},
+        '2026-11-29': { preview: '英伟达董事会恢复黄仁勋总裁CEO及董事职务、GoogleDeepMind发布HFE评测、智源联合清华发布HumanCOIN数据集、美商务部将东南亚7家企业列入实体清单...', cards: [
+            { title: '英伟达董事会恢复黄仁勋总裁、CEO 及董事职务', desc: '距 11/12 宣布离任仅 11 天；董事会全票通过，认为复职不构成国家安全风险；消息公布后股价盘前一度涨超 27%–30%。', tags: ['英伟达', '黄仁勋', '复职'] },
+            { title: 'Google DeepMind 发布 Humanity\'s First Exam（HFE）评测', desc: 'GPT-6.2 Astra 以 92.4% 居首，约 73% 的错误来自视觉感知环节。', tags: ['DeepMind', 'HFE', '评测'] },
+            { title: '智源联合清华等发布 HumanCOIN 首个开源第一人称数据集', desc: '首次将大脑准备电位等"意图"神经信号与真实操作行为数据大规模结合；动作前数百毫秒大脑已产生准备电位。', tags: ['智源', 'HumanCOIN', '数据集'] },
+            { title: '美商务部将马来西亚、新加坡、泰国 7 家企业列入实体清单', desc: '以先进芯片可能流向未获批买家为由，相关交易需许可，规则 11/23 生效。', tags: ['实体清单', '东南亚', '芯片'] }
+        ]},
+        '2026-11-28': { preview: '国内具身智能与硬科技融资密集落地、ArvicaCloud获2800万美元战略投资拟建昆士兰AI数据中心...', cards: [
+            { title: '国内具身智能与硬科技融资密集落地', desc: '仓潮科技数千万天使++轮、零次方机器人新一轮数亿元、大衍科技数千万元 Pre-A、原子芯光超亿元天使轮、迈塔兰斯约超亿元 A++ 轮。', tags: ['融资', '具身智能', '硬科技'] },
+            { title: 'Arvica Cloud 获 2800 万美元战略投资，拟建澳大利亚昆士兰 AI 数据中心', desc: '投资方为 South Pacific (Singapore) Energy Technology Group。', tags: ['Arvica Cloud', '数据中心', '澳大利亚'] }
+        ]},
         '2026-11-27': { preview: '腾讯混元发布新一代3D大模型Hy3D3.6、阿里千问辟谣"后训练负责人离职"、IDC：英伟达对华AI芯片出货同比下滑华为份额逼近、传闻特朗普施压推动黄仁勋复职...', cards: [
             { title: '腾讯混元发布新一代 3D 大模型 Hy3D 3.6', desc: '面向专业 3D 创作，重点优化高模与 PBR 材质贴图生成，几何表面整洁、高模细节与贴图质量提升；已上线腾讯云 Token Hub 提供 API，AI 创意智能体 Miora、游戏资产生成平台 LAP、影视 AI 平台 WorkRally 已接入。', tags: ['腾讯混元', 'Hy3D 3.6', '3D大模型'] },
             { title: '阿里千问辟谣"后训练负责人离职"', desc: '千问官博称自媒体杜撰事实、连名字都写错（当事人实为周昊非周浩），将依法追责；11/16 已发布基座 Qwen4-Max（总参 2.4T、原生视觉、百万上下文），中小尺寸模型将陆续开源。', tags: ['阿里千问', '辟谣', 'Qwen4-Max'] },
@@ -2259,6 +2275,23 @@ const archiveData = {
             { title: '《湮灭之潮》首次线下试玩落地成都，40 分钟实机演示公开', desc: '日蚀边缘工作室国产动作新作《湮灭之潮》8 月 15-16 日在成都东郊记忆举办首次线下试玩会，同步公开 40 分钟实机演示。游戏基于亚瑟王传说题材，女主"格雯德琳"全新形象亮相，导师关羽怒劈日本鬼子等多元神话设定引发热议。本作 2025 年 8 月曾测试，时隔一年首次开放线下实机，已进入正式发售准备期。8 月 27 日还将在科隆展"未来游戏展"直播中亮相，海外曝光节点密集。本作融合东西方神话元素，角色设计、场景氛围、BOSS 造型都有强烈的"文化混搭"风格。', tags: ['湮灭之潮', '成都试玩', '科隆展'] },
             { title: 'PS6 或抬高 PC 显存门槛 24GB + D 加密再遭破解三重保护失效', desc: 'Digital Foundry 分析，随着下一代主机逐渐临近，显存容量可能成为决定 PC 硬件能否长期应对新游戏的关键因素，24GB 显存或成"战未来"门槛，16GB 将逐渐吃紧。对 3D 资产方向，"主机级别精度模型 + 4K 贴图 + PBR 流程"仍是简历有效信号，但同时要展示对 LOD、贴图压缩（BC7/ASTC）、Mipmap 策略的理解。同日采用 Denuvo + VMProtect + 自定义三重防护的《刺客信条：黑旗 重制版》仍被破解组织攻破，"一键免费"版本流出。D 加密"神话"持续破灭，发行商可能转向"服务端验证 + 在线内容"的软防盗模式。', tags: ['PS6显存', '24GB门槛', 'D加密破解'] },
             { title: '《无人深空》九年逆袭成"十年神作" + 大锤组或将接棒《光环》多人新作', desc: 'Hello Games 的《无人深空》自 2016 年灾难级首发后，团队持续九年免费更新，8 月 16 日再获媒体盛赞，被称为"把史上最烂首发做成了十年神作"。长线运营 + 口碑逆转案例在业界极其罕见，"首发翻车 ≠ 项目死亡"但前提是团队有持续迭代的技术架构和玩家沟通机制。同日爆料《光环》系列下一款多人游戏可能交由《使命召唤》开发商 Sledgehammer Games（大锤组）开发，而非原工作室 343 Industries。微软第一方 IP 外包化趋势加速，IP 运营能力 > 自研能力，拥有强 IP 的厂会越来越像"发行商 + IP 管理公司"。', tags: ['无人深空', '光环', '大锤组'] }
+        ]},
+        '2026-11-30': { preview: '凉屋游戏《深渊之影》上线、讲谈社《Catharsis》登陆Steam、合作撤离动作《LastCouriers》上线、《战锤40K：DawnofWarIV》抢先体验...', cards: [
+            { title: '凉屋游戏俯视角动作 Roguelite《深渊之影》上线', desc: '玩家扮演战士、刺客、法师等角色深入地牢；蒸汽平台页显示 450 篇用户评测、69% 好评，整体褒贬不一。', tags: ['凉屋游戏', '深渊之影', 'Roguelite'] },
+            { title: '讲谈社 Game Lab 艺术冒险《Catharsis ~The Last of Atelier~》登陆 Steam', desc: '在重构的画作世界中推进艺术冒险。', tags: ['讲谈社', 'Catharsis', 'Steam'] },
+            { title: '合作撤离动作《Last Couriers》登陆 Steam', desc: 'NoSugar Games 开发，后启示录禁区中采集异常豕草、制作电池、为传送门供电，搜刮物会引来无法永久消灭的感染者。', tags: ['Last Couriers', 'Steam', '撤离'] },
+            { title: '《战锤 40,000: Dawn of War IV》指挥官版开启 3 天抢先体验', desc: '本周（第 49 周）PC/主机重点发售之一。', tags: ['战锤40K', 'Dawn of War IV', '抢先体验'] }
+        ]},
+        '2026-11-29': { preview: '《影之刃零》1.0304629版本更新上线、GTA6PS5非官方补丁VI-Patch1.5上线、《想要成为影之实力者！PhantomEchoes》定档2027年5月、NewRadicalGames在研项目被取消...', cards: [
+            { title: '《影之刃零》1.0304629 版本更新上线', desc: '新增战斗相机设置，降低显存与内存占用，优化部分区域与 Boss 战性能；修复技能伤害计算错误、剧情卡关等问题。', tags: ['影之刃零', '更新', '性能优化'] },
+            { title: 'GTA6 PS5 非官方补丁 VI-Patch 1.5 上线', desc: 'Reddit 用户 Yzenxam 发布，新增第一人称模式、40 帧锁帧选项与优化版天气修复；属玩家自制模组，非 R 星官方内容。', tags: ['GTA6', 'Mod', 'VI-Patch'] },
+            { title: '《想要成为影之实力者！Phantom Echoes》定档 2027 年 5 月 13 日', desc: '动作 Roguelite，登陆 PS5、Switch 2 与 PC（Steam/Epic），NIS America 发行。', tags: ['影之实力者', '定档', 'Roguelite'] },
+            { title: 'New Radical Games 首个在研项目被取消', desc: '工作室由前 Radical Entertainment 成员重组；设计师 Darren Evenson 在 LinkedIn 称被裁，工作室未置评。', tags: ['New Radical Games', '取消', '裁员'] }
+        ]},
+        '2026-11-28': { preview: '《空洞骑士：丝之歌》免费DLC《SeaofSorrow》定档12/11、PUBG×IVE合作单曲《Renegade》12/2发售、FallenCityBrawl实体版登陆PS5/Switch2...', cards: [
+            { title: '《空洞骑士：丝之歌》免费 DLC《Sea of Sorrow》定档 12/11', desc: '首个大型扩展包含新区域与新 Boss，对已购玩家免费推出。', tags: ['丝之歌', 'DLC', '定档'] },
+            { title: 'PUBG × IVE 合作单曲《Renegade》12/2 发售', desc: '偶像团体联动落地战场，同步配套游戏内活动。', tags: ['PUBG', 'IVE', '联动'] },
+            { title: 'Fallen City Brawl 实体版登陆 PS5 / Nintendo Switch 2', desc: 'SelectaPlay 发行，像素风清版动作，含标准版与收藏限定版，支持本地合作。', tags: ['Fallen City Brawl', '实体版', '像素风'] }
         ]},
         '2026-11-27': { preview: '腾讯游点灵启动AI游戏创作大赛投入百万奖金、育碧被曝内部政策新项目须阐述AI用法、GameOracle报告公开使用AI的游戏销量普遍更低、心理恐怖《强制残業》12月4日发售...', cards: [
             { title: '腾讯游点灵启动 AI 游戏创作大赛，投入百万奖金扶持创作者', desc: '前身是 5 月 SPARK 2026 发布会压轴亮相的"代号 Craft"，定位 AI 对话式游戏创作平台，现更名"游点灵"，测试资格分批发放；制作人张健（原上海育碧程序负责人、Epic 虚幻引擎大中华区技术负责人）受访介绍。', tags: ['腾讯', '游点灵', 'AI游戏'] },
