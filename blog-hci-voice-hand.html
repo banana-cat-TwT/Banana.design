@@ -93,6 +93,30 @@
 
         .tip p { margin: 0; }
 
+        .video-wrap {
+            margin: 1.2rem 0;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #04121D;
+            border: 1px solid #D6E9F1;
+            box-shadow: 0 8px 26px rgba(23, 85, 107, 0.12);
+        }
+
+        .video-wrap video {
+            display: block;
+            width: 100%;
+            max-height: 72vh;
+            object-fit: contain;
+            background: #04121D;
+        }
+
+        .video-caption {
+            font-size: 0.9rem;
+            color: #6E8D99;
+            text-align: center;
+            margin-top: 0.5rem;
+        }
+
         .flow-table {
             width: 100%;
             border-collapse: collapse;
@@ -358,6 +382,18 @@
                 <div class="section-content">
                     <p>语音那条链路的难点不在采集，而在<span class="highlight">量化和映射</span>：把连续的音量变成离散又稳定的技能状态，手感才立得住。手势那条链路的难点不在识别，而在<span class="highlight">平滑与命中判定</span>：模型给出的坐标是准确的，但人手本身在抖，交互的容错要由界面层兜住。</p>
                     <p>这两条链路后续还可以继续往下做：声音做频谱而不是只有音量，识别音高与音色；手势从单手 21 点扩到双手与姿态，做抓取、旋转这类更复杂的手势。等实测素材整理出来，再把具体的调参记录和数据补进这一篇。</p>
+                </div>
+
+                <h2 class="section-title">实测演示</h2>
+                <div class="section-content">
+                    <p>摄像头实时侦测手指，捏合抓住桌上的杯子再松手放下；对着麦克风吹气或喊叫，声音越大冲击波越强，能把杯子震倒。</p>
+                    <div class="video-wrap">
+                        <video autoplay muted loop playsinline controls poster="image/hci-voice-hand-cover.png">
+                            <source src="videos/人机交互小实验1.mp4" type="video/mp4">
+                            你的浏览器不支持视频播放，请下载 MP4 后本地观看。
+                        </video>
+                    </div>
+                    <p class="video-caption">演示：手指操控物体 · 麦克风发声震倒水杯（MediaPipe Hands + Matter.js）</p>
                 </div>
 
                 <a href="index.html#blog" class="btn-back">返回开发日志</a>
