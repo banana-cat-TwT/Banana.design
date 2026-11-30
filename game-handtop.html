@@ -1,0 +1,486 @@
+<!--
+SPDX-License-Identifier: MIT
+SPDX-FileCopyrightText: 2026 巴拿拿猫 (BananaCat) · Banana.design
+-->
+<!--
+BANANA_DESIGN_BUILD_SIGNATURE_bananacat_001
+BANANA_DESIGN_BUILD_SIGNATURE_bananacat_002
+BANANA_DESIGN_BUILD_SIGNATURE_bananacat_003
+BANANA_DESIGN_BUILD_SIGNATURE_bananacat_004
+BANANA_DESIGN_BUILD_SIGNATURE_bananacat_005
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="巴拿拿猫 (BananaCat) · Banana.design">
+    <meta name="copyright" content="© 2026 巴拿拿猫 (BananaCat) · Banana.design · All Rights Reserved">
+    <meta name="license" content="SPDX-License-Identifier: MIT">
+    <meta name="banana-design-build-signature" content="BANANA_DESIGN_BUILD_SIGNATURE_bananacat_001|002|003|004|005">
+    <title>HandTop（机甲陀螺对战） - 巴拿拿猫的个人网站</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* 游戏详情页样式（机甲深色金属配色） */
+        :root {
+            --ht-primary: #3FB8E8;
+            --ht-accent: #F06292;
+            --ht-bg: #0A1118;
+            --ht-panel: #111E29;
+            --ht-panel-border: #22384A;
+            --ht-text: #EAF7FF;
+            --ht-dim: #8FA9B8;
+        }
+
+        body { background: var(--ht-bg); }
+
+        .game-detail-container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .game-detail-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .game-detail-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--ht-primary);
+            text-shadow: 0 0 24px rgba(63, 184, 232, 0.45);
+        }
+
+        .game-detail-subtitle {
+            font-size: 1.2rem;
+            color: var(--ht-dim);
+            margin-bottom: 2rem;
+        }
+
+        .game-detail-cover {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 3rem;
+            border: 2px solid var(--ht-primary);
+            box-shadow: 0 0 30px rgba(63, 184, 232, 0.25);
+        }
+
+        .game-detail-content {
+            display: grid;
+            grid-template-columns: 200px 1fr 300px;
+            gap: 2rem;
+        }
+
+        .game-detail-toc {
+            position: sticky;
+            top: 1rem;
+            align-self: start;
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .game-detail-toc a {
+            display: block;
+            padding: 0.75rem 1rem;
+            border-radius: 10px;
+            font-weight: 600;
+            text-align: center;
+            text-decoration: none;
+            color: var(--ht-text);
+            background: var(--ht-panel);
+            border: 1px solid var(--ht-panel-border);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+
+        .game-detail-toc a:hover {
+            transform: translateY(-2px);
+            border-color: var(--ht-primary);
+            box-shadow: 0 0 16px rgba(63, 184, 232, 0.3);
+        }
+
+        .game-detail-main {
+            background: var(--ht-panel);
+            border: 1px solid var(--ht-panel-border);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .game-detail-sidebar {
+            background: var(--ht-panel);
+            border: 1px solid var(--ht-panel-border);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+            position: sticky;
+            top: 1rem;
+            align-self: start;
+            max-height: calc(100vh - 2rem);
+            overflow-y: auto;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--ht-primary);
+            border-left: 4px solid var(--ht-accent);
+            padding-left: 0.75rem;
+        }
+
+        .section-content {
+            margin-bottom: 2rem;
+            line-height: 1.8;
+            color: var(--ht-dim);
+        }
+
+        .section-content strong {
+            color: var(--ht-text);
+        }
+
+        .game-detail-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0 1.5rem;
+            font-size: 0.95rem;
+            color: var(--ht-dim);
+        }
+
+        .game-detail-table th,
+        .game-detail-table td {
+            border: 1px solid var(--ht-panel-border);
+            padding: 0.6rem 0.75rem;
+        }
+
+        .game-detail-table th {
+            background: rgba(63, 184, 232, 0.12);
+            color: var(--ht-text);
+            text-align: left;
+        }
+
+        .game-features {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 1.5rem;
+        }
+
+        .game-features li {
+            margin-bottom: 0.85rem;
+            display: flex;
+            align-items: flex-start;
+            color: var(--ht-dim);
+            line-height: 1.6;
+        }
+
+        .game-features li::before {
+            content: "•";
+            color: var(--ht-primary);
+            font-weight: bold;
+            margin-right: 0.75rem;
+            flex-shrink: 0;
+        }
+
+        .sidebar-heading {
+            font-size: 1.05rem;
+            color: var(--ht-text);
+            margin: 0 0 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--ht-panel-border);
+        }
+
+        .btn-back {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background: var(--ht-primary);
+            color: #04121D;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin-top: 2rem;
+            border: 2px solid #2E93BF;
+        }
+
+        .btn-back:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(63, 184, 232, 0.4);
+            background: #5CC8F2;
+        }
+
+        @media (max-width: 768px) {
+            .game-detail-content {
+                grid-template-columns: 1fr;
+            }
+
+            .game-detail-toc {
+                position: static;
+                flex-direction: row;
+            }
+
+            .game-detail-sidebar {
+                position: static;
+                max-height: none;
+                overflow-y: visible;
+            }
+
+            .game-detail-cover {
+                height: 250px;
+            }
+
+            .game-detail-container {
+                padding: 1rem;
+            }
+        }
+    </style>
+
+    <!-- 51.la 访客统计 V6 -->
+    <script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+    <script>LA.init({id:"3Qu6OIFKMWrFWPyF",ck:"3Qu6OIFKMWrFWPyF"})</script>
+<script src="anti-bot.js" defer></script>
+</head>
+<body>
+    <script src="gate.js"></script>
+    <!-- 前景灰烬特效 -->
+    <div class="ash-container" id="ashContainer"></div>
+
+    <!-- 跟随导航 -->
+    <nav class="side-nav" id="sideNav">
+        <button class="nav-toggle-btn" id="navToggleBtn">
+            <span class="toggle-icon"></span>
+        </button>
+        <div class="side-nav-panel">
+            <div class="nav-header">
+                <h3>导航目录</h3>
+                <button class="nav-close-btn" id="navCloseBtn">×</button>
+            </div>
+            <ul class="side-nav-list">
+                <li class="side-nav-item">
+                    <a href="index.html#hero" class="side-nav-link">
+                        <span class="nav-dot"></span>
+                        <span class="nav-text">首页</span>
+                    </a>
+                </li>
+                <li class="side-nav-item">
+                    <a href="index.html#works" class="side-nav-link">
+                        <span class="nav-dot"></span>
+                        <span class="nav-text">作品展示</span>
+                    </a>
+                </li>
+                <li class="side-nav-item">
+                    <a href="index.html#characters" class="side-nav-link">
+                        <span class="nav-dot"></span>
+                        <span class="nav-text">角色展示</span>
+                    </a>
+                </li>
+                <li class="side-nav-item">
+                    <a href="index.html#games" class="side-nav-link active">
+                        <span class="nav-dot"></span>
+                        <span class="nav-text">小游戏</span>
+                    </a>
+                </li>
+                <li class="side-nav-item">
+                    <a href="index.html#blog" class="side-nav-link">
+                        <span class="nav-dot"></span>
+                        <span class="nav-text">开发日志</span>
+                    </a>
+                </li>
+                <li class="side-nav-item">
+                    <a href="index.html#about" class="side-nav-link">
+                        <span class="nav-dot"></span>
+                        <span class="nav-text">关于我</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <header>
+        <h1>巴拿拿猫的小窝</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html#works">作品展示</a></li>
+                <li><a href="index.html#characters">角色展示</a></li>
+                <li><a href="index.html#games">小游戏</a></li>
+                <li><a href="index.html#blog">开发日志</a></li>
+                <li><a href="index.html#about">关于我</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="game-detail-container">
+            <div class="game-detail-header">
+                <h1 class="game-detail-title">HandTop</h1>
+                <p class="game-detail-subtitle">3D 机甲陀螺对战 · Godot · 三人合作 demo</p>
+            </div>
+
+            <img src="image/HandTop/HT1.png" alt="HandTop 游戏实机截图" class="game-detail-cover">
+
+            <div class="game-detail-content">
+                <div class="game-detail-toc">
+                    <a href="#intro" style="color:#EAF7FF; border-color:#3FB8E8;">游戏简介</a>
+                    <a href="#core" style="color:#EAF7FF; border-color:#3FB8E8;">核心玩法</a>
+                    <a href="#team" style="color:#EAF7FF; border-color:#3FB8E8;">团队分工</a>
+                    <a href="#tech" style="color:#EAF7FF; border-color:#3FB8E8;">技术实现</a>
+                </div>
+
+                <div class="game-detail-main">
+                    <h2 class="section-title" id="intro">游戏简介</h2>
+                    <div class="section-content">
+                        <p><strong>HandTop</strong> 是一款机甲风格的 3D 陀螺对战游戏。玩家组装属于自己的机甲陀螺，让它与其他陀螺在竞技场上高速碰撞、旋转对抗，通过部件搭配与战术调整在一次次对局中取胜。</p>
+                        <p>游戏的核心乐趣在于「装配自由」。每一个陀螺都由多个可替换部件组成，不同部件决定了陀螺的攻击方式、接触手感、转动惯量与底盘稳定性。玩家需要像拼装机甲一样，为每一场战斗挑选最合适的部件组合。</p>
+                    </div>
+
+                    <h2 class="section-title" id="core">核心玩法</h2>
+                    <div class="section-content">
+                        <p><strong>自定义陀螺组装</strong>是本作的重点。从 Demo 的工程资源里可以拆出四层可更换的陀螺部件结构：</p>
+                        <table class="game-detail-table">
+                            <thead>
+                                <tr>
+                                    <th>部件层级</th>
+                                    <th>作用</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>攻击外壳 AttackShell</td>
+                                    <td>决定陀螺正面的冲击形态与攻击取向</td>
+                                </tr>
+                                <tr>
+                                    <td>接触框架 ContactFrame</td>
+                                    <td>决定陀螺与对手接触时的碰撞手感</td>
+                                </tr>
+                                <tr>
+                                    <td>惯性环 InertiaRing</td>
+                                    <td>决定陀螺的转动惯量与续航表现</td>
+                                </tr>
+                                <tr>
+                                    <td>下底盘 LowerChassis</td>
+                                    <td>决定陀螺的重心高度与整体稳定性</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p>这些部件采用<strong>程序化生成</strong>的方式产出，搭配出丰富的变化。围绕对战，游戏还规划了多套模式：</p>
+                        <table class="game-detail-table">
+                            <thead>
+                                <tr>
+                                    <th>模式</th>
+                                    <th>内容</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>固定关卡对战</td>
+                                    <td>沿预设关卡逐关挑战对手</td>
+                                </tr>
+                                <tr>
+                                    <td>无尽模式</td>
+                                    <td>连续对战、追求更长存活</td>
+                                </tr>
+                                <tr>
+                                    <td>混沌战斗</td>
+                                    <td>规则更随机的对抗玩法</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p>配合商店、装备配置、强化与铸造厂等系统，玩家在战斗之外还能持续收集、打造与强化自己的陀螺。</p>
+                    </div>
+
+                    <h2 class="section-title" id="team">团队分工</h2>
+                    <div class="section-content">
+                        <p>这个 Demo 于 <strong>2026 年 11 月 20 日</strong> 与程策、副策两位伙伴确定合作后启动，由三人共同推进：</p>
+                        <table class="game-detail-table">
+                            <thead>
+                                <tr>
+                                    <th>成员</th>
+                                    <th>分工</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>程策</td>
+                                    <td>使用 AI 完成 Demo 的程序与策划实现</td>
+                                </tr>
+                                <tr>
+                                    <td>副策</td>
+                                    <td>使用 AI 完成 Demo 的程序与策划实现</td>
+                                </tr>
+                                <tr>
+                                    <td>我</td>
+                                    <td>负责整体美术方案</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p>两位伙伴借助 AI 快速搭出了可玩的陀螺对战 Demo，我这边则聚焦在机甲风格的美术方向与视觉方案上。</p>
+                    </div>
+
+                    <h2 class="section-title" id="tech">技术实现</h2>
+                    <div class="section-content">
+                        <p>Demo 使用 <strong>Godot 引擎</strong> 开发，以单文件形式打包为 Windows 可执行程序。工程内可见陀螺部件走<strong>程序化生成</strong>管线，部件模型与参数在运行时按规则生成，便于快速迭代不同配置。</p>
+                        <p>美术方向上，游戏采用机甲风格，并保留了「诅咒火焰」「墨水展示」等视觉表现思路，为后续的陀螺特效与材质呈现留出了空间。</p>
+                    </div>
+
+                    <a href="index.html#games" class="btn-back">返回小游戏列表</a>
+                </div>
+
+                <div class="game-detail-sidebar">
+                    <h3 class="sidebar-heading">游戏信息</h3>
+                    <ul class="game-features">
+                        <li>游戏名称，HandTop</li>
+                        <li>游戏类型，3D 机甲陀螺对战</li>
+                        <li>开发引擎，Godot</li>
+                        <li>运行平台，Windows（PC）</li>
+                        <li>团队成员，3 人</li>
+                        <li>合作时间，2026 年 11 月 20 日</li>
+                        <li>项目阶段，Demo 持续优化中</li>
+                    </ul>
+
+                    <h3 class="sidebar-heading">技术栈</h3>
+                    <ul class="game-features">
+                        <li>引擎，Godot</li>
+                        <li>程序，AI 辅助生成</li>
+                        <li>美术，机甲风格方案</li>
+                        <li>部件，程序化生成管线</li>
+                    </ul>
+
+                    <h3 class="sidebar-heading">游戏特色</h3>
+                    <ul class="game-features">
+                        <li>四层可更换的陀螺部件</li>
+                        <li>程序化部件生成</li>
+                        <li>固定关卡与无尽、混沌多种模式</li>
+                        <li>机甲风格视觉</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>BananaCatOnl1</h3>
+                <p>探索技术与创作的边界</p>
+                <p>记录开发者的成长历程</p>
+            </div>
+            <div class="footer-section">
+                <h3>联系方式</h3>
+                <p>邮箱， <span class="js-banana-email"></span></p>
+            </div>
+            <div class="footer-section">
+                <h3>社交媒体</h3>
+                <div class="social-links">
+                    <a href="#" class="social-icon icon-wechat"></a>
+                    <a href="#" class="social-icon icon-weibo"></a>
+                    <a href="#" class="social-icon icon-github"></a>
+                </div>
+            </div>
+        </div>
+        <p class="footer-bottom">&copy; 2026 巴拿拿猫的小窝</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
