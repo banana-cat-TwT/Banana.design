@@ -3660,29 +3660,11 @@ window.addEventListener('load', handleElasticScroll);
 // 防复制、防图片保存功能
 // ================================
 
-// 禁用右键菜单
-document.addEventListener('contextmenu', function(e) {
-    if (e.target.tagName === 'IMG' || e.target.closest('img') || 
-        e.target.classList.contains('game-img') || 
-        e.target.classList.contains('game-character') ||
-        e.target.classList.contains('game-detail-cover') ||
-        e.target.classList.contains('gallery-item') ||
-        e.target.classList.contains('character-card') ||
-        e.target.classList.contains('item-card') ||
-        e.target.classList.contains('work-card')) {
-        e.preventDefault();
-        return false;
-    }
-});
+// 右键菜单与复制拦截统一在下方「版权保护功能」里处理，避免同一事件重复绑定
 
 // 禁用拖拽图片
 document.querySelectorAll('img').forEach(function(img) {
     img.addEventListener('dragstart', function(e) {
-        e.preventDefault();
-        return false;
-    });
-    
-    img.addEventListener('copy', function(e) {
         e.preventDefault();
         return false;
     });
@@ -3704,31 +3686,7 @@ window.addEventListener('load', function() {
     setInterval(addImageProtection, 2000);
 });
 
-// 禁用键盘快捷键
-document.addEventListener('keydown', function(e) {
-    if (e.key === 'PrintScreen') {
-        e.preventDefault();
-        return false;
-    }
-    
-    if ((e.ctrlKey || e.metaKey) && e.key === 'c') {
-        const selection = window.getSelection();
-        if (selection && selection.toString().trim() === '') {
-            e.preventDefault();
-            return false;
-        }
-    }
-    
-    if ((e.ctrlKey || e.metaKey) && e.key === 's') {
-        e.preventDefault();
-        return false;
-    }
-    
-    if ((e.ctrlKey || e.metaKey) && e.key === 'p') {
-        e.preventDefault();
-        return false;
-    }
-});
+// 键盘快捷键统一在下方「版权保护功能」里处理，避免同一事件重复绑定
 
 document.addEventListener('selectionchange', function() {
     const selection = window.getSelection();
@@ -4585,58 +4543,110 @@ const CONFIG = {
     watermarkInterval: 30000 // 水印刷新间隔（毫秒）
 };
 
-// 禁止右键菜单
+// 复制保护放行规则：表单控件、可编辑区域、代码示例允许正常选中与复制
+const COPY_FREE_SELECTOR = 'input, textarea, select, [contenteditable]:not([contenteditable="false"]), pre, pre *, code, code *, .code-block';
+
+function isCopyFree(target) {
+    const el = target && target.nodeType === 3 ? target.parentElement : target;
+    return !!(el && el.closest && el.closest(COPY_FREE_SELECTOR));
+}
+
+// 轻提示：替代 alert，连续触发时合并成一条，不打断浏览
+let bananaCopyToastTimer = null;
+function showCopyToast(message) {
+    const now = Date.now();
+    if (showCopyToast.lastAt && now - showCopyToast.lastAt < 1500) return;
+    showCopyToast.lastAt = now;
+
+    let toast = document.getElementById('banana-copy-toast');
+    if (!toast) {
+        toast = document.createElement('div');
+        toast.id = 'banana-copy-toast';
+        toast.setAttribute('role', 'status');
+        toast.style.cssText =
+            'position:fixed;left:50%;bottom:34px;transform:translateX(-50%) translateY(8px);' +
+            'max-width:80vw;padding:10px 18px;border-radius:10px;font-size:13px;line-height:1.6;' +
+            'background:rgba(45,31,26,0.94);color:#FFD9A8;border:1px solid rgba(236,123,53,0.5);' +
+            'box-shadow:0 10px 30px rgba(0,0,0,0.35);z-index:2147483647;pointer-events:none;' +
+            'opacity:0;transition:opacity .2s ease, transform .2s ease;';
+        document.body.appendChild(toast);
+    }
+    toast.textContent = message;
+    requestAnimationFrame(function() {
+        toast.style.opacity = '1';
+        toast.style.transform = 'translateX(-50%) translateY(0)';
+    });
+    clearTimeout(bananaCopyToastTimer);
+    bananaCopyToastTimer = setTimeout(function() {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateX(-50%) translateY(8px)';
+    }, 1800);
+}
+
+// 禁止右键菜单：正文与图片拦截，表单与代码块放行
 function disableRightClick() {
     document.addEventListener('contextmenu', function(e) {
+        if (isCopyFree(e.target)) return;
         e.preventDefault();
-        showCustomAlert('本站禁止右键保存');
+        showCopyToast('本站内容受版权保护，禁止右键保存');
     });
 }
 
-// 禁止快捷键
+// 禁止快捷键：表单与代码块内的编辑操作不拦
 function disableShortcuts() {
     document.addEventListener('keydown', function(e) {
-        // Ctrl+S 保存
-        if (e.ctrlKey && e.key === 's') {
+        const key = (e.key || '').toLowerCase();
+        const modifier = e.ctrlKey || e.metaKey;
+
+        // Ctrl/Cmd + A 全选：只在正文里拦截
+        if (modifier && key === 'a' && !isCopyFree(e.target)) {
             e.preventDefault();
-            showCustomAlert('本站禁止保存');
+            return;
         }
-        // Ctrl+A 全选
-        if (e.ctrlKey && e.key === 'a') {
+        // Ctrl/Cmd + S 保存
+        if (modifier && key === 's') {
             e.preventDefault();
+            showCopyToast('本站禁止保存页面');
+            return;
         }
-        // Ctrl+P 打印
-        if (e.ctrlKey && e.key === 'p') {
+        // Ctrl/Cmd + P 打印
+        if (modifier && key === 'p') {
             e.preventDefault();
-            showCustomAlert('本站禁止打印');
+            showCopyToast('本站禁止打印页面');
+            return;
         }
-        // Ctrl+U 查看源码
-        if (e.ctrlKey && e.key === 'u') {
+        // Ctrl/Cmd + U 查看源码
+        if (modifier && key === 'u') {
             e.preventDefault();
-            showCustomAlert('本站禁止查看源码');
+            showCopyToast('本站禁止查看源码');
+            return;
         }
         // F12 / Shift+Ctrl+I 开发者工具
-        if (e.key === 'F12' || (e.shiftKey && e.ctrlKey && e.key === 'i')) {
+        if (e.key === 'F12' || (e.shiftKey && modifier && key === 'i')) {
             e.preventDefault();
-            showCustomAlert('本站禁止使用开发者工具');
+            showCopyToast('本站禁止打开开发者工具');
+            return;
         }
         // PrintScreen 截屏
         if (e.key === 'PrintScreen') {
-            e.preventDefault();
-            showCustomAlert('本站禁止截屏');
+            showCopyToast('本站禁止截屏');
         }
     });
 }
 
-// 禁止复制/剪切/粘贴
+// 禁止复制 / 剪切 / 粘贴：只拦正文，表单、可编辑区与代码块放行
 function disableClipboard() {
-    document.addEventListener('copy', function(e) {
+    function guardCopy(e) {
+        if (isCopyFree(e.target)) return;
+        const selection = window.getSelection();
+        if (!selection || !selection.toString().trim()) return; // 没选中内容时不打扰
         e.preventDefault();
-    });
-    document.addEventListener('cut', function(e) {
-        e.preventDefault();
-    });
+        showCopyToast('本站内容受版权保护，禁止复制');
+    }
+    document.addEventListener('copy', guardCopy);
+    document.addEventListener('cut', guardCopy);
     document.addEventListener('paste', function(e) {
+        if (isCopyFree(e.target)) return;
         e.preventDefault();
     });
 }
@@ -4659,11 +4669,6 @@ function detectDevTools() {
             showDevToolsWarning();
         }
     }, 1000);
-}
-
-// 显示自定义警告
-function showCustomAlert(message) {
-    alert(message);
 }
 
 // 显示开发者工具警告
@@ -4778,7 +4783,7 @@ function setupAntiScreenshot() {
     document.addEventListener('keyup', function(e) {
         if (e.key === 'PrintScreen') {
             clearClipboard();
-            showCustomAlert('检测到截屏操作，剪贴板已清空');
+            showCopyToast('检测到截屏操作，剪贴板已清空');
             // 延迟移除遮罩，避免连续截屏
             setTimeout(hideScreenshotOverlay, 500);
         }

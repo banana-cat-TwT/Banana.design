@@ -77,6 +77,21 @@ li, span, a, td, th {
     user-select: text;
 }
 
+/* 表单控件与代码示例允许选中复制，正文与图片仍然受保护 */
+input,
+textarea,
+select,
+[contenteditable]:not([contenteditable="false"]),
+pre,
+pre *,
+code,
+code * {
+    -webkit-user-select: text;
+    -moz-user-select: text;
+    -ms-user-select: text;
+    user-select: text;
+}
+
 /* 鼠标拖尾特效 */
 .mouse-trail-container {
     position: fixed;
