@@ -506,6 +506,7 @@
         <div class="toc-title">本页目录</div>
         <ul>
             <li><a href="#overview" class="toc-link active">项目概述</a></li>
+            <li><a href="#workflow" class="toc-link">半人工半AI工作流</a></li>
             <li><a href="#background" class="toc-link">背景与出发点</a></li>
             <li><a href="#problems" class="toc-link">遇到的问题与解决方案</a></li>
             <li><a href="#summary" class="toc-link">经验总结</a></li>
@@ -537,6 +538,34 @@
 
                 <div class="team-info" style="margin-top: 20px;">
                     <strong>手工制作说明：</strong>本角色的眼球、睫毛、眉毛、发片为全手工制作，其余流程由AI完成；后续头部人脸也将替换成全手工制作。
+                </div>
+            </section>
+
+            <section class="blog-section" id="workflow">
+                <h2>半人工半AI的PBR角色工作流</h2>
+                <p>这个项目不是依赖某一个平台的一键生成，而是把概念设计、部件生成、拓扑、材质和人工精修串成一条可选择、可返工的生产流程。AI负责提高候选结果的产出速度，人负责拆件逻辑、质量判断和关键细节，二者共同决定最终能否继续进入项目。</p>
+
+                <div class="team-info">
+                    <strong>流程主线：</strong>需求与模块拆分 → 文生图概念稿 → 部件级模型生成 → 高模/低模与拓扑处理 → UV和PBR材质候选结果 → 人工制作关键细节 → 整体组装与质量验收。
+                </div>
+
+                <h3>1. 先拆模块，再开始生成</h3>
+                <p>在概念阶段先拆出头盔、面罩、战术背心、护膝、武器及小型配件，明确哪些部件需要独立替换或参与动作。拆件越清楚，后续越容易单独重新生成和精修；如果全部堆在一张输入里，模型更容易黏连，后续修改成本也更高。</p>
+
+                <h3>2. 用文生图建立候选设计</h3>
+                <p>通过文字提示词生成概念图，先筛选剪影、风格和部件关系，再把选中的图作为后续图生模型的输入。概念图不是最终原画，仍需检查遮挡、结构含混和不符合实际装配关系的设计。</p>
+
+                <h3>3. 按部件生成并筛选模型</h3>
+                <p>将合格输入送入AI模型生成环节，保留可继续加工的候选结果。此阶段主要看大型、比例、部件完整性和结构是否合理，不因为表面细节丰富就跳过对拓扑与可用性的判断。</p>
+
+                <h3>4. 按下游用途处理拓扑和材质</h3>
+                <p>需要快速查看效果时，可保留较高精度结果；需要进入游戏流程时，再执行低模与拓扑处理，并核对实际面数、布线、破面和内部多余结构。随后生成或处理UV与PBR贴图，把材质结果作为基底，检查接缝、拉伸、法线和细节丢失。</p>
+
+                <h3>5. 人工接管关键细节与最终验收</h3>
+                <p>眼球、睫毛、眉毛和发片等关键细节由手工制作，其他AI生成部分也仍需人工判断。最后把部件重新组合，检查整体比例、穿插、材质一致性和可拆卸性，决定哪些结果保留、返工或替换。</p>
+
+                <div class="team-info">
+                    <strong>效率口径：</strong>3.5小时是本次概念验证样例的实际记录，不是对所有角色质量和复杂度的通用交付承诺。该流程当前更适合前期验证、快速出样和生成可继续加工的候选资产，距离商业项目最终验收仍需要人工打磨。
                 </div>
             </section>
 
@@ -692,7 +721,7 @@
     <script>
         // ===== 本页章节导航滚动高亮 =====
         (function() {
-            var ids = ['overview', 'background', 'problems', 'summary', 'plans'];
+            var ids = ['overview', 'workflow', 'background', 'problems', 'summary', 'plans'];
             var links = document.querySelectorAll('.toc-link');
             var sections = ids.map(function(id) { return document.getElementById(id); }).filter(Boolean);
 
