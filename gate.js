@@ -89,6 +89,7 @@
             '#access-gate button:hover{background:#d4722e;}' +
             '#access-gate .gate-error{color:#d4722e;font-size:0.85rem;line-height:1.4;min-height:1.2em;margin-top:0.8rem;}' +
             '#access-gate .gate-note{margin:0.9rem 0 0;color:#9a8a76;font-size:0.78rem;line-height:1.6;}' +
+            '#access-gate .gate-ipnote{margin:0 0 1.1rem;padding:0.45rem 0.65rem;color:#9a8a76;font-size:0.76rem;line-height:1.6;background:#fbf7f0;border:1px dashed #e0d2bd;border-radius:8px;}' +
             'body.gate-locked>*:not(#access-gate){display:none!important;}';
         document.head.appendChild(style);
     }
@@ -100,6 +101,7 @@
             '<div class="gate-card">' +
             '<h2>请输入访问密码</h2>' +
             '<p class="gate-desc">输入密码后即可进入网站</p>' +
+            '<p class="gate-ipnote">涉及第三方保密协议与知识产权的内容不在此展示。相关细节的披露会触发违约赔偿，恕不展开。</p>' +
             '<p class="gate-note">本站自 2026年9月30日 起启用访问密码。此前收到分享链接的朋友，若还不知道密码，可以来问我，也可以在作品集首页右下角查看。</p>' +
             '<input id="gate-input" type="password" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off">' +
             '<button id="gate-btn" type="button">进入</button>' +
