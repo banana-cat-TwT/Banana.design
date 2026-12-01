@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>3ds Max Python脚本：批量统计模型顶点与面数 - 巴拿拿猫的个人网站</title>
+    <title>AI Agent 驱动的 3D 资产自动化生产线 - 巴拿拿猫的个人网站</title>
     <link rel="stylesheet" href="style.css">
     <style>
         body {
@@ -231,8 +231,6 @@
     <main>
         <div class="blog-detail-container">
             <div class="blog-detail-header">
-                <h1 class="blog-detail-title">3ds Max Python脚本：批量统计模型顶点与面数，实现资产初筛</h1>
-                <p class="blog-detail-subtitle">2026年3月27日 - 4月 · 清明假期前后开发</p>
                 <h1 class="blog-detail-title">AI Agent 驱动的 3D 资产自动化生产线</h1>
                 <p class="blog-detail-subtitle">2026年3月起 · 从3ds Max资产质检脚本到自然语言驱动的AI生成流程</p>
                 <div class="blog-tags">
@@ -240,12 +238,16 @@
                     <span class="blog-tag">3dsMax脚本</span>
                     <span class="blog-tag">三维管线自动化</span>
                     <span class="blog-tag">AI训练数据预处理</span>
+                    <span class="blog-tag">AI Agent</span>
+                    <span class="blog-tag">自然语言任务入口</span>
+                    <span class="blog-tag">MCP</span>
                 </div>
             </div>
 
             <div class="blog-detail-content">
                 <h2 class="section-title">项目背景</h2>
                 <div class="section-content">
+                    <p>本文按能力演进记录：前半部分是2026年3月的3ds Max资产初筛脚本，后半部分继续整理由这条工具链衍生出的自然语言Agent生产线与AI 3D Studio桌面工具。各部分对应不同阶段，不把后续能力倒写成3月脚本已经具备的功能。</p>
                     <p>项目组采用「总部初加工→外部承包商处理→返回总部」的多环节生产流程，在此过程中遇到了显著的效率瓶颈：</p>
                     <ul>
                         <li><span class="highlight">初加工耗时过长：</span>总部的初加工环节本身需要投入大量时间和精力，是整个流程的主要耗时点；</li>
@@ -308,6 +310,28 @@
                 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin: 1rem 0;">
                     <video src="videos/PawTrailmax批处理/1.0版本操作1.mp4" controls autoplay muted loop playsinline style="width: 100%; border-radius: 8px; display: block;"></video>
                     <video src="videos/PawTrailmax批处理/1.0版本操作2.mp4" controls autoplay muted loop playsinline style="width: 100%; border-radius: 8px; display: block;"></video>
+                </div>
+
+                <h2 class="section-title">自然语言驱动的 AI 3D 自动化工作流</h2>
+                <div class="section-content">
+                    <p>这套流程的主要操作入口不是手动连接 ComfyUI 节点，而是<span class="highlight">用自然语言描述资产需求与生产规范，由 AI Agent 拆解任务并调用生成模型、脚本和工具完成执行</span>。节点编排与自然语言驱动是两种不同的工作流组织方式：前者由人显式连接处理节点，后者由 Agent 根据任务目标组织调用顺序，并回收各阶段结果。</p>
+
+                    <p><span class="highlight">实际流程：</span></p>
+                    <ul>
+                        <li><span class="highlight">需求输入：</span>以自然语言或结构化清单描述角色、风格、数量、面数、贴图与交付格式等要求；</li>
+                        <li><span class="highlight">任务拆解：</span>Agent 将需求拆分为概念输入、模型生成、后处理、质量检查和资产输出等步骤；</li>
+                        <li><span class="highlight">工具调用：</span>按任务需要调用 text-to-3D / image-to-3D 服务、Python 脚本、DCC 工具或 MCP 接口，而不是把所有步骤固定在一个软件里；</li>
+                        <li><span class="highlight">结果回收：</span>记录任务状态、生成结果和失败原因，将模型与中间产物交回后续环节；</li>
+                        <li><span class="highlight">检查与修正：</span>对格式、面数、缺失文件和明显异常进行检查；可自动修复的进入重试或修正流程，涉及造型与美术质量的交由人工判断；</li>
+                        <li><span class="highlight">资产输出：</span>整理模型、贴图和任务记录，按项目规范输出并保留可追溯的处理结果。</li>
+                    </ul>
+
+                    <p><span class="highlight">流程演进：</span>早期以「算力云 + Python 脚本 + OpenClaw」跑通近 1000 个详细角色 CSV 的 text-to-3D 生成任务；后续生产方式迭代为「DeepSeek / Claude / GPT + MCP」，让自然语言指令能够更直接地驱动工具调用与流程协作，以适配项目所需的大量 3D PBR 资产生产与优化。</p>
+
+                    <div class="tip">
+                        <p><strong>自动化边界：</strong>自然语言只是任务入口，真正决定流程能否运行的是输入规范、工具接口、状态记录、异常处理和结果校验。该流程减少的是重复操作与手工串联，并不意味着完全无人参与；生成结果的造型、拓扑、材质与项目可用性仍需要人工验收。</p>
+                    </div>
+                    <p><span class="highlight">相关实践：</span><a href="blog-3d-tool.html">3D自动化基础工具</a>负责DCC脚本生成与执行，<a href="blog-hunyuan-3d.html">混元3D ComfyUI管线</a>记录节点式生成流程，<a href="blog-ai-fps-character.html">半人工半AI的FPS角色实验</a>则验证生成、拓扑、材质与人工精修如何衔接。三篇分别对应工具执行层、节点生成层和完整资产案例。</p>
                 </div>
 
                 <h2 class="section-title">AI 3D Studio 子分类</h2>
