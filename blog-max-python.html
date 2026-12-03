@@ -333,6 +333,26 @@
                         <li><span class="highlight">资产输出：</span>整理模型、贴图和任务记录，按项目规范输出并保留可追溯的处理结果。</li>
                     </ul>
 
+                    <p><span class="highlight">工具调用实例 —— Tripo 到 3ds Max 实时桥接：</span>在「工具调用」这一步，Agent 会按需调用 DCC 工具完成模型交接。下面的截图与视频记录了 Tripo 生成结果通过实时桥接插件接入 3ds Max、并由三视图生成高模的过程。桥接插件嵌入在 3ds Max 右侧命令面板底部，自上而下是连接状态（<code>Connection</code>）、服务端口（<code>60630</code>）、传输进度条、缓存目录（<code>Cache Directory</code>）与日志区（<code>Log</code>）；日志出现 <code>Loaded mesh from cache directory</code> 即表示模型已成功桥接进 3ds Max。</p>
+
+                    <figure style="margin: 1rem 0; text-align: center;">
+                        <img src="image/autodeepseek/tripo-max-实时桥接界面截图.png" alt="Tripo 到 3ds Max 实时桥接插件界面截图" style="width: 100%; max-width: 720px; height: auto; display: block; margin: 0 auto; border-radius: 8px; border: 1px solid rgba(184, 168, 216, 0.35);" loading="lazy">
+                        <figcaption style="font-size: 0.85rem; color: #7a6a9a; margin-top: 0.5rem;">Tripo 到 3ds Max 实时桥接插件界面（右侧命令面板底部）</figcaption>
+                    </figure>
+
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin: 1rem 0;">
+                        <video src="videos/AI3D-auto/TRIPO到3DSMAX实时桥接三视图生成高模测试1.mp4" controls autoplay muted loop playsinline style="width: 100%; border-radius: 8px; display: block;"></video>
+                        <video src="videos/AI3D-auto/TRIPO到3DSMAX实时桥接三视图生成高模测试2.mp4" controls autoplay muted loop playsinline style="width: 100%; border-radius: 8px; display: block;"></video>
+                        <video src="videos/AI3D-auto/TRIPO到3DSMAX实时桥接演示.mp4" controls autoplay muted loop playsinline style="width: 100%; border-radius: 8px; display: block;"></video>
+                    </div>
+
+                    <p><span class="highlight">API Key 安全配置：</span>调用 Tripo 服务前需要先配置 API Key。这里通过 PowerShell 里的 Tripo CLI 完成鉴权，key 不写死在项目脚本或代码中，而是验证后保存到本地配置文件 <code>~/.tripo/config.json</code>，终端里也只以掩码形式显示（<code>tsk_Qntf...Ydnb</code>）。这样做是为了避免 key 以明文出现在代码仓库、日志或共享环境里被盗用——接入第三方生成服务时，这类 key 泄露是很常见的风险。</p>
+
+                    <figure style="margin: 1rem 0; text-align: center;">
+                        <img src="image/autodeepseek/tripoapikey在powershell生效的截图.png" alt="Tripo API Key 在 PowerShell 中验证并保存的截图" style="width: 100%; max-width: 720px; height: auto; display: block; margin: 0 auto; border-radius: 8px; border: 1px solid rgba(184, 168, 216, 0.35);" loading="lazy">
+                        <figcaption style="font-size: 0.85rem; color: #7a6a9a; margin-top: 0.5rem;">Tripo API Key 在 PowerShell 中验证并保存（掩码显示）</figcaption>
+                    </figure>
+
                     <p><span class="highlight">流程演进：</span>早期以「算力云 + Python 脚本 + OpenClaw」跑通近 1000 个详细角色 CSV 的 text-to-3D 生成任务；后续生产方式迭代为「DeepSeek / Claude / GPT + MCP」，让自然语言指令能够更直接地驱动工具调用与流程协作，以适配项目所需的大量 3D PBR 资产生产与优化。</p>
 
                     <div class="tip">

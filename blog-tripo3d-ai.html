@@ -268,6 +268,41 @@
                 </div>
                 <p><strong>质量检查点：</strong>模型生成阶段重点看比例、缺件和黏连；拓扑阶段核对实际面数、布线、破面与内部多余结构；材质阶段检查投射拉伸和接缝；绑定阶段检查关节位置与动作变形。任何一个环节未通过，都不能仅凭前一步的外观结果宣布资产完成。</p>
                 <p><strong>自动化边界：</strong>这些功能可以减少重复建模和处理工作，但输入拆分、模块选择、参数比较与质量验收仍由人完成。当前更适合用于概念验证、基础大型和可继续加工的候选资产，不把生成结果直接等同于最终商业资产。</p>
+                <p><strong>DCC 实时桥接演示：</strong>下面三段视频记录了 Tripo 生成结果通过实时桥接接入 3ds Max、并由三视图生成高模的过程，对应上一步「进入 DCC 复核」的实际执行。</p>
+                <p>桥接插件嵌入在 3ds Max 右侧命令面板底部，是一块带 Tripo 标识的白色面板，自上而下依次是连接状态（<code>Connection</code>，就绪前显示 <code>Waiting for...</code>）、服务端口（<code>60630</code>）、传输进度条（<code>Done / 100%</code>）、缓存目录（<code>Cache Directory</code>）和日志区（<code>Log</code>）。当日志里出现 <code>Loaded mesh from cache directory</code>，即代表 Tripo 模型已成功桥接进 3ds Max 场景，可在主视口继续处理。</p>
+                <figure style="margin: 1rem 0; text-align: center;">
+                    <img src="image/autodeepseek/tripo-max-实时桥接界面截图.png" alt="Tripo 到 3ds Max 实时桥接插件界面截图" style="width: 100%; max-width: 720px; height: auto; display: block; margin: 0 auto; border-radius: 10px; border: 1px solid rgba(56, 86, 120, 0.3);" loading="lazy">
+                    <figcaption style="font-size: 0.85rem; color: var(--light-bg); margin-top: 0.5rem;">Tripo 到 3ds Max 实时桥接插件界面（右侧命令面板底部）</figcaption>
+                </figure>
+                <div class="video-showcase">
+                    <div class="video-card">
+                        <video src="videos/AI3D-auto/TRIPO到3DSMAX实时桥接三视图生成高模测试1.mp4" controls playsinline muted preload="metadata">
+                            您的浏览器不支持视频播放
+                        </video>
+                        <div class="video-card-content">
+                            <h4>三视图生成高模 · 测试 1</h4>
+                            <p>Tripo 到 3ds Max 实时桥接，三视图生成高模</p>
+                        </div>
+                    </div>
+                    <div class="video-card">
+                        <video src="videos/AI3D-auto/TRIPO到3DSMAX实时桥接三视图生成高模测试2.mp4" controls playsinline muted preload="metadata">
+                            您的浏览器不支持视频播放
+                        </video>
+                        <div class="video-card-content">
+                            <h4>三视图生成高模 · 测试 2</h4>
+                            <p>Tripo 到 3ds Max 实时桥接，三视图生成高模</p>
+                        </div>
+                    </div>
+                    <div class="video-card">
+                        <video src="videos/AI3D-auto/TRIPO到3DSMAX实时桥接演示.mp4" controls playsinline muted preload="metadata">
+                            您的浏览器不支持视频播放
+                        </video>
+                        <div class="video-card-content">
+                            <h4>实时桥接演示</h4>
+                            <p>Tripo 到 3ds Max 实时桥接完整流程</p>
+                        </div>
+                    </div>
+                </div>
             </div>
 
             <div class="blog-section">
