@@ -316,6 +316,13 @@
                 <div class="section-content">
                     <p>这套流程的主要操作入口不是手动连接 ComfyUI 节点，而是<span class="highlight">用自然语言描述资产需求与生产规范，由 AI Agent 拆解任务并调用生成模型、脚本和工具完成执行</span>。节点编排与自然语言驱动是两种不同的工作流组织方式：前者由人显式连接处理节点，后者由 Agent 根据任务目标组织调用顺序，并回收各阶段结果。</p>
 
+                    <p>下面这张截图是初期的做法：先让 AI 自行思考、梳理出一份角色资产的整体工作流规范，作为后续 Agent 拆解任务、调用工具时的输入基准。规范以自然语言清单的形式先行约定——从资产名称、目标平台（移动端 Unity）与风格参考（元梦之星），到三头身比例与尺寸、LOD 面数预算、UV 与贴图规格，再到动画需求、导出命名与交付验收标准。</p>
+
+                    <figure style="margin: 1rem 0; text-align: center;">
+                        <img src="image/autodeepseek/初期先自行思考整体工作流的简单规范.png" alt="初期由 AI 自行梳理的角色资产整体工作流规范（自然语言清单）" style="width: 100%; max-width: 560px; height: auto; display: block; margin: 0 auto; border-radius: 8px; border: 1px solid rgba(184, 168, 216, 0.35);" loading="lazy">
+                        <figcaption style="font-size: 0.85rem; color: #7a6a9a; margin-top: 0.5rem;">初期由 AI 自行梳理的角色资产整体工作流规范示例</figcaption>
+                    </figure>
+
                     <p><span class="highlight">实际流程：</span></p>
                     <ul>
                         <li><span class="highlight">需求输入：</span>以自然语言或结构化清单描述角色、风格、数量、面数、贴图与交付格式等要求；</li>
