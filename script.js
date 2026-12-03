@@ -552,7 +552,7 @@ function slideHero() {
 }
 
 // Auto slide hero every 3 seconds
-if (heroSlider && heroItems.length > 0) {
+if (heroSlider && heroItems.length > 1) {
     setInterval(slideHero, 3000);
 }
 
@@ -4332,8 +4332,10 @@ function initBackgroundSlider() {
         }
     }
     
-    // 每5秒切换一次背景
-    setInterval(nextSlide, 5000);
+    // 每5秒切换一次背景（多张背景时才启用轮播）
+    if (slides.length > 1) {
+        setInterval(nextSlide, 5000);
+    }
 }
 
 // 页面加载完成后初始化背景切换

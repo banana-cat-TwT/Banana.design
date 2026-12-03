@@ -28,7 +28,7 @@ const translations = {
         'topnav.messageboard': '留言板',
 
         // Hero
-        'hero.subtitle': '该网站正在施工中~制作不易，请见谅。',
+        'hero.subtitle': '作品持续更新中，欢迎随时回来看看。',
         'hero.btn.works': '查看作品',
         'hero.btn.about': '了解更多',
 
@@ -195,7 +195,7 @@ const translations = {
         'topnav.messageboard': 'Guestbook',
 
         // Hero
-        'hero.subtitle': 'This website is currently under construction. Thank you for your patience.',
+        'hero.subtitle': 'Portfolio is being updated regularly. Feel free to come back anytime.',
         'hero.btn.works': 'View Portfolio',
         'hero.btn.about': 'Learn More',
 
