@@ -342,6 +342,13 @@
                         <figcaption style="font-size: 0.85rem; color: #7a6a9a; margin-top: 0.5rem;">Tripo 到 3ds Max 实时桥接插件界面（右侧命令面板底部）</figcaption>
                     </figure>
 
+                    <p>连接建立后，插件会从等待状态切换为已连接。下面这张截图就是 Tripo 实时连接成功后的界面：</p>
+
+                    <figure style="margin: 1rem 0; text-align: center;">
+                        <img src="image/autodeepseek/tripo实时连接成功的界面长这样.png" alt="Tripo 实时连接成功的界面截图" style="width: 100%; max-width: 720px; height: auto; display: block; margin: 0 auto; border-radius: 8px; border: 1px solid rgba(184, 168, 216, 0.35);" loading="lazy">
+                        <figcaption style="font-size: 0.85rem; color: #7a6a9a; margin-top: 0.5rem;">Tripo 实时连接成功后的界面状态</figcaption>
+                    </figure>
+
                     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin: 1rem 0;">
                         <video src="videos/AI3D-auto/TRIPO到3DSMAX实时桥接三视图生成高模测试1.mp4" controls autoplay muted loop playsinline style="width: 100%; border-radius: 8px; display: block;"></video>
                         <video src="videos/AI3D-auto/TRIPO到3DSMAX实时桥接三视图生成高模测试2.mp4" controls autoplay muted loop playsinline style="width: 100%; border-radius: 8px; display: block;"></video>
@@ -353,6 +360,13 @@
                     <figure style="margin: 1rem 0; text-align: center;">
                         <img src="image/autodeepseek/tripoapikey在powershell生效的截图.png" alt="Tripo API Key 在 PowerShell 中验证并保存的截图" style="width: 100%; max-width: 720px; height: auto; display: block; margin: 0 auto; border-radius: 8px; border: 1px solid rgba(184, 168, 216, 0.35);" loading="lazy">
                         <figcaption style="font-size: 0.85rem; color: #7a6a9a; margin-top: 0.5rem;">Tripo API Key 在 PowerShell 中验证并保存（掩码显示）</figcaption>
+                    </figure>
+
+                    <p>模型本身也有明确的来源与版本对应。下面是 Tripo 生成所用模型在 HuggingFace 上对应的仓库截图，便于追踪模型版本与复现生成结果：</p>
+
+                    <figure style="margin: 1rem 0; text-align: center;">
+                        <img src="image/autodeepseek/tripo-huggingface对应的仓库截图.png" alt="Tripo 在 HuggingFace 上对应的模型仓库截图" style="width: 100%; max-width: 720px; height: auto; display: block; margin: 0 auto; border-radius: 8px; border: 1px solid rgba(184, 168, 216, 0.35);" loading="lazy">
+                        <figcaption style="font-size: 0.85rem; color: #7a6a9a; margin-top: 0.5rem;">Tripo 生成模型在 HuggingFace 上对应的仓库</figcaption>
                     </figure>
 
                     <p><span class="highlight">流程演进：</span>早期以「算力云 + Python 脚本 + OpenClaw」跑通近 1000 个详细角色 CSV 的 text-to-3D 生成任务；后续生产方式迭代为「DeepSeek / Claude / GPT + MCP」，让自然语言指令能够更直接地驱动工具调用与流程协作，以适配项目所需的大量 3D PBR 资产生产与优化。</p>
