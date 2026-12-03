@@ -528,7 +528,7 @@
                     <h3 style="color: #8CAF4E; margin-bottom: 15px; font-size: 1.2rem;">ZBrush视角展示</h3>
                     <img src="image/FPS1/FPS2.png" alt="FPS角色三视图" style="width: 50%; border-radius: 12px; display: block; margin: 0 auto;">
                     <p style="color: #788259; font-size: 0.9rem; margin-top: 0.8rem;">FPS角色的三视图。</p>
-                    <video controls autoplay loop muted playsinline style="width: 50%; border-radius: 12px; background: #EAF0D8; display: block; margin: 20px auto 0;">
+                    <video controls loop muted playsinline style="width: 50%; border-radius: 12px; background: #EAF0D8; display: block; margin: 20px auto 0;">
                         <source src="videos/FPS1.mp4" type="video/mp4">
                         您的浏览器不支持视频播放，请点击 <a href="videos/FPS1.mp4">下载视频</a>
                     </video>
@@ -609,22 +609,22 @@
                     <h4>AI模型拓扑质量不稳定</h4>
                     <p>早期生成的模型虽然外观细节丰富，但拓扑结构混乱，无法直接用于游戏。解决方案是在工作流中接入专门负责拓扑的AI模型，并在提示词中明确四边形面数与布线走向要求，在保留外观细节的同时直接获得符合工程标准的干净拓扑。</p>
                     <p>需要说明一下，下面这两个拓扑演示视频都来自混元3D，效果在AI3D平台里算还可以的了，目前我做AI拓扑也主要都是用混元来生成。</p>
-                    <video controls autoplay muted loop playsinline style="width: 50%; border-radius: 12px; background: #EAF0D8; display: block; margin: 15px auto 0;">
+                    <video controls muted loop playsinline style="width: 50%; border-radius: 12px; background: #EAF0D8; display: block; margin: 15px auto 0;">
                         <source src="videos/FPS1/FPS1.mp4" type="video/mp4">
                         您的浏览器不支持视频播放，请点击 <a href="videos/FPS1/FPS1.mp4">下载视频</a>
                     </video>
                     <p style="margin-top: 0.8rem;">第一次生成的头盔低模拓扑。尽管单个装备的AI拓扑效果相比前几个月已有明显进步，但仍能看到不少可以优化的地方。布线存在许多打结、凌乱的节点，其中不少其实并没有必要，本可以直接烘焙到贴图上而无需专门布线；一些回字形、环形的结构本可以用一个面就直接概括，AI却容易把这些结构逐层都生成出来；本应平滑的表面反而出现了多余的拓扑。最明显的是头盔内部，头盔表面线条很少、比较正常，内部却堆了大量四边面，这正是AI容易读错内部结构的典型表现。</p>
-                    <video controls autoplay muted loop playsinline style="width: 50%; border-radius: 12px; background: #EAF0D8; display: block; margin: 15px auto 0;">
+                    <video controls muted loop playsinline style="width: 50%; border-radius: 12px; background: #EAF0D8; display: block; margin: 15px auto 0;">
                         <source src="videos/FPS1/FPS2.mp4" type="video/mp4">
                         您的浏览器不支持视频播放，请点击 <a href="videos/FPS1/FPS2.mp4">下载视频</a>
                     </video>
                     <p style="margin-top: 0.8rem;">第二次生成的头盔低模拓扑，回字形的结构已经变成一个面直接概括，圆形部分也从向内塌缩的拓扑改成了两点连线拓扑，绑带第一次出现的破面这次也没有了。不过表面上的线反而变多了，还是存在不少打结的地方，部分线条甚至重叠在一起，表面拉的线依然偏多。如果不是在PC端运行，其实不需要在表面布这么多线，一般手游的布线只要比第一次生成的头盔表面再少一些就够了。另外头盔内部依旧堆了大量四边面，内部结构仍然是AI拓扑比较容易犯错的地方。</p>
-                    <video controls autoplay muted loop playsinline style="width: 50%; border-radius: 12px; background: #EAF0D8; display: block; margin: 15px auto 0;">
+                    <video controls muted loop playsinline style="width: 50%; border-radius: 12px; background: #EAF0D8; display: block; margin: 15px auto 0;">
                         <source src="videos/FPS1/FPS3.mp4" type="video/mp4">
                         您的浏览器不支持视频播放，请点击 <a href="videos/FPS1/FPS3.mp4">下载视频</a>
                     </video>
                     <p style="margin-top: 0.8rem;">这是头盔的AI纹理贴图演示视频，用的就是上面第二次生成的那个低模。虽然低模本身问题不少，但先拿来生成一下，看看贴图整体是什么感觉。说实话混元的低模生成确实挺不错，在目前这几个平台里算表现好的，不过严格说也算不上三个平台，因为Meshy我没怎么用，没开会员，但Tripo的低模拓扑功能我是有资格说的，几个月过去还是没一点长进。</p>
-                    <video controls autoplay muted loop playsinline style="width: 50%; border-radius: 12px; background: #EAF0D8; display: block; margin: 15px auto 0;">
+                    <video controls muted loop playsinline style="width: 50%; border-radius: 12px; background: #EAF0D8; display: block; margin: 15px auto 0;">
                         <source src="videos/tripo/tripo12.mp4" type="video/mp4">
                         您的浏览器不支持视频播放，请点击 <a href="videos/tripo/tripo12.mp4">下载视频</a>
                     </video>

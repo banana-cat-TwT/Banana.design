@@ -308,8 +308,8 @@
                     <p>3 月这套 MaxScript 批处理流程的实际运行记录，两段操作演示：</p>
                 </div>
                 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin: 1rem 0;">
-                    <video src="videos/PawTrailmax批处理/1.0版本操作1.mp4" controls autoplay muted loop playsinline style="width: 100%; border-radius: 8px; display: block;"></video>
-                    <video src="videos/PawTrailmax批处理/1.0版本操作2.mp4" controls autoplay muted loop playsinline style="width: 100%; border-radius: 8px; display: block;"></video>
+                    <video src="videos/PawTrailmax批处理/1.0版本操作1.mp4" controls muted loop playsinline style="width: 100%; border-radius: 8px; display: block;"></video>
+                    <video src="videos/PawTrailmax批处理/1.0版本操作2.mp4" controls muted loop playsinline style="width: 100%; border-radius: 8px; display: block;"></video>
                 </div>
 
                 <h2 class="section-title">自然语言驱动的 AI 3D 自动化工作流</h2>
@@ -350,9 +350,9 @@
                     </figure>
 
                     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin: 1rem 0;">
-                        <video src="videos/AI3D-auto/TRIPO到3DSMAX实时桥接三视图生成高模测试1.mp4" controls autoplay muted loop playsinline style="width: 100%; border-radius: 8px; display: block;"></video>
-                        <video src="videos/AI3D-auto/TRIPO到3DSMAX实时桥接三视图生成高模测试2.mp4" controls autoplay muted loop playsinline style="width: 100%; border-radius: 8px; display: block;"></video>
-                        <video src="videos/AI3D-auto/TRIPO到3DSMAX实时桥接演示.mp4" controls autoplay muted loop playsinline style="width: 100%; border-radius: 8px; display: block;"></video>
+                        <video src="videos/AI3D-auto/TRIPO到3DSMAX实时桥接三视图生成高模测试1.mp4" controls muted loop playsinline style="width: 100%; border-radius: 8px; display: block;"></video>
+                        <video src="videos/AI3D-auto/TRIPO到3DSMAX实时桥接三视图生成高模测试2.mp4" controls muted loop playsinline style="width: 100%; border-radius: 8px; display: block;"></video>
+                        <video src="videos/AI3D-auto/TRIPO到3DSMAX实时桥接演示.mp4" controls muted loop playsinline style="width: 100%; border-radius: 8px; display: block;"></video>
                     </div>
 
                     <p><span class="highlight">API Key 安全配置：</span>调用 Tripo 服务前需要先配置 API Key。这里通过 PowerShell 里的 Tripo CLI 完成鉴权，key 不写死在项目脚本或代码中，而是验证后保存到本地配置文件 <code>~/.tripo/config.json</code>，终端里也只以掩码形式显示（<code>tsk_Qntf...Ydnb</code>）。这样做是为了避免 key 以明文出现在代码仓库、日志或共享环境里被盗用——接入第三方生成服务时，这类 key 泄露是很常见的风险。</p>
