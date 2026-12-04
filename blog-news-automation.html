@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新闻自动化工作流 · GitHub Actions × DeepSeek 全自动流水线 - 巴拿拿猫的个人网站</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #0f1a2e, #16263d, #1b3048);
+            cursor: none;
+        }
+
+        .blog-detail-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .blog-detail-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .blog-detail-title {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #8fc1e8;
+            text-shadow: 0 0 20px rgba(110, 160, 210, 0.35);
+        }
+
+        .blog-detail-subtitle {
+            font-size: 1rem;
+            color: #6f96c0;
+            margin-bottom: 1.5rem;
+        }
+
+        .blog-tags {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .blog-tag {
+            padding: 0.4rem 0.8rem;
+            background: rgba(110, 160, 210, 0.15);
+            color: #9ec3e8;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            border: 1px solid rgba(110, 160, 210, 0.3);
+        }
+
+        .blog-detail-content {
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(110, 160, 210, 0.25);
+            color: #c9d9ec;
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: #9ec3e8;
+            border-bottom: 1px solid rgba(110, 160, 210, 0.3);
+            padding-bottom: 0.5rem;
+            margin-top: 2rem;
+        }
+
+        .section-title:first-of-type {
+            margin-top: 0;
+        }
+
+        .section-content {
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .highlight {
+            color: #bcd8f5;
+            font-weight: bold;
+        }
+
+        .tip {
+            background: rgba(100, 180, 150, 0.12);
+            border-left: 3px solid #5fb89a;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .btn-back {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background: linear-gradient(135deg, #4a7ab8, #6fa0d8);
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin-top: 2rem;
+            border: 1px solid rgba(110, 160, 210, 0.5);
+        }
+
+        .btn-back:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(110, 160, 210, 0.35);
+        }
+
+        .custom-cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, rgba(110, 160, 210, 0.9) 0%, rgba(74, 122, 184, 0.7) 50%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 999999;
+            transform: translate(-50%, -50%);
+            transition: transform 0.1s ease-out;
+            box-shadow: 0 0 10px rgba(110, 160, 210, 0.5);
+        }
+
+        .custom-cursor.clicking {
+            transform: translate(-50%, -50%) scale(0.8);
+        }
+
+        .cursor-trail {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: radial-gradient(circle, rgba(110, 160, 210, 0.9) 0%, rgba(74, 122, 184, 0.5) 50%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 999998;
+            animation: trailFade 1s ease-out forwards;
+        }
+
+        @keyframes trailFade {
+            0% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.2);
+            }
+        }
+    </style>
+
+    <!-- 51.la 访客统计 V6 -->
+    <script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+    <script>LA.init({id:"3Qu6OIFKMWrFWPyF",ck:"3Qu6OIFKMWrFWPyF"})</script>
+<script src="anti-bot.js" defer></script>
+</head>
+<body>
+    <script src="gate.js"></script>
+    <!-- Watermark Canvas -->
+    <canvas id="watermark-canvas" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9998; opacity: 0.03;"></canvas>
+
+    <header>
+        <h1>巴拿拿猫的个人网站</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html#works">作品展示</a></li>
+                <li><a href="index.html#characters">角色展示</a></li>
+                <li><a href="index.html#games">小游戏</a></li>
+                <li><a href="index.html#blog">开发日志</a></li>
+                <li><a href="index.html#about">关于我</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="blog-detail-container">
+            <div class="blog-detail-header">
+                <h1 class="blog-detail-title">新闻自动化工作流 · GitHub Actions × DeepSeek 全自动流水线</h1>
+                <p class="blog-detail-subtitle">2026年12月起 · 每天定时抓取多源新闻 → AI 归纳 → 自动部署上线</p>
+                <div class="blog-tags">
+                    <span class="blog-tag">GitHub Actions</span>
+                    <span class="blog-tag">DeepSeek</span>
+                    <span class="blog-tag">自动化工作流</span>
+                    <span class="blog-tag">定时任务</span>
+                    <span class="blog-tag">CI/CD</span>
+                    <span class="blog-tag">LLM</span>
+                </div>
+            </div>
+
+            <div class="blog-detail-content">
+                <h2 class="section-title">项目定位</h2>
+                <div class="section-content">
+                    <p>为个人网站的「每日新闻」板块搭了一套全自动流水线：每天固定时间，云端自动抓取多路新闻源、用 AI 归纳成结构化日报、写进网站、再自动部署上线。整个过程不需要我开电脑，完全无人值守。它和 3D 资产自动化是同一个思路——<span class="highlight">AI 负责产出，人负责定规则、做校验和兜底</span>，只是这里连「校验」也做成了自动的，只有规则由人来定。</p>
+                </div>
+
+                <h2 class="section-title">为什么要做</h2>
+                <div class="section-content">
+                    <ul>
+                        <li><span class="highlight">重复劳动太多：</span>每天手动搜新闻、筛重点、写日报、改网页、再部署，纯体力活；</li>
+                        <li><span class="highlight">必须依赖本机：</span>手动更新就得开机、联网、一步步操作，人不在就断更；</li>
+                        <li><span class="highlight">格式容易不一致：</span>手写日报很难保证每天的结构、条数、字段都统一。</li>
+                    </ul>
+                    <p>于是把它做成「定时 + 抓取 + AI 归纳 + 自动部署」的闭环，把这条链路交给机器。</p>
+                </div>
+
+                <h2 class="section-title">工作流拆解</h2>
+                <div class="section-content">
+                    <ul>
+                        <li><span class="highlight">1. 定时触发：</span>GitHub Actions 每天固定时间（北京时间 15:00）自动启动，跑在云端，本机关机也不影响；</li>
+                        <li><span class="highlight">2. 多源抓取：</span>同时抓 Google News、Bing News、IT之家、cnBeta 四个源，任一挂了不影响其它；</li>
+                        <li><span class="highlight">3. AI 归纳：</span>把抓到的标题清单丢给 DeepSeek，让它归纳成结构化日报——不是简单 RSS 拼接，是 AI 理解后重写；</li>
+                        <li><span class="highlight">4. 自动写入：</span>脚本自动改写首页「今日新闻」三张卡与日期，同时往「往期回顾」里插一条当天存档；</li>
+                        <li><span class="highlight">5. 自动部署：</span>改完自动 commit、push，GitHub Pages 自动上线。</li>
+                    </ul>
+                </div>
+
+                <h2 class="section-title">三个设计要点</h2>
+                <div class="section-content">
+                    <ul>
+                        <li><span class="highlight">质量兜底：</span>抓不到足够新闻就<span class="highlight">直接报错退出、不写垃圾内容</span>；提示词里写死「只依据标题清单、禁止编造」，避免 AI 幻觉；</li>
+                        <li><span class="highlight">安全防护：</span>API key 存 GitHub Secrets 加密，日志自动打码；还有一道自检——一旦发现 key 明文写进页面就中止提交；权限收敛到最小（contents: write），并加防并发锁；</li>
+                        <li><span class="highlight">全云端、零人工：</span>从抓取到上线全链路无人值守，是最能证明「自动化」不是演示、而是能独立运行的真实系统。</li>
+                    </ul>
+                </div>
+
+                <h2 class="section-title">人工兜底与边界</h2>
+                <div class="section-content">
+                    <p>自动化的只是「执行」，规则仍然由人定：抓哪些源、归纳成什么结构、多少条算「够」、出现异常怎么处理，都是事先设计好的。运行时抓不到源会重试、抓不够就报错跳过当天，每一步都落在日志里可回看。</p>
+                    <div class="tip">
+                        <p style="margin: 0;"><strong>边界说明：</strong>这是「规则由人定 + 执行与校验自动化」，不是「让 AI 自由发挥」。人定期看日志微调规则，保证方向始终受控。</p>
+                    </div>
+                </div>
+
+                <h2 class="section-title">相关实践</h2>
+                <div class="section-content">
+                    <p>这套思路和站内其它自动化实践同源：</p>
+                    <ul>
+                        <li><a href="blog-max-python.html" style="color: #bcd8f5;">AI Agent 驱动的 3D 资产自动化生产线</a> —— 同一条「AI 产出 + 人定规则」的自动化主线；</li>
+                        <li><a href="blog-multi-ai-roundtable.html" style="color: #bcd8f5;">多 AI 圆桌会议 · 多智能体协同</a> —— 从「单 Agent 工作流」到「多 Agent 协同」的进阶。</li>
+                    </ul>
+                </div>
+
+                <a href="index.html#blog" class="btn-back">← 返回开发日志</a>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
