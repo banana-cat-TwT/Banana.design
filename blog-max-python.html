@@ -416,6 +416,7 @@
                     <p><span class="highlight">自然语言入口的实战演示：</span>不用手写任何脚本——当时我只对 WorkBuddy 说了一句「能不能实现自动化」，并没有给具体需求描述，它就自己调用 Blender MCP、跑自动化生成，自主做出一整套场景资产：草木石头、低多边面森林，甚至进一步自动做昼夜变化、四季变换、环境氛围与特效粒子，并自己录制导出动画。下面是同一系列「一句话生成 Blender 小实验」的完整记录，按「最新实验成果优先」倒序排列，方便直接看到最完整的演示效果：</p>
 
                     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin: 1rem 0;">
+                        <video src="videos/AI3D-auto/workbuddy自己录制导出的昼夜森林动画视频.mp4" controls muted loop playsinline preload="none" style="width: 100%; border-radius: 8px; display: block;"></video>
                         <video src="videos/AI3D-auto/blender自动生成实验性低多边面森林昼夜变化四季变换.mp4" controls muted loop playsinline preload="none" style="width: 100%; border-radius: 8px; display: block;"></video>
                         <video src="videos/AI3D-auto/blender自动生成实验性低多边面森林.mp4" controls muted loop playsinline preload="none" style="width: 100%; border-radius: 8px; display: block;"></video>
                         <video src="videos/AI3D-auto/workbuddy自己录制导出的森林动画视频.mp4" controls muted loop playsinline preload="none" style="width: 100%; border-radius: 8px; display: block;"></video>
@@ -495,6 +496,81 @@
                         <p><strong>自动化边界：</strong>自然语言只是任务入口，真正决定流程能否运行的是输入规范、工具接口、状态记录、异常处理和结果校验。该流程减少的是重复操作与手工串联，并不意味着完全无人参与；生成结果的造型、拓扑、材质与项目可用性仍需要人工验收。</p>
                     </div>
                     <p><span class="highlight">相关实践：</span><a href="blog-3d-tool.html">3D自动化基础工具</a>负责DCC脚本生成与执行，<a href="blog-hunyuan-3d.html">混元3D ComfyUI管线</a>记录节点式生成流程，<a href="blog-ai-fps-character.html">半人工半AI的FPS角色实验</a>则验证生成、拓扑、材质与人工精修如何衔接。三篇分别对应工具执行层、节点生成层和完整资产案例。<a href="game-handtop.html">HandTop 机甲陀螺对战</a>则是「AI 生成 + 文档驱动优化」的落地实证：美术资产基本由 AI 生成，人负责写修改文档与优化方案来把关质量。另有「新闻自动化工作流」的实践，把同一套「AI 产出 + 人定规则」的思路应用到网站内容自动化上，见文末 <a href="#news-automation" style="color: #8a4abb; font-weight: bold;">新闻自动化工作流</a> 一节。</p>
+                </div>
+
+                <h2 class="section-title" id="ai3d-tools">AI 3D 生成工具横评 · Tripo / Meshy / 混元</h2>
+                <div class="section-content">
+                    <p>上一节「工具调用」里的 text-to-3D / image-to-3D，正是整条流水线最核心的「出模型」环节。我把三家主流的 AI 3D 生成平台——<span class="highlight">Tripo、Meshy、混元 3D</span>——都跑了一轮横评，各自的详细研究日志单独成篇。这里先把它们放进这条生产线的语境里，讲清楚每家适合干什么、不适合干什么，便于在流水线里按环节选型。</p>
+
+                    <p><span class="highlight">一句话定位：</span>三家都能「出模型」，但擅长的环节各不相同——</p>
+                    <ul>
+                        <li><span class="highlight">Tripo：</span>高模面数上限最高（约 2000 万三角面），适合需要高细节的写实 / 复杂资产，且支持到 3ds Max / Blender 的实时桥接；代价是生成慢（300–400 秒）、绑定与拆分偏弱；</li>
+                        <li><span class="highlight">Meshy：</span>生成最快（秒级出图、约 1 分钟成模），多部件拆分做得最干净，角色/动物绑定稳定（类似 Mixamo 且可调肩 / 脚定位点），适合手办拆件与快速原型；代价是高模面数上限低（约 50 万）；</li>
+                        <li><span class="highlight">混元 3D：</span>低模拓扑是三家最强（步枪测试布线最规整、优于 Tripo），3.6 版本整体进步明显、业内口碑一致好评；代价是早期结果偏体素化、复杂衣物拓扑仍会失败。</li>
+                    </ul>
+
+                    <table style="width:100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.9rem; background: rgba(255,255,255,0.5);">
+                        <thead>
+                            <tr style="background: rgba(138,106,187,0.14);">
+                                <th style="padding: 0.6rem; text-align: left; border: 1px solid rgba(138,106,187,0.25);">维度</th>
+                                <th style="padding: 0.6rem; text-align: left; border: 1px solid rgba(138,106,187,0.25);">Tripo</th>
+                                <th style="padding: 0.6rem; text-align: left; border: 1px solid rgba(138,106,187,0.25);">Meshy</th>
+                                <th style="padding: 0.6rem; text-align: left; border: 1px solid rgba(138,106,187,0.25);">混元 3D</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="padding: 0.55rem; border: 1px solid rgba(138,106,187,0.2);">高模面数上限</td>
+                                <td style="padding: 0.55rem; border: 1px solid rgba(138,106,187,0.2);">≈2000 万</td>
+                                <td style="padding: 0.55rem; border: 1px solid rgba(138,106,187,0.2);">≈50 万</td>
+                                <td style="padding: 0.55rem; border: 1px solid rgba(138,106,187,0.2);">中等</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 0.55rem; border: 1px solid rgba(138,106,187,0.2);">生成速度</td>
+                                <td style="padding: 0.55rem; border: 1px solid rgba(138,106,187,0.2);">300–400 秒</td>
+                                <td style="padding: 0.55rem; border: 1px solid rgba(138,106,187,0.2);">秒级 / 约 1 分钟</td>
+                                <td style="padding: 0.55rem; border: 1px solid rgba(138,106,187,0.2);">1–5 分钟</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 0.55rem; border: 1px solid rgba(138,106,187,0.2);">低模拓扑</td>
+                                <td style="padding: 0.55rem; border: 1px solid rgba(138,106,187,0.2);">偏弱（冗余布线 / 畸形）</td>
+                                <td style="padding: 0.55rem; border: 1px solid rgba(138,106,187,0.2);">一般</td>
+                                <td style="padding: 0.55rem; border: 1px solid rgba(138,106,187,0.2);">最强（步枪测试最优）</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 0.55rem; border: 1px solid rgba(138,106,187,0.2);">多部件拆分</td>
+                                <td style="padding: 0.55rem; border: 1px solid rgba(138,106,187,0.2);">偏弱</td>
+                                <td style="padding: 0.55rem; border: 1px solid rgba(138,106,187,0.2);">最干净（适合手办）</td>
+                                <td style="padding: 0.55rem; border: 1px solid rgba(138,106,187,0.2);">偏弱</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 0.55rem; border: 1px solid rgba(138,106,187,0.2);">角色 / 动物绑定</td>
+                                <td style="padding: 0.55rem; border: 1px solid rgba(138,106,187,0.2);">乱定位点、粘脚</td>
+                                <td style="padding: 0.55rem; border: 1px solid rgba(138,106,187,0.2);">稳定、可调定位点</td>
+                                <td style="padding: 0.55rem; border: 1px solid rgba(138,106,187,0.2);">头部偏差 / 裙子畸变</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 0.55rem; border: 1px solid rgba(138,106,187,0.2);">擅长场景</td>
+                                <td style="padding: 0.55rem; border: 1px solid rgba(138,106,187,0.2);">高细节写实资产</td>
+                                <td style="padding: 0.55rem; border: 1px solid rgba(138,106,187,0.2);">快速原型 / 手办拆件</td>
+                                <td style="padding: 0.55rem; border: 1px solid rgba(138,106,187,0.2);">低模重拓扑</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <p><span class="highlight">三家共同边界：</span>无论哪家，都还没有真正意义上的「多部件生成」——AI 目前只会生成表面，部件之间黏在一起、缺少模型内部结构，做手办 / 拆件得靠后期手动拆；另外低模拓扑普遍会「超面」（设多少面最后都多出几百面），蛋壳这类「圆形」结构三家也都理解不了。这也再次说明：生成结果只算候选资产，还得回 DCC 人工验收。</p>
+
+                    <div class="tip">
+                        <p><strong>选型建议：</strong>把三家当「生成模块」组合进流水线，而不是死守一家——要高模细节走 Tripo，要快速原型 / 拆件走 Meshy，要低模重拓扑走混元，最后统一进 DCC 人工质检兜底。</p>
+                    </div>
+
+                    <p><span class="highlight">详细研究日志：</span></p>
+                    <ul>
+                        <li><a href="blog-tripo3d-ai.html" style="color: #8a4abb;">Tripo3D 研究日志</a> —— 高模、实时桥接、智能拓扑 2.0、投射贴图与部件拆分测试；</li>
+                        <li><a href="blog-meshy-ai.html" style="color: #8a4abb;">Meshy 研究日志</a> —— 生成速度、多部件拆分、角色/动物绑定、Meshy N1 / Edit / Relief 更新；</li>
+                        <li><a href="blog-hunyuan-3d.html" style="color: #8a4abb;">混元3D ComfyUI 管线</a> —— 节点式生成、单视图 vs 多视图的初次探索；</li>
+                        <li><a href="blog-hunyuan-official.html" style="color: #8a4abb;">混元3D 官方平台</a> —— 低模拓扑、世界生成、AI 绑骨与 3.6 版本全流程。</li>
+                    </ul>
                 </div>
 
                 <h2 class="section-title">Agent 工作流的进阶：从单 Agent 到多 Agent 协同</h2>
