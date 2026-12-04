@@ -213,6 +213,12 @@
                         <li><span class="highlight">4. 自动写入：</span>脚本自动改写首页「今日新闻」三张卡与日期，同时往「往期回顾」里插一条当天存档；</li>
                         <li><span class="highlight">5. 自动部署：</span>改完自动 commit、push，GitHub Pages 自动上线。</li>
                     </ul>
+                    <p>整条链路跑起来后，仓库里看到的不是「我手动提交」，而是这个自动推送机器人（<code>banana-news-bot</code>）留下的提交记录——抓新闻、AI 归纳、写入、commit、push，全由它一个 bot 自动完成，我全程没碰键盘：</p>
+
+                    <figure style="margin: 1rem 0; text-align: center;">
+                        <img src="image/bananacat/自动推送机器人的提交记录.png" alt="自动推送机器人 banana-news-bot 的 git 提交记录" style="width: 100%; max-width: 720px; height: auto; display: block; margin: 0 auto; border-radius: 8px; border: 1px solid rgba(110, 160, 210, 0.35);" loading="lazy">
+                        <figcaption style="font-size: 0.85rem; color: #6f96c0; margin-top: 0.5rem;">自动推送机器人（banana-news-bot）的 git 提交记录——之前有人问「新闻板块是不是自动化推送」，这张图就是整条链路由 bot 自动完成的直接证据</figcaption>
+                    </figure>
                 </div>
 
                 <h2 class="section-title">三个设计要点</h2>
@@ -227,6 +233,7 @@
                 <h2 class="section-title">人工兜底与边界</h2>
                 <div class="section-content">
                     <p>自动化的只是「执行」，规则仍然由人定：抓哪些源、归纳成什么结构、多少条算「够」、出现异常怎么处理，都是事先设计好的。运行时抓不到源会重试、抓不够就报错跳过当天，每一步都落在日志里可回看。</p>
+                    <p>另外还有一个真实踩过的坑：<span class="highlight">AI token 不足会直接中断自动化推送</span>。归纳新闻靠的是 DeepSeek 接口，token 配额耗尽时调用会失败，当天的抓取 → 归纳 → 推送整条链路就会中途停下。所以这套系统虽然日常无人值守，但仍要定期看日志、确认 token 余额，把它当成需要人工兜底的运维项。</p>
                     <div class="tip">
                         <p style="margin: 0;"><strong>边界说明：</strong>这是「规则由人定 + 执行与校验自动化」，不是「让 AI 自由发挥」。人定期看日志微调规则，保证方向始终受控。</p>
                     </div>
