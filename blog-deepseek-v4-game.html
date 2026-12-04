@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DeepSeek V4正式版生成网页开放世界游戏研究日志 - 香蕉猫的小窝</title>
+    <title>AI 一句话生成游戏合集 - 香蕉猫的小窝</title>
     <link rel="stylesheet" href="style.css">
     <style>
         :root {
@@ -239,18 +239,18 @@
 
     <div class="blog-detail-container">
         <div class="blog-header">
-            <h1 class="blog-title">DeepSeek V4 正式版生成网页开放世界游戏研究日志</h1>
-            <div class="blog-subtitle">网页游戏生成 vs 正经游戏引擎开发——玩玩看</div>
+            <h1 class="blog-title">AI 一句话生成游戏合集</h1>
+            <div class="blog-subtitle">一句话 prompt 生成可玩原型，跨 DeepSeek / TapTapAI 多平台实测</div>
             <div class="blog-meta">
-                <span>📅 2026年7月</span>
+                <span>📅 2026年</span>
                 <span>🏷️ 大模型 · AI游戏 · 研究日志</span>
-                <span>🔧 DeepSeek V4 · 网页游戏</span>
+                <span>🔧 DeepSeek · TapTapAI · 多平台</span>
             </div>
             <div>
                 <span class="tag">DeepSeek</span>
+                <span class="tag">TapTapAI</span>
                 <span class="tag">AI游戏生成</span>
                 <span class="tag">LLM</span>
-                <span class="tag">网页开发</span>
             </div>
         </div>
 
@@ -279,7 +279,7 @@
 
             <div class="blog-section">
                 <h3>�️ 实验项目：滨湾市 (Binhai City)</h3>
-                <p>使用与正式版用户相同的 prompt 指令，在我的旧版 DeepSeek 上生成了一个 GTA 风格的网页开放世界游戏。项目采用 <strong>单文件架构</strong>（index.html，约 128KB），通过 CDN 加载 Three.js 0.185.1，双击即可运行，无需任何服务器。</p>
+                <p>使用与正式版用户相同的<strong>一句话 prompt</strong>，在我的旧版 DeepSeek 上生成了一个 GTA 风格的网页开放世界游戏。项目采用 <strong>单文件架构</strong>（index.html，约 128KB），通过 CDN 加载 Three.js 0.185.1，双击即可运行，无需任何服务器。</p>
                 
                 <h4>技术架构</h4>
                 <ul>
@@ -339,7 +339,7 @@
 
             <div class="blog-section">
                 <h3>🐕 案例：温馨柴犬养成（休闲养成游戏）</h3>
-                <p>除了 GTA 风格的 3D 开放世界，DeepSeek 生成的另一类游戏同样值得记录——<strong>温馨治愈风的休闲养成游戏「温馨柴犬养成」</strong>。玩家通过喂食、抚摸、玩耍、清洁照顾一只柴犬，柴犬拥有随时间自动流转的作息系统，场景为温馨客厅，并配有成长日记本记录点滴。</p>
+                <p>除了 GTA 风格的 3D 开放世界，同样是一句话 prompt，DeepSeek 生成了另一类游戏，同样值得记录——<strong>温馨治愈风的休闲养成游戏「温馨柴犬养成」</strong>。玩家通过喂食、抚摸、玩耍、清洁照顾一只柴犬，柴犬拥有随时间自动流转的作息系统，场景为温馨客厅，并配有成长日记本记录点滴。</p>
 
                 <h4>核心系统</h4>
                 <ul>
@@ -362,6 +362,93 @@
                 </div>
 
                 <p>后续可扩展方向：柴犬成长进化与解锁、多只同时养成、存档读档、音效与 BGM、商店与货币系统等。</p>
+            </div>
+
+            <div class="blog-section">
+                <h3>🥊 案例：铁拳对决（像素机甲格斗）</h3>
+                <p>第三个案例同样是一句话 prompt 生成的——<strong>街机风格的像素机甲格斗游戏「铁拳对决」</strong>（MECH DUEL / SECTOR 7）。玩家操控机甲在赛场上 1v1 对决，支持<strong>单人挑战（VS AI）</strong>与<strong>双人对战</strong>两种模式。</p>
+
+                <h4>核心系统</h4>
+                <ul>
+                    <li><strong>双角色：</strong>1P 苍隼 FALCON-01（蓝）与 2P 赤虎 TIGER-07（红），各有专属重攻击。</li>
+                    <li><strong>战斗系统：</strong>轻攻击（拳击）、重攻击（腕炮 / 冲刺斩）、防御（护盾）、跳跃；重攻击消耗热能。</li>
+                    <li><strong>护盾与破防：</strong>防御可减免 80% 伤害但消耗护盾，护盾耗尽会破防硬直。</li>
+                    <li><strong>胜负规则：</strong>血量归零即击破、三局两胜，时间结束时血量更高的一方获胜。</li>
+                    <li><strong>像素街机表现：</strong>扫描线、暗角、街机机台外框，480×270 复古画面。</li>
+                </ul>
+
+                <div class="highlight-box">
+                    <h4>🤖 内置 AI 对手：MechAI</h4>
+                    <p>这个案例最有意思的是它的<strong>单人 VS AI</strong>——<strong>ai.js</strong> 里的 MechAI 会<strong>接近、攻击、防御、躲避来袭炮弹、残血时后撤谨慎</strong>，并根据距离与自身热能做出决策。更关键的是：<strong>AI 输出的输入对象与人类玩家完全同构</strong>，所以「单人挑战」和「双人对战」走的是同一套输入接口，AI 与玩家可以无缝互换。这也是 AI 生成游戏里「统一接口」的一次实践。</p>
+                </div>
+
+                <p style="text-align: center;">
+                    <a href="mech-duel-ai对战/index.html" target="_blank" class="back-link" style="display:inline-block;">🎮 在线试玩「铁拳对决」</a>
+                </p>
+            </div>
+
+            <div class="blog-section">
+                <h3>🏃 案例：极简跑酷（2026 年初）</h3>
+                <p>第四个案例要往前追溯到<strong>2026 年年初</strong>——同样是一句话 prompt 生成的<strong>极简风无限跑酷「极简跑酷」</strong>。玩家操控角色在深空背景下自动前进，通过跳跃与滑行躲避障碍，速度随时间逐渐加快，并配有计分与排行榜。</p>
+
+                <h4>核心玩法</h4>
+                <ul>
+                    <li><strong>核心动作：</strong>跳跃（SPACE / ↑ / 点击）与滑行（↓）两键躲避障碍。</li>
+                    <li><strong>难度递进：</strong>SPEED 条显示当前速度，随时间自动加快，越跑越难。</li>
+                    <li><strong>计分与排行：</strong>按生存距离计分，右侧排行榜展示前五名。</li>
+                    <li><strong>极简美术：</strong>几何图形角色与障碍、深空星空背景、红紫配色，扁平矢量风。</li>
+                </ul>
+
+                <div style="max-width: 560px; margin: 1rem auto 0;">
+                    <img src="image/jijianpaoku1.png" alt="极简跑酷 Game Over 截图" loading="lazy" style="width: 100%; border-radius: 12px; display: block; border: 1px solid #d9d0eb;">
+                    <p style="text-align: center; font-size: 0.85rem; color: #8a7aa8; margin-top: 0.5rem;">「极简跑酷」游戏截图（Game Over 界面）</p>
+                </div>
+            </div>
+
+            <div class="blog-section">
+                <h3>🌯 案例：卷饼摊（模拟经营）</h3>
+                <p>第五个案例是一款同样一句话 prompt 生成的<strong>模拟经营游戏「卷饼摊」</strong>。玩家经营自己的卷饼摊位，围绕制作与售卖展开经营循环，是这组案例里偏「休闲经营」方向的代表。</p>
+
+                <h4>类型定位</h4>
+                <ul>
+                    <li><strong>品类：</strong>模拟经营，围绕「备料 → 制作 → 售卖」的经营循环展开。</li>
+                    <li><strong>演示版本：</strong>已有 App 版本演示，运行形态接近可玩原型。</li>
+                    <li><strong>与其它案例互补：</strong>从跑酷（动作）、开放世界（探索）、养成（陪伴）、格斗（对战）到经营（模拟），覆盖面进一步补齐。</li>
+                </ul>
+
+                <div style="max-width: 560px; margin: 1rem auto 0;">
+                    <video src="videos/app版本卷饼摊.mp4" controls playsinline muted preload="metadata" style="width: 100%; border-radius: 12px; display: block; border: 1px solid #d9d0eb;"></video>
+                    <p style="text-align: center; font-size: 0.85rem; color: #8a7aa8; margin-top: 0.5rem;">「卷饼摊」App 版本演示</p>
+                </div>
+            </div>
+
+            <div class="blog-section">
+                <h3>⚪ 案例：球球清道夫（低多边形解压）</h3>
+                <p>第六个案例来自 <strong>TapTapAI 一句话生成</strong>——<strong>低多边形第三人称解压游戏「球球清道夫」</strong>。与前面几个 DeepSeek 案例不同，这个由 TapTapAI 生成，进一步验证了「一句话 → 可玩游戏」在不同生成平台上的可迁移性。</p>
+
+                <h4>实现内容</h4>
+                <ul>
+                    <li><strong>操作：</strong>第三人称球体控制 + 跟随相机；PC 移动鼠标控制左右，移动端加速度计左右倾斜。</li>
+                    <li><strong>玩法：</strong>撞击低多边形障碍（插队者 / 找茬者）并推出黄色边界清除，每清除一个得 1 分。</li>
+                    <li><strong>难度：</strong>障碍数量与关卡难度逐步增加，含新手教程面板。</li>
+                    <li><strong>美术：</strong>低多边形赛道、护栏、人物与 PBR 材质，中文 HUD、分数与关卡显示。</li>
+                </ul>
+
+                <div class="highlight-box">
+                    <h4>✅ 一句话生成 + 一次通过</h4>
+                    <p>主要逻辑集中在 <strong>scripts/main.lua</strong> 单文件。验证结果：Lua LSP 检查通过、UrhoX 构建成功、运行时 <strong>lua_errors = 0</strong>、截图画面正常生成。仅剩引擎环境自带的 Vignetting.png 缺失提示，不影响脚本运行与画面。</p>
+                </div>
+
+                <div style="display: flex; gap: 1rem; max-width: 720px; margin: 1rem auto 0; flex-wrap: wrap;">
+                    <div style="flex: 1 1 300px; min-width: 240px;">
+                        <img src="image/ai游戏生成/球球.png" alt="球球清道夫 游戏截图" loading="lazy" style="width: 100%; border-radius: 12px; display: block; border: 1px solid #d9d0eb;">
+                        <p style="text-align: center; font-size: 0.85rem; color: #8a7aa8; margin-top: 0.5rem;">「球球清道夫」截图 1</p>
+                    </div>
+                    <div style="flex: 1 1 300px; min-width: 240px;">
+                        <img src="image/ai游戏生成/球球2.png" alt="球球清道夫 游戏截图 2" loading="lazy" style="width: 100%; border-radius: 12px; display: block; border: 1px solid #d9d0eb;">
+                        <p style="text-align: center; font-size: 0.85rem; color: #8a7aa8; margin-top: 0.5rem;">「球球清道夫」截图 2</p>
+                    </div>
+                </div>
             </div>
 
             <div class="blog-section">

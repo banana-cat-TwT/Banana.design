@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>铁拳对决 · 像素机甲</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="cabinet">
+  <div class="cabinet__head">
+    <span class="cabinet__dot"></span>
+    <span>MECH DUEL / SECTOR 7</span>
+    <span class="cabinet__ver">v1.0</span>
+  </div>
+
+  <div class="bezel">
+    <div class="screen-wrap">
+      <canvas id="game" width="480" height="270"></canvas>
+      <div class="fx-scanlines"></div>
+      <div class="fx-vignette"></div>
+
+      <div id="overlay" class="overlay is-open" data-screen="title">
+
+        <section class="screen" data-panel="title">
+          <p class="kicker">PIXEL MECH ARENA</p>
+          <h1 class="logo">铁拳<span>对决</span></h1>
+          <p class="logo-sub">IRON FIST SHOWDOWN</p>
+
+          <div class="menu">
+            <button class="btn btn--primary" data-action="solo">
+              <span>单人挑战</span><small>VS AI</small>
+            </button>
+            <button class="btn" data-action="duo">
+              <span>双人对战</span><small>2 PLAYERS</small>
+            </button>
+            <button class="btn btn--ghost" data-action="help">
+              <span>操作说明</span><small>HOW TO PLAY</small>
+            </button>
+          </div>
+
+          <p class="hint blink">按 ENTER 开始单人挑战</p>
+        </section>
+
+        <section class="screen" data-panel="help" hidden>
+          <p class="kicker">HOW TO PLAY</p>
+          <h2 class="panel-title">操作说明</h2>
+
+          <div class="controls">
+            <div class="controls__col">
+              <p class="controls__who c-cyan">1P 苍隼 FALCON-01</p>
+              <p><kbd>A</kbd><kbd>D</kbd> 左右移动</p>
+              <p><kbd>W</kbd> 跳跃</p>
+              <p><kbd>J</kbd> 轻攻击 · 拳击</p>
+              <p><kbd>K</kbd> 重攻击 · 腕炮</p>
+              <p><kbd>L</kbd> 防御（按住）</p>
+            </div>
+            <div class="controls__col">
+              <p class="controls__who c-red">2P 赤虎 TIGER-07</p>
+              <p><kbd>←</kbd><kbd>→</kbd> 左右移动</p>
+              <p><kbd>↑</kbd> 跳跃</p>
+              <p><kbd>1</kbd> 轻攻击 · 拳击</p>
+              <p><kbd>2</kbd> 重攻击 · 冲刺斩</p>
+              <p><kbd>3</kbd> 防御（按住）</p>
+            </div>
+          </div>
+
+          <ul class="rules">
+            <li>血量归零即被击破，三局两胜。</li>
+            <li>防御可减免 80% 伤害，但会消耗护盾值。</li>
+            <li>护盾耗尽会被破防硬直，注意节奏。</li>
+            <li>重攻击消耗热能，热能不足时无法释放。</li>
+            <li>时间结束时血量更高的一方获胜。</li>
+          </ul>
+
+          <div class="menu menu--single">
+            <button class="btn btn--primary" data-action="back">返回标题</button>
+          </div>
+        </section>
+
+        <section class="screen" data-panel="result" hidden>
+          <p class="kicker">MATCH RESULT</p>
+          <h2 class="result-title" id="result-title">胜利</h2>
+          <p class="result-score" id="result-score">2 : 0</p>
+          <p class="result-desc" id="result-desc">FALCON-01 击破了对手</p>
+          <div class="menu menu--row">
+            <button class="btn btn--primary" data-action="restart">再战一局</button>
+            <button class="btn" data-action="back">返回标题</button>
+          </div>
+        </section>
+
+        <section class="screen screen--compact" data-panel="pause" hidden>
+          <p class="kicker">PAUSED</p>
+          <h2 class="panel-title">暂停中</h2>
+          <div class="menu">
+            <button class="btn btn--primary" data-action="resume">继续战斗</button>
+            <button class="btn" data-action="back">返回标题</button>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="cabinet__foot">
+    <span>1P：A/D 移动 · W 跳跃 · J/K 攻击 · L 防御</span>
+    <span>2P：←/→ 移动 · ↑ 跳跃 · 1/2 攻击 · 3 防御</span>
+    <span>P 暂停 · M 静音</span>
+  </div>
+</div>
+
+<script src="js/audio.js"></script>
+<script src="js/sprites.js"></script>
+<script src="js/effects.js"></script>
+<script src="js/stage.js"></script>
+<script src="js/fighter.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
