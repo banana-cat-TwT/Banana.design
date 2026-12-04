@@ -379,24 +379,7 @@
 
                 <h2 class="section-title">Agent 工作流的进阶：从单 Agent 到多 Agent 协同</h2>
                 <div class="section-content">
-                    <p>上一节是单 Agent 模式——一个 Agent 接收自然语言、拆解任务并调用工具。进阶方向是把多个 AI 接入同一场实时会议，让它们围绕同一个问题协同讨论，而不是各自独立跑一遍流程。</p>
-                    <p>这场「圆桌」里的「真人」与「假人」是这样分工的：</p>
-                    <ul>
-                        <li><span class="highlight">真人（你自己）：</span>以本人身份接入会议，既可以担任主持人，也可以直接在讨论过程中发言；</li>
-                        <li><span class="highlight">假人（AI 分身）：</span>由 WorkBuddy 制造的数字分身，作为独立「参会成员」参与讨论。</li>
-                    </ul>
-                    <p><span class="highlight">讨论机制：</span>这里没有固定的主持 AI——主持人可以由自己担任，也可以在讨论中随时发言。多个 AI 并行各自输出观点，最后由人/主持统一汇总，并沉淀成最终结论。</p>
-                    <p><span class="highlight">接入链路：</span>先通过火山引擎 API 选择并接入模型，再接入 DeepSeek 的 API 与 WorkBuddy 制造的分身，把它们拉进同一场实时会议。下面两段视频分别记录模型接入配置与多 AI 同场会议的过程。</p>
-                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1rem; margin: 1rem 0;">
-                        <figure style="margin: 0;">
-                            <video src="videos/多个AI连接在一起的圆桌会议/火山引擎api模型选择.mp4" controls playsinline muted preload="metadata" style="width: 100%; border-radius: 8px; display: block; border: 1px solid rgba(184, 168, 216, 0.35);"></video>
-                            <figcaption style="font-size: 0.85rem; color: #7a6a9a; margin-top: 0.5rem;">火山引擎 API 模型选择 · 多模型接入入口</figcaption>
-                        </figure>
-                        <figure style="margin: 0;">
-                            <video src="videos/多个AI连接在一起的圆桌会议/接入deepseek真人和workbuddy假人的实时会议.mp4" controls playsinline muted preload="metadata" style="width: 100%; border-radius: 8px; display: block; border: 1px solid rgba(184, 168, 216, 0.35);"></video>
-                            <figcaption style="font-size: 0.85rem; color: #7a6a9a; margin-top: 0.5rem;">DeepSeek（真人）与 WorkBuddy（假人）接入实时会议 · 多 AI 圆桌原型</figcaption>
-                        </figure>
-                    </div>
+                    <p>上一节是单 Agent 模式——一个 Agent 接收自然语言、拆解任务并调用工具。进阶方向是把多个 AI 接入同一场实时会议协同讨论，这部分已单独整理成 <a href="blog-multi-ai-roundtable.html" style="color: #8a4abb; font-weight: bold;">《多 AI 圆桌会议 · 多智能体协同讨论原型》</a> 一篇，包含「真人/假人」分工、讨论机制与两段演示视频。</p>
                 </div>
 
                 <h2 class="section-title">AI 3D Studio 子分类</h2>
