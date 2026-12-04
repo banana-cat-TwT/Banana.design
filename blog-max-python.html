@@ -415,6 +415,11 @@
 
                     <p><span class="highlight">自然语言入口的实战演示：</span>不用手写任何脚本——当时我只对 WorkBuddy 说了一句「能不能实现自动化」，并没有给具体需求描述，它就自己调用 Blender MCP、跑自动化生成，自主做出一整套场景资产：草木石头、低多边面森林，甚至进一步自动做昼夜变化、四季变换、环境氛围与特效粒子，并自己录制导出动画。下面是同一系列「一句话生成 Blender 小实验」的完整记录，按「最新实验成果优先」倒序排列，方便直接看到最完整的演示效果：</p>
 
+                    <div class="warning">
+                        <p><strong>先说明白：</strong>下面这些只是「说了一句『能不能实现自动化』，就驱动 AI 操控 3D 软件从 0 到 1 跑通工作流」的实验演示。真正要做成生产，还是得<span class="highlight">人工介入 + 写文档 + 写提示词</span>，把规则定清楚，效果才会更好。这同样解释了为什么非 3D 行业的人用 AI 生成 3D 往往要烧特别巨额的算力——不会 3D 软件、没有人工那套从 0 到 1 的 3D PBR 工作流和游戏引擎操作经验，就只能靠堆算力去硬撞。结果就是：懒的人花很多钱，去搞一件「人工 5 分钟就能搞定」的事情。</p>
+                        <p><strong>再声明一下定位：</strong>这只是个 <span class="highlight">AI3D 自动化工作流的「小玩具」演示</span>；真要看 AI3D 工作流，请移步 <a href="blog-tripo3d-ai.html" style="color:#8a4abb;">Tripo</a>、<a href="blog-meshy-ai.html" style="color:#8a4abb;">Meshy</a>、<a href="blog-hunyuan-official.html" style="color:#8a4abb;">混元</a>、<a href="blog-ai-3d-workflow.html" style="color:#8a4abb;">AI 生成 3D</a> 等开发日志（详见下文 <a href="#ai3d-tools" style="color:#8a4abb;">AI 3D 生成工具横评</a> 一节）。</p>
+                    </div>
+
                     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin: 1rem 0;">
                         <video src="videos/AI3D-auto/workbuddy自己录制导出的昼夜森林动画视频.mp4" controls muted loop playsinline preload="none" style="width: 100%; border-radius: 8px; display: block;"></video>
                         <video src="videos/AI3D-auto/blender自动生成实验性低多边面森林昼夜变化四季变换.mp4" controls muted loop playsinline preload="none" style="width: 100%; border-radius: 8px; display: block;"></video>
@@ -455,10 +460,6 @@
                         <img src="image/blender-mcp/workbuddy一句话自动生成3d.png" alt="WorkBuddy 一句话生成一套草木石头低多边面模型" style="width: 100%; max-width: 720px; height: auto; display: block; margin: 0 auto; border-radius: 8px; border: 1px solid rgba(184, 168, 216, 0.35);" loading="lazy">
                         <figcaption style="font-size: 0.85rem; color: #7a6a9a; margin-top: 0.5rem;">WorkBuddy 一句话生成一套草木、石头低多边面模型</figcaption>
                     </figure>
-
-                    <div class="warning">
-                        <p><strong>先说明白：</strong>上面这些只是「说了一句『能不能实现自动化』，就驱动 AI 操控 3D 软件从 0 到 1 跑通工作流」的实验演示。真正要做成生产，还是得<span class="highlight">人工介入 + 写文档 + 写提示词</span>，把规则定清楚，效果才会更好。这同样解释了为什么非 3D 行业的人用 AI 生成 3D 往往要烧特别巨额的算力——不会 3D 软件、没有人工那套从 0 到 1 的 3D PBR 工作流和游戏引擎操作经验，就只能靠堆算力去硬撞。结果就是：懒的人花很多钱，去搞一件「人工 5 分钟就能搞定」的事情。</p>
-                    </div>
 
                     <p><span class="highlight">工具调用实例 —— Tripo 到 3ds Max 实时桥接：</span>在「工具调用」这一步，Agent 会按需调用 DCC 工具完成模型交接。下面的截图与视频记录了 Tripo 生成结果通过实时桥接插件接入 3ds Max、并由三视图生成高模的过程。桥接插件嵌入在 3ds Max 右侧命令面板底部，自上而下是连接状态（<code>Connection</code>）、服务端口（<code>60630</code>）、传输进度条、缓存目录（<code>Cache Directory</code>）与日志区（<code>Log</code>）；日志出现 <code>Loaded mesh from cache directory</code> 即表示模型已成功桥接进 3ds Max。</p>
 
