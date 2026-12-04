@@ -456,6 +456,10 @@
                         <figcaption style="font-size: 0.85rem; color: #7a6a9a; margin-top: 0.5rem;">WorkBuddy 一句话生成一套草木、石头低多边面模型</figcaption>
                     </figure>
 
+                    <div class="warning">
+                        <p><strong>先说明白：</strong>上面这些只是「说了一句『能不能实现自动化』，就驱动 AI 操控 3D 软件从 0 到 1 跑通工作流」的实验演示。真正要做成生产，还是得<span class="highlight">人工介入 + 写文档 + 写提示词</span>，把规则定清楚，效果才会更好。这同样解释了为什么非 3D 行业的人用 AI 生成 3D 往往要烧特别巨额的算力——不会 3D 软件、没有人工那套从 0 到 1 的 3D PBR 工作流和游戏引擎操作经验，就只能靠堆算力去硬撞。结果就是：懒的人花很多钱，去搞一件「人工 5 分钟就能搞定」的事情。</p>
+                    </div>
+
                     <p><span class="highlight">工具调用实例 —— Tripo 到 3ds Max 实时桥接：</span>在「工具调用」这一步，Agent 会按需调用 DCC 工具完成模型交接。下面的截图与视频记录了 Tripo 生成结果通过实时桥接插件接入 3ds Max、并由三视图生成高模的过程。桥接插件嵌入在 3ds Max 右侧命令面板底部，自上而下是连接状态（<code>Connection</code>）、服务端口（<code>60630</code>）、传输进度条、缓存目录（<code>Cache Directory</code>）与日志区（<code>Log</code>）；日志出现 <code>Loaded mesh from cache directory</code> 即表示模型已成功桥接进 3ds Max。</p>
 
                     <figure style="margin: 1rem 0; text-align: center;">
