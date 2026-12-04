@@ -204,6 +204,29 @@
             border-radius: 0 8px 8px 0;
         }
 
+        /* ===== 正文跳转链接按钮 ===== */
+        .btn-jump {
+            display: inline-block;
+            padding: 0.3rem 0.85rem;
+            margin: 0.1rem 0.15rem;
+            background: linear-gradient(135deg, #8a6abb, #a890d8);
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 0.85rem;
+            line-height: 1.5;
+            border: 1px solid rgba(138, 106, 187, 0.5);
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .btn-jump:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 22px rgba(138, 106, 187, 0.35);
+            color: #ffffff;
+        }
+
         /* ===== 左侧章节导航栏 ===== */
         .chapter-nav {
             position: fixed;
@@ -417,7 +440,7 @@
 
                     <div class="warning">
                         <p><strong>先说明白：</strong>下面这些只是「说了一句『能不能实现自动化』，就驱动 AI 操控 3D 软件从 0 到 1 跑通工作流」的实验演示。真正要做成生产，还是得<span class="highlight">人工介入 + 写文档 + 写提示词</span>，把规则定清楚，效果才会更好。这同样解释了为什么非 3D 行业的人用 AI 生成 3D 往往要烧特别巨额的算力——不会 3D 软件、没有人工那套从 0 到 1 的 3D PBR 工作流和游戏引擎操作经验，就只能靠堆算力去硬撞。结果就是：懒的人花很多钱，去搞一件「人工 5 分钟就能搞定」的事情。</p>
-                        <p><strong>再声明一下定位：</strong>这只是个 <span class="highlight">AI3D 自动化工作流的「小玩具」演示</span>；真要看 AI3D 工作流，请移步 <a href="blog-tripo3d-ai.html" style="color:#8a4abb;">Tripo</a>、<a href="blog-meshy-ai.html" style="color:#8a4abb;">Meshy</a>、<a href="blog-hunyuan-official.html" style="color:#8a4abb;">混元</a>、<a href="blog-ai-3d-workflow.html" style="color:#8a4abb;">AI 生成 3D</a> 等开发日志（详见下文 <a href="#ai3d-tools" style="color:#8a4abb;">AI 3D 生成工具横评</a> 一节）。</p>
+                        <p><strong>再声明一下定位：</strong>这只是个 <span class="highlight">AI3D 自动化工作流的「小玩具」演示</span>；真要看 AI3D 工作流，请移步 <a href="blog-tripo3d-ai.html" class="btn-jump">Tripo</a>、<a href="blog-meshy-ai.html" class="btn-jump">Meshy</a>、<a href="blog-hunyuan-official.html" class="btn-jump">混元</a>、<a href="blog-ai-3d-workflow.html" class="btn-jump">AI 生成 3D</a> 等开发日志（详见下文 <a href="#ai3d-tools" class="btn-jump">AI 3D 生成工具横评</a> 一节）。</p>
                     </div>
 
                     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin: 1rem 0;">
@@ -500,7 +523,7 @@
                     <div class="tip">
                         <p><strong>自动化边界：</strong>自然语言只是任务入口，真正决定流程能否运行的是输入规范、工具接口、状态记录、异常处理和结果校验。该流程减少的是重复操作与手工串联，并不意味着完全无人参与；生成结果的造型、拓扑、材质与项目可用性仍需要人工验收。</p>
                     </div>
-                    <p><span class="highlight">相关实践：</span><a href="blog-3d-tool.html">3D自动化基础工具</a>负责DCC脚本生成与执行，<a href="blog-hunyuan-3d.html">混元3D ComfyUI管线</a>记录节点式生成流程，<a href="blog-ai-fps-character.html">半人工半AI的FPS角色实验</a>则验证生成、拓扑、材质与人工精修如何衔接。三篇分别对应工具执行层、节点生成层和完整资产案例。<a href="game-handtop.html">HandTop 机甲陀螺对战</a>则是「AI 生成 + 文档驱动优化」的落地实证：美术资产基本由 AI 生成，人负责写修改文档与优化方案来把关质量。另有「新闻自动化工作流」的实践，把同一套「AI 产出 + 人定规则」的思路应用到网站内容自动化上，见文末 <a href="#news-automation" style="color: #8a4abb; font-weight: bold;">新闻自动化工作流</a> 一节。</p>
+                    <p><span class="highlight">相关实践：</span><a href="blog-3d-tool.html" class="btn-jump">3D自动化基础工具</a>负责DCC脚本生成与执行，<a href="blog-hunyuan-3d.html" class="btn-jump">混元3D ComfyUI管线</a>记录节点式生成流程，<a href="blog-ai-fps-character.html" class="btn-jump">半人工半AI的FPS角色实验</a>则验证生成、拓扑、材质与人工精修如何衔接。三篇分别对应工具执行层、节点生成层和完整资产案例。<a href="game-handtop.html" class="btn-jump">HandTop 机甲陀螺对战</a>则是「AI 生成 + 文档驱动优化」的落地实证：美术资产基本由 AI 生成，人负责写修改文档与优化方案来把关质量。另有「新闻自动化工作流」的实践，把同一套「AI 产出 + 人定规则」的思路应用到网站内容自动化上，见文末 <a href="#news-automation" class="btn-jump">新闻自动化工作流</a> 一节。</p>
                 </div>
 
                 <h2 class="section-title" id="ai3d-tools">AI 3D 生成工具横评 · Tripo / Meshy / 混元</h2>
@@ -571,16 +594,16 @@
 
                     <p><span class="highlight">详细研究日志：</span></p>
                     <ul>
-                        <li><a href="blog-tripo3d-ai.html" style="color: #8a4abb;">Tripo3D 研究日志</a> —— 高模、实时桥接、智能拓扑 2.0、投射贴图与部件拆分测试；</li>
-                        <li><a href="blog-meshy-ai.html" style="color: #8a4abb;">Meshy 研究日志</a> —— 生成速度、多部件拆分、角色/动物绑定、Meshy N1 / Edit / Relief 更新；</li>
-                        <li><a href="blog-hunyuan-3d.html" style="color: #8a4abb;">混元3D ComfyUI 管线</a> —— 节点式生成、单视图 vs 多视图的初次探索；</li>
-                        <li><a href="blog-hunyuan-official.html" style="color: #8a4abb;">混元3D 官方平台</a> —— 低模拓扑、世界生成、AI 绑骨与 3.6 版本全流程。</li>
+                        <li><a href="blog-tripo3d-ai.html" class="btn-jump">Tripo3D 研究日志</a> —— 高模、实时桥接、智能拓扑 2.0、投射贴图与部件拆分测试；</li>
+                        <li><a href="blog-meshy-ai.html" class="btn-jump">Meshy 研究日志</a> —— 生成速度、多部件拆分、角色/动物绑定、Meshy N1 / Edit / Relief 更新；</li>
+                        <li><a href="blog-hunyuan-3d.html" class="btn-jump">混元3D ComfyUI 管线</a> —— 节点式生成、单视图 vs 多视图的初次探索；</li>
+                        <li><a href="blog-hunyuan-official.html" class="btn-jump">混元3D 官方平台</a> —— 低模拓扑、世界生成、AI 绑骨与 3.6 版本全流程。</li>
                     </ul>
                 </div>
 
                 <h2 class="section-title">Agent 工作流的进阶：从单 Agent 到多 Agent 协同</h2>
                 <div class="section-content">
-                    <p>上一节是单 Agent 模式——一个 Agent 接收自然语言、拆解任务并调用工具。进阶方向是把多个 AI 接入同一场实时会议协同讨论，这部分已单独整理成 <a href="blog-multi-ai-roundtable.html" style="color: #8a4abb; font-weight: bold;">《多 AI 圆桌会议 · 多智能体协同讨论原型》</a> 一篇，包含「真人/假人」分工、讨论机制与两段演示视频。</p>
+                    <p>上一节是单 Agent 模式——一个 Agent 接收自然语言、拆解任务并调用工具。进阶方向是把多个 AI 接入同一场实时会议协同讨论，这部分已单独整理成 <a href="blog-multi-ai-roundtable.html" class="btn-jump">《多 AI 圆桌会议 · 多智能体协同讨论原型》</a> 一篇，包含「真人/假人」分工、讨论机制与两段演示视频。</p>
                 </div>
 
                 <h2 class="section-title">AI 3D Studio 子分类</h2>
