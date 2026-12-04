@@ -203,6 +203,82 @@
             margin: 1rem 0;
             border-radius: 0 8px 8px 0;
         }
+
+        /* ===== 左侧章节导航栏 ===== */
+        .chapter-nav {
+            position: fixed;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 5000;
+            width: 210px;
+            max-height: 82vh;
+            overflow-y: auto;
+            padding: 14px 10px;
+            background: rgba(255, 255, 255, 0.72);
+            border: 1px solid rgba(184, 168, 216, 0.35);
+            border-radius: 14px;
+            box-shadow: 0 8px 32px rgba(138, 106, 187, 0.14);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .chapter-nav::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .chapter-nav::-webkit-scrollbar-thumb {
+            background: rgba(138, 106, 187, 0.35);
+            border-radius: 2px;
+        }
+
+        .chapter-nav-title {
+            font-size: 0.78rem;
+            color: #7a6a9a;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin: 0 0 8px 6px;
+        }
+
+        .chapter-nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .chapter-nav li {
+            margin: 2px 0;
+        }
+
+        .chapter-nav a {
+            display: block;
+            padding: 6px 10px;
+            font-size: 0.82rem;
+            line-height: 1.35;
+            color: #5a4a7a;
+            text-decoration: none;
+            border-radius: 8px;
+            border-left: 3px solid transparent;
+            transition: all 0.2s ease;
+        }
+
+        .chapter-nav a:hover {
+            background: rgba(138, 106, 187, 0.12);
+            color: #8a4abb;
+        }
+
+        .chapter-nav a.active {
+            background: rgba(138, 106, 187, 0.16);
+            color: #8a4abb;
+            font-weight: bold;
+            border-left-color: #8a6abb;
+        }
+
+        @media (max-width: 1024px) {
+            .chapter-nav {
+                display: none;
+            }
+        }
     </style>
 
     <!-- 51.la 访客统计 V6 -->
@@ -227,6 +303,8 @@
             </ul>
         </nav>
     </header>
+
+    <nav class="chapter-nav" id="chapterNav" aria-label="章节导航"></nav>
 
     <main>
         <div class="blog-detail-container">
@@ -416,7 +494,7 @@
                     <div class="tip">
                         <p><strong>自动化边界：</strong>自然语言只是任务入口，真正决定流程能否运行的是输入规范、工具接口、状态记录、异常处理和结果校验。该流程减少的是重复操作与手工串联，并不意味着完全无人参与；生成结果的造型、拓扑、材质与项目可用性仍需要人工验收。</p>
                     </div>
-                    <p><span class="highlight">相关实践：</span><a href="blog-3d-tool.html">3D自动化基础工具</a>负责DCC脚本生成与执行，<a href="blog-hunyuan-3d.html">混元3D ComfyUI管线</a>记录节点式生成流程，<a href="blog-ai-fps-character.html">半人工半AI的FPS角色实验</a>则验证生成、拓扑、材质与人工精修如何衔接。三篇分别对应工具执行层、节点生成层和完整资产案例。<a href="game-handtop.html">HandTop 机甲陀螺对战</a>则是「AI 生成 + 文档驱动优化」的落地实证：美术资产基本由 AI 生成，人负责写修改文档与优化方案来把关质量。另有 <a href="blog-news-automation.html">新闻自动化工作流</a> 一篇，把同一套「AI 产出 + 人定规则」的思路应用到网站内容自动化上。</p>
+                    <p><span class="highlight">相关实践：</span><a href="blog-3d-tool.html">3D自动化基础工具</a>负责DCC脚本生成与执行，<a href="blog-hunyuan-3d.html">混元3D ComfyUI管线</a>记录节点式生成流程，<a href="blog-ai-fps-character.html">半人工半AI的FPS角色实验</a>则验证生成、拓扑、材质与人工精修如何衔接。三篇分别对应工具执行层、节点生成层和完整资产案例。<a href="game-handtop.html">HandTop 机甲陀螺对战</a>则是「AI 生成 + 文档驱动优化」的落地实证：美术资产基本由 AI 生成，人负责写修改文档与优化方案来把关质量。另有「新闻自动化工作流」的实践，把同一套「AI 产出 + 人定规则」的思路应用到网站内容自动化上，见文末 <a href="#news-automation" style="color: #8a4abb; font-weight: bold;">新闻自动化工作流</a> 一节。</p>
                 </div>
 
                 <h2 class="section-title">Agent 工作流的进阶：从单 Agent 到多 Agent 协同</h2>
@@ -453,6 +531,40 @@
                     </ul>
                     <div class="tip">
                         <p>该子分类仅在本文档内作为文字子条目记录，不单独成篇。目前处于框架阶段，先完成 V0.1 软件外壳。</p>
+                    </div>
+                </div>
+
+                <h2 class="section-title" id="news-automation">新闻自动化工作流 · GitHub Actions × DeepSeek</h2>
+                <div class="section-content">
+                    <p>这套「AI 产出 + 人定规则」的自动化思路，我也迁移到了网站运营上——给个人网站的「每日新闻」板块搭了一条全自动流水线：每天固定时间，云端自动抓取多路新闻源、用 AI 归纳成结构化日报、写进网站、再自动部署上线，全程无需我开电脑、无人值守。</p>
+
+                    <p><span class="highlight">工作流拆解：</span></p>
+                    <ul>
+                        <li><span class="highlight">1. 定时触发：</span>GitHub Actions 每天固定时间（北京时间 15:00）自动启动，跑在云端，本机关机也不影响；</li>
+                        <li><span class="highlight">2. 多源抓取：</span>同时抓 Google News、Bing News、IT之家、cnBeta 四个源，任一挂了不影响其它；</li>
+                        <li><span class="highlight">3. AI 归纳：</span>把抓到的标题清单丢给 DeepSeek，归纳成结构化日报——不是 RSS 拼接，是 AI 理解后重写；</li>
+                        <li><span class="highlight">4. 自动写入：</span>脚本自动改写首页「今日新闻」三张卡与日期，同时往「往期回顾」里插当天存档；</li>
+                        <li><span class="highlight">5. 自动部署：</span>改完自动 commit、push，GitHub Pages 自动上线。</li>
+                    </ul>
+
+                    <p>整条链路跑起来后，仓库里看到的不是「我手动提交」，而是这个自动推送机器人（<code>banana-news-bot</code>）留下的提交记录——抓新闻、AI 归纳、写入、commit、push，全由它一个 bot 自动完成：</p>
+
+                    <figure style="margin: 1rem 0; text-align: center;">
+                        <img src="image/bananacat/自动推送机器人的提交记录.png" alt="自动推送机器人 banana-news-bot 的 git 提交记录" style="width: 100%; max-width: 720px; height: auto; display: block; margin: 0 auto; border-radius: 8px; border: 1px solid rgba(184, 168, 216, 0.35);" loading="lazy">
+                        <figcaption style="font-size: 0.85rem; color: #7a6a9a; margin-top: 0.5rem;">自动推送机器人（banana-news-bot）的 git 提交记录——之前有人问「新闻板块是不是自动化推送」，这张图就是整条链路由 bot 自动完成的直接证据</figcaption>
+                    </figure>
+
+                    <p><span class="highlight">三个设计要点：</span></p>
+                    <ul>
+                        <li><span class="highlight">质量兜底：</span>抓不到足够新闻就直接报错退出、不写垃圾内容；提示词写死「只依据标题清单、禁止编造」，避免 AI 幻觉；</li>
+                        <li><span class="highlight">安全防护：</span>API key 存 GitHub Secrets 加密，日志自动打码，还加一道自检——发现 key 明文写进页面就中止提交；权限收敛到最小（contents: write），并加防并发锁；</li>
+                        <li><span class="highlight">全云端、零人工：</span>从抓取到上线全链路无人值守，是最能证明「自动化」不是演示、而是能独立运行的真实系统。</li>
+                    </ul>
+
+                    <p><span class="highlight">人工兜底与边界：</span>自动化的只是「执行」，规则仍然由人定——抓哪些源、归纳成什么结构、多少条算「够」、异常怎么处理，都是事先设计好的。另外有一个真实踩过的坑：<span class="highlight">AI token 不足会直接中断自动化推送</span>。归纳新闻靠 DeepSeek 接口，token 配额耗尽时调用会失败，当天的抓取 → 归纳 → 推送整条链就会中途停下，所以仍要定期看日志、确认 token 余额，把它当成需要人工兜底的运维项。</p>
+
+                    <div class="tip">
+                        <p><strong>边界说明：</strong>这是「规则由人定 + 执行与校验自动化」，不是「让 AI 自由发挥」。人定期看日志微调规则，保证方向始终受控。</p>
                     </div>
                 </div>
 
@@ -563,6 +675,55 @@
         document.addEventListener('mouseup', function() {
             cursor.classList.remove('clicking');
         });
+    </script>
+    <script>
+        // ===== 左侧章节导航栏 =====
+        (function () {
+            var nav = document.getElementById('chapterNav');
+            if (!nav) return;
+            var sections = document.querySelectorAll('.section-title');
+            if (!sections.length) return;
+
+            var title = document.createElement('div');
+            title.className = 'chapter-nav-title';
+            title.textContent = '章节导航';
+            nav.appendChild(title);
+
+            var ul = document.createElement('ul');
+            sections.forEach(function (h, i) {
+                if (!h.id) h.id = 'section-' + (i + 1);
+                var li = document.createElement('li');
+                var a = document.createElement('a');
+                a.href = '#' + h.id;
+                a.textContent = (i + 1) + '. ' + h.textContent.trim();
+                li.appendChild(a);
+                ul.appendChild(li);
+            });
+            nav.appendChild(ul);
+
+            var links = nav.querySelectorAll('a');
+
+            nav.addEventListener('click', function (e) {
+                var a = e.target.closest('a');
+                if (!a) return;
+                e.preventDefault();
+                var target = document.querySelector(a.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+
+            function updateActive() {
+                var currentId = null;
+                var offset = 140;
+                sections.forEach(function (h) {
+                    if (h.getBoundingClientRect().top <= offset) currentId = h.id;
+                });
+                links.forEach(function (a) {
+                    a.classList.toggle('active', a.getAttribute('href') === '#' + currentId);
+                });
+            }
+            window.addEventListener('scroll', updateActive, { passive: true });
+            updateActive();
+        })();
     </script>
     <script src="script.js"></script>
 </body>
