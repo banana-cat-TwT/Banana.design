@@ -335,6 +335,37 @@
                         <li><span class="highlight">资产输出：</span>整理模型、贴图和任务记录，按项目规范输出并保留可追溯的处理结果。</li>
                     </ul>
 
+                    <p><span class="highlight">自然语言入口的实战演示：</span>下面这张截图记录了一次「一句话生成 3D 资产」——用 WorkBuddy 描述需求，直接生成一套草木、石头低多边面模型。它对应上面流程里的「需求输入 → 工具调用 → 资产输出」三段：一句话说清要什么，Agent 调用建模工具执行，产出一套可进入后续生产环节的场景资产。</p>
+
+                    <figure style="margin: 1rem 0; text-align: center;">
+                        <img src="image/blender-mcp/workbuddy一句话自动生成3d.png" alt="WorkBuddy 一句话生成一套草木石头低多边面模型" style="width: 100%; max-width: 720px; height: auto; display: block; margin: 0 auto; border-radius: 8px; border: 1px solid rgba(184, 168, 216, 0.35);" loading="lazy">
+                        <figcaption style="font-size: 0.85rem; color: #7a6a9a; margin-top: 0.5rem;">WorkBuddy 一句话生成一套草木、石头低多边面模型</figcaption>
+                    </figure>
+
+                    <p>同一次「一句话生成 Blender 小实验」还有一段更完整的记录：WorkBuddy 自己截取的成果图，以及两段自动生成过程的录屏——一段是纯自动生成，另一段进一步自动做颜色变化、环境氛围变化和动画摄像机移动。</p>
+
+                    <figure style="margin: 1rem 0; text-align: center;">
+                        <img src="image/blender-mcp/workbuddy自己截的成果图.png" alt="WorkBuddy 自己截取的生成成果图" style="width: 100%; max-width: 720px; height: auto; display: block; margin: 0 auto; border-radius: 8px; border: 1px solid rgba(184, 168, 216, 0.35);" loading="lazy">
+                        <figcaption style="font-size: 0.85rem; color: #7a6a9a; margin-top: 0.5rem;">WorkBuddy 自己截取的生成成果图</figcaption>
+                    </figure>
+
+                    <figure style="margin: 1rem 0; text-align: center;">
+                        <img src="image/blender-mcp/workbuddy自己截的成果图和workbuddy运行自动化生成时的截图.png" alt="WorkBuddy 自己截取的成果图与运行自动化生成时的截图" style="width: 100%; max-width: 720px; height: auto; display: block; margin: 0 auto; border-radius: 8px; border: 1px solid rgba(184, 168, 216, 0.35);" loading="lazy">
+                        <figcaption style="font-size: 0.85rem; color: #7a6a9a; margin-top: 0.5rem;">WorkBuddy 自己截取的成果图，以及它运行自动化生成时的界面截图</figcaption>
+                    </figure>
+
+                    <figure style="margin: 1rem 0; text-align: center;">
+                        <img src="image/blender-mcp/workbuddy自己截的成果图和workbuddy运行自动化生成时的截图2.png" alt="WorkBuddy 自己截取的成果图与运行自动化生成时的截图（二）" style="width: 100%; max-width: 720px; height: auto; display: block; margin: 0 auto; border-radius: 8px; border: 1px solid rgba(184, 168, 216, 0.35);" loading="lazy">
+                        <figcaption style="font-size: 0.85rem; color: #7a6a9a; margin-top: 0.5rem;">WorkBuddy 自己截取的成果图，以及它运行自动化生成时的界面截图（二）</figcaption>
+                    </figure>
+
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin: 1rem 0;">
+                        <video src="videos/AI3D-auto/blender自动生成.mp4" controls muted loop playsinline preload="none" style="width: 100%; border-radius: 8px; display: block;"></video>
+                        <video src="videos/AI3D-auto/blender自动生成并自动做颜色变化环境氛围变化以及动画摄像机移动.mp4" controls muted loop playsinline preload="none" style="width: 100%; border-radius: 8px; display: block;"></video>
+                        <video src="videos/AI3D-auto/workbuddy自己录制导出的动画视频.mp4" controls muted loop playsinline preload="none" style="width: 100%; border-radius: 8px; display: block;"></video>
+                        <video src="videos/AI3D-auto/blender自动生成实验变体并自动做环境氛围变化和特效粒子并录制动画.mp4" controls muted loop playsinline preload="none" style="width: 100%; border-radius: 8px; display: block;"></video>
+                    </div>
+
                     <p><span class="highlight">工具调用实例 —— Tripo 到 3ds Max 实时桥接：</span>在「工具调用」这一步，Agent 会按需调用 DCC 工具完成模型交接。下面的截图与视频记录了 Tripo 生成结果通过实时桥接插件接入 3ds Max、并由三视图生成高模的过程。桥接插件嵌入在 3ds Max 右侧命令面板底部，自上而下是连接状态（<code>Connection</code>）、服务端口（<code>60630</code>）、传输进度条、缓存目录（<code>Cache Directory</code>）与日志区（<code>Log</code>）；日志出现 <code>Loaded mesh from cache directory</code> 即表示模型已成功桥接进 3ds Max。</p>
 
                     <figure style="margin: 1rem 0; text-align: center;">
