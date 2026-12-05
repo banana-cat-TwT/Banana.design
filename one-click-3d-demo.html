@@ -1,0 +1,2164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>一键成形 · 3D 生成流水线演示</title>
+<meta name="description" content="纯前端交互演示：输入一句话，观看六步 3D 生成流水线依次点亮，并在本地程序化拼装出一件可旋转查看的造型。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f3ebdc'/%3E%3Cpath d='M8 20c0-5.2 3.6-9 8-9s8 3.8 8 9' stroke='%23b55631' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3Cpath d='M11 23h10' stroke='%23b55631' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --paper:#f3ebdc;
+  --card:#fbf6ec;
+  --card-soft:#f7efe1;
+  --field:#fffcf5;
+  --ink:#2d2418;
+  --ink-2:#6d5f4b;
+  --ink-3:#9a8a70;
+  --line:rgba(74,56,32,.15);
+  --line-strong:rgba(74,56,32,.26);
+  --terra:#b55631;
+  --terra-deep:#8f3f22;
+  --terra-soft:#f2dfd0;
+  --ochre:#c09040;
+  --sage:#69784f;
+  --sage-soft:#e8eadb;
+  --radius:16px;
+  --sans:"Helvetica Neue","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
+  --serif:Georgia,"Songti SC","Noto Serif CJK SC","STSong",serif;
+  --mono:"SFMono-Regular","Cascadia Mono","JetBrains Mono",Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:15px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+::selection{background:rgba(181,86,49,.22)}
+.grain{
+  position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.055'/%3E%3C/svg%3E");
+}
+.page{
+  position:relative;z-index:1;
+  width:100%;max-width:1180px;
+  margin:0 auto;padding:0 32px 44px;
+}
+.card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 22px 48px -42px rgba(61,42,20,.55);
+}
+
+/* ---------- topbar ---------- */
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:20px;padding:26px 0 10px;
+}
+.brand{display:flex;align-items:center;gap:11px}
+.brand-mark{
+  width:38px;height:38px;display:grid;place-items:center;
+  border:1px solid var(--line-strong);border-radius:50%;
+  color:var(--terra);background:rgba(255,253,247,.4);
+}
+.brand-mark svg{width:24px;height:24px}
+.brand-text{display:flex;flex-direction:column;line-height:1.15}
+.brand-text strong{font-size:15px;font-weight:650;letter-spacing:.02em}
+.brand-text span{font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:var(--ink-3);margin-top:3px}
+.demo-pill{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:7px 14px;border:1px solid rgba(181,86,49,.28);
+  border-radius:999px;background:rgba(246,231,214,.72);
+  color:#7d4a2e;font-size:11.5px;letter-spacing:.03em;white-space:nowrap;
+}
+.demo-pill i{width:5px;height:5px;border-radius:50%;background:var(--terra);box-shadow:0 0 0 3px rgba(181,86,49,.12)}
+.pill-short{display:none}
+
+/* ---------- hero ---------- */
+.hero{
+  display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,.8fr);
+  gap:48px;align-items:end;padding:56px 0 38px;
+}
+.eyebrow{
+  display:flex;align-items:center;gap:12px;margin:0 0 22px;
+  font-family:var(--mono);font-size:10px;letter-spacing:.15em;
+  color:var(--ink-2);text-transform:uppercase;
+}
+.eyebrow-line{width:42px;height:1px;background:var(--line-strong)}
+.hero h1{
+  margin:0;font-size:clamp(38px,5.4vw,66px);line-height:1.1;
+  font-weight:600;letter-spacing:-.035em;
+}
+.hero h1 em{
+  font-family:var(--serif);font-style:italic;font-weight:400;
+  color:var(--terra);letter-spacing:-.02em;white-space:nowrap;
+}
+.lede{
+  max-width:560px;margin:22px 0 0;
+  color:var(--ink-2);font-size:15px;line-height:1.85;
+}
+.what-card{
+  padding:20px 22px;border-top:1px solid var(--line-strong);
+  border-bottom:1px solid var(--line);background:rgba(251,246,236,.55);
+}
+.what-title{
+  display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+  margin:0 0 14px;font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:var(--ink-2);
+}
+.what-title span{font-family:var(--sans);font-size:11px;letter-spacing:.04em;color:var(--ink-3)}
+.what-card ul{list-style:none;margin:0;padding:0;display:grid;gap:11px}
+.what-card li{display:grid;grid-template-columns:64px 1fr;gap:12px;font-size:12px;line-height:1.65}
+.what-card li b{font-weight:600;color:var(--terra-deep);font-size:12px;letter-spacing:.02em}
+.what-card li span{color:var(--ink-2)}
+
+/* ---------- composer ---------- */
+.composer{padding:20px 22px 18px;margin-bottom:16px}
+.composer-label{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:10px;font-size:13px;font-weight:600;letter-spacing:.01em;
+}
+.char-count{font-family:var(--mono);font-size:10px;font-weight:400;color:var(--ink-3);letter-spacing:.06em}
+.input-row{display:flex;gap:10px}
+.input-shell{
+  flex:1;display:flex;align-items:center;gap:10px;
+  height:54px;padding:0 16px;background:var(--field);
+  border:1px solid var(--line-strong);border-radius:12px;
+  transition:border-color .2s,box-shadow .2s,background .2s;
+}
+.input-shell:focus-within{
+  border-color:rgba(181,86,49,.62);
+  box-shadow:0 0 0 4px rgba(181,86,49,.09);
+  background:#fffdf8;
+}
+.input-shell svg{width:19px;height:19px;color:var(--ochre);flex:none}
+.input-shell input{
+  flex:1;min-width:0;height:100%;border:0;outline:0;background:transparent;
+  font-size:14.5px;letter-spacing:.01em;
+}
+.input-shell input::placeholder{color:#a99a83}
+.run-btn{
+  position:relative;flex:none;display:inline-flex;align-items:center;
+  justify-content:center;gap:12px;height:54px;min-width:168px;padding:0 22px;
+  border:1px solid var(--terra-deep);border-radius:12px;
+  background:var(--terra);color:#fff8ed;
+  font-size:14.5px;font-weight:600;letter-spacing:.03em;
+  box-shadow:0 1px 0 rgba(255,255,255,.22) inset,0 10px 22px -14px rgba(143,63,34,.85);
+  transition:background .18s,transform .18s,box-shadow .18s,opacity .18s;
+}
+.run-btn:hover{background:var(--terra-deep);transform:translateY(-1px)}
+.run-btn:active{transform:translateY(0);box-shadow:0 1px 0 rgba(255,255,255,.15) inset}
+.run-btn:focus-visible{outline:2px solid var(--terra);outline-offset:3px}
+.run-btn[disabled]{opacity:.82;cursor:progress;transform:none}
+.run-btn[disabled]:hover{background:var(--terra)}
+.btn-label{display:inline-flex;align-items:center;gap:8px}
+.btn-spark{font-size:15px;line-height:1;color:#f6d7a4}
+.btn-arrow{display:inline-flex;opacity:.75}
+.btn-arrow svg{width:17px;height:17px}
+.btn-spinner{
+  display:none;width:16px;height:16px;border-radius:50%;
+  border:1.6px solid rgba(255,248,237,.35);border-top-color:#fff8ed;
+  animation:spin .75s linear infinite;
+}
+.run-btn.is-running .btn-spinner{display:inline-block}
+.run-btn.is-running .btn-arrow{display:none}
+.run-btn.is-done .btn-spark{color:#f6d7a4}
+@keyframes spin{to{transform:rotate(360deg)}}
+.presets-row{
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  margin-top:15px;padding-top:14px;border-top:1px dashed var(--line);
+}
+.presets-row.is-classic{margin-top:10px;padding-top:10px}
+.presets-row.is-classic .chip{border-color:rgba(181,86,49,.22);background:rgba(246,231,214,.28)}
+.presets-label{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--ink-3);text-transform:uppercase}
+.presets{display:flex;gap:8px;flex-wrap:wrap}
+.chip{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:7px 13px;border:1px solid var(--line);border-radius:999px;
+  background:transparent;font-size:12.5px;color:var(--ink-2);
+  transition:background .18s,border-color .18s,color .18s,transform .18s;
+}
+.chip:hover{background:#fff9ef;border-color:var(--line-strong);color:var(--ink);transform:translateY(-1px)}
+.chip:focus-visible{outline:2px solid rgba(181,86,49,.5);outline-offset:2px}
+.chip.is-active{background:var(--terra-soft);border-color:rgba(181,86,49,.42);color:var(--terra-deep)}
+.chip:disabled{cursor:default;opacity:.55;transform:none}
+.chip-swatch{width:9px;height:9px;border-radius:50%;border:1px solid rgba(80,60,35,.16);flex:none}
+.swatch-cream{background:#e8d9bb}
+.swatch-sage{background:#8a9a68}
+.swatch-clay{background:#c07a53}
+.swatch-terra{background:#b06a45}
+.swatch-orange{background:#c98e5a}
+.swatch-blue{background:#6f8fa8}
+.swatch-red{background:#b55631}
+.swatch-white{background:#ece4d2}
+.enter-hint{margin-left:auto;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--ink-3)}
+/* ---------- pipeline ---------- */
+.pipeline{padding:20px 22px 22px;margin-bottom:16px}
+.pipeline-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:14px}
+.pipeline-title{display:flex;flex-direction:column;gap:3px}
+.section-kicker{font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:var(--ink-3)}
+.pipeline-title strong{font-size:14px;font-weight:650;letter-spacing:.02em}
+.pipeline-status{display:flex;align-items:baseline;gap:12px}
+.run-state{font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--ink-3);text-transform:uppercase}
+.run-state.is-running{color:var(--terra)}
+.run-state.is-done{color:var(--sage)}
+.pct{font-family:var(--mono);font-size:19px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.progress-track{height:2px;background:rgba(74,56,32,.13);border-radius:2px;overflow:hidden;margin-bottom:16px}
+.progress-track i{
+  display:block;height:100%;width:100%;background:var(--terra);border-radius:2px;
+  transform:scaleX(0);transform-origin:left center;
+  transition:transform .55s cubic-bezier(.22,.75,.28,1);
+}
+.steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px}
+.step{
+  position:relative;overflow:hidden;min-height:148px;
+  padding:12px 13px 11px;display:flex;flex-direction:column;
+  background:var(--card-soft);border:1px solid var(--line);border-radius:12px;
+  transition:background .3s,border-color .3s,transform .3s,box-shadow .3s;
+}
+.step-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.step-num{font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--ink-3)}
+.step-light{width:6px;height:6px;border-radius:50%;background:rgba(74,56,32,.2);transition:background .3s,box-shadow .3s}
+.step-icon{color:var(--ink-3);margin-bottom:9px;transition:color .3s,transform .3s}
+.step-icon svg{width:21px;height:21px;display:block}
+.step h3{margin:0 0 3px;font-size:13px;font-weight:600;letter-spacing:.01em;color:var(--ink)}
+.step p{margin:0;font-size:11px;line-height:1.5;color:var(--ink-3)}
+.step-foot{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:10px}
+.step-state{font-family:var(--mono);font-size:9px;letter-spacing:.07em;color:var(--ink-3)}
+.step-check{
+  display:grid;place-items:center;width:14px;height:14px;border-radius:50%;
+  background:var(--sage-soft);color:var(--sage);font-size:9px;line-height:1;
+  opacity:0;transform:scale(.6);transition:opacity .25s,transform .25s;
+}
+.step-line{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(74,56,32,.08)}
+.step-line i{display:block;height:100%;width:100%;background:var(--terra);transform:scaleX(0);transform-origin:left}
+.step.is-active{
+  background:#fdf4e6;border-color:rgba(181,86,49,.5);
+  transform:translateY(-2px);box-shadow:0 0 0 3px rgba(181,86,49,.07),0 14px 26px -24px rgba(95,50,22,.7);
+}
+.step.is-active .step-light{background:var(--terra);animation:light-pulse 1.4s ease-out infinite}
+.step.is-active .step-icon{color:var(--terra);transform:translateY(-1px)}
+.step.is-active .step-state{color:var(--terra)}
+.step.is-active .step-line i{animation:step-fill var(--dur,600ms) linear forwards}
+.step.is-done .step-light{background:var(--sage)}
+.step.is-done .step-icon{color:var(--ink-2)}
+.step.is-done .step-state{color:var(--sage)}
+.step.is-done .step-check{opacity:1;transform:scale(1)}
+.step.is-done .step-line i{transform:scaleX(1);background:var(--sage);transition:transform .3s;animation:none}
+@keyframes step-fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes light-pulse{
+  0%{box-shadow:0 0 0 0 rgba(181,86,49,.35)}
+  70%{box-shadow:0 0 0 6px rgba(181,86,49,0)}
+  100%{box-shadow:0 0 0 0 rgba(181,86,49,0)}
+}
+
+/* ---------- stage ---------- */
+.stage{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:16px;margin-bottom:16px}
+.card-head{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:15px 18px;border-bottom:1px solid var(--line);
+}
+.card-title{display:flex;align-items:center;gap:8px}
+.card-title strong{font-size:13px;font-weight:650;letter-spacing:.02em}
+.card-kicker{font-family:var(--mono);font-size:8.5px;letter-spacing:.14em;color:var(--ink-3)}
+.log-dot{width:6px;height:6px;border-radius:50%;background:var(--ochre);box-shadow:0 0 0 3px rgba(192,144,64,.12)}
+.logs{display:flex;flex-direction:column;min-height:100%}
+.log-body{
+  flex:1;min-height:318px;overflow-y:auto;
+  padding:13px 16px;background:rgba(255,252,245,.55);
+  font-family:var(--mono);font-size:10.5px;line-height:1.7;
+  scrollbar-width:thin;scrollbar-color:rgba(74,56,32,.22) transparent;
+  overscroll-behavior:contain;
+}
+.log-body::-webkit-scrollbar{width:5px}
+.log-body::-webkit-scrollbar-thumb{background:rgba(74,56,32,.2);border-radius:4px}
+.log-line{
+  display:grid;grid-template-columns:52px 53px minmax(0,1fr);gap:7px;
+  padding:2px 0;color:var(--ink-2);animation:log-in .28s ease both;
+}
+@keyframes log-in{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+.log-time{color:#a2937c;font-variant-numeric:tabular-nums}
+.log-tag{font-size:8.5px;letter-spacing:.05em;padding-top:2px;color:var(--ochre)}
+.log-tag.tag-parse{color:var(--terra)}
+.log-tag.tag-sketch{color:var(--ochre)}
+.log-tag.tag-mesh{color:#8a6a3e}
+.log-tag.tag-uv{color:var(--sage)}
+.log-tag.tag-tex{color:#a5772f}
+.log-tag.tag-render{color:var(--terra)}
+.log-tag.tag-ok{color:var(--sage)}
+.log-tag.tag-sys{color:var(--ink-3)}
+.log-msg{color:var(--ink-2);overflow-wrap:anywhere}
+.log-msg b{color:var(--ink);font-weight:600}
+.log-line.is-ok .log-msg{color:#5e6b48}
+.log-foot{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:11px 16px;border-top:1px dashed var(--line);
+  font-size:10.5px;color:var(--ink-3);
+}
+.log-count{font-family:var(--mono);font-size:9px;letter-spacing:.06em}
+
+/* ---------- viewer ---------- */
+.viewer{display:flex;flex-direction:column;overflow:hidden}
+.viewer-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:4px 10px;border:1px solid var(--line);border-radius:999px;
+  font-family:var(--mono);font-size:9px;letter-spacing:.08em;color:var(--ink-3);
+  background:rgba(255,252,245,.7);transition:color .3s,border-color .3s,background .3s;
+}
+.viewer-badge::before{content:"";width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.65}
+.viewer-badge.is-running{color:var(--ochre);border-color:rgba(192,144,64,.35);background:rgba(250,240,217,.7)}
+.viewer-badge.is-done{color:var(--sage);border-color:rgba(105,120,79,.35);background:var(--sage-soft);animation:badge-pop .4s ease}
+@keyframes badge-pop{from{transform:scale(.9);opacity:.55}to{transform:scale(1);opacity:1}}
+.viewport{
+  position:relative;flex:1;min-height:352px;overflow:hidden;
+  background:#f8f0e1;
+  cursor:default;
+}
+.viewport.is-live{cursor:grab}
+.viewport.is-dragging{cursor:grabbing}
+#scene{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;opacity:0}
+.contact-shadow{
+  position:absolute;left:50%;top:71%;width:48%;height:14%;
+  transform:translateX(-50%);pointer-events:none;
+  background:radial-gradient(ellipse at 50% 50%,rgba(104,70,40,.24),rgba(104,70,40,.10) 50%,rgba(104,70,40,0) 72%);
+  opacity:0;transition:opacity .9s ease;
+}
+.viewport.is-live .contact-shadow{opacity:1}
+.viewport-grid{
+  position:absolute;inset:0;pointer-events:none;
+  background-image:
+    linear-gradient(to right,rgba(90,68,40,.045) 1px,transparent 1px),
+    linear-gradient(to bottom,rgba(90,68,40,.045) 1px,transparent 1px);
+  background-size:34px 34px;
+  mask-image:radial-gradient(ellipse at 50% 52%,#000 20%,transparent 78%);
+  -webkit-mask-image:radial-gradient(ellipse at 50% 52%,#000 20%,transparent 78%);
+}
+.corner{position:absolute;width:13px;height:13px;border:0 solid rgba(74,56,32,.3);pointer-events:none}
+.corner-tl{top:12px;left:12px;border-top-width:1px;border-left-width:1px}
+.corner-tr{top:12px;right:12px;border-top-width:1px;border-right-width:1px}
+.corner-bl{bottom:12px;left:12px;border-bottom-width:1px;border-left-width:1px}
+.corner-br{bottom:12px;right:12px;border-bottom-width:1px;border-right-width:1px}
+.empty-state{
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:5px;text-align:center;pointer-events:none;
+  transition:opacity .4s,transform .4s;
+}
+.empty-state.is-hidden{opacity:0;transform:translateY(6px)}
+.empty-graphic{
+  width:86px;height:86px;margin-bottom:12px;display:grid;place-items:center;
+  color:rgba(120,96,64,.55);border:1px dashed rgba(120,96,64,.28);border-radius:50%;
+  animation:empty-float 5.5s ease-in-out infinite;
+}
+.empty-graphic svg{width:46px;height:46px}
+.empty-state strong{font-size:13px;font-weight:600;color:var(--ink-2);letter-spacing:.02em}
+.empty-state > span{font-size:11.5px;color:var(--ink-3)}
+.empty-state.is-running .empty-graphic{animation:spin 9s linear infinite;border-style:solid;border-color:rgba(181,86,49,.25);color:rgba(181,86,49,.55)}
+@keyframes empty-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.view-hint{
+  position:absolute;left:14px;bottom:14px;display:flex;align-items:center;gap:6px;
+  padding:5px 10px;border:1px solid rgba(74,56,32,.12);border-radius:999px;
+  background:rgba(255,251,242,.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  font-size:10px;color:var(--ink-3);pointer-events:none;
+  opacity:0;transform:translateY(4px);transition:opacity .4s,transform .4s;
+}
+.viewport.is-live .view-hint{opacity:1;transform:none}
+.view-hint b{font-weight:600;color:var(--ink-2)}
+.view-hint .dot{opacity:.5}
+.view-tag{
+  position:absolute;right:14px;bottom:15px;font-family:var(--mono);font-size:8px;
+  letter-spacing:.12em;color:rgba(110,88,58,.5);pointer-events:none;
+}
+.fallback-note{
+  position:absolute;left:50%;top:13px;z-index:3;
+  max-width:calc(100% - 104px);padding:5px 12px;
+  border:1px solid rgba(181,86,49,.32);border-radius:999px;
+  background:rgba(251,241,221,.92);color:#87492b;
+  font-size:10.5px;line-height:1.45;text-align:center;pointer-events:none;
+  opacity:0;transform:translateX(-50%) translateY(-4px);
+  transition:opacity .4s,transform .4s;
+}
+.fallback-note.is-on{opacity:1;transform:translateX(-50%) translateY(0)}
+.asset-meta{
+  display:grid;grid-template-columns:1.7fr 1fr 1fr .9fr;
+  border-top:1px solid var(--line);
+}
+.asset-meta > div{
+  display:flex;flex-direction:column;gap:2px;padding:11px 15px;
+  border-right:1px dashed var(--line);min-width:0;
+}
+.asset-meta > div:last-child{border-right:0}
+.asset-meta span{font-family:var(--mono);font-size:8px;letter-spacing:.12em;color:var(--ink-3);text-transform:uppercase}
+.asset-meta b{
+  font-size:11.5px;font-weight:600;color:var(--ink-2);letter-spacing:.01em;
+  line-height:1.35;overflow-wrap:break-word;
+  transition:color .3s;
+}
+.asset-meta.is-filled b{color:var(--ink)}
+
+/* ---------- footer ---------- */
+.page-foot{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:32px;
+  padding:22px 4px 8px;border-top:1px solid var(--line);
+}
+.page-foot p{margin:0;max-width:760px;font-size:11.5px;line-height:1.75;color:var(--ink-3)}
+.page-foot p b{color:var(--ink-2);font-weight:600;margin-right:4px}
+.foot-meta{font-family:var(--mono);font-size:8.5px;letter-spacing:.12em;color:var(--ink-3);white-space:nowrap;padding-top:3px}
+
+/* ---------- responsive ---------- */
+@media (max-width:1020px){
+  .hero{grid-template-columns:1fr;gap:28px;padding-top:42px}
+  .what-card{max-width:620px}
+  .steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .step{min-height:138px}
+  .stage{grid-template-columns:1fr}
+  .logs{order:2}
+  .viewer{order:1}
+  .log-body{min-height:220px;max-height:280px}
+  .viewport{min-height:400px}
+}
+@media (max-width:680px){
+  .page{padding:0 18px 36px}
+  .topbar{padding-top:20px;align-items:flex-start}
+  .demo-pill{font-size:10px;padding:6px 10px;white-space:nowrap}
+  .pill-long{display:none}
+  .pill-short{display:inline}
+  .hero{padding:34px 0 28px}
+  .hero h1{font-size:clamp(29px,8.2vw,40px)}
+  .lede{font-size:14px}
+  .composer{padding:16px}
+  .input-row{flex-direction:column}
+  .run-btn{width:100%}
+  .enter-hint{display:none}
+  .presets-row{gap:10px}
+  .pipeline{padding:16px}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .step{min-height:130px}
+  .pipeline-head{align-items:center}
+  .viewport{min-height:320px}
+  .log-body{font-size:9.5px;min-height:200px}
+  .log-line{grid-template-columns:42px 44px minmax(0,1fr);gap:5px}
+  .log-foot{font-size:9.5px}
+  .asset-meta{grid-template-columns:1fr 1fr}
+  .asset-meta > div:nth-child(2){border-right:0}
+  .asset-meta > div:nth-child(-n+2){border-bottom:1px dashed var(--line)}
+  .page-foot{flex-direction:column;gap:10px}
+  .what-card{padding:16px 0;border-top:1px solid var(--line)}
+}
+@media (max-width:400px){
+  .steps{grid-template-columns:1fr 1fr}
+  .step h3{font-size:12px}
+  .step p{font-size:10px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important}
+}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<div class="page">
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="一键成形">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none">
+          <path d="M6 17.5c0-6.2 4.4-11 10-11s10 4.8 10 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M10.5 17.5c0-3.7 2.4-6.6 5.5-6.6s5.5 2.9 5.5 6.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M8 22.5h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <strong>一键成形</strong>
+        <span>FORM / ONE</span>
+      </span>
+    </a>
+    <div class="topbar-right">
+      <span class="demo-pill"><i></i><span class="pill-long">流程演示 · 本地参数化生成</span><span class="pill-short">流程演示 · 本地生成</span></span>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span>INTERACTIVE DEMO</span><span class="eyebrow-line"></span><span>纯前端模拟</span></p>
+        <h1>一句话，<br>自动长成<em>一件 3D 作品</em>。</h1>
+        <p class="lede">输入你的想法，或从灵感里挑一个。按一次按钮，六个制作环节自动推进，最后交付一件可以拖拽旋转查看的成品。</p>
+      </div>
+      <aside class="what-card" aria-label="演示说明">
+        <p class="what-title">WHAT THIS IS<span>关于这个页面</span></p>
+        <ul>
+          <li><b>流程演示</b><span>六个环节仅为动画示意，并非真实生成过程。</span></li>
+          <li><b>本地生成</b><span>按输入里的类别、颜色与材质词，在浏览器内程序化拼装造型。</span></li>
+          <li><b>本地运行</b><span>单文件、无 CDN、无 API Key，可直接静态托管。</span></li>
+        </ul>
+      </aside>
+    </section>
+
+    <section class="composer card" aria-label="生成输入">
+      <div class="composer-label">
+        <label for="prompt">描述你想要的东西</label>
+        <span class="char-count"><span id="charCount">0</span> / 60</span>
+      </div>
+      <div class="input-row">
+        <div class="input-shell">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z" fill="currentColor" opacity=".55"/>
+          </svg>
+          <input id="prompt" type="text" maxlength="60" autocomplete="off" spellcheck="false"
+                 placeholder="例如：我想要只可爱的乌龟">
+        </div>
+        <button id="runBtn" class="run-btn" type="button">
+          <span class="btn-label"><span class="btn-spark" aria-hidden="true">✦</span><span id="btnText">一键生成</span></span>
+          <span class="btn-spinner" aria-hidden="true"></span>
+          <span class="btn-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </button>
+      </div>
+      <div class="presets-row">
+        <span class="presets-label">灵感示例</span>
+        <div class="presets" id="presets">
+          <button class="chip" type="button" data-text="我想要只可爱的乌龟">
+            <i class="chip-swatch swatch-sage"></i>可爱乌龟
+          </button>
+          <button class="chip" type="button" data-text="一只胖胖的橙色小猫">
+            <i class="chip-swatch swatch-orange"></i>胖橘猫
+          </button>
+          <button class="chip" type="button" data-text="蓝色的小鲸鱼，圆滚滚">
+            <i class="chip-swatch swatch-blue"></i>蓝色鲸鱼
+          </button>
+          <button class="chip" type="button" data-text="奶油色的蘑菇，哑光">
+            <i class="chip-swatch swatch-cream"></i>奶油蘑菇
+          </button>
+          <button class="chip" type="button" data-text="金属质感的红色火箭">
+            <i class="chip-swatch swatch-red"></i>红色火箭
+          </button>
+          <button class="chip" type="button" data-text="白色机器人，亮面">
+            <i class="chip-swatch swatch-white"></i>白色机器人
+          </button>
+        </div>
+        <span class="enter-hint">Enter 开始</span>
+      </div>
+      <div class="presets-row is-classic">
+        <span class="presets-label">原有展品</span>
+        <div class="presets" id="presetsClassic">
+          <button class="chip" type="button" data-run="1" data-text="奶油色陶瓷陶瓶">
+            <i class="chip-swatch swatch-cream"></i>奶油陶瓶
+          </button>
+          <button class="chip" type="button" data-run="1" data-text="暖光陶土台灯">
+            <i class="chip-swatch swatch-clay"></i>暖光台灯
+          </button>
+          <button class="chip" type="button" data-run="1" data-text="抽象赤陶雕塑，哑光">
+            <i class="chip-swatch swatch-terra"></i>抽象雕塑
+          </button>
+        </div>
+        <span class="enter-hint">点击直接生成</span>
+      </div>
+    </section>
+
+    <section class="pipeline card" aria-label="生成流水线">
+      <div class="pipeline-head">
+        <div class="pipeline-title">
+          <span class="section-kicker">PIPELINE / 06 STEPS</span>
+          <strong>自动流水线</strong>
+        </div>
+        <div class="pipeline-status">
+          <span id="runState" class="run-state" aria-live="polite">待机</span>
+          <span id="pct" class="pct">0%</span>
+        </div>
+      </div>
+      <div class="progress-track" aria-hidden="true"><i id="progressFill"></i></div>
+      <div class="steps" id="steps">
+        <article class="step" data-index="0">
+          <div class="step-top"><span class="step-num">01</span><span class="step-light"></span></div>
+          <div class="step-icon">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M4 7h9M4 12h6M4 17h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="18" cy="7" r="2.1" stroke="currentColor" stroke-width="1.5"/><circle cx="14.5" cy="17" r="2.1" stroke="currentColor" stroke-width="1.5"/></svg>
+          </div>
+          <h3>需求解析</h3>
+          <p>主体 · 风格 · 材质</p>
+          <div class="step-foot"><span class="step-state">待机</span><span class="step-check">✓</span></div>
+          <div class="step-line"><i></i></div>
+        </article>
+        <article class="step" data-index="1">
+          <div class="step-top"><span class="step-num">02</span><span class="step-light"></span></div>
+          <div class="step-icon">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M4.5 19.5l3.2-.7L19 7.5a1.8 1.8 0 0 0-2.5-2.5L5.2 16.3l-.7 3.2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M14.8 6.8l2.4 2.4" stroke="currentColor" stroke-width="1.5"/></svg>
+          </div>
+          <h3>概念草图</h3>
+          <p>四版轮廓 · 选定姿态</p>
+          <div class="step-foot"><span class="step-state">待机</span><span class="step-check">✓</span></div>
+          <div class="step-line"><i></i></div>
+        </article>
+        <article class="step" data-index="2">
+          <div class="step-top"><span class="step-num">03</span><span class="step-light"></span></div>
+          <div class="step-icon">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          </div>
+          <h3>白模构建</h3>
+          <p>基础体块 · 比例校准</p>
+          <div class="step-foot"><span class="step-state">待机</span><span class="step-check">✓</span></div>
+          <div class="step-line"><i></i></div>
+        </article>
+        <article class="step" data-index="3">
+          <div class="step-top"><span class="step-num">04</span><span class="step-light"></span></div>
+          <div class="step-icon">
+            <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M4 9.5h16M9.5 4v16M4 14.5h16M14.5 4v16" stroke="currentColor" stroke-width="1.2" opacity=".6"/></svg>
+          </div>
+          <h3>拓扑与 UV</h3>
+          <p>网格整理 · 展开 UV</p>
+          <div class="step-foot"><span class="step-state">待机</span><span class="step-check">✓</span></div>
+          <div class="step-line"><i></i></div>
+        </article>
+        <article class="step" data-index="4">
+          <div class="step-top"><span class="step-num">05</span><span class="step-light"></span></div>
+          <div class="step-icon">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5c3.9 2.1 6 5.1 6 8.2 0 3.1-2.4 5.3-6 8.8-3.6-3.5-6-5.7-6-8.8 0-3.1 2.1-6.1 6-8.2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 12.2c1 .9 2 1.3 3 1.3s2-.4 3-1.3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          </div>
+          <h3>材质与贴图</h3>
+          <p>PBR 材质 · 参数配色</p>
+          <div class="step-foot"><span class="step-state">待机</span><span class="step-check">✓</span></div>
+          <div class="step-line"><i></i></div>
+        </article>
+        <article class="step" data-index="5">
+          <div class="step-top"><span class="step-num">06</span><span class="step-light"></span></div>
+          <div class="step-icon">
+            <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.5"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+          <h3>渲染输出</h3>
+          <p>布光 · 视口 · 导出</p>
+          <div class="step-foot"><span class="step-state">待机</span><span class="step-check">✓</span></div>
+          <div class="step-line"><i></i></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="stage">
+      <section class="logs card" aria-label="运行日志">
+        <header class="card-head">
+          <div class="card-title"><span class="log-dot"></span><strong>运行日志</strong></div>
+          <span class="card-kicker">LOCAL SIM</span>
+        </header>
+        <div class="log-body" id="logBody" role="log" aria-label="模拟运行日志"></div>
+        <footer class="log-foot">
+          <span>日志为演示文本，不代表真实推理。</span>
+          <span class="log-count" id="logCount">0 行</span>
+        </footer>
+      </section>
+
+      <section class="viewer card" aria-label="成品预览">
+        <header class="card-head">
+          <div class="card-title"><strong>成品预览</strong></div>
+          <span id="viewerBadge" class="viewer-badge">等待生成</span>
+        </header>
+        <div class="viewport" id="viewport">
+          <div class="contact-shadow" aria-hidden="true"></div>
+          <canvas id="scene" role="img" aria-label="可拖拽旋转查看的 3D 程序化造型预览"></canvas>
+          <div class="viewport-grid" aria-hidden="true"></div>
+          <div class="fallback-note" id="fallbackNote" role="status"></div>
+          <div class="corner corner-tl" aria-hidden="true"></div>
+          <div class="corner corner-tr" aria-hidden="true"></div>
+          <div class="corner corner-bl" aria-hidden="true"></div>
+          <div class="corner corner-br" aria-hidden="true"></div>
+          <div class="empty-state" id="emptyState">
+            <div class="empty-graphic" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none">
+                <path d="M32 8l20 11.5v25L32 56 12 44.5v-25L32 8Z" stroke="currentColor" stroke-width="1.1" stroke-dasharray="3 4"/>
+                <path d="M12 19.5L32 31l20-11.5M32 31v25" stroke="currentColor" stroke-width="1.1"/>
+              </svg>
+            </div>
+            <strong id="emptyTitle">成品将在这里出现</strong>
+            <span id="emptySub">点击「一键生成」，流水线会依次点亮</span>
+          </div>
+          <div class="view-hint" id="viewHint">
+            <span><b>拖拽</b> 旋转</span><span class="dot">·</span><span><b>双击</b> 复位</span>
+          </div>
+          <div class="view-tag">PREVIEW PROXY</div>
+        </div>
+        <footer class="asset-meta" id="assetMeta">
+          <div><span>资产</span><b id="metaName">—</b></div>
+          <div><span>网格</span><b id="metaMesh">—</b></div>
+          <div><span>材质</span><b id="metaMat">—</b></div>
+          <div><span>种子</span><b id="metaSeed">—</b></div>
+        </footer>
+      </section>
+    </section>
+
+    <footer class="page-foot">
+      <p><b>说明</b> 本页是一段交互流程演示，所有步骤、日志与进度均为前端模拟；成品按输入里的类别、颜色与材质词在浏览器内程序化拼装，不会调用任何真实模型，也不发起网络请求。</p>
+      <p class="foot-meta">SINGLE FILE · NO CDN · NO API</p>
+    </footer>
+  </main>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ============ prompt parsing (local keyword model, no network) ============ */
+  const COLOR_DEFS = [
+    { key: 'cream',      label: '奶油', re: /奶油|奶白|米白|米色|象牙|cream|ivory/i, rgb: [232, 217, 187] },
+    { key: 'pink',       label: '粉色', re: /粉|桃粉|pink|rose/i, rgb: [213, 143, 156] },
+    { key: 'terracotta', label: '赤陶', re: /赤陶|陶土|砖红|赭|terracotta|terracotta/i, rgb: [186, 113, 76] },
+    { key: 'red',        label: '红色', re: /红|朱|绯|\bred\b|crimson|scarlet/i, rgb: [190, 78, 58] },
+    { key: 'orange',     label: '橙色', re: /橙|橘|\borange\b/i, rgb: [205, 128, 66] },
+    { key: 'yellow',     label: '黄色', re: /黄|柠檬|\byellow\b/i, rgb: [214, 172, 78] },
+    { key: 'gold',       label: '金色', re: /金(?!属)|金色|gold|golden/i, rgb: [205, 160, 84] },
+    { key: 'green',      label: '绿色', re: /绿|橄榄|\bgreen\b|olive/i, rgb: [111, 138, 88] },
+    { key: 'blue',       label: '蓝色', re: /蓝|靛|\bblue\b|navy/i, rgb: [91, 127, 158] },
+    { key: 'purple',     label: '紫色', re: /紫|薰衣草|\bpurple\b|violet|lilac/i, rgb: [138, 111, 158] },
+    { key: 'teal',       label: '青色', re: /青|碧|\bteal\b|cyan/i, rgb: [95, 145, 135] },
+    { key: 'brown',      label: '棕色', re: /棕|咖啡|褐|巧克力|\bbrown\b|chocolate/i, rgb: [154, 106, 72] },
+    { key: 'grey',       label: '灰色', re: /灰|银|石墨|\bgrey\b|\bgray\b|silver/i, rgb: [154, 149, 139] },
+    { key: 'black',      label: '黑色', re: /黑|墨|乌(?!龟)|\bblack\b/i, rgb: [58, 54, 48] },
+    { key: 'white',      label: '白色', re: /白|雪|\bwhite\b|snow/i, rgb: [242, 237, 226] }
+  ];
+
+  const MATERIAL_DEFS = [
+    { key: 'plush',   re: /毛绒|毛茸|布偶|绒毛|绒|plush|fuzzy/i },
+    { key: 'metal',   re: /金属|钢|铁|铬|铝|银|\bmetal\b|steel|chrome/i },
+    { key: 'ceramic', re: /陶瓷|瓷|釉|陶|ceramic|porcelain/i },
+    { key: 'wood',    re: /木|橡木|松木|\bwood\b|oak|pine/i },
+    { key: 'stone',   re: /石|大理石|岩|\bstone\b|marble|granite/i }
+  ];
+
+  const MAT_PROFILES = {
+    matte:   { spec: 0.06, shine: 8,  label: '哑光' },
+    plush:   { spec: 0.10, shine: 10, label: '毛绒' },
+    metal:   { spec: 1.05, shine: 72, label: '金属' },
+    ceramic: { spec: 0.70, shine: 40, label: '陶瓷' },
+    wood:    { spec: 0.14, shine: 14, label: '木质' },
+    gloss:   { spec: 0.95, shine: 60, label: '亮面' },
+    stone:   { spec: 0.18, shine: 18, label: '石材' }
+  };
+
+  const CATEGORIES = [
+    { id: 'turtle',   label: '乌龟',   en: 'Turtle',   mat: 'matte',   colorLabel: '苔绿', color: [126, 148, 104], re: /乌龟|海龟|陆龟|玳瑁|龟|turtle|tortoise/i },
+    { id: 'bear',     label: '小熊',   en: 'Bear',     mat: 'plush',   colorLabel: '焦糖', color: [152, 108, 74],  re: /熊|panda|bear/i },
+    { id: 'cat',      label: '小猫',   en: 'Cat',      mat: 'plush',   colorLabel: '姜黄', color: [201, 142, 92],  re: /猫|猫咪|小猫|橘猫|\bcat\b|kitten/i },
+    { id: 'rabbit',   label: '兔子',   en: 'Rabbit',   mat: 'plush',   colorLabel: '米白', color: [225, 210, 188], re: /兔|小兔|bunny|rabbit/i },
+    { id: 'whale',    label: '鲸鱼',   en: 'Whale',    mat: 'gloss',   colorLabel: '雾蓝', color: [102, 132, 154], re: /鲸|海豚|whale|dolphin/i },
+    { id: 'mushroom', label: '蘑菇',   en: 'Mushroom', mat: 'matte',   colorLabel: '砖红', color: [176, 84, 60],   re: /蘑菇|菌菇|菌|mushroom|toadstool/i },
+    { id: 'rocket',   label: '火箭',   en: 'Rocket',   mat: 'ceramic', colorLabel: '米白', color: [226, 212, 186], re: /火箭|飞船|航天|rocket|spaceship/i },
+    { id: 'robot',    label: '机器人', en: 'Robot',    mat: 'metal',   colorLabel: '暖灰', color: [178, 168, 152], re: /机器人|机甲|robot|android|\bmech\b/i },
+    { id: 'vase',     label: '陶瓶',   en: 'Vessel',   mat: 'ceramic', colorLabel: '奶油', color: [234, 217, 184], re: /花瓶|陶瓶|瓶子|瓶|vase/i },
+    { id: 'lamp',     label: '台灯',   en: 'Lamp',     mat: 'ceramic', colorLabel: '赤陶', color: [186, 113, 76],  re: /台灯|落地灯|灯|\blamp\b|\blight\b/i },
+    { id: 'sculpture', label: '雕塑',  en: 'Sculpture', mat: 'matte',  colorLabel: '赤陶', color: [186, 113, 76],  re: /雕塑|雕像|塑像|摆件|抽象|sculpture|statue|figurine/i }
+  ];
+
+  function parsePrompt(text) {
+    const cat = CATEGORIES.find((c) => c.re.test(text)) || null;
+    const color = COLOR_DEFS.find((c) => c.re.test(text)) || null;
+    let baseKey = null;
+    for (const m of MATERIAL_DEFS) {
+      if (m.re.test(text)) { baseKey = m.key; break; }
+    }
+    let finish = null;
+    if (/哑光|磨砂|matte/i.test(text)) finish = 'matte';
+    else if (/亮面|光滑|光泽|高光|釉面|glossy|gloss|shiny/i.test(text)) finish = 'gloss';
+
+    const cute = /可爱|萌|乖巧|软萌|呆萌|圆润|胖乎乎|\bcute\b|kawaii/i.test(text) ? 1 : 0;
+    let plump = 0;
+    if (/胖|圆滚滚|圆润|肥|敦实|chubby|\bround\b|plump/i.test(text)) plump = 1;
+    else if (/瘦|纤细|苗条|修长|slim|thin/i.test(text)) plump = -1;
+    let size = 0;
+    if (/巨大|超大|大型|很大|\bbig\b|\blarge\b|huge/i.test(text)) size = 1;
+    else if (/小巧|迷你|小型|袖珍|\btiny\b|\bsmall\b|mini/i.test(text)) size = -1;
+
+    const matKey = baseKey || (cat ? cat.mat : 'matte');
+    const profile = MAT_PROFILES[matKey] || MAT_PROFILES.matte;
+    let spec = profile.spec;
+    let shine = profile.shine;
+    if (finish === 'matte') { spec = Math.min(spec, 0.10); shine = Math.min(shine, 12); }
+    if (finish === 'gloss') { spec = Math.max(spec, 0.86); shine = Math.max(shine, 50); }
+    let matLabel = profile.label;
+    if (finish === 'matte') matLabel = (matKey === 'matte' || matKey === 'gloss') ? '哑光' : '哑光' + profile.label;
+    else if (finish === 'gloss') matLabel = (matKey === 'gloss' || matKey === 'matte') ? '亮面' : '亮面' + profile.label;
+
+    return {
+      category: cat ? cat.id : 'generic',
+      categoryLabel: cat ? cat.label : '通用占位',
+      categoryEn: cat ? cat.en : 'Placeholder',
+      fallback: !cat,
+      colorKey: color ? color.key : 'default',
+      colorLabel: color ? color.label : (cat ? cat.colorLabel : '陶土'),
+      colorRgb: color ? color.rgb : (cat ? cat.color : [206, 186, 158]),
+      materialKey: matKey,
+      materialLabel: matLabel,
+      spec,
+      shine,
+      cute,
+      plump,
+      size
+    };
+  }
+
+  // Resample the profile with a Catmull-Rom curve so shading glides instead of banding.
+  function smoothRings(rings, subdiv) {
+    const out = [];
+    const n = rings.length;
+    const at = (i) => rings[Math.max(0, Math.min(n - 1, i))];
+    const cr = (p0, p1, p2, p3, t) => {
+      const t2 = t * t;
+      const t3 = t2 * t;
+      return 0.5 * ((2 * p1) + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t2 + (-p0 + 3 * p1 - 3 * p2 + p3) * t3);
+    };
+    for (let i = 0; i < n - 1; i++) {
+      const p0 = at(i - 1), p1 = at(i), p2 = at(i + 1), p3 = at(i + 2);
+      for (let k = 0; k < subdiv; k++) {
+        const t = k / subdiv;
+        out.push({
+          r: Math.max(0.002, cr(p0.r, p1.r, p2.r, p3.r, t)),
+          y: cr(p0.y, p1.y, p2.y, p3.y, t),
+          cx: cr(p0.cx || 0, p1.cx || 0, p2.cx || 0, p3.cx || 0, t),
+          cz: cr(p0.cz || 0, p1.cz || 0, p2.cz || 0, p3.cz || 0, t),
+          twist: cr(p0.twist || 0, p1.twist || 0, p2.twist || 0, p3.twist || 0, t),
+          mat: p1.mat
+        });
+      }
+    }
+    out.push(rings[n - 1]);
+    return out;
+  }
+
+  /* ============ procedural mesh construction ============ */
+  function newModel() { return { tris: [] }; }
+
+  function addTri(m, p0, p1, p2, n0, n1, n2, mat) {
+    const ux = p1[0] - p0[0], uy = p1[1] - p0[1], uz = p1[2] - p0[2];
+    const vx = p2[0] - p0[0], vy = p2[1] - p0[1], vz = p2[2] - p0[2];
+    const gx = uy * vz - uz * vy;
+    const gy = uz * vx - ux * vz;
+    const gz = ux * vy - uy * vx;
+    if (gx * gx + gy * gy + gz * gz < 1e-12) return;
+    const ax = n0[0] + n1[0] + n2[0];
+    const ay = n0[1] + n1[1] + n2[1];
+    const az = n0[2] + n1[2] + n2[2];
+    if (gx * ax + gy * ay + gz * az < 0) {
+      m.tris.push({ p: [p0.slice(), p2.slice(), p1.slice()], n: [n0.slice(), n2.slice(), n1.slice()], m: mat });
+    } else {
+      m.tris.push({ p: [p0.slice(), p1.slice(), p2.slice()], n: [n0.slice(), n1.slice(), n2.slice()], m: mat });
+    }
+  }
+
+  function makeXf(c, rot, scl) {
+    const rx = rot ? rot[0] : 0, ry = rot ? rot[1] : 0, rz = rot ? rot[2] : 0;
+    const cx = Math.cos(rx), sx = Math.sin(rx);
+    const cy = Math.cos(ry), sy = Math.sin(ry);
+    const cz = Math.cos(rz), sz = Math.sin(rz);
+    const k0 = scl ? scl[0] : 1, k1 = scl ? scl[1] : 1, k2 = scl ? scl[2] : 1;
+    const ox = c ? c[0] : 0, oy = c ? c[1] : 0, oz = c ? c[2] : 0;
+    function rotV(v) {
+      const y1 = v[1] * cx - v[2] * sx;
+      const z1 = v[1] * sx + v[2] * cx;
+      const x2 = v[0] * cy + z1 * sy;
+      const z2 = -v[0] * sy + z1 * cy;
+      const x3 = x2 * cz - y1 * sz;
+      const y3 = x2 * sz + y1 * cz;
+      return [x3, y3, z2];
+    }
+    return {
+      p(v) {
+        const q = rotV([v[0] * k0, v[1] * k1, v[2] * k2]);
+        return [q[0] + ox, q[1] + oy, q[2] + oz];
+      },
+      n(v) {
+        const q = rotV([v[0] / k0, v[1] / k1, v[2] / k2]);
+        const l = Math.hypot(q[0], q[1], q[2]) || 1;
+        return [q[0] / l, q[1] / l, q[2] / l];
+      }
+    };
+  }
+
+  function ellipsoid(m, o) {
+    const seg = o.seg || 24;
+    const rings = o.rings || 16;
+    const xf = makeXf(o.c, o.rot, o.scl);
+    const r = o.r || [1, 1, 1];
+    const t0 = o.theta0 === undefined ? 0 : o.theta0;
+    const t1 = o.theta1 === undefined ? Math.PI : o.theta1;
+    const rows = [];
+    for (let i = 0; i <= rings; i++) {
+      const th = t0 + (t1 - t0) * i / rings;
+      const st = Math.sin(th), ct = Math.cos(th);
+      const row = [];
+      for (let j = 0; j <= seg; j++) {
+        const ph = j / seg * Math.PI * 2;
+        const px = r[0] * st * Math.cos(ph);
+        const py = r[1] * ct;
+        const pz = r[2] * st * Math.sin(ph);
+        let nx = px / (r[0] * r[0]), ny = py / (r[1] * r[1]), nz = pz / (r[2] * r[2]);
+        const nl = Math.hypot(nx, ny, nz) || 1;
+        row.push({ p: xf.p([px, py, pz]), n: xf.n([nx / nl, ny / nl, nz / nl]) });
+      }
+      rows.push(row);
+    }
+    for (let i = 0; i < rings; i++) {
+      for (let j = 0; j < seg; j++) {
+        const a = rows[i][j], b = rows[i][j + 1], c = rows[i + 1][j + 1], d = rows[i + 1][j];
+        addTri(m, a.p, b.p, c.p, a.n, b.n, c.n, o.mat);
+        addTri(m, a.p, c.p, d.p, a.n, c.n, d.n, o.mat);
+      }
+    }
+  }
+
+  function disc(m, o) {
+    const seg = o.seg || 24;
+    const xf = makeXf(o.c, o.rot);
+    const n = xf.n(o.normal || [0, 1, 0]);
+    const center = xf.p([0, 0, 0]);
+    for (let j = 0; j < seg; j++) {
+      const a = j / seg * Math.PI * 2;
+      const b = (j + 1) / seg * Math.PI * 2;
+      const p1 = xf.p([Math.cos(a) * o.r, 0, Math.sin(a) * o.r]);
+      const p2 = xf.p([Math.cos(b) * o.r, 0, Math.sin(b) * o.r]);
+      addTri(m, center, p1, p2, n, n, n, o.mat);
+    }
+  }
+
+  function cylinder(m, o) {
+    const seg = o.seg || 24;
+    const xf = makeXf(o.c, o.rot, o.scl);
+    const h = o.h;
+    const r1 = o.r1, r2 = o.r2;
+    const rows = [-h / 2, h / 2].map((y, i) => {
+      const rr = i === 0 ? r1 : r2;
+      const row = [];
+      for (let j = 0; j <= seg; j++) {
+        const a = j / seg * Math.PI * 2;
+        const ca = Math.cos(a), sa = Math.sin(a);
+        row.push({
+          p: xf.p([rr * ca, y, rr * sa]),
+          n: xf.n([h * ca, r1 - r2, h * sa])
+        });
+      }
+      return row;
+    });
+    for (let j = 0; j < seg; j++) {
+      const a = rows[0][j], b = rows[0][j + 1], c = rows[1][j + 1], d = rows[1][j];
+      addTri(m, a.p, b.p, c.p, a.n, b.n, c.n, o.mat);
+      addTri(m, a.p, c.p, d.p, a.n, c.n, d.n, o.mat);
+    }
+    if (o.caps !== false) {
+      [[-h / 2, r1, -1], [h / 2, r2, 1]].forEach(([y, rr, ny]) => {
+        if (rr < 1e-4) return;
+        const cn = xf.n([0, ny, 0]);
+        const center = xf.p([0, y, 0]);
+        for (let j = 0; j < seg; j++) {
+          const a = j / seg * Math.PI * 2;
+          const b = (j + 1) / seg * Math.PI * 2;
+          const p1 = xf.p([rr * Math.cos(a), y, rr * Math.sin(a)]);
+          const p2 = xf.p([rr * Math.cos(b), y, rr * Math.sin(b)]);
+          addTri(m, center, p1, p2, cn, cn, cn, o.mat);
+        }
+      });
+    }
+  }
+
+  function box(m, o) {
+    const s = o.s || [1, 1, 1];
+    const xf = makeXf(o.c, o.rot, s);
+    const faceDefs = [
+      { n: [0, 0, 1],  v: [[-0.5, -0.5, 0.5], [0.5, -0.5, 0.5], [0.5, 0.5, 0.5], [-0.5, 0.5, 0.5]] },
+      { n: [0, 0, -1], v: [[0.5, -0.5, -0.5], [-0.5, -0.5, -0.5], [-0.5, 0.5, -0.5], [0.5, 0.5, -0.5]] },
+      { n: [1, 0, 0],  v: [[0.5, -0.5, 0.5], [0.5, -0.5, -0.5], [0.5, 0.5, -0.5], [0.5, 0.5, 0.5]] },
+      { n: [-1, 0, 0], v: [[-0.5, -0.5, -0.5], [-0.5, -0.5, 0.5], [-0.5, 0.5, 0.5], [-0.5, 0.5, -0.5]] },
+      { n: [0, 1, 0],  v: [[-0.5, 0.5, 0.5], [0.5, 0.5, 0.5], [0.5, 0.5, -0.5], [-0.5, 0.5, -0.5]] },
+      { n: [0, -1, 0], v: [[-0.5, -0.5, -0.5], [0.5, -0.5, -0.5], [0.5, -0.5, 0.5], [-0.5, -0.5, 0.5]] }
+    ];
+    faceDefs.forEach((f) => {
+      const n = xf.n(f.n);
+      const q = f.v.map((v) => xf.p(v));
+      addTri(m, q[0], q[1], q[2], n, n, n, o.mat);
+      addTri(m, q[0], q[2], q[3], n, n, n, o.mat);
+    });
+  }
+
+  function torus(m, o) {
+    const segU = o.segU || 28;
+    const segV = o.segV || 12;
+    const xf = makeXf(o.c, o.rot, o.scl);
+    const R = o.R, r = o.r, fl = o.flatten || 1;
+    const rows = [];
+    for (let i = 0; i <= segV; i++) {
+      const v = i / segV * Math.PI * 2;
+      const cv = Math.cos(v), sv = Math.sin(v);
+      const row = [];
+      for (let j = 0; j <= segU; j++) {
+        const u = j / segU * Math.PI * 2;
+        const cu = Math.cos(u), su = Math.sin(u);
+        row.push({
+          p: xf.p([(R + r * cv) * cu, r * sv * fl, (R + r * cv) * su]),
+          n: xf.n([cv * cu, sv / fl, cv * su])
+        });
+      }
+      rows.push(row);
+    }
+    for (let i = 0; i < segV; i++) {
+      for (let j = 0; j < segU; j++) {
+        const a = rows[i][j], b = rows[i][j + 1], c = rows[i + 1][j + 1], d = rows[i + 1][j];
+        addTri(m, a.p, b.p, c.p, a.n, b.n, c.n, o.mat);
+        addTri(m, a.p, c.p, d.p, a.n, c.n, d.n, o.mat);
+      }
+    }
+  }
+
+  function rodBetween(m, p0, p1, r, mat, seg) {
+    const d = [p1[0] - p0[0], p1[1] - p0[1], p1[2] - p0[2]];
+    const L = Math.hypot(d[0], d[1], d[2]);
+    if (L < 1e-6) return;
+    const yA = [d[0] / L, d[1] / L, d[2] / L];
+    const helper = Math.abs(yA[0]) < 0.9 ? [1, 0, 0] : [0, 0, 1];
+    let xA = [
+      yA[1] * helper[2] - yA[2] * helper[1],
+      yA[2] * helper[0] - yA[0] * helper[2],
+      yA[0] * helper[1] - yA[1] * helper[0]
+    ];
+    const xl = Math.hypot(xA[0], xA[1], xA[2]) || 1;
+    xA = [xA[0] / xl, xA[1] / xl, xA[2] / xl];
+    const zA = [
+      xA[1] * yA[2] - xA[2] * yA[1],
+      xA[2] * yA[0] - xA[0] * yA[2],
+      xA[0] * yA[1] - xA[1] * yA[0]
+    ];
+    const s = seg || 12;
+    const rows = [-L / 2, L / 2].map((t) => {
+      const row = [];
+      for (let j = 0; j <= s; j++) {
+        const a = j / s * Math.PI * 2;
+        const ca = Math.cos(a), sa = Math.sin(a);
+        const nx = xA[0] * ca + zA[0] * sa;
+        const ny = xA[1] * ca + zA[1] * sa;
+        const nz = xA[2] * ca + zA[2] * sa;
+        const mx = (p0[0] + p1[0]) / 2 + xA[0] * r * ca + yA[0] * t + zA[0] * r * sa;
+        const my = (p0[1] + p1[1]) / 2 + xA[1] * r * ca + yA[1] * t + zA[1] * r * sa;
+        const mz = (p0[2] + p1[2]) / 2 + xA[2] * r * ca + yA[2] * t + zA[2] * r * sa;
+        row.push({ p: [mx, my, mz], n: [nx, ny, nz] });
+      }
+      return row;
+    });
+    for (let j = 0; j < s; j++) {
+      const a = rows[0][j], b = rows[0][j + 1], c = rows[1][j + 1], d = rows[1][j];
+      addTri(m, a.p, b.p, c.p, a.n, b.n, c.n, mat);
+      addTri(m, a.p, c.p, d.p, a.n, c.n, d.n, mat);
+    }
+  }
+
+  function tube(m, pts, radii, mat, seg) {
+    for (let i = 0; i < pts.length; i++) {
+      const r = radii[i];
+      ellipsoid(m, { c: pts[i], r: [r, r, r], mat, seg: seg || 14, rings: 9 });
+    }
+    for (let i = 0; i < pts.length - 1; i++) {
+      rodBetween(m, pts[i], pts[i + 1], (radii[i] + radii[i + 1]) * 0.5, mat, seg || 14);
+    }
+  }
+
+  function revolve(m, profile) {
+    const seg = 36;
+    const rows = [];
+    for (let i = 0; i < profile.length; i++) {
+      const pt = profile[i];
+      const prev = profile[Math.max(0, i - 1)];
+      const next = profile[Math.min(profile.length - 1, i + 1)];
+      const dr = next.r - prev.r;
+      const dy = next.y - prev.y;
+      let nr = dy, ny = -dr;
+      const nl = Math.hypot(nr, ny) || 1;
+      nr /= nl; ny /= nl;
+      const row = [];
+      for (let j = 0; j <= seg; j++) {
+        const a = j / seg * Math.PI * 2;
+        const ca = Math.cos(a), sa = Math.sin(a);
+        row.push({ p: [pt.r * ca, pt.y, pt.r * sa], n: [nr * ca, ny, nr * sa] });
+      }
+      rows.push(row);
+    }
+    for (let i = 0; i < rows.length - 1; i++) {
+      const mat = profile[i].mat || 'base';
+      for (let j = 0; j < seg; j++) {
+        const a = rows[i][j], b = rows[i][j + 1], c = rows[i + 1][j + 1], d = rows[i + 1][j];
+        addTri(m, a.p, b.p, c.p, a.n, b.n, c.n, mat);
+        addTri(m, a.p, c.p, d.p, a.n, c.n, d.n, mat);
+      }
+    }
+    return m;
+  }
+
+  // Lathe with a drifting centerline, so the silhouette can lean like a standing form.
+  function revolveCurve(m, profile, seg) {
+    const rings = smoothRings(profile, 4);
+    const n = rings.length;
+    const grid = rings.map((pt) => {
+      const row = [];
+      for (let j = 0; j <= seg; j++) {
+        const a = (j / seg) * Math.PI * 2 + (pt.twist || 0);
+        row.push([
+          (pt.cx || 0) + pt.r * Math.cos(a),
+          pt.y,
+          (pt.cz || 0) + pt.r * Math.sin(a)
+        ]);
+      }
+      return row;
+    });
+    const normals = grid.map((row, i) => row.map((p, j) => {
+      const i0 = Math.max(0, i - 1), i1 = Math.min(n - 1, i + 1);
+      const j0 = (j - 1 + seg) % seg, j1 = (j + 1) % seg;
+      const ax = row[j1][0] - row[j0][0], ay = row[j1][1] - row[j0][1], az = row[j1][2] - row[j0][2];
+      const bx = grid[i1][j][0] - grid[i0][j][0], by = grid[i1][j][1] - grid[i0][j][1], bz = grid[i1][j][2] - grid[i0][j][2];
+      let nx = ay * bz - az * by, ny = az * bx - ax * bz, nz = ax * by - ay * bx;
+      const len = Math.hypot(nx, ny, nz) || 1;
+      nx /= len; ny /= len; nz /= len;
+      const rx = p[0] - (rings[i].cx || 0), rz = p[2] - (rings[i].cz || 0);
+      if (nx * rx + nz * rz < 0) { nx = -nx; ny = -ny; nz = -nz; }
+      return [nx, ny, nz];
+    }));
+    for (let i = 0; i < n - 1; i++) {
+      const mat = rings[i].mat || 'base';
+      for (let j = 0; j < seg; j++) {
+        const p00 = grid[i][j], p01 = grid[i][j + 1], p11 = grid[i + 1][j + 1], p10 = grid[i + 1][j];
+        const n00 = normals[i][j], n01 = normals[i][j + 1], n11 = normals[i + 1][j + 1], n10 = normals[i + 1][j];
+        addTri(m, p00, p01, p11, n00, n01, n11, mat);
+        addTri(m, p00, p11, p10, n00, n11, n10, mat);
+      }
+    }
+    return m;
+  }
+
+  /* ============ category builders ============ */
+  function buildTurtle(p) {
+    const m = newModel();
+    const pw = 1 + p.plump * 0.10;
+    const headS = 1 + p.cute * 0.20;
+    const eyeS = 1 + p.cute * 0.55;
+    const rx = 0.98 * pw;
+    const ry = 0.54 * (1 + p.cute * 0.18);
+    const rz = 0.84 * (1 - p.cute * 0.03) * pw;
+    ellipsoid(m, { c: [0, 0.08, 0], r: [rx, ry, rz], mat: 'shell', seg: 32, rings: 20 });
+    ellipsoid(m, { c: [0, 0.03, 0], r: [rx * 1.05, 0.13, rz * 1.06], mat: 'rim', seg: 32, rings: 12 });
+    ellipsoid(m, { c: [0, -0.16, 0], r: [rx * 0.80, 0.17, rz * 0.80], mat: 'light', seg: 28, rings: 12 });
+
+    const hy = 0.28;
+    const hz = 0.95 + (headS - 1) * 0.15;
+    const hr = 0.36 * headS;
+    ellipsoid(m, { c: [0, 0.24, 0.76], r: [0.25 * headS, 0.21 * headS, 0.27 * headS], mat: 'skin', seg: 22, rings: 14 });
+    ellipsoid(m, { c: [0, hy, hz], r: [hr, hr * 0.94, hr * 1.06], mat: 'skin', seg: 30, rings: 18 });
+    const er = 0.085 * eyeS;
+    const ex = hr * 0.44, ey = hy + hr * 0.34, ez = hz + hr * 0.86;
+    for (const s of [-1, 1]) {
+      ellipsoid(m, { c: [s * ex, ey, ez], r: [er, er, er], mat: 'eyeWhite', seg: 16, rings: 10 });
+      ellipsoid(m, { c: [s * ex, ey + 0.01, ez + er * 0.60], r: [er * 0.55, er * 0.55, er * 0.42], mat: 'pupil', seg: 14, rings: 9 });
+      ellipsoid(m, { c: [s * ex - 0.015, ey + 0.035, ez + er * 0.92], r: [er * 0.16, er * 0.16, er * 0.12], mat: 'eyeWhite', seg: 8, rings: 6 });
+    }
+    ellipsoid(m, { c: [0, hy - hr * 0.22, hz + hr * 0.98], r: [hr * 0.16, hr * 0.045, hr * 0.05], mat: 'pupil', seg: 12, rings: 8 });
+
+    for (const sx of [-1, 1]) {
+      for (const sz of [-1, 1]) {
+        ellipsoid(m, {
+          c: [sx * 0.66 * pw, -0.36, sz * 0.42],
+          r: [0.24, 0.16, 0.34],
+          mat: 'skin',
+          rot: [0, sx * sz * 0.22, 0],
+          seg: 20, rings: 12
+        });
+      }
+    }
+    cylinder(m, { c: [0, -0.18, -0.88], r1: 0.10, r2: 0.008, h: 0.34, mat: 'skin', rot: [-Math.PI / 2, 0, 0], seg: 12 });
+    return m;
+  }
+
+  function buildCat(p) {
+    const m = newModel();
+    const pw = 1 + p.plump * 0.10;
+    const headS = 1 + p.cute * 0.16;
+    const eyeS = 1 + p.cute * 0.55;
+    const bodyW = 0.52 * pw;
+    ellipsoid(m, { c: [0, -0.20, 0], r: [bodyW, 0.62, 0.50], mat: 'base', seg: 30, rings: 18 });
+    for (const s of [-1, 1]) {
+      ellipsoid(m, { c: [s * 0.34, -0.46, -0.02], r: [0.26, 0.30, 0.32], mat: 'base', seg: 22, rings: 14 });
+      ellipsoid(m, { c: [s * 0.27, -0.56, 0.28], r: [0.13, 0.30, 0.15], mat: 'base', seg: 18, rings: 12 });
+    }
+    ellipsoid(m, { c: [0, -0.18, 0.30], r: [0.30, 0.38, 0.22], mat: 'cream', seg: 20, rings: 12 });
+
+    const hc = [0, 0.62, 0.10];
+    const hr = 0.46 * headS;
+    ellipsoid(m, { c: hc, r: [hr, hr * 0.92, hr * 0.94], mat: 'base', seg: 30, rings: 18 });
+    for (const s of [-1, 1]) {
+      cylinder(m, {
+        c: [s * hr * 0.60, hc[1] + hr * 0.92, hc[2] - 0.01],
+        r1: hr * 0.40, r2: 0.006, h: hr * 0.76,
+        mat: 'base', rot: [0, 0, s * 0.24], seg: 16
+      });
+    }
+    ellipsoid(m, { c: [0, hc[1] - hr * 0.26, hc[2] + hr * 0.82], r: [hr * 0.34, hr * 0.24, hr * 0.18], mat: 'cream', seg: 22, rings: 12 });
+    ellipsoid(m, { c: [0, hc[1] - hr * 0.10, hc[2] + hr * 0.96], r: [hr * 0.08, hr * 0.06, hr * 0.05], mat: 'nose', seg: 12, rings: 8 });
+
+    const er = 0.085 * eyeS;
+    for (const s of [-1, 1]) {
+      const ex = s * hr * 0.36, ey = hc[1] + hr * 0.14, ez = hc[2] + hr * 0.78;
+      ellipsoid(m, { c: [ex, ey, ez], r: [er, er * 1.05, er * 0.85], mat: 'eyeWhite', seg: 16, rings: 10 });
+      ellipsoid(m, { c: [ex, ey, ez + er * 0.55], r: [er * 0.55, er * 0.62, er * 0.38], mat: 'pupil', seg: 14, rings: 9 });
+      ellipsoid(m, { c: [ex - 0.015, ey + 0.03, ez + er * 0.88], r: [er * 0.16, er * 0.16, er * 0.11], mat: 'eyeWhite', seg: 8, rings: 6 });
+    }
+    const wy = hc[1] - hr * 0.22, wz = hc[2] + hr * 0.86;
+    for (const s of [-1, 1]) {
+      for (let k = 0; k < 2; k++) {
+        rodBetween(m,
+          [s * hr * 0.24, wy + k * 0.05, wz],
+          [s * (hr * 0.24 + 0.46), wy + 0.08 + k * 0.10, wz + 0.08],
+          0.008, 'dark', 6);
+      }
+    }
+    tube(m,
+      [[0, -0.40, -0.48], [0.16, -0.12, -0.62], [0.40, 0.14, -0.62], [0.56, 0.44, -0.46]],
+      [0.10, 0.085, 0.07, 0.05], 'base', 14);
+    return m;
+  }
+
+  function buildBear(p) {
+    const m = newModel();
+    const pw = 1 + p.plump * 0.10;
+    const headS = 1 + p.cute * 0.16;
+    const eyeS = 1 + p.cute * 0.50;
+    ellipsoid(m, { c: [0, -0.14, 0], r: [0.60 * pw, 0.68, 0.56], mat: 'base', seg: 30, rings: 18 });
+    for (const s of [-1, 1]) {
+      ellipsoid(m, { c: [s * 0.54 * pw, -0.20, 0.16], r: [0.17, 0.34, 0.19], mat: 'base', seg: 20, rings: 12 });
+      ellipsoid(m, { c: [s * 0.28, -0.64, 0.24], r: [0.23, 0.24, 0.31], mat: 'base', seg: 20, rings: 12 });
+    }
+    const hc = [0, 0.80, 0.08];
+    const hr = 0.50 * headS;
+    ellipsoid(m, { c: hc, r: [hr, hr * 0.94, hr * 0.96], mat: 'base', seg: 30, rings: 18 });
+    for (const s of [-1, 1]) {
+      ellipsoid(m, { c: [s * hr * 0.72, hc[1] + hr * 0.78, hc[2] - hr * 0.08], r: [hr * 0.28, hr * 0.26, hr * 0.16], mat: 'base', seg: 18, rings: 12 });
+      ellipsoid(m, { c: [s * hr * 0.72, hc[1] + hr * 0.78, hc[2] + hr * 0.07], r: [hr * 0.14, hr * 0.13, hr * 0.035], mat: 'pink', seg: 14, rings: 9 });
+    }
+    ellipsoid(m, { c: [0, hc[1] - hr * 0.24, hc[2] + hr * 0.82], r: [hr * 0.42, hr * 0.30, hr * 0.22], mat: 'cream', seg: 24, rings: 14 });
+    ellipsoid(m, { c: [0, hc[1] - hr * 0.08, hc[2] + hr * 0.98], r: [hr * 0.11, hr * 0.08, hr * 0.06], mat: 'nose', seg: 12, rings: 8 });
+    const er = 0.08 * eyeS;
+    for (const s of [-1, 1]) {
+      const ex = s * hr * 0.33, ey = hc[1] + hr * 0.14, ez = hc[2] + hr * 0.80;
+      ellipsoid(m, { c: [ex, ey, ez], r: [er, er, er * 0.82], mat: 'eyeWhite', seg: 16, rings: 10 });
+      ellipsoid(m, { c: [ex, ey, ez + er * 0.52], r: [er * 0.55, er * 0.55, er * 0.36], mat: 'pupil', seg: 14, rings: 9 });
+      ellipsoid(m, { c: [ex - 0.015, ey + 0.03, ez + er * 0.84], r: [er * 0.16, er * 0.16, er * 0.1], mat: 'eyeWhite', seg: 8, rings: 6 });
+    }
+    ellipsoid(m, { c: [0, -0.36, -0.60], r: [0.15, 0.15, 0.13], mat: 'cream', seg: 16, rings: 10 });
+    return m;
+  }
+
+  function buildRabbit(p) {
+    const m = newModel();
+    const pw = 1 + p.plump * 0.10;
+    const headS = 1 + p.cute * 0.16;
+    const eyeS = 1 + p.cute * 0.55;
+    ellipsoid(m, { c: [0, -0.24, 0], r: [0.50 * pw, 0.58, 0.46], mat: 'base', seg: 28, rings: 18 });
+    for (const s of [-1, 1]) {
+      ellipsoid(m, { c: [s * 0.28, -0.78, 0.32], r: [0.18, 0.13, 0.34], mat: 'light', seg: 18, rings: 12 });
+      ellipsoid(m, { c: [s * 0.38, -0.38, 0.20], r: [0.13, 0.22, 0.14], mat: 'base', seg: 16, rings: 10 });
+    }
+    const hc = [0, 0.52, 0.10];
+    const hr = 0.44 * headS;
+    ellipsoid(m, { c: hc, r: [hr, hr * 0.94, hr * 0.96], mat: 'base', seg: 28, rings: 18 });
+    for (const s of [-1, 1]) {
+      ellipsoid(m, { c: [s * hr * 0.40, hc[1] + hr * 1.30, hc[2] - hr * 0.02], r: [hr * 0.26, hr * 0.64, hr * 0.14], mat: 'base', rot: [0, 0, s * 0.20], seg: 18, rings: 14 });
+      ellipsoid(m, { c: [s * hr * 0.40, hc[1] + hr * 1.27, hc[2] + hr * 0.12], r: [hr * 0.13, hr * 0.48, hr * 0.04], mat: 'pink', rot: [0, 0, s * 0.20], seg: 14, rings: 10 });
+    }
+    ellipsoid(m, { c: [0, hc[1] - hr * 0.26, hc[2] + hr * 0.82], r: [hr * 0.30, hr * 0.22, hr * 0.17], mat: 'cream', seg: 20, rings: 12 });
+    ellipsoid(m, { c: [0, hc[1] - hr * 0.09, hc[2] + hr * 0.97], r: [hr * 0.07, hr * 0.05, hr * 0.045], mat: 'nose', seg: 12, rings: 8 });
+    const er = 0.08 * eyeS;
+    for (const s of [-1, 1]) {
+      const ex = s * hr * 0.36, ey = hc[1] + hr * 0.14, ez = hc[2] + hr * 0.80;
+      ellipsoid(m, { c: [ex, ey, ez], r: [er, er, er * 0.84], mat: 'eyeWhite', seg: 16, rings: 10 });
+      ellipsoid(m, { c: [ex, ey, ez + er * 0.54], r: [er * 0.55, er * 0.55, er * 0.36], mat: 'pupil', seg: 14, rings: 9 });
+      ellipsoid(m, { c: [ex - 0.015, ey + 0.03, ez + er * 0.86], r: [er * 0.16, er * 0.16, er * 0.1], mat: 'eyeWhite', seg: 8, rings: 6 });
+    }
+    ellipsoid(m, { c: [0, -0.22, -0.52], r: [0.16, 0.16, 0.14], mat: 'light', seg: 18, rings: 12 });
+    return m;
+  }
+
+  function buildWhale(p) {
+    const m = newModel();
+    const pw = 1 + p.plump * 0.10;
+    const eyeS = 1 + p.cute * 0.5;
+    ellipsoid(m, { c: [0, 0.08, 0], r: [0.52 * pw, 0.56, 1.00], mat: 'base', seg: 32, rings: 20 });
+    ellipsoid(m, { c: [0, -0.12, 0.12], r: [0.46 * pw, 0.42, 0.82], mat: 'belly', seg: 28, rings: 16 });
+    ellipsoid(m, { c: [0, 0.06, -0.98], r: [0.16, 0.16, 0.26], mat: 'base', seg: 18, rings: 12 });
+    for (const s of [-1, 1]) {
+      ellipsoid(m, { c: [s * 0.32, 0.18, -1.12], r: [0.34, 0.06, 0.22], mat: 'dark', rot: [0, 0, s * 0.35], seg: 22, rings: 12 });
+      ellipsoid(m, { c: [s * 0.50, -0.14, 0.22], r: [0.30, 0.06, 0.17], mat: 'base', rot: [0, 0, s * 0.55], seg: 20, rings: 12 });
+    }
+    const er = 0.065 * eyeS;
+    for (const s of [-1, 1]) {
+      const ex = s * 0.40, ey = 0.18, ez = 0.62;
+      ellipsoid(m, { c: [ex, ey, ez], r: [er, er, er * 0.9], mat: 'eyeWhite', seg: 14, rings: 9 });
+      ellipsoid(m, { c: [ex + s * er * 0.30, ey, ez + er * 0.62], r: [er * 0.55, er * 0.55, er * 0.38], mat: 'pupil', seg: 12, rings: 8 });
+    }
+    const spout = [
+      [0, 0.70, 0.12, 0.075],
+      [0.05, 0.86, 0.10, 0.055],
+      [-0.03, 0.99, 0.08, 0.035]
+    ];
+    spout.forEach(([x, y, z, r]) => {
+      ellipsoid(m, { c: [x, y, z], r: [r, r, r], mat: 'water', seg: 14, rings: 9 });
+    });
+    return m;
+  }
+
+  function buildMushroom(p) {
+    const m = newModel();
+    const cute = p.cute;
+    const eyeS = 1 + cute * 0.6;
+    const capR = 0.64 * (1 + cute * 0.06);
+    cylinder(m, { c: [0, -0.30, 0], r1: 0.27, r2: 0.19, h: 0.86, mat: 'cream', seg: 26 });
+    ellipsoid(m, { c: [0, -0.72, 0], r: [0.28, 0.09, 0.28], mat: 'cream', seg: 22, rings: 10 });
+    ellipsoid(m, { c: [0, 0.16, 0], r: [capR, 0.46, capR], mat: 'base', theta1: Math.PI * 0.60, seg: 36, rings: 16 });
+    disc(m, { c: [0, 0.02, 0], r: capR * 0.95, mat: 'light', normal: [0, -1, 0], seg: 36 });
+
+    const spots = [
+      [0.55, 0.62, 0.13],
+      [0.66, 2.10, 0.13],
+      [0.80, 3.90, 0.10],
+      [0.44, 5.20, 0.11]
+    ];
+    spots.forEach(([th, ph, sr]) => {
+      const sx = capR * Math.sin(th) * Math.cos(ph);
+      const sy = 0.16 + 0.46 * Math.cos(th);
+      const sz = capR * Math.sin(th) * Math.sin(ph);
+      ellipsoid(m, { c: [sx, sy, sz], r: [sr, sr * 0.38, sr], mat: 'spot', seg: 14, rings: 8 });
+    });
+
+    const er = 0.055 * eyeS;
+    for (const s of [-1, 1]) {
+      ellipsoid(m, { c: [s * 0.10, -0.10, 0.19], r: [er, er, er], mat: 'eyeWhite', seg: 14, rings: 9 });
+      ellipsoid(m, { c: [s * 0.10, -0.10, 0.19 + er * 0.62], r: [er * 0.55, er * 0.55, er * 0.4], mat: 'pupil', seg: 12, rings: 8 });
+    }
+    ellipsoid(m, { c: [0, -0.21, 0.205], r: [0.045, 0.018, 0.02], mat: 'pupil', seg: 10, rings: 6 });
+    return m;
+  }
+
+  function buildRocket(p) {
+    const m = newModel();
+    const cute = p.cute;
+    const bodyR = 0.34 * (1 + cute * 0.05);
+    const bodyH = 1.14 * (1 - cute * 0.04);
+    cylinder(m, { c: [0, 0, 0], r1: bodyR, r2: bodyR * 0.90, h: bodyH, mat: 'base', seg: 28 });
+    cylinder(m, { c: [0, bodyH / 2 + 0.21, 0], r1: bodyR * 0.90, r2: 0.004, h: 0.42, mat: 'base', seg: 28, caps: false });
+    torus(m, { c: [0, bodyH / 2 - 0.28, 0], R: bodyR * 0.93, r: 0.032, mat: 'dark', segU: 28, segV: 10 });
+    torus(m, { c: [0, 0.06, bodyR - 0.02], R: 0.16, r: 0.038, mat: 'metal', rot: [Math.PI / 2, 0, 0], segU: 24, segV: 10 });
+    ellipsoid(m, { c: [0, 0.06, bodyR - 0.005], r: [0.14, 0.14, 0.03], mat: 'glass', seg: 22, rings: 12 });
+    for (let k = 0; k < 3; k++) {
+      const a = k / 3 * Math.PI * 2;
+      ellipsoid(m, {
+        c: [Math.cos(a) * bodyR * 1.06, -bodyH * 0.33, Math.sin(a) * bodyR * 1.06],
+        r: [0.26, 0.30, 0.07],
+        mat: 'dark',
+        rot: [0, Math.PI / 2 - a, 0],
+        seg: 22, rings: 12
+      });
+    }
+    cylinder(m, { c: [0, -bodyH / 2 - 0.24, 0], r1: 0.004, r2: 0.20, h: 0.48, mat: 'glow', seg: 22, caps: false });
+    return m;
+  }
+
+  function buildRobot(p) {
+    const m = newModel();
+    const cute = p.cute;
+    const headS = 1 + cute * 0.10;
+    const eyeS = 1 + cute * 0.30;
+    box(m, { c: [0, -0.08, 0], s: [0.72, 0.64, 0.46], mat: 'base' });
+    box(m, { c: [0, -0.08, 0.245], s: [0.36, 0.26, 0.03], mat: 'light' });
+    ellipsoid(m, { c: [0, -0.04, 0.27], r: [0.055, 0.055, 0.025], mat: 'glow', seg: 14, rings: 9 });
+    cylinder(m, { c: [0, 0.32, 0], r1: 0.13, r2: 0.13, h: 0.14, mat: 'dark', seg: 20 });
+    box(m, { c: [0, 0.58, 0], s: [0.60 * headS, 0.44 * headS, 0.46 * headS], mat: 'base' });
+    for (const s of [-1, 1]) {
+      box(m, { c: [s * 0.14, 0.63, 0.235], s: [0.12 * eyeS, 0.07 * eyeS, 0.02], mat: 'glow' });
+      ellipsoid(m, { c: [s * 0.33, 0.59, 0], r: [0.055, 0.10, 0.10], mat: 'metal', seg: 16, rings: 10 });
+    }
+    box(m, { c: [0, 0.47, 0.235], s: [0.17, 0.025, 0.02], mat: 'dark' });
+    cylinder(m, { c: [0, 0.92, 0], r1: 0.028, r2: 0.028, h: 0.22, mat: 'dark', seg: 12, caps: false });
+    ellipsoid(m, { c: [0, 1.04, 0], r: [0.06, 0.06, 0.06], mat: 'glow', seg: 14, rings: 9 });
+    for (const s of [-1, 1]) {
+      ellipsoid(m, { c: [s * 0.38, 0.16, 0.04], r: [0.13, 0.12, 0.13], mat: 'metal', seg: 16, rings: 10 });
+      rodBetween(m, [s * 0.42, 0.14, 0.04], [s * 0.53, -0.26, 0.10], 0.10, 'base', 16);
+      ellipsoid(m, { c: [s * 0.53, -0.28, 0.10], r: [0.13, 0.12, 0.13], mat: 'dark', seg: 16, rings: 10 });
+      rodBetween(m, [s * 0.20, -0.40, 0], [s * 0.22, -0.86, 0], 0.11, 'dark', 16);
+      box(m, { c: [s * 0.22, -0.94, 0.10], s: [0.24, 0.12, 0.36], mat: 'base' });
+    }
+    return m;
+  }
+
+  function buildVase(p) {
+    const pw = 1 + p.plump * 0.08;
+    return revolve(newModel(), smoothRings([
+      { r: 0.003, y: -1.28, mat: 'deep' },
+      { r: 0.42 * pw, y: -1.28, mat: 'base' },
+      { r: 0.63 * pw, y: -1.08, mat: 'base' },
+      { r: 0.75 * pw, y: -0.60, mat: 'base' },
+      { r: 0.70 * pw, y: -0.16, mat: 'base' },
+      { r: 0.58 * pw, y: 0.22, mat: 'base' },
+      { r: 0.43 * pw, y: 0.55, mat: 'base' },
+      { r: 0.34 * pw, y: 0.74, mat: 'base' },
+      { r: 0.32 * pw, y: 0.86, mat: 'base' },
+      { r: 0.40 * pw, y: 0.97, mat: 'base' },
+      { r: 0.455 * pw, y: 1.02, mat: 'base' },
+      { r: 0.42 * pw, y: 1.055, mat: 'base' },
+      { r: 0.36 * pw, y: 1.02, mat: 'deep' },
+      { r: 0.305 * pw, y: 0.84, mat: 'deep' },
+      { r: 0.235 * pw, y: 0.62, mat: 'deep' },
+      { r: 0.003, y: 0.55, mat: 'deep' }
+    ], 4));
+  }
+
+  function buildLamp(p) {
+    const pw = 1 + p.plump * 0.06;
+    return revolve(newModel(), smoothRings([
+      { r: 0.003, y: -1.30, mat: 'base' },
+      { r: 0.54 * pw, y: -1.30, mat: 'base' },
+      { r: 0.585 * pw, y: -1.17, mat: 'base' },
+      { r: 0.33 * pw, y: -1.01, mat: 'base' },
+      { r: 0.16, y: -0.70, mat: 'dark' },
+      { r: 0.105, y: -0.32, mat: 'dark' },
+      { r: 0.105, y: 0.30, mat: 'dark' },
+      { r: 0.15, y: 0.54, mat: 'glow' },
+      { r: 0.20, y: 0.60, mat: 'glow' },
+      { r: 0.84, y: 0.56, mat: 'glow' },
+      { r: 0.82, y: 0.60, mat: 'cream' },
+      { r: 0.70, y: 0.82, mat: 'cream' },
+      { r: 0.46, y: 1.10, mat: 'cream' },
+      { r: 0.42, y: 1.13, mat: 'cream' },
+      { r: 0.003, y: 1.13, mat: 'cream' }
+    ], 4));
+  }
+
+  function buildSculpture(p) {
+    const pw = 1 + p.plump * 0.08;
+    return revolveCurve(newModel(), [
+      { r: 0.003, y: -1.30, cx: 0.02, mat: 'deep' },
+      { r: 0.32 * pw, y: -1.30, cx: 0.02, mat: 'deep' },
+      { r: 0.48 * pw, y: -1.18, cx: 0.02, mat: 'base' },
+      { r: 0.56 * pw, y: -0.86, cx: 0.02, mat: 'base' },
+      { r: 0.53 * pw, y: -0.48, cx: 0.00, mat: 'base' },
+      { r: 0.42 * pw, y: -0.10, cx: -0.02, mat: 'base' },
+      { r: 0.44 * pw, y: 0.26, cx: -0.04, mat: 'base' },
+      { r: 0.36 * pw, y: 0.58, cx: -0.02, mat: 'base' },
+      { r: 0.25 * pw, y: 0.84, cx: 0.02, mat: 'base' },
+      { r: 0.17 * pw, y: 1.04, cx: 0.06, mat: 'base' },
+      { r: 0.145 * pw, y: 1.14, cx: 0.075, mat: 'light' },
+      { r: 0.003, y: 1.15, cx: 0.075, mat: 'light' }
+    ], 48);
+  }
+
+  function buildGeneric(p) {
+    const m = newModel();
+    ellipsoid(m, { c: [0, -0.02, 0], r: [0.62, 0.68, 0.56], mat: 'base', seg: 30, rings: 18 });
+    ellipsoid(m, { c: [0, -0.58, 0], r: [0.52, 0.10, 0.46], mat: 'dark', seg: 26, rings: 10 });
+    ellipsoid(m, { c: [0, 0.86, 0], r: [0.12, 0.12, 0.12], mat: 'light', seg: 16, rings: 10 });
+    return m;
+  }
+
+  const MODEL_BUILDERS = {
+    turtle: buildTurtle,
+    cat: buildCat,
+    bear: buildBear,
+    rabbit: buildRabbit,
+    whale: buildWhale,
+    mushroom: buildMushroom,
+    rocket: buildRocket,
+    robot: buildRobot,
+    vase: buildVase,
+    lamp: buildLamp,
+    sculpture: buildSculpture,
+    generic: buildGeneric
+  };
+
+  function hashSeed(str) {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  }
+
+  function mixRgb(a, b, t) {
+    return [
+      a[0] + (b[0] - a[0]) * t,
+      a[1] + (b[1] - a[1]) * t,
+      a[2] + (b[2] - a[2]) * t
+    ];
+  }
+
+  function scaleRgb(a, k) {
+    return [a[0] * k, a[1] * k, a[2] * k];
+  }
+
+  function buildMaterials(p) {
+    const base = p.colorRgb;
+    const light = mixRgb(base, [250, 245, 233], 0.48);
+    const dark = scaleRgb(base, 0.66);
+    const deep = mixRgb(scaleRgb(base, 0.52), [52, 40, 30], 0.28);
+    const cream = [242, 231, 210];
+    const skin = mixRgb(mixRgb(base, [255, 250, 238], 0.50), [190, 188, 150], 0.18);
+    const metalTone = mixRgb(base, [212, 205, 193], 0.35);
+    const mk = (rgb, over) => Object.assign({ rgb, spec: p.spec, shine: p.shine }, over || {});
+    return {
+      base: mk(base),
+      light: mk(light),
+      cream: mk(cream),
+      skin: mk(skin),
+      dark: mk(dark),
+      deep: mk(deep),
+      rim: mk(mixRgb(dark, base, 0.30)),
+      shell: mk(base),
+      belly: mk(mixRgb(base, [248, 242, 228], 0.68)),
+      spot: mk(mixRgb(cream, [255, 253, 246], 0.55)),
+      pink: mk([216, 154, 144], { spec: 0.18, shine: 12 }),
+      nose: mk([146, 88, 82], { spec: 0.35, shine: 24 }),
+      eyeWhite: mk([250, 247, 240], { spec: 0.90, shine: 70 }),
+      pupil: mk([46, 39, 32], { spec: 0.55, shine: 50 }),
+      glass: mk([123, 158, 177], { spec: 1.10, shine: 80, emissive: 0.08 }),
+      glow: mk([248, 196, 128], { spec: 0.20, shine: 20, emissive: 0.55 }),
+      water: mk([166, 202, 211], { spec: 0.80, shine: 60, emissive: 0.10 }),
+      metal: mk(metalTone, { spec: Math.max(p.spec, 0.90), shine: Math.max(p.shine, 55) })
+    };
+  }
+
+  function normalizeModel(m, p) {
+    let minX = Infinity, minY = Infinity, minZ = Infinity;
+    let maxX = -Infinity, maxY = -Infinity, maxZ = -Infinity;
+    for (const tri of m.tris) {
+      for (const v of tri.p) {
+        if (v[0] < minX) minX = v[0];
+        if (v[1] < minY) minY = v[1];
+        if (v[2] < minZ) minZ = v[2];
+        if (v[0] > maxX) maxX = v[0];
+        if (v[1] > maxY) maxY = v[1];
+        if (v[2] > maxZ) maxZ = v[2];
+      }
+    }
+    if (!isFinite(minX)) return;
+    const cx = (minX + maxX) / 2;
+    const cz = (minZ + maxZ) / 2;
+    const h = maxY - minY;
+    const w = Math.max(maxX - minX, maxZ - minZ);
+    const target = 2.35 + p.size * 0.22;
+    const s = target / Math.max(h, w * 0.82, 0.001);
+    const ground = -1.15;
+    for (const tri of m.tris) {
+      for (const v of tri.p) {
+        v[0] = (v[0] - cx) * s;
+        v[1] = (v[1] - minY) * s + ground;
+        v[2] = (v[2] - cz) * s;
+      }
+    }
+  }
+
+  function deriveAsset(text) {
+    const params = parsePrompt(text);
+    const cat = CATEGORIES.find((c) => c.id === params.category);
+    return {
+      prompt: text,
+      params,
+      category: params.category,
+      fallback: params.fallback,
+      name: params.fallback ? '通用占位 · Placeholder' : cat.label + ' · ' + cat.en,
+      style: params.colorLabel + params.materialLabel + ' / ' + (params.cute ? '可爱比例' : '标准比例'),
+      material: params.materialLabel + ' · ' + params.colorLabel,
+      bodyLabel: params.plump > 0 ? '圆润' : params.plump < 0 ? '纤细' : '标准',
+      sizeLabel: params.size > 0 ? '加大' : params.size < 0 ? '迷你' : '常规',
+      seed: hashSeed(text)
+    };
+  }
+
+  function buildAsset(asset) {
+    const builder = MODEL_BUILDERS[asset.category] || buildGeneric;
+    const model = builder(asset.params);
+    normalizeModel(model, asset.params);
+    const used = new Set(model.tris.map((t) => t.m));
+    const palette = buildMaterials(asset.params);
+    const mats = {};
+    used.forEach((k) => { mats[k] = palette[k] || palette.base; });
+    return {
+      tris: model.tris,
+      mats,
+      triCount: model.tris.length,
+      matCount: used.size
+    };
+  }
+  /* ============ WebGL renderer: per-vertex normals, no libraries ============ */
+  const viewport = $('#viewport');
+  const canvas = $('#scene');
+  const CAM = 6.2;
+  const LIGHT = (() => {
+    const v = [-0.38, 0.80, 0.50];
+    const l = Math.hypot(v[0], v[1], v[2]);
+    return [v[0] / l, v[1] / l, v[2] / l];
+  })();
+  const HALF = (() => {
+    const v = [LIGHT[0], LIGHT[1], LIGHT[2] + 1];
+    const l = Math.hypot(v[0], v[1], v[2]);
+    return [v[0] / l, v[1] / l, v[2] / l];
+  })();
+
+  let CW = 1, CH = 1, DPR = 1;
+  let mesh = null;
+  let yaw = 0.72, pitch = 0.22;
+  let dragging = false, lastX = 0, lastY = 0, lastInteract = 0;
+  let reveal = 0;
+  let onScreen = true;
+  let lastOpacity = -1;
+
+  let gl = null;
+  let program = null;
+  let loc = null;
+  let uniforms = {};
+  let buffers = null;
+  let bufferCount = 0;
+  let glReady = false;
+
+  const VS_SRC = [
+    'attribute vec3 aPos;',
+    'attribute vec3 aNormal;',
+    'attribute vec3 aColor;',
+    'attribute vec3 aParams;',
+    'uniform float uYaw;',
+    'uniform float uPitch;',
+    'uniform float uObjScale;',
+    'uniform float uScale;',
+    'uniform float uCam;',
+    'uniform vec2 uCenter;',
+    'uniform vec2 uRes;',
+    'varying vec3 vNormal;',
+    'varying vec3 vColor;',
+    'varying vec3 vParams;',
+    'void main() {',
+    '  float cy = cos(uYaw);',
+    '  float sy = sin(uYaw);',
+    '  float cp = cos(uPitch);',
+    '  float sp = sin(uPitch);',
+    '  vec3 p1 = vec3(aPos.x * cy + aPos.z * sy, aPos.y, -aPos.x * sy + aPos.z * cy);',
+    '  vec3 p2 = vec3(p1.x, p1.y * cp - p1.z * sp, p1.y * sp + p1.z * cp);',
+    '  vec3 n1 = vec3(aNormal.x * cy + aNormal.z * sy, aNormal.y, -aNormal.x * sy + aNormal.z * cy);',
+    '  vec3 n2 = vec3(n1.x, n1.y * cp - n1.z * sp, n1.y * sp + n1.z * cp);',
+    '  vNormal = n2;',
+    '  vec3 pr = p2 * uObjScale;',
+    '  float k = uScale / (uCam - pr.z);',
+    '  vec2 screen = vec2(uCenter.x + pr.x * k, uCenter.y - pr.y * k);',
+    '  gl_Position = vec4(screen.x / uRes.x * 2.0 - 1.0, 1.0 - screen.y / uRes.y * 2.0, (uCam - pr.z) / 3.0 - 2.0, 1.0);',
+    '  vColor = aColor;',
+    '  vParams = aParams;',
+    '}'
+  ].join('\n');
+
+  const FS_SRC = [
+    'precision mediump float;',
+    'varying vec3 vNormal;',
+    'varying vec3 vColor;',
+    'varying vec3 vParams;',
+    'uniform vec3 uLight;',
+    'uniform vec3 uHalf;',
+    'void main() {',
+    '  vec3 n = normalize(vNormal);',
+    '  if (!gl_FrontFacing) n = -n;',
+    '  float diff = max(dot(n, uLight), 0.0);',
+    '  float fill = max(dot(n, vec3(-0.5, 0.15, 0.42)), 0.0) * 0.22;',
+    '  float spec = pow(max(dot(n, uHalf), 0.0), vParams.y) * vParams.x * 0.9;',
+    '  float k = 0.50 + 0.62 * diff + fill;',
+    '  vec3 col = vColor * k + vec3(1.0, 0.94, 0.82) * spec;',
+    '  float warm = (1.0 - min(1.0, k)) * 0.043;',
+    '  col += vec3(warm * 1.15, warm * 0.62, warm * 0.22);',
+    '  col = mix(col, vColor * 1.24, vParams.z);',
+    '  gl_FragColor = vec4(col, 1.0);',
+    '}'
+  ].join('\n');
+
+  function compileShader(type, src) {
+    const sh = gl.createShader(type);
+    gl.shaderSource(sh, src);
+    gl.compileShader(sh);
+    if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+      gl.deleteShader(sh);
+      return null;
+    }
+    return sh;
+  }
+
+  function initGL() {
+    gl = canvas.getContext('webgl', { antialias: true, alpha: true, premultipliedAlpha: false, depth: true });
+    if (!gl) return false;
+    const vs = compileShader(gl.VERTEX_SHADER, VS_SRC);
+    const fs = compileShader(gl.FRAGMENT_SHADER, FS_SRC);
+    if (!vs || !fs) return false;
+    program = gl.createProgram();
+    gl.attachShader(program, vs);
+    gl.attachShader(program, fs);
+    gl.linkProgram(program);
+    gl.deleteShader(vs);
+    gl.deleteShader(fs);
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return false;
+    loc = {
+      pos: gl.getAttribLocation(program, 'aPos'),
+      normal: gl.getAttribLocation(program, 'aNormal'),
+      color: gl.getAttribLocation(program, 'aColor'),
+      params: gl.getAttribLocation(program, 'aParams')
+    };
+    ['uYaw', 'uPitch', 'uObjScale', 'uScale', 'uCam', 'uCenter', 'uRes', 'uLight', 'uHalf'].forEach((name) => {
+      uniforms[name] = gl.getUniformLocation(program, name);
+    });
+    gl.enable(gl.DEPTH_TEST);
+    gl.depthFunc(gl.LEQUAL);
+    gl.disable(gl.CULL_FACE);
+    gl.clearColor(0, 0, 0, 0);
+    glReady = true;
+    return true;
+  }
+
+  function uploadMesh(m) {
+    if (!glReady || !m) return;
+    if (!buffers) {
+      buffers = [];
+      [loc.pos, loc.normal, loc.color, loc.params].forEach((location) => {
+        const b = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, b);
+        gl.enableVertexAttribArray(location);
+        gl.vertexAttribPointer(location, 3, gl.FLOAT, false, 0, 0);
+        buffers.push(b);
+      });
+    }
+    const count = m.tris.length * 3;
+    const pos = new Float32Array(count * 3);
+    const nor = new Float32Array(count * 3);
+    const col = new Float32Array(count * 3);
+    const par = new Float32Array(count * 3);
+    let o = 0;
+    for (let i = 0; i < m.tris.length; i++) {
+      const tri = m.tris[i];
+      const md = m.mats[tri.m] || m.mats.base;
+      const rgb = md.rgb;
+      const spec = md.spec === undefined ? 0.4 : md.spec;
+      const shine = md.shine === undefined ? 24 : md.shine;
+      const emis = md.emissive === undefined ? 0 : md.emissive;
+      for (let k = 0; k < 3; k++) {
+        const p = tri.p[k];
+        const n = tri.n[k];
+        pos[o] = p[0]; pos[o + 1] = p[1]; pos[o + 2] = p[2];
+        nor[o] = n[0]; nor[o + 1] = n[1]; nor[o + 2] = n[2];
+        col[o] = rgb[0] / 255; col[o + 1] = rgb[1] / 255; col[o + 2] = rgb[2] / 255;
+        par[o] = spec; par[o + 1] = shine; par[o + 2] = emis;
+        o += 3;
+      }
+    }
+    [pos, nor, col, par].forEach((arr, i) => {
+      gl.bindBuffer(gl.ARRAY_BUFFER, buffers[i]);
+      gl.bufferData(gl.ARRAY_BUFFER, arr, gl.STATIC_DRAW);
+    });
+    bufferCount = count;
+  }
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver((entries) => {
+      onScreen = entries[0].isIntersecting;
+    }, { rootMargin: '80px' }).observe(viewport);
+  }
+
+  function resizeCanvas() {
+    const rect = viewport.getBoundingClientRect();
+    CW = Math.max(1, rect.width);
+    CH = Math.max(1, rect.height);
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(CW * DPR);
+    canvas.height = Math.round(CH * DPR);
+    if (gl) gl.viewport(0, 0, canvas.width, canvas.height);
+  }
+
+  function drawScene() {
+    if (!glReady) return;
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    if (Math.abs(reveal - lastOpacity) > 0.001) {
+      canvas.style.opacity = reveal.toFixed(3);
+      lastOpacity = reveal;
+    }
+    if (!mesh || !buffers || reveal <= 0.002) return;
+
+    const scale = Math.min(CH * 1.66, CW * 2.2);
+    gl.useProgram(program);
+    gl.uniform1f(uniforms.uYaw, yaw);
+    gl.uniform1f(uniforms.uPitch, pitch);
+    gl.uniform1f(uniforms.uObjScale, 0.90 + 0.10 * reveal);
+    gl.uniform1f(uniforms.uScale, scale);
+    gl.uniform1f(uniforms.uCam, CAM);
+    gl.uniform2f(uniforms.uCenter, CW / 2, CH * 0.51);
+    gl.uniform2f(uniforms.uRes, CW, CH);
+    gl.uniform3f(uniforms.uLight, LIGHT[0], LIGHT[1], LIGHT[2]);
+    gl.uniform3f(uniforms.uHalf, HALF[0], HALF[1], HALF[2]);
+    gl.drawArrays(gl.TRIANGLES, 0, bufferCount);
+  }
+
+  function loop() {
+    const now = performance.now();
+    if (mesh && onScreen) {
+      if (reveal < 1) reveal = Math.min(1, reveal + 0.045);
+      if (!dragging && !reducedMotion && now - lastInteract > 1600) yaw += 0.0036;
+    }
+    if (onScreen) drawScene();
+    requestAnimationFrame(loop);
+  }
+
+  function resetView() {
+    yaw = 0.72;
+    pitch = 0.22;
+    lastInteract = performance.now();
+  }
+
+  canvas.addEventListener('pointerdown', (e) => {
+    if (!mesh) return;
+    dragging = true;
+    lastX = e.clientX;
+    lastY = e.clientY;
+    lastInteract = performance.now();
+    viewport.classList.add('is-dragging');
+    if (canvas.setPointerCapture) canvas.setPointerCapture(e.pointerId);
+  });
+  canvas.addEventListener('pointermove', (e) => {
+    if (!dragging) return;
+    const dx = e.clientX - lastX;
+    const dy = e.clientY - lastY;
+    lastX = e.clientX;
+    lastY = e.clientY;
+    yaw += dx * 0.011;
+    pitch = Math.max(-0.30, Math.min(0.72, pitch + dy * 0.0055));
+    lastInteract = performance.now();
+  });
+  function endDrag() {
+    dragging = false;
+    viewport.classList.remove('is-dragging');
+    lastInteract = performance.now();
+  }
+  canvas.addEventListener('pointerup', endDrag);
+  canvas.addEventListener('pointercancel', endDrag);
+  canvas.addEventListener('dblclick', resetView);
+  window.addEventListener('blur', endDrag);
+
+  initGL();
+  resizeCanvas();
+  if (window.ResizeObserver) {
+    new ResizeObserver(resizeCanvas).observe(viewport);
+  } else {
+    window.addEventListener('resize', resizeCanvas);
+  }
+  requestAnimationFrame(loop);
+  /* ============ UI refs ============ */
+  const promptInput = $('#prompt');
+  const charCount = $('#charCount');
+  const runBtn = $('#runBtn');
+  const btnText = $('#btnText');
+  const chips = $$('.chip');
+  const stepEls = $$('.step');
+  const progressFill = $('#progressFill');
+  const pctEl = $('#pct');
+  const runState = $('#runState');
+  const logBody = $('#logBody');
+  const logCount = $('#logCount');
+  const viewerBadge = $('#viewerBadge');
+  const emptyState = $('#emptyState');
+  const emptyTitle = $('#emptyTitle');
+  const emptySub = $('#emptySub');
+  const assetMeta = $('#assetMeta');
+  const metaName = $('#metaName');
+  const metaMesh = $('#metaMesh');
+  const metaMat = $('#metaMat');
+  const metaSeed = $('#metaSeed');
+  const fallbackNote = $('#fallbackNote');
+
+  const STEP_TITLES = ['需求解析', '概念草图', '白模构建', '拓扑与 UV', '材质与贴图', '渲染输出'];
+  const STEP_LOGS = [
+    (a) => a.fallback ? [
+      ['PARSE', '接收描述「' + a.prompt + '」'],
+      ['PARSE', '未匹配到具体类别词 · 启用中性占位造型'],
+      ['OK', '已提取参数 · ' + a.style]
+    ] : [
+      ['PARSE', '接收描述「' + a.prompt + '」'],
+      ['PARSE', '识别类别：' + a.name.split(' · ')[0] + ' · 主色：' + a.params.colorLabel + ' · 材质：' + a.params.materialLabel],
+      ['OK', '体态：' + a.bodyLabel + (a.params.cute ? ' · 可爱化' : '') + ' · 尺寸：' + a.sizeLabel + ' · 置信度 0.93']
+    ],
+    (a) => [
+      ['SKETCH', '并行生成 4 版轮廓草案'],
+      ['SKETCH', a.params.cute ? '应用可爱化：头部与眼睛放大 · 选定草案 B' : '选定草案 C · 轮廓评分 8.7 / 10']
+    ],
+    (a) => [
+      ['MESH', '程序化搭建基础体块 · ' + a.name.split(' · ')[0]],
+      ['MESH', '白模完成 · ' + a.triCount.toLocaleString('en-US') + ' 个三角面']
+    ],
+    () => [
+      ['TOPO', '焊接顶点 · 重排环形拓扑'],
+      ['UV', '展开 3 个 UV 岛 · 拉伸误差 1.2%']
+    ],
+    (a) => [
+      ['TEX', '按关键词生成基础色 / 粗糙度 / 微法线'],
+      ['MAT', '材质就绪 · ' + a.material]
+    ],
+    (a) => [
+      ['RENDER', a.fallback ? '中性布光 · 顶点法线平滑着色' : '三点布光 · 顶点法线平滑着色'],
+      ['EXPORT', '预览代理完成 · 可拖拽查看'],
+      ['OK', a.fallback ? '占位造型已生成 · 六步流水线执行完毕' : '六步流水线执行完毕']
+    ]
+  ];
+
+  let running = false;
+  let runStart = performance.now();
+  let pctValue = 0;
+  let pctRaf = 0;
+  let logTotal = 0;
+  let stepStart = 0;
+
+  const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, reducedMotion ? Math.min(ms, 60) : ms));
+
+  function fmtTime(ms) {
+    const total = Math.max(0, ms) / 1000;
+    const m = Math.floor(total / 60);
+    const s = total % 60;
+    return String(m).padStart(2, '0') + ':' + s.toFixed(1).padStart(4, '0');
+  }
+
+  function updateChar() {
+    charCount.textContent = promptInput.value.length;
+  }
+
+  function syncChips() {
+    const v = promptInput.value.trim();
+    chips.forEach((chip) => chip.classList.toggle('is-active', chip.dataset.text === v));
+  }
+
+  function setProgress(target, duration) {
+    cancelAnimationFrame(pctRaf);
+    const from = pctValue;
+    progressFill.style.transform = 'scaleX(' + target + ')';
+    if (duration <= 0) {
+      pctValue = target;
+      pctEl.textContent = Math.round(target * 100) + '%';
+      return;
+    }
+    const start = performance.now();
+    const tick = (now) => {
+      const t = Math.min(1, (now - start) / duration);
+      const e = 1 - Math.pow(1 - t, 3);
+      pctValue = from + (target - from) * e;
+      pctEl.textContent = Math.round(pctValue * 100) + '%';
+      if (t < 1) pctRaf = requestAnimationFrame(tick);
+    };
+    pctRaf = requestAnimationFrame(tick);
+  }
+
+  function appendLog(tag, msg) {
+    const line = document.createElement('div');
+    line.className = 'log-line' + (tag === 'OK' ? ' is-ok' : '');
+    const time = document.createElement('span');
+    time.className = 'log-time';
+    time.textContent = fmtTime(performance.now() - runStart);
+    const label = document.createElement('span');
+    label.className = 'log-tag tag-' + tag.toLowerCase();
+    label.textContent = tag;
+    const text = document.createElement('span');
+    text.className = 'log-msg';
+    text.textContent = msg;
+    line.append(time, label, text);
+    logBody.appendChild(line);
+    logTotal++;
+    logCount.textContent = logTotal + ' 行';
+    logBody.scrollTop = logBody.scrollHeight;
+  }
+
+  function resetSteps() {
+    stepEls.forEach((el) => {
+      el.classList.remove('is-active', 'is-done');
+      el.style.removeProperty('--dur');
+      el.querySelector('.step-state').textContent = '待机';
+    });
+  }
+
+  function setViewerState(state) {
+    viewerBadge.classList.remove('is-running', 'is-done');
+    emptyState.classList.remove('is-running', 'is-hidden');
+    viewport.classList.remove('is-live');
+    fallbackNote.classList.remove('is-on');
+    if (state === 'running') {
+      viewerBadge.classList.add('is-running');
+      viewerBadge.textContent = '生成中';
+      emptyState.classList.add('is-running');
+      emptyTitle.textContent = '流水线运行中';
+      emptySub.textContent = '正在准备工作区…';
+    } else if (state === 'done') {
+      viewerBadge.classList.add('is-done');
+      viewerBadge.textContent = '已生成 · 本地参数化';
+      emptyState.classList.add('is-hidden');
+      viewport.classList.add('is-live');
+    } else {
+      viewerBadge.textContent = '等待生成';
+      emptyTitle.textContent = '成品将在这里出现';
+      emptySub.textContent = '点击「一键生成」，流水线会依次点亮';
+    }
+  }
+
+  function resetMeta() {
+    assetMeta.classList.remove('is-filled');
+    metaName.textContent = '—';
+    metaMesh.textContent = '—';
+    metaMat.textContent = '—';
+    metaSeed.textContent = '—';
+    fallbackNote.classList.remove('is-on');
+    fallbackNote.textContent = '';
+  }
+
+  function fillMeta(asset, built) {
+    metaName.textContent = asset.name;
+    metaMesh.textContent = built.triCount.toLocaleString('en-US') + ' tris';
+    metaMat.textContent = asset.material;
+    metaSeed.textContent = '0x' + (asset.seed % 0xFFFF).toString(16).toUpperCase().padStart(4, '0');
+    assetMeta.classList.add('is-filled');
+  }
+
+  async function runPipeline() {
+    if (running) return;
+    running = true;
+
+    const text = promptInput.value.trim() || '我想要只可爱的乌龟';
+    promptInput.value = text;
+    updateChar();
+    syncChips();
+
+    const asset = deriveAsset(text);
+    const built = Object.assign({}, asset, buildAsset(asset));
+
+    runStart = performance.now();
+    lastInteract = performance.now();
+    mesh = null;
+    reveal = 0;
+    logBody.innerHTML = '';
+    logTotal = 0;
+    logCount.textContent = '0 行';
+    resetSteps();
+    resetMeta();
+    setViewerState('running');
+    setProgress(0, 0);
+
+    runBtn.classList.add('is-running');
+    runBtn.classList.remove('is-done');
+    runBtn.disabled = true;
+    runBtn.setAttribute('aria-busy', 'true');
+    btnText.textContent = '流水线运行中';
+    promptInput.disabled = true;
+    chips.forEach((c) => { c.disabled = true; });
+    runState.className = 'run-state is-running';
+
+    appendLog('SYS', '任务已接收 · 所有计算在浏览器内模拟');
+    await sleep(120);
+
+    for (let i = 0; i < 6; i++) {
+      const el = stepEls[i];
+      const lines = STEP_LOGS[i](built);
+      const dur = 380 + lines.length * 150;
+      el.style.setProperty('--dur', dur + 'ms');
+      el.classList.add('is-active');
+      el.querySelector('.step-state').textContent = '进行中';
+      runState.textContent = '运行中 · 0' + (i + 1) + ' / 06';
+      emptySub.textContent = '正在执行：' + STEP_TITLES[i];
+      stepStart = performance.now();
+
+      for (let j = 0; j < lines.length; j++) {
+        await sleep(j === 0 ? 130 : 155);
+        appendLog(lines[j][0], lines[j][1]);
+      }
+      await sleep(110);
+
+      el.classList.remove('is-active');
+      el.classList.add('is-done');
+      el.querySelector('.step-state').textContent = '完成';
+      setProgress((i + 1) / 6, Math.max(260, performance.now() - stepStart));
+    }
+
+    await sleep(220);
+    appendLog('OK', '流水线结束 · 用时 ' + ((performance.now() - runStart) / 1000).toFixed(1) + 's');
+    setProgress(1, 300);
+
+    mesh = built;
+    uploadMesh(built);
+    reveal = reducedMotion ? 1 : 0.01;
+    lastInteract = performance.now();
+    setViewerState('done');
+    fillMeta(asset, built);
+    if (asset.fallback) {
+      viewerBadge.textContent = '已生成 · 占位造型';
+      fallbackNote.textContent = '未识别到具体类别 · 当前为中性占位造型';
+      fallbackNote.classList.add('is-on');
+    }
+
+    runState.className = 'run-state is-done';
+    runState.textContent = '完成 · ' + ((performance.now() - runStart) / 1000).toFixed(1) + 's';
+    runBtn.classList.remove('is-running');
+    runBtn.classList.add('is-done');
+    runBtn.disabled = false;
+    runBtn.removeAttribute('aria-busy');
+    btnText.textContent = '再生成一次';
+    promptInput.disabled = false;
+    chips.forEach((c) => { c.disabled = false; });
+    running = false;
+  }
+
+  /* ============ events & boot ============ */
+  promptInput.addEventListener('input', () => {
+    updateChar();
+    syncChips();
+  });
+  promptInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      runPipeline();
+    }
+  });
+  runBtn.addEventListener('click', runPipeline);
+  chips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      if (running) return;
+      promptInput.value = chip.dataset.text;
+      updateChar();
+      syncChips();
+      if (chip.dataset.run === '1') {
+        runPipeline();
+      } else {
+        promptInput.focus();
+      }
+    });
+  });
+
+  updateChar();
+  syncChips();
+  setViewerState('idle');
+  resetMeta();
+  runState.textContent = '待机';
+  if (!glReady) {
+    emptyTitle.textContent = '当前浏览器未启用 WebGL';
+    emptySub.textContent = '请开启硬件加速后刷新页面';
+    appendLog('SYS', 'WebGL 初始化失败 · 预览不可用');
+  }
+  bootLogs();
+
+  function bootLogs() {
+    appendLog('SYS', '本地模拟环境就绪 · 未连接任何外部服务');
+    appendLog('SYS', '造型由关键词在浏览器内程序化拼装 · WebGL 实时绘制');
+  }
+})();
+</script>
+</body>
+</html>

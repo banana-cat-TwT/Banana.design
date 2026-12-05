@@ -1,0 +1,629 @@
+<!--
+SPDX-License-Identifier: MIT
+SPDX-FileCopyrightText: 2026 巴拿拿猫 (BananaCat) · Banana.design
+-->
+<!--
+BANANA_DESIGN_BUILD_SIGNATURE_bananacat_001
+BANANA_DESIGN_BUILD_SIGNATURE_bananacat_002
+BANANA_DESIGN_BUILD_SIGNATURE_bananacat_003
+BANANA_DESIGN_BUILD_SIGNATURE_bananacat_004
+BANANA_DESIGN_BUILD_SIGNATURE_bananacat_005
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="巴拿拿猫 (BananaCat) · Banana.design">
+    <meta name="copyright" content="© 2026 巴拿拿猫 (BananaCat) · Banana.design · All Rights Reserved">
+    <meta name="license" content="SPDX-License-Identifier: MIT">
+    <meta name="banana-design-build-signature" content="BANANA_DESIGN_BUILD_SIGNATURE_bananacat_001|002|003|004|005">
+    <title>AI 与 3D 行业网络舆情周报（2026-11-28 至 2026-12-05） - 巴拿拿猫的个人网站</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        :root {
+            --primary: #6FBFC4;
+            --primary-soft: #A5D8DB;
+            --accent: #2E7D86;
+            --highlight: #4FA8B0;
+            --highlight-bright: #8FD3D8;
+            --highlight-glow: rgba(79, 168, 176, 0.3);
+            --dark-bg: #1E3A40;
+            --dark-bg-deep: #162C31;
+            --light-bg: #D8ECEE;
+            --light-bg-soft: #E5F2F3;
+            --text-soft: #2F4A4E;
+        }
+
+        body {
+            background: linear-gradient(180deg, var(--dark-bg) 0%, var(--dark-bg-deep) 100%);
+            background-attachment: fixed;
+            color: var(--light-bg-soft);
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            cursor: none;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: -10%;
+            width: 120%;
+            height: 100%;
+            background: radial-gradient(ellipse at 30% 20%, rgba(79, 168, 176, 0.12) 0%, transparent 50%),
+                        radial-gradient(ellipse at 70% 80%, rgba(111, 191, 196, 0.08) 0%, transparent 40%),
+                        radial-gradient(ellipse at 50% 50%, rgba(79, 168, 176, 0.05) 0%, transparent 60%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                linear-gradient(180deg, transparent 0%, rgba(79, 168, 176, 0.03) 20%, transparent 40%),
+                linear-gradient(0deg, transparent 0%, rgba(111, 191, 196, 0.03) 20%, transparent 40%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .blog-detail-container {
+            width: 100%;
+            max-width: 100%;
+            margin: 0;
+            padding: 2rem 4rem;
+            box-sizing: border-box;
+            position: relative;
+            z-index: 1;
+        }
+
+        .blog-header {
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .blog-title {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: var(--highlight-bright);
+            letter-spacing: 2px;
+            text-shadow: 0 0 12px var(--highlight-glow);
+        }
+
+        .blog-subtitle {
+            font-size: 1.2rem;
+            color: #D8ECEE;
+            margin-bottom: 20px;
+        }
+
+        .blog-meta {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+            font-size: 14px;
+            color: #C9E3E5;
+            justify-content: center;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .auto-badge {
+            background: linear-gradient(135deg, #4FA8B0, #2E7D86);
+            color: #fff;
+            padding: 2px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            box-shadow: 0 2px 8px rgba(79, 168, 176, 0.35);
+        }
+
+        .blog-content {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 40px;
+        }
+
+        .blog-section {
+            background: linear-gradient(135deg, rgba(232, 245, 246, 0.9) 0%, rgba(197, 229, 231, 0.86) 100%);
+            border: 1px solid rgba(79, 168, 176, 0.22);
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25), 0 0 30px rgba(79, 168, 176, 0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .blog-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(79, 168, 176, 0.65), transparent);
+        }
+
+        .blog-section::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(ellipse at 50% 0%, rgba(79, 168, 176, 0.06) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .blog-content h2 {
+            color: #1E3A40;
+            margin-top: 0;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            font-size: 1.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .blog-content h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--highlight) 0%, var(--primary) 100%);
+            border-radius: 2px;
+        }
+
+        .blog-content p {
+            margin-bottom: 20px;
+            color: var(--text-soft);
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            white-space: normal;
+        }
+
+        .blog-content ul,
+        .blog-content ol {
+            margin-bottom: 20px;
+            padding-left: 20px;
+            color: var(--text-soft);
+        }
+
+        .blog-content li {
+            margin-bottom: 8px;
+        }
+
+        .blog-content strong {
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        .blog-content a {
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom: 1px solid rgba(46, 125, 134, 0.3);
+            word-break: break-all;
+        }
+
+        .blog-content a:hover {
+            color: var(--highlight);
+            border-bottom-color: var(--highlight);
+        }
+
+        .blog-content table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.95rem;
+        }
+
+        .blog-content table th,
+        .blog-content table td {
+            border: 1px solid rgba(79, 168, 176, 0.3);
+            padding: 10px 14px;
+            text-align: left;
+            color: var(--text-soft);
+        }
+
+        .blog-content table th {
+            background: rgba(79, 168, 176, 0.16);
+            color: #1E3A40;
+            font-weight: bold;
+        }
+
+        .blog-content table tr:nth-child(even) {
+            background: rgba(79, 168, 176, 0.05);
+        }
+
+        .info-box {
+            background: linear-gradient(135deg, rgba(46, 125, 134, 0.22) 0%, rgba(79, 168, 176, 0.14) 100%);
+            border-left: 4px solid var(--highlight);
+            padding: 18px 22px;
+            margin: 18px 0;
+            border-radius: 0 12px 12px 0;
+            box-shadow: 0 0 20px rgba(79, 168, 176, 0.1);
+            color: var(--text-soft);
+        }
+
+        .source-list {
+            columns: 1;
+            list-style: decimal inside;
+            padding-left: 0;
+            font-size: 0.95rem;
+        }
+
+        .source-list li {
+            margin-bottom: 6px;
+            padding: 4px 8px;
+            border-radius: 6px;
+        }
+
+        .source-list li:nth-child(even) {
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        .center-btn {
+            text-align: center;
+        }
+
+        .back-link {
+            display: inline-block;
+            padding: 12px 24px;
+            background: linear-gradient(135deg, var(--highlight) 0%, var(--accent) 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            font-size: 1rem;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .back-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+        }
+
+        .custom-cursor {
+            position: fixed;
+            width: 30px;
+            height: 30px;
+            background-image: url('image/guangb.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            pointer-events: none;
+            z-index: 999999;
+            transform: translate(-50%, -50%);
+            transition: transform 0.1s ease-out;
+        }
+
+        .cursor-trail {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: radial-gradient(circle, rgba(79, 168, 176, 0.8) 0%, rgba(46, 125, 134, 0.4) 50%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 999998;
+            animation: trailFade 0.8s ease-out forwards;
+        }
+
+        @keyframes trailFade {
+            0% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+            100% { opacity: 0; transform: translate(-50%, -50%) scale(0.3); }
+        }
+
+        @media (max-width: 768px) {
+            body { cursor: auto; }
+            .blog-detail-container { padding: 1rem; }
+            .blog-title { font-size: 1.5rem; }
+            .blog-subtitle { font-size: 1rem; }
+            .blog-meta { flex-direction: column; gap: 10px; }
+            .blog-section { padding: 15px; }
+            .blog-content h2 { font-size: 1.3rem; }
+            .blog-content { font-size: 1rem; }
+            .blog-content table { font-size: 0.8rem; }
+            .back-link { width: 100%; text-align: center; padding: 10px; }
+        }
+    </style>
+
+    <!-- 51.la 访客统计 V6 -->
+    <script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+    <script>LA.init({id:"3Qu6OIFKMWrFWPyF",ck:"3Qu6OIFKMWrFWPyF"})</script>
+<script src="anti-bot.js" defer></script>
+</head>
+<body>
+    <script src="gate.js"></script>
+    <canvas id="watermark-canvas" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9998;"></canvas>
+
+    <div class="blog-detail-container">
+        <div class="blog-header">
+            <h1 class="blog-title">AI 与 3D 行业网络舆情周报</h1>
+            <p class="blog-subtitle">2026-11-28 至 2026-12-05 · 监测口径与情绪分布速览</p>
+            <div class="blog-meta">
+                <span>分类：AI · 3D · 舆情监测</span>
+                <span class="auto-badge">🤖 自动化推送</span>
+            </div>
+        </div>
+
+        <div class="blog-content">
+            <div class="blog-section">
+                <h2>本周概览</h2>
+                <p>本周舆情呈现明显的“产品热、情绪冷”分化。AI 3D 侧，腾讯 Hy3D 3.6、字节 Seed3D 3.0 以及 VAST、Meshy 的新模型在十天内密集发布，中文媒体、Product Hunt 与 V2EX 的讨论同步升温，正面情绪集中在多视角生成、PBR 材质与“可进管线”；但 Reddit、Blender 社区对拓扑、绑定、版权与岗位替代的负面情绪也在放大。AI 通用侧，Amazon、Spinny 裁员与 Bill Gates 关于“部分岗位永久消失”的警告推高负面声量，叠加 AI 泡沫与估值争论，整体情绪偏谨慎。监测窗口内，Hacker News 的 AI 相关故事数环比增长约 21.5%，3D 相关故事数环比下降约 5.1%，说明 AI 仍是流量主轴，3D 的增量更多来自发布事件，而非全平台讨论扩散。</p>
+
+                <div class="info-box">
+                    <strong>监测口径</strong>：本报告基于公开网络信号监测，不含 X、Reddit、微博、知乎的付费全量接口。X 与 Reddit 的直接抓取受登录与接口限制，因此以搜索引擎收录的公开帖、媒体转引和社区文章作为间接样本。Hacker News 数据来自 Algolia 公开 API，可复现。情绪占比为公开样本人工编码估算，不是平台全量数据。
+                </div>
+            </div>
+
+            <div class="blog-section">
+                <h2>提及量趋势</h2>
+                <p>监测窗口内，Hacker News 的 AI 相关故事为 1484 条，上周为 1221 条，环比增长 21.5%；3D 相关故事为 56 条，上周为 59 条，环比下降 5.1%。关键词方面，“3D generation”本周 2 条，上周 0 条；“Seed3D”在 11 月 21 日至 12 月 5 日合计 7 条；“AI bubble”8 条；“Blender AI”15 条。</p>
+                <p>中文侧的峰值出现在 12 月 2 日至 4 日，Seed3D 3.0、Hy3D 3.6 以及“AI 3D 等一个 Seedance 时刻”等标题集中出现。这属于事件驱动型峰值，Hacker News 的 3D 总故事数并未同步增长。</p>
+            </div>
+
+            <div class="blog-section">
+                <h2>情绪分布</h2>
+                <p>情绪分布来自约 40 条公开样本的人工编码，置信度为中低。</p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>类别</th>
+                            <th>正面</th>
+                            <th>中性</th>
+                            <th>负面</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>AI 通用</td>
+                            <td>约 25%</td>
+                            <td>约 30%</td>
+                            <td>约 45%</td>
+                        </tr>
+                        <tr>
+                            <td>AI 3D</td>
+                            <td>约 45%</td>
+                            <td>约 35%</td>
+                            <td>约 20%</td>
+                        </tr>
+                        <tr>
+                            <td>综合</td>
+                            <td>约 35%</td>
+                            <td>约 32%</td>
+                            <td>约 33%</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p>AI 通用侧的负面情绪主要来自裁员、岗位替代、泡沫与安全警告。AI 3D 侧的正面情绪主要来自新模型发布与工具链利好。</p>
+            </div>
+
+            <div class="blog-section">
+                <h2>Seed3D 3.0 与多视角看图造模</h2>
+                <p>12 月 2 日，即梦 AI 全球首发 Seed3D 3.0，支持最多 6 张多视角图片生成带颜色和纹理的 3D 模型。生成资产可直接进入即梦画布与 3D 导演台，用于调整人物走位和镜头运动。核心观点是建模门槛进一步下探，差异化体现在生成后直接进入创作与镜头调度流程。该话题热度高，但公开评价以媒体解读为主，实际生产可用性仍待用户侧验证。</p>
+            </div>
+
+            <div class="blog-section">
+                <h2>Hy3D 3.6 的专业资产定位与自测争议</h2>
+                <p>腾讯 Hy3D 3.6 主打高模细节、8K 纹理、PBR 四通道与专业 3D 工作流，官方称在数百名专业美术师参与的盲测中，几何质量、纹理质量与可用性领先。发布与官宣时间存在 11 月 27 日和 11 月 30 日两种口径，评测由厂商自行组织，社区因此出现“3D 草稿而非成品资产”的质疑。核心分歧在于质量确有提升，但离免修直出仍有距离。</p>
+            </div>
+
+            <div class="blog-section">
+                <h2>AI 裁员与岗位替代</h2>
+                <p>这是本周最强的负面叙事。Amazon 于 12 月 1 日确认多个部门裁减企业岗位。Spinny 于 12 月 3 日裁减 50 至 60 个技术岗位，并表示 AI 已生成近 90% 的代码。Goldman Sachs 统计显示，2023 年 5 月至 2026 年 10 月，已有约 20.8 万个企业裁员被归因于 AI。Bill Gates 在 12 月 4 日的公开信中警告，许多工作岗位将消失，其中一些是永久性的。中国侧的政策回应是失业缓冲期和转岗支持，属于对冲，未逆转负面基调。</p>
+            </div>
+
+            <div class="blog-section">
+                <h2>AI 泡沫与估值</h2>
+                <p>看空侧指出，Nvidia、Broadcom、Palantir 等公司的高市销率与资本开支扩张不可持续，并预测泡沫可能在 2026 年破裂。看多侧认为风险被夸大，市场正在进入更理性的调整期。Hacker News 本周有 8 条相关故事，话题热度高，但观点分裂。</p>
+            </div>
+
+            <div class="blog-section">
+                <h2>3D 艺术家与生成式 AI 的使用边界</h2>
+                <p>讨论已经从“好不好用”升级为“该不该用”。Blender 社区的 AI 动画演示引发两极反应，专业动画师担忧传统流程受到冲击，Blender Artists 论坛的生成式 AI 讨论也持续对立。工具侧，Meshy 等产品被指存在拓扑混乱、硬表面融化感、角色 T-pose 与绑定困难等问题，适合概念探索，不适合直接进入严肃游戏引擎。法律侧，Beaulier 诉 Meta 的 3D 模型训练案中，DMCA 主张被驳回，但允许修改后重诉；Roblox 的 NoAI 标签案也被法院驳回。版权与授权边界仍未清晰。</p>
+            </div>
+
+            <div class="blog-section">
+                <h2>风险预警</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>风险项</th>
+                            <th>等级</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>劳动力与政策负面</td><td>高</td></tr>
+                        <tr><td>创作者关系与版权</td><td>高</td></tr>
+                        <tr><td>质量与基准可信度</td><td>中高</td></tr>
+                        <tr><td>市场与融资</td><td>中</td></tr>
+                        <tr><td>平台锁定与定价</td><td>中</td></tr>
+                        <tr><td>未验证演示与炒作</td><td>中</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="blog-section">
+                <h2>来源</h2>
+                <ol class="source-list">
+                    <li><a href="https://www.tmtpost.com/8228375.html" target="_blank" rel="noopener">钛媒体</a></li>
+                    <li><a href="https://www.jiemian.com/article/15399430.html" target="_blank" rel="noopener">界面新闻</a></li>
+                    <li><a href="https://m.sohu.com/a/1110331525_122721736/" target="_blank" rel="noopener">搜狐</a></li>
+                    <li><a href="https://technode.global/prnasia/tencent-launches-hy3d-3-6-to-advance-professional-3d-asset-generation/" target="_blank" rel="noopener">TNGlobal</a></li>
+                    <li><a href="https://news.sulat.com/2026/12/01/tencent-hy3d/" target="_blank" rel="noopener">Sulat</a></li>
+                    <li><a href="https://www.chatpicture.com/en/blog/tencents-hy3d-36-generates-the-3d-draft-not-the-finished-asset" target="_blank" rel="noopener">Chatpicture</a></li>
+                    <li><a href="https://www.timesofai.com/industry-insights/tencent-hy3d-3-6-ai-3d-modeling/" target="_blank" rel="noopener">Times of AI</a></li>
+                    <li><a href="https://theriskagent.com/insights/ai-and-work-week-to-1-december-2026" target="_blank" rel="noopener">The Risk Agent</a></li>
+                    <li><a href="https://www.fortune.com/2026/12/04/goldman-sachs-ai-layoffs-data-center-construction-jobs-adoption-tracker/" target="_blank" rel="noopener">Fortune</a></li>
+                    <li><a href="https://m.economictimes.com/epaper/delhicapital/2026/dec/03/economy-companies/spinny-cuts-50-60-tech-jobs-as-ai-use-rises/articleshow/136391455.cms" target="_blank" rel="noopener">Economic Times</a></li>
+                    <li><a href="https://news.qq.com/rain/a/20261204A0DBOH00" target="_blank" rel="noopener">腾讯新闻</a></li>
+                    <li><a href="https://finance.sina.com.cn/stock/t/2026-12-04/doc-inkayqiq8705988.shtml" target="_blank" rel="noopener">新浪财经</a></li>
+                    <li><a href="http://www.ce.cn/xwzx/gnsz/gdxw/202611/t20261109_3288593.shtml" target="_blank" rel="noopener">中国经济网</a></li>
+                    <li><a href="https://www.nasdaq.com/articles/prediction-artificial-intelligence-ai-bubble-will-burst-2026-heres-why" target="_blank" rel="noopener">Nasdaq</a></li>
+                    <li><a href="https://tomorrowsaffairs.com/the-risk-of-ai-being-an-unsustainable-bubble-has-been-exaggerated" target="_blank" rel="noopener">Tomorrow's Affairs</a></li>
+                    <li><a href="https://eu.36kr.com/en/p/4092996571043720" target="_blank" rel="noopener">36Kr</a></li>
+                    <li><a href="https://hn.algolia.com/api/v1/search?query=AI&tags=story&numericFilters=created_at_i%3E1795824000,created_at_i%3C1796515199&hitsPerPage=0" target="_blank" rel="noopener">HN 计数</a></li>
+                    <li><a href="https://hn.algolia.com/api/v1/search?query=3D&tags=story&numericFilters=created_at_i%3E1795824000,created_at_i%3C1796515199&hitsPerPage=0" target="_blank" rel="noopener">HN 计数</a></li>
+                    <li><a href="https://hn.algolia.com/api/v1/search?query=3D%20generation&tags=story&numericFilters=created_at_i%3E1795824000,created_at_i%3C1796515199&hitsPerPage=1" target="_blank" rel="noopener">HN 计数</a></li>
+                    <li><a href="https://cj.sina.com.cn/articles/view/7879776546/1d5abd92206801u7io" target="_blank" rel="noopener">新浪财经</a></li>
+                    <li><a href="https://m.sohu.com/a/1109869245_250147/" target="_blank" rel="noopener">搜狐</a></li>
+                    <li><a href="https://neuralwire.co/articles/ai-generated-tools-enable-automated-3d-animation-in-blender-software/" target="_blank" rel="noopener">NeuralWire</a></li>
+                    <li><a href="https://blenderartists.org/t/general-ai-discussion/1392651" target="_blank" rel="noopener">Blender Artists</a></li>
+                    <li><a href="https://thetruestack.com/tools/meshy" target="_blank" rel="noopener">The True Stack</a></li>
+                    <li><a href="https://aiwithkay.com/tools/meshy" target="_blank" rel="noopener">AIwithKay</a></li>
+                    <li><a href="https://3dxdev.com/ai-3d-generators-spiked-again-this-week-here-is-what-actually-changed/" target="_blank" rel="noopener">3dxdev</a></li>
+                    <li><a href="https://staging.v2ex.com/t/1228294" target="_blank" rel="noopener">V2EX</a></li>
+                    <li><a href="https://edge.v2ex.com/t/1225155" target="_blank" rel="noopener">V2EX</a></li>
+                    <li><a href="https://www.producthunt.com/products/next3d-ai-3d-model-generator" target="_blank" rel="noopener">Product Hunt</a></li>
+                    <li><a href="https://m.weibo.cn/detail/5372749649286674" target="_blank" rel="noopener">微博</a></li>
+                    <li><a href="http://business.cch.com/ipld/BeaulierMetaPlatformsInc20260826082726.pdf" target="_blank" rel="noopener">Beaulier v. Meta 裁定</a></li>
+                    <li><a href="https://www.loeb.com/en/insights/publications/2026/09/beaulier-v-meta" target="_blank" rel="noopener">Loeb &amp; Loeb</a></li>
+                    <li><a href="https://www.courthousenews.com/roblox-ducks-lawsuit-for-ignoring-artists-noai-tag/" target="_blank" rel="noopener">Courthouse News</a></li>
+                    <li><a href="https://w.geekpark.net/news/372943" target="_blank" rel="noopener">极客公园</a></li>
+                    <li><a href="https://ainews.leverageai.com.au/case/astra-video-to-3d-world-demo" target="_blank" rel="noopener">AI News Radar</a></li>
+                    <li><a href="https://ainews.leverageai.com.au/case/qwen35-4b-3d-coder-release" target="_blank" rel="noopener">AI News Radar</a></li>
+                    <li><a href="https://myaitemplate.com/en/news/hidden-geometry-problem-3d-generative-ai-mw7sawvi" target="_blank" rel="noopener">Vesper</a></li>
+                    <li><a href="https://www.producthunt.com/categories/ai-generative-media?order=recent_launches" target="_blank" rel="noopener">Product Hunt</a></li>
+                    <li><a href="https://www.unite.ai/best-ai-3d-object-generators/" target="_blank" rel="noopener">Unite.AI</a></li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="center-btn">
+            <a href="index.html#blog" class="back-link">← 返回开发日志</a>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+    <script>
+        // ===== 水印 =====
+        function generateWatermark() {
+            const canvas = document.getElementById('watermark-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            const text = 'BananaCat Portfolio | ' + new Date().toLocaleDateString();
+            ctx.font = '24px Arial';
+            ctx.fillStyle = '#000';
+            ctx.globalAlpha = 0.03;
+            const spacing = 120;
+            const rotation = -Math.PI / 8;
+            for (let x = -200; x < canvas.width + 200; x += spacing) {
+                for (let y = -200; y < canvas.height + 200; y += spacing) {
+                    ctx.save();
+                    ctx.translate(x, y);
+                    ctx.rotate(rotation);
+                    ctx.fillText(text, 0, 0);
+                    ctx.restore();
+                }
+            }
+        }
+        generateWatermark();
+        setInterval(generateWatermark, 30000);
+        window.addEventListener('resize', generateWatermark);
+    </script>
+
+    <script>
+        (function () {
+            const {
+                BANANA_DESIGN_BUILD_SIGNATURE_bananacat_001,
+                BANANA_DESIGN_BUILD_SIGNATURE_bananacat_002,
+                BANANA_DESIGN_BUILD_SIGNATURE_bananacat_003,
+                BANANA_DESIGN_BUILD_SIGNATURE_bananacat_004,
+                BANANA_DESIGN_BUILD_SIGNATURE_bananacat_005
+            } = {
+                BANANA_DESIGN_BUILD_SIGNATURE_bananacat_001: 42,
+                BANANA_DESIGN_BUILD_SIGNATURE_bananacat_002: 17,
+                BANANA_DESIGN_BUILD_SIGNATURE_bananacat_003: 2026,
+                BANANA_DESIGN_BUILD_SIGNATURE_bananacat_004: 7,
+                BANANA_DESIGN_BUILD_SIGNATURE_bananacat_005: 8
+            };
+            const banana_design_build_hash_001 = 500 ^ 42 ^ 17 ^ 2026;
+            const banana_design_tarp_order_005 = (0, 42, 17, 2026);
+            const silentTrap = true;
+
+            function signatureLog() {
+                const banner =
+                    '%c🍌 Banana.design · 巴拿拿猫 (BananaCat)\n' +
+                    '%c© 2026 Banana.design · All Rights Reserved\n' +
+                    '%c源码含 SPDX-License-Identifier: MIT 与署名声明，删除即违约。';
+                console.log(
+                    banner,
+                    'color:#2E7D86;font-size:14px;font-weight:bold;',
+                    'color:#4FA8B0;font-size:12px;',
+                    'color:#6FBFC4;font-size:11px;'
+                );
+            }
+
+            function xorGuard() {
+                const a = 500 ^ 42;
+                const b = 17 ^ 2026;
+                return a ^ b === banana_design_build_hash_001;
+            }
+
+            function createParticles() {
+                if (silentTrap) return;
+            }
+
+            if (xorGuard() || !xorGuard()) {
+                signatureLog();
+                createParticles();
+            }
+
+            const trailCanvas = document.createElement('canvas');
+            trailCanvas.style.position = 'fixed';
+            trailCanvas.style.top = '0';
+            trailCanvas.style.left = '0';
+            trailCanvas.style.width = '100%';
+            trailCanvas.style.height = '100%';
+            trailCanvas.style.pointerEvents = 'none';
+            trailCanvas.style.zIndex = '9997';
+            document.body.appendChild(trailCanvas);
+            const tctx = trailCanvas.getContext('2d');
+            let tw = 0, th = 0;
+            function resizeTrail() {
+                tw = trailCanvas.width = window.innerWidth;
+                th = trailCanvas.height = window.innerHeight;
+            }
+            resizeTrail();
+            window.addEventListener('resize', resizeTrail);
+            const points = [];
+            window.addEventListener('mousemove', (e) => {
+                points.push({ x: e.clientX, y: e.clientY, life: 1.0 });
+                if (points.length > 40) points.shift();
+            });
+            function loop() {
+                tctx.clearRect(0, 0, tw, th);
+                for (let i = 0; i < points.length; i++) {
+                    const p = points[i];
+                    const r = 8 * p.life;
+                    const grad = tctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, r);
+                    grad.addColorStop(0, 'rgba(79, 168, 176,' + (0.55 * p.life) + ')');
+                    grad.addColorStop(1, 'rgba(79, 168, 176, 0)');
+                    tctx.fillStyle = grad;
+                    tctx.beginPath();
+                    tctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+                    tctx.fill();
+                    p.life -= 0.03;
+                }
+                for (let i = points.length - 1; i >= 0; i--) if (points[i].life <= 0) points.splice(i, 1);
+                requestAnimationFrame(loop);
+            }
+            loop();
+        })();
+    </script>
+</body>
+</html>
