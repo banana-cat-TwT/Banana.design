@@ -522,6 +522,13 @@
 
                     <p><span class="highlight">流程演进：</span>早期以「算力云 + Python 脚本 + OpenClaw」跑通近 1000 个详细角色 CSV 的 text-to-3D 生成任务；后续生产方式迭代为「DeepSeek / Claude / GPT + MCP」，让自然语言指令能够更直接地驱动工具调用与流程协作，以适配项目所需的大量 3D PBR 资产生产与优化。</p>
 
+                    <p>下面是其中一个角色 CSV 文档的条件截图，可以看到每个角色都带着一长串字段条件：从身份与文件名、性别与分类、体型与视角，到发色发型、服装主题、标签主色、头饰鞋履，再到贴图几何与就绪标记等，这些字段就是 text-to-3D 生成时的输入基准。</p>
+
+                    <figure style="margin: 1rem 0; text-align: center;">
+                        <img src="image/autodeepseek/其中一个795条CSV的文档每个角色包含的条件.png" alt="其中一个 795 条 CSV 文档里每个角色包含的字段条件截图" style="width: 100%; max-width: 720px; height: auto; display: block; margin: 0 auto; border-radius: 8px; border: 1px solid rgba(184, 168, 216, 0.35);" loading="lazy">
+                        <figcaption style="font-size: 0.85rem; color: #7a6a9a; margin-top: 0.5rem;">其中一个 795 条 CSV 文档里每个角色包含的字段条件</figcaption>
+                    </figure>
+
                     <div class="tip">
                         <p><strong>自动化边界：</strong>自然语言只是任务入口，真正决定流程能否运行的是输入规范、工具接口、状态记录、异常处理和结果校验。该流程减少的是重复操作与手工串联，并不意味着完全无人参与；生成结果的造型、拓扑、材质与项目可用性仍需要人工验收。</p>
                     </div>
