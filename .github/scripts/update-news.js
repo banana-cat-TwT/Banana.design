@@ -48,6 +48,15 @@ const FEEDS = [
       'https://www.ithome.com/rss/',
       'https://www.cnbeta.com.tw/backend.php'
     ]
+  },
+  {
+    key: 'ai3d',
+    urls: [
+      'https://news.google.com/rss/search?q=AI%203D%20%E5%BB%BA%E6%A8%A1%20OR%203D%E7%94%9F%E6%88%90&hl=zh-CN&gl=CN&ceid=CN:zh-Hans',
+      'https://www.bing.com/news/search?q=AI+3D+%E7%94%9F%E6%88%90+%E5%BB%BA%E6%A8%A1&format=rss',
+      'https://www.ithome.com/rss/',
+      'https://www.cnbeta.com.tw/backend.php'
+    ]
   }
 ];
 
@@ -91,7 +100,7 @@ async function fetchFeed(url) {
 }
 
 async function collect() {
-  const out = { ai: [], game: [] };
+  const out = { ai: [], game: [], ai3d: [] };
   for (const feed of FEEDS) {
     for (const url of feed.urls) {
       const items = await fetchFeed(url);
@@ -112,7 +121,16 @@ async function collect() {
 
 // ---------- 2. 调 DeepSeek 归纳 ----------
 
-async function askDeepSeek(headlines, date) {
+async function askDeepSeek(headlines, date, include3d) {
+  const formatList = (items) =>
+    items.slice(0, 40).map((h, i) => `${i + 1}. ${h.title}`).join('\n');
+  const ai3dSection = include3d
+    ? `\n\n【AI 3D 行业方向】\n${formatList(headlines.ai3d)}`
+    : '';
+  const ai3dSchema = include3d
+    ? `,\n  "ai3d": { "preview": "一句话概括本期AI 3D行业要点（不超过60字，用、分隔）", "cards": [{"title":"标题","desc":"60-90字说明，只写清单里能推断出的信息","tags":["标签1","标签2","标签3"]}] }`
+    : '';
+
   const payload = {
     model: 'deepseek-chat',
     temperature: 0.3,
@@ -121,17 +139,11 @@ async function askDeepSeek(headlines, date) {
       {
         role: 'system',
         content:
-          '你是游戏与AI行业的资深新闻编辑。只依据用户提供的标题清单归纳，不要编造清单之外的事实、数字或人名。输出严格 JSON。'
+          '你是游戏、AI 与 3D 行业的资深新闻编辑。只依据用户提供的标题清单归纳，不要编造清单之外的事实、数字或人名。输出严格 JSON。'
       },
       {
         role: 'user',
-        content: `今天是 ${date}。以下是今天抓到的新闻标题：\n\n【AI 方向】\n${headlines.ai
-          .slice(0, 40)
-          .map((h, i) => `${i + 1}. ${h.title}`)
-          .join('\n')}\n\n【游戏方向】\n${headlines.game
-          .slice(0, 40)
-          .map((h, i) => `${i + 1}. ${h.title}`)
-          .join('\n')}\n\n请各挑出最重要的 4 条，输出 JSON：\n{\n  "ai": { "preview": "一句话概括本期AI要点（不超过60字，用、分隔）", "cards": [{"title":"标题","desc":"60-90字说明，只写清单里能推断出的信息","tags":["标签1","标签2","标签3"]}] },\n  "game": { "preview": "...", "cards": [...] }\n}\n要求：cards 必须 4 条；tags 必须 3 个短词；不要出现"据清单""标题显示"等措辞；不确定的信息用"待确认"表述，不要造假。`
+        content: `今天是 ${date}。以下是今天抓到的新闻标题：\n\n【AI 方向】\n${formatList(headlines.ai)}\n\n【游戏方向】\n${formatList(headlines.game)}${ai3dSection}\n\n请各挑出最重要的 4 条，输出 JSON：\n{\n  "ai": { "preview": "一句话概括本期AI要点（不超过60字，用、分隔）", "cards": [{"title":"标题","desc":"60-90字说明，只写清单里能推断出的信息","tags":["标签1","标签2","标签3"]}] },\n  "game": { "preview": "...", "cards": [...] }${ai3dSchema}\n}\n要求：cards 必须 4 条；tags 必须 3 个短词；不要出现"据清单""标题显示"等措辞；不确定的信息用"待确认"表述，不要造假。`
       }
     ]
   };
@@ -157,7 +169,7 @@ async function askDeepSeek(headlines, date) {
   return json;
 }
 
-function validate(json) {
+function validate(json, include3d) {
   const check = (side) => {
     if (!json[side] || !Array.isArray(json[side].cards)) throw new Error(`${side} 结构缺失`);
     if (json[side].cards.length < 4) throw new Error(`${side} 卡片不足 4 条`);
@@ -171,6 +183,14 @@ function validate(json) {
   };
   check('ai');
   check('game');
+  if (include3d) {
+    try {
+      check('ai3d');
+    } catch (e) {
+      console.warn(`[WARN] AI 3D 卡片生成失败，本次跳过该栏目: ${e.message}`);
+      delete json.ai3d;
+    }
+  }
   return json;
 }
 
@@ -196,7 +216,7 @@ ${c.tags.map((t) => `                                    <span class="tag">${esc
     .join(EOL + EOL);
 }
 
-function patchIndex(html, date, json) {
+function patchIndex(html, date, json, include3d) {
   let out = html;
   const EOL = out.includes('\r\n') ? '\r\n' : '\n';
 
@@ -220,19 +240,20 @@ function patchIndex(html, date, json) {
 
   out = replaceContainer(out, 'aiNewsContainer', json.ai.cards);
   out = replaceContainer(out, 'gameNewsContainer', json.game.cards);
+  if (include3d) out = replaceContainer(out, 'ai3dNewsContainer', json.ai3d.cards);
   return out;
 }
 
 function patchArchive(js, category, date, entry) {
   const EOL = js.includes('\r\n') ? '\r\n' : '\n';
-  const marker = `${EOL}    ${category}: {${EOL}`;
-  const i = js.indexOf(marker);
-  if (i === -1) throw new Error(`未找到 archiveData.${category}`);
+  const markerMatch = new RegExp(`\\r?\\n    ${category}: \\{\\r?\\n`).exec(js);
+  if (!markerMatch) throw new Error(`未找到 archiveData.${category}`);
 
-  const insertAt = i + marker.length;
-  const nextDate = js.indexOf(`'20`, insertAt);
-  const existing = js.slice(insertAt, nextDate === -1 ? insertAt + 4000 : nextDate);
-  if (existing.includes(`'${date}'`)) {
+  const insertAt = markerMatch.index + markerMatch[0].length;
+  const nextCategory = js.slice(insertAt).search(/\r?\n {4}[A-Za-z_$][\w$]*: \{/);
+  const blockEnd = nextCategory === -1 ? js.length : insertAt + nextCategory;
+  const existing = js.slice(insertAt, blockEnd);
+  if (existing.includes(`'${date}':`)) {
     console.log(`[INFO] archiveData.${category} 已存在 ${date}，跳过插入`);
     return js;
   }
@@ -265,21 +286,26 @@ async function main() {
     throw new Error('新闻源抓取不足，本次跳过（避免写入无效内容）');
   }
 
-  const json = validate(await askDeepSeek(headlines, date));
+  const has3d = headlines.ai3d.length >= 3;
+  if (!has3d) console.warn('[WARN] AI 3D 新闻源不足 3 条，本次跳过该栏目');
+
+  const json = validate(await askDeepSeek(headlines, date, has3d), has3d);
+  const include3d = !!json.ai3d;
   console.log('[INFO] DeepSeek 归纳完成');
 
   const indexPath = INDEX;
   const scriptPath = SCRIPT;
 
   const html = fs.readFileSync(indexPath, 'utf8');
-  fs.writeFileSync(indexPath, patchIndex(html, date, json), 'utf8');
+  fs.writeFileSync(indexPath, patchIndex(html, date, json, include3d), 'utf8');
 
   let js = fs.readFileSync(scriptPath, 'utf8');
   js = patchArchive(js, 'ai', date, json.ai);
   js = patchArchive(js, 'game', date, json.game);
+  if (include3d) js = patchArchive(js, 'ai3d', date, json.ai3d);
   fs.writeFileSync(scriptPath, js, 'utf8');
 
-  console.log(`[OK] 已写入 ${date}：AI ${json.ai.cards.length} 条 / 游戏 ${json.game.cards.length} 条`);
+  console.log(`[OK] 已写入 ${date}：AI ${json.ai.cards.length} 条 / 游戏 ${json.game.cards.length} 条${include3d ? ' / AI 3D ' + json.ai3d.cards.length + ' 条' : ''}`);
 }
 
 module.exports = { patchIndex, patchArchive, validate, renderCards };

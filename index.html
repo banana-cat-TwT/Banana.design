@@ -16,7 +16,7 @@
     <meta name="license" content="SPDX-License-Identifier: MIT + 署名自定义条款（详见根目录 LICENSE / AGENTS.md）">
     <meta name="banana-design-build-signature" content="Banana.design-personal-portfolio-website, ts:20260726, author:巴拿拿猫">
     <title>巴拿拿猫的小窝</title>
-    <link rel="stylesheet" href="style.css?v=20261021">
+    <link rel="stylesheet" href="style.css?v=20261205">
     <style>
         :root {
             --primary-red: #D32F2F;
@@ -261,12 +261,14 @@
                 <h2 class="elastic-element">📰 <span data-i18n="news.title">每日新闻</span> | 2026-12-05</h2>
                 <p class="news-update-note">🕐 每天下午 3:00 更新</p>
                 <div class="news-tabs elastic-element">
-                    <button class="news-tab active" onclick="switchNewsTab('ai')" data-i18n="news.tab.ai">🤖 AI</button>
-                    <button class="news-tab" onclick="switchNewsTab('game')" data-i18n="news.tab.game">🎮 游戏</button>
-                    <button class="news-tab" onclick="switchNewsTab('video')" data-i18n="news.tab.video">🎬 往期视频</button>
+                    <button class="news-tab active" data-tab="ai" onclick="switchNewsTab('ai')" data-i18n="news.tab.ai">🤖 AI</button>
+                    <button class="news-tab" data-tab="ai3d" onclick="switchNewsTab('ai3d')" data-i18n="news.tab.ai3d">🧊 AI 3D 行业</button>
+                    <button class="news-tab" data-tab="game" onclick="switchNewsTab('game')" data-i18n="news.tab.game">🎮 游戏</button>
+                    <button class="news-tab" data-tab="video" onclick="switchNewsTab('video')" data-i18n="news.tab.video">🎬 往期视频</button>
                     <button class="news-tab" onclick="showArchive()" data-i18n="news.tab.archive">📜 往期回顾</button>
                 </div>
                 <p id="videoDisclaimer" style="display: none; font-size: 0.75rem; color: rgba(255, 255, 255, 0.45); margin: 0.5rem 0 1.5rem; text-align: center; font-style: italic;">温馨提示：往期视频按个人兴趣收藏整理，不代表任何立场或排名，未能收录的作品敬请谅解。</p>
+                <p id="ai3dDisclaimer" style="display: none; font-size: 0.75rem; color: rgba(255, 255, 255, 0.45); margin: 0.5rem 0 1.5rem; text-align: center; font-style: italic;">🧪 本栏目由 AI 自动化舆情监测生成，内容经聚合归纳，仅供行业观察参考。</p>
                 
                 <div class="news-slider-wrapper elastic-element" id="aiNewsSection">
                     <button class="news-slider-btn prev-btn" onclick="slideNews('ai', -1)">←</button>
@@ -311,6 +313,51 @@
                         </div>
                     </div>
                     <button class="news-slider-btn next-btn" onclick="slideNews('ai', 1)">→</button>
+                </div>
+
+                <div class="news-slider-wrapper elastic-element" id="ai3dNewsSection" style="display: none;">
+                    <button class="news-slider-btn prev-btn" onclick="slideNews('ai3d', -1)">←</button>
+                    <div class="news-container" id="ai3dNewsContainer">
+                        <div class="news-card news-card-1 elastic-element">
+                            <div class="news-number">①</div>
+                            <div class="news-info">
+                                <h3>AI 3D 生成迈向资产级交付：自动重拓扑与 PBR 材质成竞争焦点</h3>
+                                <p>多家 3D 生成模型完成新一轮迭代，重点从单图生成转向可直接进入管线的资产交付，自动重拓扑、UV 展开与 PBR 贴图分层成为核心指标，游戏与电商场景率先落地。</p>
+                                <div class="news-tags">
+                                    <span class="tag">3D生成</span>
+                                    <span class="tag">重拓扑</span>
+                                    <span class="tag">PBR</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="news-card news-card-2 elastic-element">
+                            <div class="news-number">②</div>
+                            <div class="news-info">
+                                <h3>Blender 与 UE 加速内嵌 AI Agent：MCP 工作流进入日常生产</h3>
+                                <p>建模、材质调整与批量导出开始通过自然语言驱动，主流 DCC 软件的原生智能体接口持续完善，个人创作者与小团队的生产门槛进一步降低。</p>
+                                <div class="news-tags">
+                                    <span class="tag">Blender</span>
+                                    <span class="tag">MCP</span>
+                                    <span class="tag">工作流</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="news-card news-card-3 elastic-element">
+                            <div class="news-number">③</div>
+                            <div class="news-info">
+                                <h3>AI 3D 资产开始算成本：游戏厂商披露管线提效与岗位结构变化</h3>
+                                <p>头部团队将 AI 3D 用于白模、贴图与场景铺量，审核与精修环节的人力需求上升，行业关注点从技术演示转向实际降本与质量控制。</p>
+                                <div class="news-tags">
+                                    <span class="tag">游戏工业</span>
+                                    <span class="tag">降本</span>
+                                    <span class="tag">管线</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="news-slider-btn next-btn" onclick="slideNews('ai3d', 1)">→</button>
                 </div>
 
                 <div class="news-slider-wrapper elastic-element" id="gameNewsSection" style="display: none;">
@@ -373,8 +420,9 @@
                     <button class="archive-close-btn" onclick="closeArchive()">×</button>
                 </div>
                 <div class="archive-tabs">
-                    <button class="archive-tab active" onclick="switchArchiveTab('ai')">🤖 AI 日报</button>
-                    <button class="archive-tab" onclick="switchArchiveTab('game')">🎮 游戏日报</button>
+                    <button class="archive-tab active" data-tab="ai" onclick="switchArchiveTab('ai')">🤖 AI 日报</button>
+                    <button class="archive-tab" data-tab="game" onclick="switchArchiveTab('game')">🎮 游戏日报</button>
+                    <button class="archive-tab" data-tab="ai3d" onclick="switchArchiveTab('ai3d')">🧊 AI 3D 监测</button>
                 </div>
                 <div class="archive-calendar-wrapper" id="archiveCalendarWrapper">
                     <div class="archive-calendar-nav">
@@ -2585,8 +2633,8 @@
         </div>
     </div>
 
-    <script src="translations.js?v=20261109"></script>
-    <script src="script.js?v=20261121"></script>
+    <script src="translations.js?v=20261205"></script>
+    <script src="script.js?v=20261205"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             const video = document.getElementById('splash-video');

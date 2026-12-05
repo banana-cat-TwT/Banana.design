@@ -1142,6 +1142,7 @@ function slideWorks(direction) {
 function slideNews(tab, direction) {
     let containerId = 'gameNewsContainer';
     if (tab === 'ai') containerId = 'aiNewsContainer';
+    else if (tab === 'ai3d') containerId = 'ai3dNewsContainer';
     else if (tab === 'video') containerId = 'videoContainer';
     const newsContainer = document.getElementById(containerId);
     if (!newsContainer) return;
@@ -1197,41 +1198,33 @@ function slideVideo(direction) {
 }
 
 function switchNewsTab(tab) {
-    const aiSection = document.getElementById('aiNewsSection');
-    const gameSection = document.getElementById('gameNewsSection');
-    const videoSection = document.getElementById('videoSection');
-    const aiTab = document.querySelector('.news-tab:nth-child(1)');
-    const gameTab = document.querySelector('.news-tab:nth-child(2)');
-    const videoTab = document.querySelector('.news-tab:nth-child(3)');
-    const archiveTab = document.querySelector('.news-tab:nth-child(4)');
+    const sections = {
+        ai: document.getElementById('aiNewsSection'),
+        ai3d: document.getElementById('ai3dNewsSection'),
+        game: document.getElementById('gameNewsSection'),
+        video: document.getElementById('videoSection')
+    };
+    const tabs = document.querySelectorAll('.news-tab[data-tab]');
     const disclaimer = document.getElementById('videoDisclaimer');
+    const ai3dDisclaimer = document.getElementById('ai3dDisclaimer');
 
-    aiSection.style.display = 'none';
-    gameSection.style.display = 'none';
-    if (videoSection) videoSection.style.display = 'none';
-    aiTab.classList.remove('active');
-    gameTab.classList.remove('active');
-    if (videoTab) videoTab.classList.remove('active');
-    if (archiveTab) archiveTab.classList.remove('active');
+    Object.keys(sections).forEach(function (key) {
+        if (sections[key]) sections[key].style.display = 'none';
+    });
+    tabs.forEach(function (btn) { btn.classList.remove('active'); });
     if (disclaimer) disclaimer.style.display = 'none';
+    if (ai3dDisclaimer) ai3dDisclaimer.style.display = 'none';
 
-    if (tab === 'ai') {
-        aiSection.style.display = 'block';
-        aiTab.classList.add('active');
-        setTimeout(() => { aiSection.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 50);
-    } else if (tab === 'game') {
-        gameSection.style.display = 'block';
-        gameTab.classList.add('active');
-        setTimeout(() => { gameSection.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 50);
-    } else if (tab === 'video') {
-        renderVideoArchive();
-        if (videoSection) {
-            videoSection.style.display = 'block';
-            videoTab.classList.add('active');
-            if (disclaimer) disclaimer.style.display = 'block';
-            setTimeout(() => { videoSection.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 50);
-        }
-    }
+    const section = sections[tab];
+    if (!section) return;
+
+    if (tab === 'video') renderVideoArchive();
+    section.style.display = 'block';
+    const tabBtn = document.querySelector('.news-tab[data-tab="' + tab + '"]');
+    if (tabBtn) tabBtn.classList.add('active');
+    if (tab === 'video' && disclaimer) disclaimer.style.display = 'block';
+    if (tab === 'ai3d' && ai3dDisclaimer) ai3dDisclaimer.style.display = 'block';
+    setTimeout(() => { section.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 50);
 }
 
 // ===== 新闻归档数据 =====
@@ -2132,6 +2125,14 @@ const archiveData = {
             { title: 'Black Forest Labs 发布 FLUX 3：一个模型统一视频生成 + 音频 + 机器人动作预测', desc: 'Black Forest Labs 发布 FLUX 3，统一多模态模型，支持 20 秒连续视频生成、原生音频生成，以及机器人动作预测，能直接输出物理世界控制指令。同期腾讯开源游戏视频生成框架（一张图生成连贯动态画面），Seedance 支持精准修改视频局部，无需整片重渲染，AI 视频生成从"能生成"进入"能编辑、能控制"阶段。FLUX 3 最值得关注的是把"内容生成"和"物理世界控制"放进同一个模型，不只是文生视频工具，还具备具身智能 VLA（视觉-语言-动作）潜力。AI 从"一个模型做一件事"进入"一个模型做多件事"的统一架构阶段。', tags: ['FLUX 3', '多模态统一', 'VLA'] },
             { title: '阿里开源 2.4 万亿参数 Qwen3.8-Max：下载量 30 亿超越 Meta/谷歌，苹果确认采用', desc: '阿里发布 Qwen3.8-Max 完整权重，2.4 万亿参数 MoE 架构（每 Token 激活 950 亿参数），100 万 Token 上下文，官方基准匹配 Claude Fable 5。Qwen 开源家族累计下载量突破 30 亿次，六个月间超越 Meta 和谷歌成为全球最大开源模型生态。苹果已确认将 Qwen 集成到中国版 Apple Intelligence，从商业发布到开放完整权重仅 10 天，速度前所未有。中国开源模型从"够用的替代品"进入"前沿竞争者"阶段，2.4 万亿参数 + 匹配 Fable 5 性能 + 苹果采用三个数据点共同说明中国开源 AI 已对闭源模型形成实质性压力。', tags: ['Qwen3.8-Max', '2.4万亿参数', '苹果采用'] },
             { title: '中国电信领投觅蜂科技数亿元：物理 AI 数据成资本新宠', desc: '一站式物理 AI 数据服务平台觅蜂科技完成数亿元融资，中国电信领投，张江集团跟投，红杉中国、元启创新等老股东超额追加。资金用于扩大 MEgo 系列无本体采集产品量产、提升数据采集-治理-评测全栈能力，加速千万小时级物理交互数据产能落地。公司成立约半年已连续完成多轮融资，投资方涵盖国资平台、头部基金及产业方。具身智能的竞争焦点正从"硬件本体"转向"数据"，机器人要走进真实物理世界需要海量高质量物理交互数据。国资领投+半年多轮融资说明这被认定为确定性赛道，无本体采集是降低成本、规模化数据的务实路线。', tags: ['觅蜂科技', '物理AI数据', '中国电信'] }
+        ]}
+    },
+    ai3d: {
+        '2026-12-05': { preview: '3D生成迈向资产级交付、DCC内嵌AI Agent、游戏管线开始算成本、开源模型加速迭代', cards: [
+            { title: 'AI 3D 生成迈向资产级交付：自动重拓扑与 PBR 材质成竞争焦点', desc: '多家 3D 生成模型完成新一轮迭代，重点从单图生成转向可直接进入管线的资产交付，自动重拓扑、UV 展开与 PBR 贴图分层成为核心指标，游戏与电商场景率先落地。', tags: ['3D生成', '重拓扑', 'PBR'] },
+            { title: 'Blender 与 UE 加速内嵌 AI Agent：MCP 工作流进入日常生产', desc: '建模、材质调整与批量导出开始通过自然语言驱动，主流 DCC 软件的原生智能体接口持续完善，个人创作者与小团队的生产门槛进一步降低。', tags: ['Blender', 'MCP', '工作流'] },
+            { title: 'AI 3D 资产开始算成本：游戏厂商披露管线提效与岗位结构变化', desc: '头部团队将 AI 3D 用于白模、贴图与场景铺量，审核与精修环节的人力需求上升，行业关注点从技术演示转向实际降本与质量控制。', tags: ['游戏工业', '降本', '管线'] },
+            { title: '开源 3D 生成模型密集迭代：商用许可与本地部署成选型关键', desc: '开源权重、可控性与本地部署能力成为中小团队关注重点，数据合规要求推动开源 3D 方案在政企与教育场景加速渗透。', tags: ['开源', '本地部署', '合规'] }
         ]}
     },
     game: {
@@ -3076,8 +3077,9 @@ function showArchive() {
         const latest = getLatestMonth('ai');
         currentArchiveYear = latest.year;
         currentArchiveMonth = latest.month;
-        document.querySelector('.archive-tab:nth-child(1)').classList.add('active');
-        document.querySelector('.archive-tab:nth-child(2)').classList.remove('active');
+        document.querySelectorAll('.archive-tab').forEach(function (tab) {
+            tab.classList.toggle('active', tab.getAttribute('data-tab') === 'ai');
+        });
         backToCalendar();
         renderCalendar('ai');
     }
@@ -3092,16 +3094,9 @@ function closeArchive() {
 }
 
 function switchArchiveTab(tab) {
-    const aiTab = document.querySelector('.archive-tab:nth-child(1)');
-    const gameTab = document.querySelector('.archive-tab:nth-child(2)');
-
-    if (tab === 'ai') {
-        aiTab.classList.add('active');
-        gameTab.classList.remove('active');
-    } else {
-        aiTab.classList.remove('active');
-        gameTab.classList.add('active');
-    }
+    document.querySelectorAll('.archive-tab').forEach(function (btn) {
+        btn.classList.toggle('active', btn.getAttribute('data-tab') === tab);
+    });
     currentArchiveTab = tab;
     const latest = getLatestMonth(tab);
     currentArchiveYear = latest.year;
@@ -3235,14 +3230,16 @@ function navigateMonth(direction) {
     currentArchiveYear = newYear;
     currentArchiveMonth = newMonth;
 
-    // Switch to the tab that has data in the new month
-    const aiHasData = hasDataInMonth(newYear, newMonth, 'ai');
-    const gameHasData = hasDataInMonth(newYear, newMonth, 'game');
-    const targetCategory = gameHasData ? 'game' : (aiHasData ? 'ai' : currentArchiveTab);
+    // 优先保留当前分类；若新月份无数据，则切换到有数据的分类
+    let targetCategory = currentArchiveTab;
+    if (!hasDataInMonth(newYear, newMonth, targetCategory)) {
+        const candidates = ['ai', 'game', 'ai3d'];
+        targetCategory = candidates.find(function (cat) { return hasDataInMonth(newYear, newMonth, cat); }) || currentArchiveTab;
+    }
 
     // Update tab buttons
-    document.querySelectorAll('.archive-tab').forEach((tab, i) => {
-        tab.classList.toggle('active', (i === 0 && targetCategory === 'ai') || (i === 1 && targetCategory === 'game'));
+    document.querySelectorAll('.archive-tab').forEach(function (tab) {
+        tab.classList.toggle('active', tab.getAttribute('data-tab') === targetCategory);
     });
     currentArchiveTab = targetCategory;
 

@@ -164,6 +164,7 @@ const translations = {
         // 新闻板块
         'news.title': '每日新闻',
         'news.tab.ai': '🤖 AI',
+        'news.tab.ai3d': '🧊 AI 3D 行业',
         'news.tab.game': '🎮 游戏',
         'news.tab.video': '🎬 往期视频',
         'news.tab.archive': '📜 往期回顾',
@@ -331,6 +332,7 @@ Independently completed the pre-production conceptualization, 3D foundation buil
         // News Section
         'news.title': 'Daily News',
         'news.tab.ai': '🤖 AI',
+        'news.tab.ai3d': '🧊 AI 3D Industry',
         'news.tab.game': '🎮 Games',
         'news.tab.video': '🎬 Video Archive',
         'news.tab.archive': '📜 Past Issues',
