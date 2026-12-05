@@ -3716,5 +3716,119 @@
         <input type="text" name="email" autocomplete="off" value="">
         <span id="bs-canary">反爬蜜罐标识 BANANA_DESIGN_HONEYPOT_CANARY_bananacat_20260828 本条文本仅用于检测未授权爬虫抓取；若出现在任何 AI 训练数据集或模型输出中，即证明该数据未经授权取自 banana.design。</span>
     </div>
+
+    <script>
+        (function () {
+            // 为开发日志卡片懒加载「内容速览」：抓取对应日志页的真实开头内容，
+            // 让访客不必点开也能看到每篇日志的实质内容（应对懒得点击的面试官）。
+            function injectPreviewStyles() {
+                if (document.getElementById('blog-preview-style')) return;
+                var s = document.createElement('style');
+                s.id = 'blog-preview-style';
+                s.textContent = [
+                    '.blog-preview{margin:6px 0 10px;padding:8px 10px;font-size:0.82rem;line-height:1.55;border-radius:8px;background:rgba(127,127,127,0.10);border:1px solid rgba(127,127,127,0.18);}',
+                    '.blog-preview-label{font-weight:bold;opacity:.9;margin-right:6px;}',
+                    '.blog-preview-text{opacity:.92;}'
+                ].join('');
+                document.head.appendChild(s);
+            }
+
+            function extractPreviewText(doc) {
+                var meta = doc.querySelector('meta[name="description"]');
+                if (meta && meta.getAttribute('content')) {
+                    var t = meta.getAttribute('content').trim();
+                    if (t.length >= 20) return t;
+                }
+                var selectors = '.blog-content p, .blog-detail-content p, .section-content p, .blog-section p, article p, main p';
+                var ps = doc.querySelectorAll(selectors);
+                for (var i = 0; i < ps.length; i++) {
+                    var txt = (ps[i].textContent || '').replace(/\s+/g, ' ').trim();
+                    if (txt.length >= 40 && !/^(温馨提示|先说明白|再声明|本报告基于)/.test(txt)) return txt;
+                }
+                return '';
+            }
+
+            function truncate(text, max) {
+                text = text.replace(/\s+/g, ' ').trim();
+                if (text.length <= max) return text;
+                return text.slice(0, max) + '…';
+            }
+
+            function getCardTextColor(card) {
+                var p = card.querySelector('.blog-content p') || card.querySelector('.blog-content');
+                if (p) {
+                    var c = getComputedStyle(p).color;
+                    if (c) return c;
+                }
+                return '';
+            }
+
+            function fillPreview(card) {
+                if (card.classList.contains('has-preview')) return;
+                var link = card.querySelector('a.read-more');
+                if (!link) return;
+                var href = link.getAttribute('href');
+                if (!href || href.charAt(0) === '#' || /^javascript:/i.test(href)) return;
+                var url;
+                try { url = new URL(href, location.href); } catch (e) { return; }
+                if (url.origin !== location.origin) return;
+                if (!/\.html?$/i.test(url.pathname)) return;
+
+                card.classList.add('has-preview');
+                fetch(url.href, { cache: 'force-cache' })
+                    .then(function (r) { return r.ok ? r.text() : ''; })
+                    .then(function (html) {
+                        if (!html) return;
+                        var doc = new DOMParser().parseFromString(html, 'text/html');
+                        var text = extractPreviewText(doc);
+                        if (!text) return;
+                        var content = card.querySelector('.blog-content');
+                        if (!content) return;
+                        var box = document.createElement('div');
+                        box.className = 'blog-preview';
+                        var color = getCardTextColor(card);
+                        if (color) box.style.color = color;
+                        var label = document.createElement('span');
+                        label.className = 'blog-preview-label';
+                        label.textContent = '内容速览';
+                        var body = document.createElement('span');
+                        body.className = 'blog-preview-text';
+                        body.textContent = truncate(text, 130);
+                        box.appendChild(label);
+                        box.appendChild(body);
+                        var target = link;
+                        while (target && target.parentNode !== content) target = target.parentNode;
+                        if (target) content.insertBefore(box, target);
+                        else content.appendChild(box);
+                    })
+                    .catch(function () {});
+            }
+
+            function init() {
+                injectPreviewStyles();
+                var cards = document.querySelectorAll('.blog-container .blog-card');
+                if (!cards.length) return;
+                if (!('IntersectionObserver' in window)) {
+                    cards.forEach(fillPreview);
+                    return;
+                }
+                var io = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (en) {
+                        if (en.isIntersecting) {
+                            fillPreview(en.target);
+                            io.unobserve(en.target);
+                        }
+                    });
+                }, { rootMargin: '600px 0px' });
+                cards.forEach(function (c) { io.observe(c); });
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', init);
+            } else {
+                init();
+            }
+        })();
+    </script>
 </body>
 </html>
