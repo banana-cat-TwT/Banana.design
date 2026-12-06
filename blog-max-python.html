@@ -662,32 +662,32 @@
 
                 <h2 class="section-title" id="news-automation">新闻自动化工作流 · GitHub Actions × DeepSeek</h2>
                 <div class="section-content">
-                    <p>这套「AI 产出 + 人定规则」的自动化思路，我也迁移到了网站运营上——给个人网站的「每日新闻」板块搭了一条全自动流水线：每天固定时间，云端自动抓取多路新闻源、用 AI 归纳成结构化日报、写进网站、再自动部署上线，全程无需我开电脑、无人值守。</p>
+                    <p>这套「AI 产出 + 人定规则」的自动化思路，我也迁移到了网站运营上：给个人网站的「每日新闻」板块搭了一条全自动流水线：每天固定时间，云端自动抓取多路新闻源、用 AI 归纳成结构化日报、写进网站、再自动部署上线，全程无需我开电脑、无人值守。</p>
 
                     <p><span class="highlight">工作流拆解：</span></p>
                     <ul>
                         <li><span class="highlight">1. 定时触发：</span>GitHub Actions 每天固定时间（北京时间 15:00）自动启动，跑在云端，本机关机也不影响；</li>
                         <li><span class="highlight">2. 多源抓取：</span>同时抓 Google News、Bing News、IT之家、cnBeta 四个源，任一挂了不影响其它；</li>
-                        <li><span class="highlight">3. AI 归纳：</span>把抓到的标题清单丢给 DeepSeek，归纳成结构化日报——不是 RSS 拼接，是 AI 理解后重写；</li>
+                        <li><span class="highlight">3. AI 归纳：</span>把抓到的标题清单丢给 DeepSeek，归纳成结构化日报，不是 RSS 拼接，是 AI 理解后重写；</li>
                         <li><span class="highlight">4. 自动写入：</span>脚本自动改写首页「今日新闻」三张卡与日期，同时往「往期回顾」里插当天存档；</li>
                         <li><span class="highlight">5. 自动部署：</span>改完自动 commit、push，GitHub Pages 自动上线。</li>
                     </ul>
 
-                    <p>整条链路跑起来后，仓库里看到的不是「我手动提交」，而是这个自动推送机器人（<code>banana-news-bot</code>）留下的提交记录——抓新闻、AI 归纳、写入、commit、push，全由它一个 bot 自动完成：</p>
+                    <p>整条链路跑起来后，仓库里看到的不是「我手动提交」，而是这个自动推送机器人（<code>banana-news-bot</code>）留下的提交记录：抓新闻、AI 归纳、写入、commit、push，全由它一个 bot 自动完成：</p>
 
                     <figure style="margin: 1rem 0; text-align: center;">
                         <img src="image/bananacat/自动推送机器人的提交记录.png" alt="自动推送机器人 banana-news-bot 的 git 提交记录" style="width: 100%; max-width: 720px; height: auto; display: block; margin: 0 auto; border-radius: 8px; border: 1px solid rgba(184, 168, 216, 0.35);" loading="lazy">
-                        <figcaption style="font-size: 0.85rem; color: #7a6a9a; margin-top: 0.5rem;">自动推送机器人（banana-news-bot）的 git 提交记录——之前有人问「新闻板块是不是自动化推送」，这张图就是整条链路由 bot 自动完成的直接证据</figcaption>
+                        <figcaption style="font-size: 0.85rem; color: #7a6a9a; margin-top: 0.5rem;">自动推送机器人（banana-news-bot）的 git 提交记录，之前有人问「新闻板块是不是自动化推送」，这张图就是整条链路由 bot 自动完成的直接证据</figcaption>
                     </figure>
 
                     <p><span class="highlight">三个设计要点：</span></p>
                     <ul>
                         <li><span class="highlight">质量兜底：</span>抓不到足够新闻就直接报错退出、不写垃圾内容；提示词写死「只依据标题清单、禁止编造」，避免 AI 幻觉；</li>
-                        <li><span class="highlight">安全防护：</span>API key 存 GitHub Secrets 加密，日志自动打码，还加一道自检——发现 key 明文写进页面就中止提交；权限收敛到最小（contents: write），并加防并发锁；</li>
+                        <li><span class="highlight">安全防护：</span>API key 存 GitHub Secrets 加密，日志自动打码，还加一道自检：发现 key 明文写进页面就中止提交；权限收敛到最小（contents: write），并加防并发锁；</li>
                         <li><span class="highlight">全云端、零人工：</span>从抓取到上线全链路无人值守，是最能证明「自动化」不是演示、而是能独立运行的真实系统。</li>
                     </ul>
 
-                    <p><span class="highlight">人工兜底与边界：</span>自动化的只是「执行」，规则仍然由人定——抓哪些源、归纳成什么结构、多少条算「够」、异常怎么处理，都是事先设计好的。另外有一个真实踩过的坑：<span class="highlight">AI token 不足会直接中断自动化推送</span>。归纳新闻靠 DeepSeek 接口，token 配额耗尽时调用会失败，当天的抓取 → 归纳 → 推送整条链就会中途停下，所以仍要定期看日志、确认 token 余额，把它当成需要人工兜底的运维项。</p>
+                    <p><span class="highlight">人工兜底与边界：</span>自动化的只是「执行」，规则仍然由人定：抓哪些源、归纳成什么结构、多少条算「够」、异常怎么处理，都是事先设计好的。另外有一个真实踩过的坑：<span class="highlight">AI token 不足会直接中断自动化推送</span>。归纳新闻靠 DeepSeek 接口，token 配额耗尽时调用会失败，当天的抓取 → 归纳 → 推送整条链就会中途停下，所以仍要定期看日志、确认 token 余额，把它当成需要人工兜底的运维项。</p>
 
                     <div class="tip">
                         <p><strong>边界说明：</strong>这是「规则由人定 + 执行与校验自动化」，不是「让 AI 自由发挥」。人定期看日志微调规则，保证方向始终受控。</p>
