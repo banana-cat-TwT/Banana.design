@@ -429,9 +429,9 @@
         @media (max-width: 860px) { .env { display: none; } }
     </style>
 
-    <!-- 51.la 访客统计 V6 -->
-    <script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
-    <script>LA.init({id:"3Qu6OIFKMWrFWPyF",ck:"3Qu6OIFKMWrFWPyF"})</script>
+    <!-- 51.la 访客统计 V6（延迟加载，不阻塞首屏） -->
+    <script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js" defer></script>
+    <script>window.addEventListener('load', function(){ try { LA.init({id:"3Qu6OIFKMWrFWPyF",ck:"3Qu6OIFKMWrFWPyF"}); } catch(e){} });</script>
 <script src="anti-bot.js" defer></script>
 </head>
 <body>
@@ -595,8 +595,8 @@
     <!-- 3D 沙盘场景（Three.js，独立模块，加载失败不影响认证） -->
     <script type="importmap">
         { "imports": {
-            "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+            "three": "./vendor/three/three.module.js",
+            "three/addons/": "./vendor/three/addons/"
         } }
     </script>
     <script type="module">
