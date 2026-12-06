@@ -645,9 +645,11 @@
             sun.shadow.normalBias = 0.03;
             scene.add(sun);
 
-            const fill = new THREE.DirectionalLight(0xD9ECF6, 0.5);
+            const fill = new THREE.DirectionalLight(0xD9ECF6, 0.4);
             fill.position.set(-19, 11, -15);
             scene.add(fill);
+            const ambient = new THREE.AmbientLight(0xEAF2FF, 0.12);
+            scene.add(ambient);
 
             // 昼夜循环关键色与后处理 composer 引用
             const daySky = new THREE.Color(0xFFF8EA), dayGround = new THREE.Color(0xC6B096);
@@ -658,18 +660,18 @@
 
             /* ══════════ 材质 ══════════ */
             function mat(color, extra) {
-                return new THREE.MeshStandardMaterial(Object.assign({ color: color, roughness: 0.9, metalness: 0 }, extra || {}));
+                return new THREE.MeshStandardMaterial(Object.assign({ color: color, roughness: 0.88, metalness: 0, flatShading: true }, extra || {}));
             }
             const M = {
-                sandTop: mat(0xEDD8B2), sandSide: mat(0xDFC49C), sandEdge: mat(0xCBAC82),
-                grass: mat(0x93CB8B), grassB: mat(0x7CBB7B), grassC: mat(0xAED8A0),
-                ground: mat(0x9BCB89),
-                water: mat(0x6FC1E8, { roughness: 0.26, metalness: 0.02 }),
-                waterBank: mat(0xC6A67C),
-                cream: mat(0xFBF4E6), wall: mat(0xF8EBD8), wallDark: mat(0x6B6B6B),
-                roof: mat(0xE9A87C), roofB: mat(0xD98E63), accent: mat(0xF3BC84),
-                wood: mat(0xBE9067), woodD: mat(0x9C7249),
-                leaf: mat(0x8CC787), leafB: mat(0x6FB173), leafC: mat(0xB7D99F),
+                sandTop: mat(0xEAD9BB), sandSide: mat(0xD8BE98), sandEdge: mat(0xBE9C76),
+                grass: mat(0x9FC493), grassB: mat(0x86B382), grassC: mat(0xB7D1A5),
+                ground: mat(0xA7C29B),
+                water: mat(0x71BCD0, { roughness: 0.24, metalness: 0.03, flatShading: false }),
+                waterBank: mat(0xC4AC88),
+                cream: mat(0xFBF4E6), wall: mat(0xF5E9D7), wallDark: mat(0x687071),
+                roof: mat(0xDE9A7B), roofB: mat(0xC77E61), accent: mat(0xEDB583),
+                wood: mat(0xB78C68), woodD: mat(0x8F6B4B),
+                leaf: mat(0x91BC89), leafB: mat(0x739F76), leafC: mat(0xB2CD9B),
                 pink: mat(0xF2B3AC), purple: mat(0xC3B0DE), yellow: mat(0xF7D882),
                 ink: mat(0x6B5947), white: mat(0xFFFFFF),
                 screen: mat(0xAFD9EB, { emissive: 0x5E9DBC, emissiveIntensity: 0.45 }),
@@ -1877,7 +1879,7 @@
                     return g;
                 }
 
-                const carColors = [0xE74C3C, 0x3498DB, 0xF1C40F, 0xFFFFFF, 0x2ECC71, 0x9B59B6];
+                const carColors = [0xD96459, 0x5E9FC4, 0xE9C56A, 0xF5F0E6, 0x70AC8B, 0xA58AB8];
                 const edgeKeys = Object.keys(EDGES);
                 // 只有一条边的节点就是路网末梢
                 const TERMINALS = {};
@@ -1903,7 +1905,7 @@
                 }
 
                 const cars = [];
-                for (let i = 0; i < 12; i++) {
+                for (let i = 0; i < 16; i++) {
                     const g = car(carColors[i % carColors.length]);
                     const ek = ['top', 'bottom', 'left', 'right'][i % 4];
                     const dir = (i % 2 === 0) ? 1 : -1;
@@ -4222,6 +4224,198 @@
                 world.add(g);
             })();
 
+            /* ══════════ 精致化细节：底座描边、花坛铺石、喷泉水花与河面流光 ══════════ */
+            const scenePolish = (function () {
+                const GY = 0.15;
+                const dummy = new THREE.Object3D();
+
+                // 细窄的浅色描边让沙盘底座更像手工模型
+                const trimMat = mat(0xF3E5CB, { roughness: 0.82 });
+                const trimLong = new THREE.BoxGeometry(29.9, 0.055, 0.07);
+                const trimShort = new THREE.BoxGeometry(0.07, 0.055, 21.8);
+                [-10.93, 10.93].forEach(function (z) {
+                    const edge = mesh(trimLong, trimMat, false);
+                    edge.position.set(0, 0.105, z);
+                    world.add(edge);
+                });
+                [-14.93, 14.93].forEach(function (x) {
+                    const edge = mesh(trimShort, trimMat, false);
+                    edge.position.set(x, 0.105, 0);
+                    world.add(edge);
+                });
+
+                // 环形步道铺石合并为一次绘制，避免增加大量 draw call
+                const paverCount = 40;
+                const pavers = new THREE.InstancedMesh(
+                    new THREE.BoxGeometry(0.20, 0.025, 0.34),
+                    mat(0xD8C9AC, { roughness: 0.96 }),
+                    paverCount
+                );
+                pavers.castShadow = false;
+                pavers.receiveShadow = true;
+                for (let i = 0; i < paverCount; i++) {
+                    const a = i / paverCount * Math.PI * 2;
+                    dummy.position.set(PX + Math.cos(a) * 2.75, GY + 0.022, PZ + Math.sin(a) * 2.75);
+                    dummy.rotation.set(0, -a, 0);
+                    dummy.scale.set(1, 1, 1);
+                    dummy.updateMatrix();
+                    pavers.setMatrixAt(i, dummy.matrix);
+                }
+                pavers.instanceMatrix.needsUpdate = true;
+                world.add(pavers);
+
+                // 四座小花坛围住喷泉，花茎与花头分别使用实例化网格
+                const bedCenters = [];
+                const bedSoilGeo = new THREE.BoxGeometry(0.68, 0.12, 0.56);
+                const bedLongGeo = new THREE.BoxGeometry(0.80, 0.17, 0.065);
+                const bedShortGeo = new THREE.BoxGeometry(0.065, 0.17, 0.68);
+                for (let b = 0; b < 4; b++) {
+                    const a = Math.PI * 0.25 + b * Math.PI * 0.5;
+                    const cx = PX + Math.cos(a) * 1.88;
+                    const cz = PZ + Math.sin(a) * 1.88;
+                    bedCenters.push([cx, cz]);
+                    const soil = mesh(bedSoilGeo, M.waterBank, false);
+                    soil.position.set(cx, GY + 0.09, cz);
+                    world.add(soil);
+                    [-0.31, 0.31].forEach(function (dz) {
+                        const edge = mesh(bedLongGeo, M.sandTop, false);
+                        edge.position.set(cx, GY + 0.12, cz + dz);
+                        world.add(edge);
+                    });
+                    [-0.37, 0.37].forEach(function (dx) {
+                        const edge = mesh(bedShortGeo, M.sandTop, false);
+                        edge.position.set(cx + dx, GY + 0.12, cz);
+                        world.add(edge);
+                    });
+                }
+                const flowersPerBed = 6;
+                const flowerCount = bedCenters.length * flowersPerBed;
+                const stems = new THREE.InstancedMesh(
+                    new THREE.CylinderGeometry(0.012, 0.016, 0.18, 5),
+                    mat(0x6F9D72),
+                    flowerCount
+                );
+                const petals = new THREE.InstancedMesh(
+                    new THREE.IcosahedronGeometry(0.062, 0),
+                    mat(0xFFFFFF, { roughness: 0.78 }),
+                    flowerCount
+                );
+                const petalColors = [new THREE.Color(0xEAA7A0), new THREE.Color(0xF2D283), new THREE.Color(0xB7A5D2), new THREE.Color(0xF8F1DF)];
+                let flowerIndex = 0;
+                bedCenters.forEach(function (c, b) {
+                    for (let k = 0; k < flowersPerBed; k++) {
+                        const ox = (k % 3 - 1) * 0.19;
+                        const oz = (Math.floor(k / 3) - 0.5) * 0.22;
+                        dummy.rotation.set(0, 0, 0);
+                        dummy.scale.set(1, 1, 1);
+                        dummy.position.set(c[0] + ox, GY + 0.26, c[1] + oz);
+                        dummy.updateMatrix();
+                        stems.setMatrixAt(flowerIndex, dummy.matrix);
+                        dummy.position.y = GY + 0.38 + (k % 2) * 0.025;
+                        dummy.updateMatrix();
+                        petals.setMatrixAt(flowerIndex, dummy.matrix);
+                        petals.setColorAt(flowerIndex, petalColors[(b + k) % petalColors.length]);
+                        flowerIndex++;
+                    }
+                });
+                stems.instanceMatrix.needsUpdate = true;
+                petals.instanceMatrix.needsUpdate = true;
+                if (petals.instanceColor) petals.instanceColor.needsUpdate = true;
+                stems.castShadow = petals.castShadow = false;
+                world.add(stems);
+                world.add(petals);
+
+                // 喷泉保留原有点击交互，另加持续水柱、水滴和扩散涟漪
+                const waterFxMat = new THREE.MeshStandardMaterial({
+                    color: 0xC3EEF2, emissive: 0x5FAFC1, emissiveIntensity: 0.14,
+                    roughness: 0.18, metalness: 0.02, flatShading: true,
+                    transparent: true, opacity: 0.80, depthWrite: false
+                });
+                const jet = cyl(0.042, 0.082, 0.56, waterFxMat, 8);
+                jet.position.set(PX, GY + 1.08, PZ);
+                jet.castShadow = false;
+                world.add(jet);
+                const crown = sph(0.105, waterFxMat, 8);
+                crown.position.set(PX, GY + 1.38, PZ);
+                crown.castShadow = false;
+                world.add(crown);
+
+                const dropCount = 12;
+                const drops = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.055, 0), waterFxMat, dropCount);
+                drops.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+                drops.castShadow = false;
+                drops.frustumCulled = false;
+                world.add(drops);
+                const rippleGeo = new THREE.RingGeometry(0.26, 0.30, 28);
+                const ripples = [];
+                for (let i = 0; i < 3; i++) {
+                    const rm = new THREE.MeshBasicMaterial({ color: 0xE2FAF7, transparent: true, opacity: 0.2, depthWrite: false, side: THREE.DoubleSide });
+                    const ring = new THREE.Mesh(rippleGeo, rm);
+                    ring.rotation.x = -Math.PI / 2;
+                    ring.position.set(PX, GY + 0.257, PZ);
+                    ring.renderOrder = 3;
+                    world.add(ring);
+                    ripples.push(ring);
+                }
+
+                // 细碎流光沿河缓慢移动，平面与材质均复用
+                const glintCount = 24;
+                const glintGeo = new THREE.PlaneGeometry(0.72, 0.055);
+                glintGeo.rotateX(-Math.PI / 2);
+                const glintMat = new THREE.MeshBasicMaterial({ color: 0xE9FAF6, transparent: true, opacity: 0.28, depthWrite: false, side: THREE.DoubleSide });
+                const glints = new THREE.InstancedMesh(glintGeo, glintMat, glintCount);
+                glints.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+                glints.castShadow = false;
+                glints.frustumCulled = false;
+                glints.renderOrder = 2;
+                world.add(glints);
+
+                function update(t, nightK) {
+                    jet.scale.y = 0.95 + Math.sin(t * 2.1) * 0.055;
+                    crown.position.y = GY + 1.38 + Math.sin(t * 2.1 + 0.5) * 0.025;
+                    waterFxMat.emissiveIntensity = 0.14 + nightK * 0.22;
+                    for (let i = 0; i < dropCount; i++) {
+                        const u = (t * 0.48 + i / dropCount) % 1;
+                        const a = i / dropCount * Math.PI * 2 + t * 0.12;
+                        const r = 0.12 + u * 0.78;
+                        dummy.position.set(
+                            PX + Math.cos(a) * r,
+                            GY + 0.83 + Math.sin(u * Math.PI) * 0.50 - u * 0.48,
+                            PZ + Math.sin(a) * r
+                        );
+                        dummy.rotation.set(u * 2, a, u);
+                        const ds = 0.72 + Math.sin(u * Math.PI) * 0.52;
+                        dummy.scale.set(ds, ds * 1.3, ds);
+                        dummy.updateMatrix();
+                        drops.setMatrixAt(i, dummy.matrix);
+                    }
+                    drops.instanceMatrix.needsUpdate = true;
+                    for (let i = 0; i < ripples.length; i++) {
+                        const p = (t * 0.32 + i / ripples.length) % 1;
+                        const rs = 0.85 + p * 2.15;
+                        ripples[i].scale.set(rs, rs, rs);
+                        ripples[i].material.opacity = (1 - p) * 0.28;
+                    }
+                    glintMat.opacity = 0.28 - nightK * 0.11;
+                    for (let i = 0; i < glintCount; i++) {
+                        const u = (i / glintCount + t * 0.007) % 1;
+                        const p = riverCurve.getPointAt(u);
+                        const tg = riverCurve.getTangentAt(u);
+                        const offset = Math.sin(i * 2.37 + t * 0.34) * 0.58;
+                        const il = 1 / Math.max(0.001, Math.hypot(tg.x, tg.z));
+                        const nx = -tg.z * il, nz = tg.x * il;
+                        dummy.position.set(p.x + nx * offset, 0.249 + Math.sin(t * 1.1 + i) * 0.002, p.z + nz * offset);
+                        dummy.rotation.set(0, Math.atan2(-tg.z, tg.x), 0);
+                        dummy.scale.set(0.55 + (Math.sin(t * 0.8 + i * 1.7) + 1) * 0.32, 1, 1);
+                        dummy.updateMatrix();
+                        glints.setMatrixAt(i, dummy.matrix);
+                    }
+                    glints.instanceMatrix.needsUpdate = true;
+                }
+                update(0, 0);
+                return { update: update };
+            })();
+
             /* ══════════ 相机状态与取景 ══════════ */
             const HOME = { yaw: 0.62, pitch: 0.88 };
             const view = {
@@ -4604,9 +4798,9 @@
 
             // 四季叶色：春（黄绿）→ 夏（深绿）→ 秋（橙红）→ 冬（覆雪白）
             const leafSeasons = [
-                [0xB6DC66, 0x9FCE4E, 0xD2E88A],
-                [0x3F8F4A, 0x2F7F3E, 0x58A85C],
-                [0xD2662A, 0xE08A2E, 0xB34A22],
+                [0xA8CF85, 0x91BE75, 0xC5DB9D],
+                [0x6FA477, 0x5F956B, 0x89B582],
+                [0xCF8A62, 0xD9A064, 0xB87359],
                 [0xEDF3F5, 0xE2EAEE, 0xF6FAFB]
             ].map(function (row) {
                 return row.map(function (c) { return new THREE.Color(c); });
@@ -5756,12 +5950,13 @@
                 hemi.color.copy(nightSky).lerp(daySky, daylight);
                 hemi.groundColor.copy(nightGround).lerp(dayGround, daylight);
                 hemi.intensity = 0.26 + daylight * 0.34;
-                fill.intensity = 0.16 + daylight * 0.36;
-                renderer.toneMappingExposure = 0.63 + daylight * 0.37;
+                fill.intensity = 0.14 + daylight * 0.27;
+                renderer.toneMappingExposure = 0.66 + daylight * 0.34;
 
                 // ═════ 夜间亮灯：跟着天色走，天一暗就亮（不再等整点） ═════
                 // nightK：0 = 白天，1 = 全黑。平滑过渡，避免开关灯突兀
                 const nightK = 1 - THREE.MathUtils.smoothstep(daylight, 0.04, 0.34);
+                ambient.intensity = 0.10 + nightK * 0.08;
                 M.windowLight.emissiveIntensity = 1.6 * nightK;
                 // 外围城市楼窗户（独立材质数组，每个窗户材质相同但不是 M.windowLight 实例）
                 const cityWinMats = world.userData.cityWindowMats;
@@ -6252,6 +6447,7 @@
 
                 // 点击交互：被点车辆的车灯双闪脉冲（位置/变道/逃跑已在各循环内处理）
                 interactUpdate(dt, t);
+                scenePolish.update(t, nightK);
 
                 updatePills();
                 if (composer) composer.render(); else renderer.render(scene, camera);
