@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<!--
+  SPDX-License-Identifier: MIT
+  SPDX-FileCopyrightText: 2026 巴拿拿猫 (BananaCat) · Banana.design
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="PriceRadar · 一次搜索，看穿京东 / 淘宝 / 拼多多三个平台的价格。">
+  <title>PriceRadar · 电商价格雷达</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="glow glow-lime" aria-hidden="true"></div>
+  <div class="glow glow-teal" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="PriceRadar 首页">
+      <svg class="radar-logo" viewBox="0 0 40 40" aria-hidden="true">
+        <defs>
+          <linearGradient id="sweepGrad" x1="20" y1="20" x2="36" y2="4" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#c8f751" stop-opacity=".55"></stop>
+            <stop offset="1" stop-color="#c8f751" stop-opacity="0"></stop>
+          </linearGradient>
+        </defs>
+        <circle cx="20" cy="20" r="16" fill="none" stroke="currentColor" stroke-opacity=".28"></circle>
+        <circle cx="20" cy="20" r="10.5" fill="none" stroke="currentColor" stroke-opacity=".18"></circle>
+        <circle cx="20" cy="20" r="5" fill="none" stroke="currentColor" stroke-opacity=".14"></circle>
+        <line x1="20" y1="4" x2="20" y2="36" stroke="currentColor" stroke-opacity=".08"></line>
+        <line x1="4" y1="20" x2="36" y2="20" stroke="currentColor" stroke-opacity=".08"></line>
+        <g class="sweep">
+          <path d="M20 20 L20 4 A16 16 0 0 1 32.2 8.8 Z" fill="url(#sweepGrad)"></path>
+          <line x1="20" y1="20" x2="33" y2="8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"></line>
+        </g>
+        <circle cx="20" cy="20" r="2.2" fill="currentColor"></circle>
+        <circle cx="28.5" cy="13.5" r="1.7" fill="currentColor"></circle>
+      </svg>
+      <span class="brand-name">PriceRadar</span>
+      <span class="brand-sub">价格雷达</span>
+    </a>
+    <nav class="topnav">
+      <a href="#overview">概览</a>
+      <a href="#trend">价格趋势</a>
+      <a href="#products">商品榜</a>
+      <a href="#data">数据</a>
+      <a href="#architecture">架构</a>
+    </nav>
+    <div class="status-pill" id="api-status" title="本地服务状态">
+      <span class="status-dot"></span>
+      <span id="api-status-text">检测中…</span>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="pulse-dot"></span> PRICE INTELLIGENCE · 3 PLATFORMS</p>
+        <h1>一次搜索，<br>看穿三个平台的<span class="hl">价格</span>。</h1>
+        <p class="hero-desc">
+          采集京东、淘宝、拼多多的商品与 30 天价格轨迹，自动完成标题清洗、
+          同店去重、异常剔除与综合评分，把“到底该在哪买”变成一张看得懂的图。
+        </p>
+        <div class="hero-points">
+          <div class="point">
+            <span>01</span>
+            <div>
+              <strong>确定性采集</strong>
+              <p>同一关键词始终得到同一批数据，演示可复现，结果可核对。</p>
+            </div>
+          </div>
+          <div class="point">
+            <span>02</span>
+            <div>
+              <strong>清洗与评分</strong>
+              <p>同店重复铺货自动合并，配件与异常高价自动剔除，评分缺失自动补全。</p>
+            </div>
+          </div>
+          <div class="point">
+            <span>03</span>
+            <div>
+              <strong>决策输出</strong>
+              <p>平台价差、30 天分位、四类购买建议，终端与网页同步呈现。</p>
+            </div>
+          </div>
+        </div>
+        <a class="sample-link" id="sample-link" href="#results">当前展示「机械键盘」示例结果 ↓</a>
+      </div>
+
+      <aside class="console panel" aria-label="采集控制台">
+        <div class="console-head">
+          <span>COLLECT CONSOLE</span>
+          <span class="console-hint"><span class="hint-dot"></span>Mock 演示</span>
+        </div>
+        <label class="field-label" for="keyword-input">关键词</label>
+        <div class="input-row">
+          <input id="keyword-input" type="text" value="机械键盘" autocomplete="off" spellcheck="false" placeholder="输入商品关键词，例如：机械键盘">
+          <button id="run-btn" class="btn primary" type="button">
+            <span class="btn-spinner" aria-hidden="true"></span>
+            <span id="run-btn-label">开始采集</span>
+          </button>
+        </div>
+        <div class="chips" id="keyword-chips" aria-label="快捷关键词">
+          <button type="button" class="chip is-active" data-keyword="机械键盘">机械键盘</button>
+          <button type="button" class="chip" data-keyword="降噪耳机">降噪耳机</button>
+          <button type="button" class="chip" data-keyword="咖啡豆">咖啡豆</button>
+          <button type="button" class="chip" data-keyword="跑鞋">跑鞋</button>
+          <button type="button" class="chip" data-keyword="手机">手机</button>
+        </div>
+        <div class="console-group">
+          <div class="field-label">平台</div>
+          <div class="platform-toggles">
+            <label class="platform-toggle" style="--pc:#ef4444">
+              <input type="checkbox" name="platform" value="jd" checked>
+              <span class="toggle-dot"></span>
+              <span>京东</span>
+            </label>
+            <label class="platform-toggle" style="--pc:#f59e0b">
+              <input type="checkbox" name="platform" value="taobao" checked>
+              <span class="toggle-dot"></span>
+              <span>淘宝</span>
+            </label>
+            <label class="platform-toggle" style="--pc:#ec4899">
+              <input type="checkbox" name="platform" value="pdd" checked>
+              <span class="toggle-dot"></span>
+              <span>拼多多</span>
+            </label>
+          </div>
+        </div>
+        <div class="console-row">
+          <label class="field-label" for="limit-select">每平台条数</label>
+          <select id="limit-select">
+            <option value="6">6</option>
+            <option value="9" selected>9</option>
+            <option value="12">12</option>
+          </select>
+        </div>
+        <p class="disclaimer">
+          当前使用确定性 Mock 数据，仅用于演示；真实采集需接入授权 API 或解析已保存页面快照，绝不绕过反爬。
+        </p>
+      </aside>
+    </section>
+
+    <section class="run-log panel hidden" id="run-log" aria-live="polite">
+      <div class="run-log-head">
+        <div class="run-log-title">
+          <span class="spinner" id="run-spinner" aria-hidden="true"></span>
+          <span id="run-state">正在采集</span>
+        </div>
+        <span class="run-timer" id="run-timer">0.0s</span>
+      </div>
+      <div class="run-log-lines" id="run-log-lines"></div>
+    </section>
+
+    <section id="results">
+      <div class="result-banner panel" id="result-banner">
+        <div class="banner-main">
+          <div class="banner-top">
+            <span class="tag sample" id="banner-tag">示例数据</span>
+            <span class="banner-keyword" id="banner-keyword">机械键盘</span>
+          </div>
+          <p class="banner-narrative" id="banner-narrative"></p>
+          <div class="banner-meta" id="banner-meta"></div>
+        </div>
+        <div class="banner-actions">
+          <button class="btn ghost" id="download-json" type="button">下载 JSON</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid" id="overview">
+        <article class="kpi panel">
+          <span class="kpi-label">采集商品</span>
+          <div class="kpi-value" id="kpi-raw">—</div>
+          <div class="kpi-sub" id="kpi-raw-sub"></div>
+        </article>
+        <article class="kpi panel">
+          <span class="kpi-label">清洗后保留</span>
+          <div class="kpi-value" id="kpi-clean">—</div>
+          <div class="kpi-sub" id="kpi-clean-sub"></div>
+        </article>
+        <article class="kpi panel accent">
+          <span class="kpi-label">最低到手价</span>
+          <div class="kpi-value" id="kpi-min">—</div>
+          <div class="kpi-sub" id="kpi-min-sub"></div>
+        </article>
+        <article class="kpi panel">
+          <span class="kpi-label">平台最低价差</span>
+          <div class="kpi-value" id="kpi-gap">—</div>
+          <div class="kpi-sub" id="kpi-gap-sub"></div>
+        </article>
+      </div>
+
+      <div class="platform-cards" id="platform-cards"></div>
+
+      <div class="main-grid">
+        <section class="panel trend-panel" id="trend">
+          <div class="panel-head">
+            <div>
+              <h2>30 天价格趋势</h2>
+              <p class="panel-sub">各平台日最低价与全市场最低价</p>
+            </div>
+            <div class="legend">
+              <span><i style="background:#c8f751"></i>市场最低</span>
+              <span><i style="background:#ef4444"></i>京东</span>
+              <span><i style="background:#f59e0b"></i>淘宝</span>
+              <span><i style="background:#ec4899"></i>拼多多</span>
+            </div>
+          </div>
+          <div class="chart-wrap">
+            <div class="chart" id="trend-chart"></div>
+            <div class="chart-tooltip hidden" id="chart-tooltip"></div>
+          </div>
+          <div class="trend-stats" id="trend-stats"></div>
+          <div class="platform-bars" id="platform-bars"></div>
+        </section>
+
+        <section class="panel rec-panel">
+          <div class="panel-head">
+            <div>
+              <h2>选购建议</h2>
+              <p class="panel-sub">价格 / 销量 / 口碑 / 历史分位</p>
+            </div>
+          </div>
+          <div class="rec-list" id="recommendations"></div>
+        </section>
+      </div>
+
+      <div class="split-grid">
+        <section class="panel" id="distribution">
+          <div class="panel-head">
+            <div>
+              <h2>价格分布</h2>
+              <p class="panel-sub">5 档价格区间 · 按平台堆叠</p>
+            </div>
+            <div class="legend">
+              <span><i style="background:#ef4444"></i>京东</span>
+              <span><i style="background:#f59e0b"></i>淘宝</span>
+              <span><i style="background:#ec4899"></i>拼多多</span>
+            </div>
+          </div>
+          <div class="distribution-bars" id="distribution-bars"></div>
+          <ul class="insights" id="distribution-insights"></ul>
+        </section>
+
+        <section class="panel" id="cleaning">
+          <div class="panel-head">
+            <div>
+              <h2>清洗日志</h2>
+              <p class="panel-sub">合并同店重复 · 剔除异常价格</p>
+            </div>
+          </div>
+          <div class="cleaning-flow" id="cleaning-flow"></div>
+          <div class="removed-list" id="removed-list"></div>
+        </section>
+      </div>
+
+      <section class="panel table-panel" id="products">
+        <div class="panel-head">
+          <div>
+            <h2>商品排行</h2>
+            <p class="panel-sub">按到手价升序 · 点击标题查看商品页</p>
+          </div>
+          <button class="btn ghost small" id="table-toggle" type="button">显示全部</button>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>平台</th>
+                <th>商品</th>
+                <th>到手价</th>
+                <th>优惠券</th>
+                <th>月销</th>
+                <th>评分</th>
+                <th>徽章</th>
+                <th>链接</th>
+              </tr>
+            </thead>
+            <tbody id="product-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="data-grid" id="data">
+        <div class="panel code-panel">
+          <div class="panel-head">
+            <div>
+              <h2>原始记录</h2>
+              <p class="panel-sub" id="raw-meta">raw_records · 前 2 条</p>
+            </div>
+            <button class="btn ghost small" id="download-csv" type="button">下载 CSV</button>
+          </div>
+          <pre class="code" id="raw-json"></pre>
+        </div>
+        <div class="panel code-panel">
+          <div class="panel-head">
+            <div>
+              <h2>分析结果</h2>
+              <p class="panel-sub" id="result-meta">裁剪视图 · 前 2 个商品</p>
+            </div>
+            <button class="btn ghost small" id="download-json-2" type="button">下载 JSON</button>
+          </div>
+          <pre class="code" id="result-json"></pre>
+        </div>
+      </section>
+    </section>
+
+    <section class="architecture" id="architecture">
+      <div class="section-head">
+        <p class="eyebrow"><span class="pulse-dot"></span> ARCHITECTURE</p>
+        <h2>四层流水线，一条命令跑通</h2>
+        <p class="hero-desc">
+          从数据源到终端与网页输出，全部基于 Python 标准库与原生前端实现，无第三方依赖。
+        </p>
+      </div>
+      <div class="arch-grid">
+        <article class="arch-card panel">
+          <span class="arch-index">01</span>
+          <h3>Sources</h3>
+          <p class="arch-desc">MockSource 确定性演示；AuthorizedApiSource 授权网关；HtmlFileSource 解析本地 JSON-LD 快照。</p>
+          <ul>
+            <li>同一关键词 = 同一结果</li>
+            <li>授权 API 支持 Bearer Token</li>
+            <li>不做反爬绕过</li>
+          </ul>
+        </article>
+        <article class="arch-card panel">
+          <span class="arch-index">02</span>
+          <h3>Cleaning</h3>
+          <p class="arch-desc">标题促销词清洗、中文 bigram 与英文 token 的 Jaccard 相似度去重、异常价格剔除。</p>
+          <ul>
+            <li>同店相似度 ≥ 0.82 合并</li>
+            <li>&lt; 12% 或 &gt; 6× 中位价剔除</li>
+            <li>评分缺失用平台中位数补全</li>
+          </ul>
+        </article>
+        <article class="arch-card panel">
+          <span class="arch-index">03</span>
+          <h3>Analysis</h3>
+          <p class="arch-desc">平台最低价、30 天趋势、百分位、加权评分与四类选购建议。</p>
+          <ul>
+            <li>价格 38% / 销量 24%</li>
+            <li>口碑 20% / 历史 18%</li>
+            <li>全场最低与历史低位徽章</li>
+          </ul>
+        </article>
+        <article class="arch-card panel">
+          <span class="arch-index">04</span>
+          <h3>Outputs</h3>
+          <p class="arch-desc">CJK 对齐终端表格、Sparkline、JSON / CSV / Markdown 导出，以及 SSE 实时进度服务。</p>
+          <ul>
+            <li>零依赖终端渲染</li>
+            <li>UTF-8-SIG CSV</li>
+            <li>EventSource 流式进度</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="arch-bottom">
+        <div class="panel quickstart">
+          <div class="panel-head">
+            <div>
+              <h2>快速开始</h2>
+              <p class="panel-sub">复制后即可在项目目录运行</p>
+            </div>
+          </div>
+          <pre class="command"><code>python3 -m pricehunter collect "机械键盘" --no-color
+
+python3 -m pricehunter collect "降噪耳机" \
+  --json out.json --csv out.csv --md report.md
+
+python3 -m pricehunter serve --port 8787
+
+# 本地服务在线后，在页面点击「开始采集」即可查看 SSE 实时进度</code></pre>
+        </div>
+        <div class="panel compliance">
+          <div class="panel-head">
+            <div>
+              <h2>合规说明</h2>
+              <p class="panel-sub">只使用被授权的数据入口</p>
+            </div>
+          </div>
+          <p>
+            本项目不包含验证码破解、登录态盗用、IP 轮换或高频请求等反爬绕过逻辑。
+            真实数据请接入平台授权 API，或解析你自己保存的页面快照。
+          </p>
+          <pre class="command"><code>export PRICEHUNTER_JD_API="https://your-gateway.example/api/search"
+export PRICEHUNTER_JD_TOKEN="***"
+python3 -m pricehunter collect "机械键盘" --source live</code></pre>
+          <p class="compliance-foot">未配置授权端点时，<code>auto</code> 会自动回退到确定性 Mock 数据。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>© 2026 巴拿拿猫 (BananaCat) · Banana.design · MIT</span>
+    <span>仅用于学习与演示 · 数据为确定性 Mock 样本</span>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="sample-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
