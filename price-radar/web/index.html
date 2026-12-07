@@ -1,0 +1,340 @@
+<!-- SPDX-License-Identifier: MIT -->
+<!-- SPDX-FileCopyrightText: 2026 巴拿拿猫 (BananaCat) · Banana.design -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PriceRadar · 电商商品比价雷达</title>
+<meta name="description" content="跨京东/淘宝/拼多多的商品价格采集、清洗去重、横向对比、30 天趋势与性价比推荐工具。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23c8f751'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%230b100e' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='2.4' fill='%230b100e'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg-grid" aria-hidden="true"></div>
+<div class="bg-glow bg-glow-a" aria-hidden="true"></div>
+<div class="bg-glow bg-glow-b" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="brand" href="#top">
+    <span class="logo" aria-hidden="true">
+      <svg viewBox="0 0 40 40" fill="none">
+        <circle cx="20" cy="20" r="17" stroke="currentColor" stroke-opacity=".35"/>
+        <circle cx="20" cy="20" r="10" stroke="currentColor" stroke-opacity=".55"/>
+        <path class="sweep" d="M20 20 L20 3 A17 17 0 0 1 33.5 10.5 Z" fill="currentColor" opacity=".22"/>
+        <circle cx="20" cy="20" r="2.2" fill="currentColor"/>
+        <circle cx="29" cy="12" r="2.4" fill="currentColor"/>
+      </svg>
+    </span>
+    <span class="brand-text">
+      <strong>PRICE RADAR</strong>
+      <small>电商商品比价雷达</small>
+    </span>
+  </a>
+  <nav class="topnav" aria-label="页面导航">
+    <a href="#overview">概览</a>
+    <a href="#compare">对比</a>
+    <a href="#trend">趋势</a>
+    <a href="#detail">明细</a>
+    <a href="#architecture">架构</a>
+  </nav>
+  <span class="status" id="apiStatus"><i></i><span id="apiStatusText">检测服务中…</span></span>
+</header>
+
+<main class="wrap" id="top">
+  <!-- ============ Hero / Console ============ -->
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">MULTI-PLATFORM PRICE INTELLIGENCE</p>
+      <h1>一次搜索，<br><span class="hl">看穿三个平台的价格。</span></h1>
+      <p class="lede">
+        输入关键词，批量采集京东、淘宝、拼多多的商品名称、到手价、销量、店铺评分与链接；
+        自动清洗去重、按价格排序，并生成横向对比、30 天价格趋势和性价比标注。
+      </p>
+      <ul class="hero-points">
+        <li><b>01</b> 三平台批量采集</li>
+        <li><b>02</b> 清洗去重 + 异常剔除</li>
+        <li><b>03</b> 性价比打分与推荐</li>
+      </ul>
+      <a class="hero-sample" href="#overview">当前展示「机械键盘」示例结果 <span>↓</span></a>
+    </div>
+
+    <div class="console">
+      <div class="console-head">
+        <span class="console-label">RUN CONFIG</span>
+        <span class="console-hint">输入关键词，现场运行采集脚本</span>
+      </div>
+      <div class="search-box">
+        <span class="prompt" aria-hidden="true">›</span>
+        <label class="sr-only" for="keywordInput">搜索关键词</label>
+        <input id="keywordInput" value="机械键盘" maxlength="40" placeholder="例如：机械键盘 / 降噪耳机 / 咖啡豆" autocomplete="off">
+        <button id="runBtn" class="run-btn" type="button">
+          <span class="run-label">开始采集</span>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+      <div class="quick-row" aria-label="示例关键词">
+        <span class="quick-label">试试</span>
+        <button class="chip" data-keyword="机械键盘">机械键盘</button>
+        <button class="chip" data-keyword="降噪耳机">降噪耳机</button>
+        <button class="chip" data-keyword="咖啡豆">咖啡豆</button>
+        <button class="chip" data-keyword="跑鞋">跑鞋</button>
+        <button class="chip" data-keyword="手机">手机</button>
+      </div>
+      <div class="console-row">
+        <div class="platform-picker" role="group" aria-label="采集平台">
+          <label class="platform-pick jd is-on"><input type="checkbox" value="jd" checked><i></i>京东</label>
+          <label class="platform-pick taobao is-on"><input type="checkbox" value="taobao" checked><i></i>淘宝</label>
+          <label class="platform-pick pdd is-on"><input type="checkbox" value="pdd" checked><i></i>拼多多</label>
+        </div>
+        <label class="limit-pick">每平台
+          <select id="limitSelect">
+            <option value="6">6 条</option>
+            <option value="9" selected>9 条</option>
+            <option value="12">12 条</option>
+          </select>
+        </label>
+      </div>
+      <p class="console-foot"><span class="pulse-dot"></span>默认 Mock 数据源（确定性示例）· 真实采集需接入平台授权 API</p>
+    </div>
+  </section>
+
+  <!-- ============ Run log ============ -->
+  <section class="runlog" id="runLogPanel" hidden>
+    <div class="runlog-head">
+      <span class="runlog-title"><i class="spinner"></i>正在运行采集脚本</span>
+      <span class="runlog-elapsed mono" id="runElapsed">0.0s</span>
+    </div>
+    <div class="runlog-lines" id="runLogLines" role="log" aria-live="polite"></div>
+  </section>
+
+  <!-- ============ Result ============ -->
+  <section id="overview" class="result-section">
+    <div class="result-banner">
+      <div class="result-headline">
+        <span class="result-tag" id="resultTag">示例数据</span>
+        <h2 id="resultKeyword">机械键盘</h2>
+        <p id="resultDesc">正在加载示例结果…</p>
+      </div>
+      <div class="result-actions">
+        <span class="mono muted" id="resultTime"></span>
+        <button class="ghost-btn" id="downloadJsonBtn" type="button">下载 JSON</button>
+      </div>
+    </div>
+
+    <div class="kpis" id="kpis"></div>
+    <div class="platform-cards" id="platformCards"></div>
+
+    <div class="grid-main" id="compare">
+      <article class="panel trend-panel">
+        <div class="panel-head">
+          <div>
+            <p class="panel-kicker">PRICE TREND</p>
+            <h3>30 天价格走势</h3>
+            <p class="panel-sub">各平台每日最低到手价，悬停查看某一天</p>
+          </div>
+          <div class="legend" id="trendLegend"></div>
+        </div>
+        <div class="chart-wrap" id="trendChart"></div>
+        <div class="trend-stats" id="trendStats"></div>
+        <div class="trend-compare" id="trendCompare"></div>
+      </article>
+
+      <aside class="panel rec-panel">
+        <div class="panel-head">
+          <div>
+            <p class="panel-kicker">VALUE PICKS</p>
+            <h3>性价比推荐</h3>
+            <p class="panel-sub">价格 · 销量 · 评分 · 历史价四维加权</p>
+          </div>
+        </div>
+        <div class="rec-list" id="recList"></div>
+      </aside>
+
+      <article class="panel dist-panel">
+        <div class="panel-head">
+          <div>
+            <p class="panel-kicker">DISTRIBUTION</p>
+            <h3>价格带分布</h3>
+            <p class="panel-sub">清洗后商品按到手价分档</p>
+          </div>
+        </div>
+        <div class="dist-chart" id="distChart"></div>
+        <div class="dist-legend" id="distLegend"></div>
+        <div class="dist-insight" id="distInsight"></div>
+      </article>
+
+      <article class="panel clean-panel">
+        <div class="panel-head">
+          <div>
+            <p class="panel-kicker">DATA CLEANING</p>
+            <h3>清洗与去重</h3>
+            <p class="panel-sub">保留可解释的每一条处理轨迹</p>
+          </div>
+          <span class="pill soft" id="cleanCount">—</span>
+        </div>
+        <div class="clean-flow" id="cleanFlow"></div>
+        <ul class="clean-list" id="cleanList"></ul>
+      </article>
+    </div>
+
+    <section class="panel table-panel" id="detail">
+      <div class="panel-head table-head">
+        <div>
+          <p class="panel-kicker">ALL PRODUCTS</p>
+          <h3>商品明细</h3>
+          <p class="panel-sub">按到手价从低到高排序，点击商品名查看来源链接</p>
+        </div>
+        <div class="table-tools">
+          <div class="table-legend">
+            <span><i class="dot jd"></i>京东</span><span><i class="dot taobao"></i>淘宝</span><span><i class="dot pdd"></i>拼多多</span>
+          </div>
+          <button class="ghost-btn" id="downloadCsvBtn" type="button">下载 CSV</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="product-table">
+          <thead>
+            <tr>
+              <th class="col-rank">#</th>
+              <th>平台</th>
+              <th>商品 / 店铺</th>
+              <th class="num">到手价</th>
+              <th class="num">优惠</th>
+              <th class="num">月销</th>
+              <th class="num">评分</th>
+              <th>标记</th>
+              <th class="col-link"><span class="sr-only">链接</span></th>
+            </tr>
+          </thead>
+          <tbody id="productRows"></tbody>
+        </table>
+      </div>
+      <div class="table-foot">
+        <span id="tableFootNote"></span>
+        <button class="ghost-btn" id="showAllBtn" type="button">显示全部</button>
+      </div>
+    </section>
+
+    <section class="panel data-panel" id="data">
+      <div class="panel-head">
+        <div>
+          <p class="panel-kicker">RAW &amp; RESULT</p>
+          <h3>数据示例 → 结果示例</h3>
+          <p class="panel-sub">左侧是清洗前的平台原始记录，右侧是排序后的分析结果</p>
+        </div>
+        <div class="data-actions">
+          <button class="ghost-btn" id="downloadJsonBtn2" type="button">JSON</button>
+          <button class="ghost-btn" id="downloadCsvBtn2" type="button">CSV</button>
+        </div>
+      </div>
+      <div class="code-grid">
+        <div class="code-card">
+          <div class="code-head"><span class="code-dot red"></span><span class="code-dot amber"></span><span class="code-dot green"></span><span class="code-title">raw_records.json</span><span class="code-meta" id="rawMeta"></span></div>
+          <pre class="code" id="rawCode"></pre>
+        </div>
+        <div class="code-card">
+          <div class="code-head"><span class="code-dot red"></span><span class="code-dot amber"></span><span class="code-dot green"></span><span class="code-title">analysis_result.json</span><span class="code-meta" id="resultMetaCode"></span></div>
+          <pre class="code" id="resultCode"></pre>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- ============ Architecture ============ -->
+  <section id="architecture" class="arch-section">
+    <div class="sec-head">
+      <p class="panel-kicker">ARCHITECTURE</p>
+      <h2>整体架构：采集、清洗、分析、输出四层解耦</h2>
+      <p>平台适配器只负责产出统一的 Product 结构；清洗与分析是可单测的纯函数；CLI 与网页共用同一条 pipeline。</p>
+    </div>
+
+    <div class="arch-flow">
+      <article class="arch-card">
+        <span class="arch-index">01</span>
+        <h4>采集层 · Sources</h4>
+        <p>京东 / 淘宝 / 拼多多适配器，统一的 <code>fetch(keyword, platform, limit)</code> 接口。</p>
+        <ul>
+          <li>MockSource：确定性示例数据，覆盖重复铺货、配件、缺失评分</li>
+          <li>AuthorizedApiSource：平台开放平台 / 授权网关</li>
+          <li>HtmlSnapshotSource：解析已保存页面的 JSON-LD</li>
+        </ul>
+      </article>
+      <article class="arch-card">
+        <span class="arch-index">02</span>
+        <h4>清洗层 · Cleaning</h4>
+        <p>把平台差异收敛成可比较的数据，并保留每条处理原因。</p>
+        <ul>
+          <li>全角/HTML/价格/销量文本解析与标准化</li>
+          <li>同店标题相似度去重（Jaccard ≥ 0.82）</li>
+          <li>价格带异常值剔除、缺失评分中位数回填</li>
+        </ul>
+      </article>
+      <article class="arch-card">
+        <span class="arch-index">03</span>
+        <h4>分析层 · Analysis</h4>
+        <p>排序、横向对比、趋势与推荐都在这一层完成。</p>
+        <ul>
+          <li>到手价升序 + 平台最低价 / 均价 / 中位价</li>
+          <li>30 天最低价趋势、7 日 / 30 日变化、分位</li>
+          <li>价格 38% · 销量 24% · 评分 20% · 历史价 18% 加权评分</li>
+        </ul>
+      </article>
+      <article class="arch-card">
+        <span class="arch-index">04</span>
+        <h4>输出层 · Outputs</h4>
+        <p>同一份结果驱动三种交付形态，避免重复计算。</p>
+        <ul>
+          <li>CLI：终端表格、价格条、迷你趋势图</li>
+          <li>Web：静态页面 + JSON API + SSE 实时进度</li>
+          <li>导出：JSON / CSV / Markdown 报告</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="arch-bottom">
+      <div class="panel cmd-panel">
+        <div class="panel-head">
+          <div><p class="panel-kicker">QUICK START</p><h3>直接运行</h3></div>
+        </div>
+        <pre class="code cmd-code"><span class="c"># 1. 终端采集（默认 mock 示例数据）</span>
+python3 -m pricehunter collect "机械键盘" --platforms jd,taobao,pdd
+
+<span class="c"># 2. 导出 JSON / CSV / Markdown</span>
+python3 -m pricehunter collect "降噪耳机" \
+  --json out.json --csv out.csv --md report.md
+
+<span class="c"># 3. 启动本页 + 本地 API（现场采集）</span>
+python3 -m pricehunter serve --port 8787</pre>
+      </div>
+      <div class="panel note-panel">
+        <div class="panel-head">
+          <div><p class="panel-kicker">COMPLIANCE</p><h3>数据获取边界</h3></div>
+        </div>
+        <p>京东、淘宝、拼多多的前台页面通常带有反爬与访问限制，直接抓取可能违反平台协议。本工具不包含验证码绕过、请求签名破解等逻辑。</p>
+        <p>真实数据接入推荐使用平台开放平台、官方联盟 API 或已授权的数据服务，通过环境变量配置网关地址：</p>
+        <pre class="code inline-code">PRICEHUNTER_JD_API=https://your-gateway.example.com/search?q=
+PRICEHUNTER_JD_TOKEN=******</pre>
+        <p class="muted">未配置时自动回落到 Mock 示例源，保证工具与演示页面随时可运行。</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div>
+    <strong>PRICE RADAR</strong>
+    <span>电商商品价格采集与横向比价工具</span>
+  </div>
+  <div class="footer-meta">
+    <span>© 2026 巴拿拿猫 (BananaCat) · Banana.design</span>
+    <span class="mono">MIT · v1.0.0</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="sample-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

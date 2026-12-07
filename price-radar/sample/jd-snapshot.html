@@ -1,0 +1,47 @@
+<!-- SPDX-License-Identifier: MIT -->
+<!-- SPDX-FileCopyrightText: 2026 巴拿拿猫 (BananaCat) · Banana.design -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><title>商品页快照 · PriceRadar 示例</title></head>
+<body>
+<article>
+  <h1>商品列表快照</h1>
+  <p>这是用户自行保存的页面快照，仅用于验证 JSON-LD 解析链路，不发起任何真实请求。</p>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "itemListElement": [
+      {
+        "@type": "Product",
+        "name": "CHERRY樱桃 MX 3.0S 机械键盘 87键 红轴",
+        "sku": "JD-SNAP-001",
+        "url": "https://item.jd.com/100001.html",
+        "brand": { "@type": "Brand", "name": "CHERRY樱桃" },
+        "offers": { "@type": "Offer", "price": "429.00", "priceCurrency": "CNY",
+                    "seller": { "@type": "Organization", "name": "CHERRY京东自营旗舰店" } },
+        "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "3200" }
+      },
+      {
+        "@type": "Product",
+        "name": "达尔优 A87 机械键盘 87键 茶轴 PBT键帽",
+        "sku": "JD-SNAP-002",
+        "url": "https://item.jd.com/100002.html",
+        "offers": { "@type": "Offer", "price": "199.00", "priceCurrency": "CNY",
+                    "seller": { "@type": "Organization", "name": "达尔优京东自营旗舰店" } },
+        "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.8", "reviewCount": "8600" }
+      },
+      {
+        "@type": "Product",
+        "name": "Keychron K8 Pro 三模机械键盘 87键 热插拔",
+        "sku": "JD-SNAP-003",
+        "url": "https://item.jd.com/100003.html",
+        "offers": { "@type": "Offer", "price": "499.00", "priceCurrency": "CNY",
+                    "seller": { "@type": "Organization", "name": "Keychron官方旗舰店" } }
+      }
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>
