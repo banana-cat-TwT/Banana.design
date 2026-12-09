@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="用 MiniMax M4 一句自然语言生成 3D 水下场景：海藻森林、丁达尔光束、沉船、蝠鲼与鱼群一次成型。算力消耗巨大，生成到一半额度就见底了。">
+    <title>MiniMax M4 生成 3D 水下场景开发日志 - 巴拿拿猫的个人网站</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #04121f 0%, #06283a 50%, #0a3d52 100%);
+            cursor: none;
+        }
+
+        .blog-detail-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .blog-detail-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .blog-detail-title {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #7fd4e8;
+            text-shadow: 0 0 20px rgba(90, 200, 230, 0.35);
+        }
+
+        .blog-detail-subtitle {
+            font-size: 1rem;
+            color: #7aa8b8;
+            margin-bottom: 1.5rem;
+        }
+
+        .blog-tags {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .blog-tag {
+            padding: 0.4rem 0.9rem;
+            background: rgba(80, 180, 210, 0.18);
+            color: #7fd4e8;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            border: 1px solid rgba(80, 180, 210, 0.45);
+        }
+
+        .blog-detail-content {
+            background: rgba(10, 40, 60, 0.75);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 8px 32px rgba(0, 30, 50, 0.5);
+            border: 1px solid rgba(80, 180, 210, 0.35);
+            color: #b8d8e4;
+            line-height: 1.8;
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: #5fc8e0;
+            border-bottom: 1px solid rgba(80, 180, 210, 0.4);
+            padding-bottom: 0.5rem;
+            margin-top: 2rem;
+        }
+
+        .section-title:first-of-type {
+            margin-top: 0;
+        }
+
+        .section-content {
+            margin-bottom: 1.5rem;
+        }
+
+        .capability-card {
+            background: rgba(20, 60, 85, 0.6);
+            border-radius: 12px;
+            padding: 1.1rem 1.3rem;
+            margin: 0.9rem 0;
+            border-left: 3px solid #4ab8d0;
+        }
+
+        .capability-card h4 {
+            color: #7fd4e8;
+            margin: 0 0 0.4rem 0;
+        }
+
+        .capability-card p {
+            margin: 0.2rem 0;
+            color: #9cc6d6;
+        }
+
+        .cost-box {
+            background: rgba(80, 45, 25, 0.55);
+            border: 1px solid rgba(220, 150, 80, 0.55);
+            border-radius: 12px;
+            padding: 1.1rem 1.3rem;
+            margin: 1rem 0;
+            color: #e8c8a0;
+            font-size: 0.98rem;
+        }
+
+        .cost-box strong {
+            color: #ffb36b;
+        }
+
+        .btn-back {
+            display: inline-block;
+            padding: 0.75rem 1.6rem;
+            background: #0e3d52;
+            color: #7fd4e8;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin-top: 2rem;
+            border: 2px solid #2a6f8a;
+        }
+
+        .btn-back:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(60, 180, 220, 0.35);
+        }
+
+        .highlight {
+            color: #7fd4e8;
+            font-weight: bold;
+        }
+
+        .status-pill {
+            display: inline-block;
+            padding: 0.25rem 0.9rem;
+            background: rgba(80, 180, 210, 0.3);
+            color: #7fd4e8;
+            border: 1px solid rgba(80, 180, 210, 0.7);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+
+        .custom-cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, rgba(120, 220, 245, 0.95) 0%, rgba(80, 180, 210, 0.75) 50%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 999999;
+            transform: translate(-50%, -50%);
+            transition: transform 0.1s ease-out;
+            box-shadow: 0 0 10px rgba(80, 180, 210, 0.6);
+        }
+
+        .custom-cursor.clicking {
+            transform: translate(-50%, -50%) scale(0.8);
+        }
+
+        .cursor-trail {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background: radial-gradient(circle, rgba(120, 220, 245, 0.9) 0%, rgba(80, 180, 210, 0.55) 50%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 999998;
+            animation: trailFade 0.6s ease-out forwards;
+        }
+
+        @keyframes trailFade {
+            0% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+            100% { opacity: 0; transform: translate(-50%, -50%) scale(0.2); }
+        }
+    </style>
+
+    <!-- 51.la 访客统计 V6 -->
+    <script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+    <script>LA.init({id:"3Qu6OIFKMWrFWPyF",ck:"3Qu6OIFKMWrFWPyF"})</script>
+<script src="anti-bot.js" defer></script>
+</head>
+<body>
+    <script src="gate.js"></script>
+    <!-- Watermark Canvas -->
+    <canvas id="watermark-canvas" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9998; opacity: 0.03;"></canvas>
+
+    <div class="blog-detail-container">
+        <div class="blog-detail-header">
+            <h1 class="blog-detail-title">MiniMax M4 生成 3D 水下场景开发日志</h1>
+            <p class="blog-detail-subtitle">2026年12月10日 · 一句自然语言，生成一片深海</p>
+            <div class="blog-tags">
+                <span class="blog-tag">MiniMax M4</span>
+                <span class="blog-tag">3D场景</span>
+                <span class="blog-tag">自然语言生成</span>
+                <span class="blog-tag">AI 3D</span>
+                <span class="blog-tag">水下</span>
+            </div>
+        </div>
+
+        <div class="blog-detail-content">
+            <h2 class="section-title">🌊 写在前面</h2>
+            <div class="section-content">
+                <p>想试试看，能不能用一句自然语言，就让 AI 直接生成一个能跑起来的 3D 场景。这次的目标是一片深海：海藻森林、从水面打下来的光束、一艘沉船，还有游来游去的鱼群。</p>
+                <p>于是把这句话丢给了 <span class="highlight">MiniMax M4</span>，然后等结果。状态：<span class="status-pill">生成出来了，但很肉疼</span>。</p>
+            </div>
+
+            <h2 class="section-title">🐋 一次生成的场景</h2>
+            <div class="section-content">
+                <p>M4 确实生成出来了，是一片完整、能实时走动的深海场景。里面该有的都有：</p>
+                <div class="capability-card">
+                    <h4>🌿 巨型海藻森林</h4>
+                    <p>随水流缓缓摆动的海藻，从海底一路长上去，是场景的骨架。</p>
+                </div>
+                <div class="capability-card">
+                    <h4>☀️ 丁达尔光束</h4>
+                    <p>阳光穿过水面打下来，形成一束束光柱，气氛一下就对了。</p>
+                </div>
+                <div class="capability-card">
+                    <h4>🚢 海底沉船</h4>
+                    <p>一艘搁浅在海底的沉船，甲板、桅杆、残帆都在。</p>
+                </div>
+                <div class="capability-card">
+                    <h4>🐟 蝠鲼与鱼群</h4>
+                    <p>蝠鲼缓缓巡游，成群的银色小鱼从身边掠过，还有一串串上升的气泡。</p>
+                </div>
+                <div class="capability-card">
+                    <h4>🪸 珊瑚与细节</h4>
+                    <p>珊瑚、海绵、石拱、悬浮的巨石，还有一座鲸尾雕塑。</p>
+                </div>
+                <p>场景支持实时走动，WASD 移动、鼠标转视角，还能下潜和上浮，像在深海里自由探索。</p>
+            </div>
+
+            <h2 class="section-title">💸 算力代价</h2>
+            <div class="section-content">
+                <div class="cost-box">
+                    <p style="margin:0;">这次生成的代价是真的肉疼。<strong>为了把这一片海「算」出来，算力消耗非常夸张，生成到一半的时候，我的算力额度就直接见底了。</strong></p>
+                    <p style="margin:0.6rem 0 0 0;">换句话说，场景还没完全生成完，账就已经被掏空了。</p>
+                </div>
+                <p>这也让我第一次切身体会到：3D 场景的生成，和生成一张图、一段文字完全不是一个量级。一张图是几秒钟的事，一个能跑起来的 3D 世界，是成百上千倍的算力。</p>
+            </div>
+
+            <h2 class="section-title">🌌 心得反思</h2>
+            <div class="section-content">
+                <p>这次实验最大的收获不是场景本身，而是对「AI 生成 3D 的成本」有了真实的手感。自然语言生成 3D 的路确实走通了，但以目前的算力价格，还支撑不起「随口一句就生成一个世界」的任性。</p>
+                <p>下次再想生成复杂场景，得先掂量掂量预算，或者把需求砍小一点。省着点用，才是长久之道。</p>
+            </div>
+
+        </div>
+
+        <center><a href="index.html#blog" class="btn-back">返回博客列表</a></center>
+    </div>
+
+    <script>
+        // ===== 水印 =====
+        function generateWatermark() {
+            const canvas = document.getElementById('watermark-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            const text = 'BananaCat Portfolio | ' + new Date().toLocaleDateString();
+            ctx.font = '24px Arial';
+            ctx.fillStyle = '#000';
+            ctx.globalAlpha = 0.5;
+            const spacing = 120;
+            const rotation = -Math.PI / 8;
+            for (let x = -200; x < canvas.width + 200; x += spacing) {
+                for (let y = -200; y < canvas.height + 200; y += spacing) {
+                    ctx.save();
+                    ctx.translate(x, y);
+                    ctx.rotate(rotation);
+                    ctx.fillText(text, 0, 0);
+                    ctx.restore();
+                }
+            }
+        }
+        generateWatermark();
+        setInterval(generateWatermark, 30000);
+        window.addEventListener('resize', generateWatermark);
+
+        // ===== 自定义光标 =====
+        const cursor = document.createElement('div');
+        cursor.className = 'custom-cursor';
+        document.body.appendChild(cursor);
+
+        let trailCount = 0;
+        const maxTrails = 50;
+
+        function createTrail(x, y) {
+            if (trailCount >= maxTrails) return;
+            const trail = document.createElement('div');
+            trail.className = 'cursor-trail';
+            trail.style.left = x + 'px';
+            trail.style.top = y + 'px';
+            trail.style.width = Math.random() * 6 + 4 + 'px';
+            trail.style.height = trail.style.width;
+            document.body.appendChild(trail);
+            trailCount++;
+            setTimeout(() => {
+                trail.remove();
+                trailCount--;
+            }, 600);
+        }
+
+        document.addEventListener('mousemove', function(e) {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+            createTrail(e.clientX, e.clientY);
+        });
+
+        document.addEventListener('mousedown', function() {
+            cursor.classList.add('clicking');
+        });
+
+        document.addEventListener('mouseup', function() {
+            cursor.classList.remove('clicking');
+        });
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
