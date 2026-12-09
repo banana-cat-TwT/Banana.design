@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="TachiLive 立绘活化工具：把一张静态立绘变成会转身、会眨眼、跟随鼠标、点击有回应的互动角色，还能一键导出可用的 Live2D 模型。个人独立开发，持续迭代中。">
+    <title>TachiLive 立绘活化工具开发日志 - 巴拿拿猫的个人网站</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #FFF5F7 0%, #FFE9F0 50%, #FFF0F5 100%);
+            cursor: none;
+        }
+
+        .blog-detail-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .blog-detail-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .blog-detail-title {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #D94F7A;
+            text-shadow: 0 0 20px rgba(240, 130, 165, 0.35);
+        }
+
+        .blog-detail-subtitle {
+            font-size: 1rem;
+            color: #C0809A;
+            margin-bottom: 1.5rem;
+        }
+
+        .blog-tags {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .blog-tag {
+            padding: 0.4rem 0.9rem;
+            background: rgba(248, 165, 194, 0.18);
+            color: #D94F7A;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            border: 1px solid rgba(248, 165, 194, 0.45);
+        }
+
+        .blog-detail-content {
+            background: rgba(255, 255, 255, 0.78);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 8px 32px rgba(240, 130, 165, 0.18);
+            border: 1px solid rgba(248, 165, 194, 0.35);
+            color: #7A4A5A;
+            line-height: 1.8;
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: #E8648A;
+            border-bottom: 1px solid rgba(248, 165, 194, 0.4);
+            padding-bottom: 0.5rem;
+            margin-top: 2rem;
+        }
+
+        .section-title:first-of-type {
+            margin-top: 0;
+        }
+
+        .section-content {
+            margin-bottom: 1.5rem;
+        }
+
+        .capability-card {
+            background: rgba(255, 240, 246, 0.7);
+            border-radius: 12px;
+            padding: 1.1rem 1.3rem;
+            margin: 0.9rem 0;
+            border-left: 3px solid #F8A5C2;
+        }
+
+        .capability-card h4 {
+            color: #D94F7A;
+            margin: 0 0 0.4rem 0;
+        }
+
+        .capability-card p {
+            margin: 0.2rem 0;
+            color: #8A5A6A;
+        }
+
+        .boundary-box {
+            background: rgba(255, 248, 240, 0.75);
+            border: 1px solid rgba(255, 200, 150, 0.55);
+            border-radius: 12px;
+            padding: 1rem 1.2rem;
+            margin: 1rem 0;
+            color: #A06A48;
+            font-size: 0.95rem;
+        }
+
+        .btn-back {
+            display: inline-block;
+            padding: 0.75rem 1.6rem;
+            background: #FFD6E0;
+            color: #D94F7A;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin-top: 2rem;
+            border: 2px solid #FFC2D2;
+        }
+
+        .btn-back:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(240, 130, 165, 0.35);
+        }
+
+        .highlight {
+            color: #E8648A;
+            font-weight: bold;
+        }
+
+        .status-pill {
+            display: inline-block;
+            padding: 0.25rem 0.9rem;
+            background: rgba(168, 230, 207, 0.4);
+            color: #4A9A78;
+            border: 1px solid rgba(168, 230, 207, 0.7);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+
+        .custom-cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, rgba(255, 190, 215, 0.95) 0%, rgba(248, 165, 194, 0.75) 50%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 999999;
+            transform: translate(-50%, -50%);
+            transition: transform 0.1s ease-out;
+            box-shadow: 0 0 10px rgba(248, 165, 194, 0.6);
+        }
+
+        .custom-cursor.clicking {
+            transform: translate(-50%, -50%) scale(0.8);
+        }
+
+        .cursor-trail {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background: radial-gradient(circle, rgba(255, 190, 215, 0.9) 0%, rgba(248, 165, 194, 0.55) 50%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 999998;
+            animation: trailFade 0.6s ease-out forwards;
+        }
+
+        @keyframes trailFade {
+            0% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+            100% { opacity: 0; transform: translate(-50%, -50%) scale(0.2); }
+        }
+    </style>
+
+    <!-- 51.la 访客统计 V6 -->
+    <script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+    <script>LA.init({id:"3Qu6OIFKMWrFWPyF",ck:"3Qu6OIFKMWrFWPyF"})</script>
+<script src="anti-bot.js" defer></script>
+</head>
+<body>
+    <script src="gate.js"></script>
+    <!-- Watermark Canvas -->
+    <canvas id="watermark-canvas" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9998; opacity: 0.03;"></canvas>
+
+    <div class="blog-detail-container">
+        <div class="blog-detail-header">
+            <h1 class="blog-detail-title">TachiLive 立绘活化工具开发日志</h1>
+            <p class="blog-detail-subtitle">2026年12月9日 · 让单张立绘活起来的桌面小工具</p>
+            <div class="blog-tags">
+                <span class="blog-tag">立绘活化</span>
+                <span class="blog-tag">角色互动</span>
+                <span class="blog-tag">Live2D</span>
+                <span class="blog-tag">独立开发</span>
+                <span class="blog-tag">AI辅助</span>
+                <span class="blog-tag">桌面工具</span>
+            </div>
+        </div>
+
+        <div class="blog-detail-content">
+            <h2 class="section-title">🌸 写在前面</h2>
+            <div class="section-content">
+                <p>画出来的角色，能不能真的活过来？这是我一直想试的小念头。TachiLive 就是为这个念头做的一个桌面小工具：把一张静态的二次元立绘拖进去，它就会变成一个<span class="highlight">会转身、会眨眼、会跟着鼠标动、点它还有小回应</span>的互动角色。</p>
+                <p>全程独立开发，一个人把界面、引擎、工作流、打包这些环节都啃了下来。目前已经能稳定跑通「一张图到互动角色」的完整链路，状态：<span class="status-pill">可用，持续迭代中</span>。</p>
+            </div>
+
+            <h2 class="section-title">✨ 它能做什么</h2>
+            <div class="section-content">
+                <div class="capability-card">
+                    <h4>🌸 自动拆层</h4>
+                    <p>一张图自动分出头发、五官、身体等图层，不用手工一张张抠图。</p>
+                </div>
+                <div class="capability-card">
+                    <h4>✨ 实时互动</h4>
+                    <p>立体转身、跟随鼠标、眨眼、头发轻轻摆动、点击有回音、切换表情、调节光线氛围，角色会真的"活"起来。</p>
+                </div>
+                <div class="capability-card">
+                    <h4>🎀 一键导出模型</h4>
+                    <p>一键导出可用的 Live2D 角色模型，直接送进后续的制作流程。</p>
+                </div>
+                <div class="capability-card">
+                    <h4>🎨 两种模式</h4>
+                    <p>同一套表情参数，既能驱动平面的图层变形，也能驱动立体的模型，来回切换很方便。</p>
+                </div>
+                <div class="capability-card">
+                    <h4>💗 表情随心调</h4>
+                    <p>可视化面板拖一拖就实时生效；还可以输入一句话，让它直接变成对应的表情。</p>
+                </div>
+                <div class="capability-card">
+                    <h4>📦 独立打包</h4>
+                    <p>把做好的互动角色打包成单个网页，双击就能离线打开，也可以嵌到别处。</p>
+                </div>
+            </div>
+
+            <h2 class="section-title">🍃 一些小边界</h2>
+            <div class="section-content">
+                <div class="boundary-box">
+                    <p style="margin:0;">· 表情是靠着图层变形模拟出来的，太复杂的表情会有点"假"。</p>
+                    <p style="margin:0.3rem 0 0 0;">· 自动拆层是省事的起点，精细度还比不上专业画师手工分层。</p>
+                    <p style="margin:0.3rem 0 0 0;">· 工具还在持续迭代，一些细节会继续打磨。</p>
+                </div>
+            </div>
+
+            <h2 class="section-title">💌 开发方式</h2>
+            <div class="section-content">
+                <p>延续自己一贯的节奏：先把需求想清楚，再用 AI 帮忙快速搭出实现，接着测试、反馈、再迭代。我负责<span class="highlight">方向和验收</span>，AI 负责把想法变成代码。</p>
+            </div>
+
+        </div>
+
+        <center><a href="index.html#blog" class="btn-back">返回博客列表</a></center>
+    </div>
+
+    <script>
+        // ===== 水印 =====
+        function generateWatermark() {
+            const canvas = document.getElementById('watermark-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            const text = 'BananaCat Portfolio | ' + new Date().toLocaleDateString();
+            ctx.font = '24px Arial';
+            ctx.fillStyle = '#000';
+            ctx.globalAlpha = 0.5;
+            const spacing = 120;
+            const rotation = -Math.PI / 8;
+            for (let x = -200; x < canvas.width + 200; x += spacing) {
+                for (let y = -200; y < canvas.height + 200; y += spacing) {
+                    ctx.save();
+                    ctx.translate(x, y);
+                    ctx.rotate(rotation);
+                    ctx.fillText(text, 0, 0);
+                    ctx.restore();
+                }
+            }
+        }
+        generateWatermark();
+        setInterval(generateWatermark, 30000);
+        window.addEventListener('resize', generateWatermark);
+
+        // ===== 自定义光标 =====
+        const cursor = document.createElement('div');
+        cursor.className = 'custom-cursor';
+        document.body.appendChild(cursor);
+
+        let trailCount = 0;
+        const maxTrails = 50;
+
+        function createTrail(x, y) {
+            if (trailCount >= maxTrails) return;
+            const trail = document.createElement('div');
+            trail.className = 'cursor-trail';
+            trail.style.left = x + 'px';
+            trail.style.top = y + 'px';
+            trail.style.width = Math.random() * 6 + 4 + 'px';
+            trail.style.height = trail.style.width;
+            document.body.appendChild(trail);
+            trailCount++;
+            setTimeout(() => {
+                trail.remove();
+                trailCount--;
+            }, 600);
+        }
+
+        document.addEventListener('mousemove', function(e) {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+            createTrail(e.clientX, e.clientY);
+        });
+
+        document.addEventListener('mousedown', function() {
+            cursor.classList.add('clicking');
+        });
+
+        document.addEventListener('mouseup', function() {
+            cursor.classList.remove('clicking');
+        });
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
