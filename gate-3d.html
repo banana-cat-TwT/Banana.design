@@ -993,7 +993,8 @@
             const CITY_KEEP = [[-36, -20.6, -4.6, 4.6], [-27.2, -21.4, -12.4, -6.8], [-27.2, -21.4, 6.8, 12.4],
                 [21, 26, -20.8, -16.2], [-26, -21, 16.2, 20.8], [11, 24.2, -11.8, -8.6],
                 [-30, -20, -23, -15], [21, 31, 15, 23], [-30, -20, 25, 33],
-                [-7, 7, -30, -20], [21, 29, 22, 28], [-17, -7, 16, 24], [31, 37, 16, 20], [-12, -8, -28, -24]];
+                [-7, 7, -30, -20], [21, 29, 22, 28], [-17, -7, 16, 24], [31, 37, 16, 20], [-12, -8, -28, -24],
+                [7.2, 24.2, -31.2, -18.8]];
             // 外围城市天际线：几栋高矮不一的楼围着沙盘当背景，带窗户夜间亮灯
             (function citySkyline() {
                 // 固定种子，保证每次刷新位置一致
@@ -5536,6 +5537,268 @@
                     coasterTrain.add(carg);
                 }
 
+                /* ── 真正的过山车：提升山 / 第一俯冲 / 竖直回环 / 驼峰 / 侧倾弯道 / 站台 ── */
+                let megaUpdate = function () {};
+                (function () {
+                    const mega = new THREE.Group();
+                    mega.position.set(11.0, -0.15, -25);
+                    world.add(mega);
+                    const grassM = mat(0xB7D9A0, { roughness: 1 });
+                    mega.add(put(box(8.6, 0.08, 12.4, grassM), 0, 0.04, 0));
+                    const edgeM = mat(0x9FBF8C, { roughness: 1 });
+                    [[0, 6.2], [0, -6.2]].forEach(function (p) { mega.add(put(box(8.7, 0.04, 0.12, edgeM), p[0], 0.02, p[1])); });
+                    [[4.3, 0], [-4.3, 0]].forEach(function (p) { mega.add(put(box(0.12, 0.04, 12.4, edgeM), p[0], 0.02, p[1])); });
+
+                    // 分段参数化采样，拼出闭合三维曲线（保证回环是正圆）
+                    const raw = [];
+                    const V = function (x, y, z) { return new THREE.Vector3(x, y, z); };
+                    function addLine(a, b, n) {
+                        for (let i = 0; i < n; i++) {
+                            const f = i / n;
+                            raw.push(V(a.x + (b.x - a.x) * f, a.y + (b.y - a.y) * f, a.z + (b.z - a.z) * f));
+                        }
+                    }
+                    function addBezier(a, c1, c2, b, n) {
+                        for (let i = 0; i < n; i++) {
+                            const f = i / n, u = 1 - f;
+                            raw.push(V(
+                                u * u * u * a.x + 3 * u * u * f * c1.x + 3 * u * f * f * c2.x + f * f * f * b.x,
+                                u * u * u * a.y + 3 * u * u * f * c1.y + 3 * u * f * f * c2.y + f * f * f * b.y,
+                                u * u * u * a.z + 3 * u * u * f * c1.z + 3 * u * f * f * c2.z + f * f * f * b.z
+                            ));
+                        }
+                    }
+                    // 竖直回环：x-y 平面正圆，法向 +z，正对默认摄像机
+                    const LC = V(0.0, 3.6, 0.3), LR = 2.6;
+                    function addLoop(n) {
+                        for (let i = 0; i < n; i++) {
+                            const th = (i / n) * Math.PI * 2;
+                            raw.push(V(LC.x + LR * Math.sin(th), LC.y - LR * Math.cos(th), LC.z));
+                        }
+                    }
+                    const platN = V(-3.3, 1.0, 3.2), platS = V(-3.3, 1.0, 1.0);
+                    addLine(platN, platS, 10);
+                    const liftBase = V(-3.3, 1.0, 0.2);
+                    addBezier(platS, V(-3.3, 1.0, 0.7), V(-3.3, 1.0, 0.4), liftBase, 8);
+                    const liftPeak = V(-3.3, 9.0, -4.2);
+                    addLine(liftBase, liftPeak, 28);            // 提升山：南向直线爬坡
+                    const dropBot = V(0.0, 1.0, 0.3);          // 回环底部
+                    addBezier(liftPeak, V(-3.3, 4.4, -4.2), V(-1.2, 1.5, -2.0), dropBot, 28); // 第一俯冲
+                    addLoop(60);                                // 竖直回环一整圈
+                    // 回环后驼峰（东南侧）
+                    const h1p = V(3.1, 3.3, -1.1), h1b = V(2.7, 1.4, -2.3);
+                    addBezier(dropBot, V(1.6, 1.3, -0.2), V(2.4, 2.4, -0.6), h1p, 10);
+                    addBezier(h1p, V(3.0, 2.3, -1.6), V(2.9, 1.7, -2.0), h1b, 10);
+                    const h2p = V(1.7, 3.0, -3.3), h2b = V(0.5, 1.4, -3.9);
+                    addBezier(h1b, V(2.3, 2.2, -2.8), V(2.0, 2.5, -3.1), h2p, 10);
+                    addBezier(h2p, V(1.2, 2.2, -3.6), V(0.9, 1.7, -3.8), h2b, 10);
+                    // 北侧侧倾弯道，回到西侧站台
+                    const t1 = V(2.6, 1.7, -2.6), t2 = V(3.1, 1.9, -0.6), t3 = V(2.7, 2.0, 1.6);
+                    addBezier(h2b, V(1.8, 1.5, -3.4), V(2.3, 1.6, -3.0), t1, 10);
+                    addBezier(t1, V(3.0, 1.8, -1.8), V(3.1, 1.9, -1.0), t2, 10);
+                    addBezier(t2, V(3.0, 2.0, 0.6), V(2.9, 2.0, 1.1), t3, 10);
+                    const t4 = V(1.1, 1.8, 3.5), t5 = V(-1.0, 1.4, 4.1), t6 = V(-2.6, 1.1, 3.7);
+                    addBezier(t3, V(2.0, 1.9, 2.6), V(1.6, 1.85, 3.1), t4, 10);
+                    addBezier(t4, V(-0.2, 1.7, 3.9), V(-0.7, 1.5, 4.0), t5, 10);
+                    addBezier(t5, V(-1.9, 1.25, 3.95), V(-2.3, 1.15, 3.85), t6, 10);
+                    addBezier(t6, V(-3.0, 1.05, 3.5), V(-3.2, 1.0, 3.35), platN, 8);
+
+                    const pts = [raw[0]];
+                    for (let i = 1; i < raw.length; i++) {
+                        if (raw[i].distanceTo(pts[pts.length - 1]) > 1e-4) pts.push(raw[i]);
+                    }
+                    // 闭合曲线：去掉与起点重合的末点，避免接缝处出现零长度段导致曲率跳变
+                    if (pts.length > 1 && pts[pts.length - 1].distanceTo(pts[0]) < 1e-4) pts.pop();
+                    const bigCurve = new THREE.CatmullRomCurve3(pts, true, 'catmullrom', 0.5);
+                    const LEN = bigCurve.getLength();
+                    const SEGS = 180;
+
+                    // 预采样：位置 / 切向 / 横向（保持连续，回环里自然侧倾）
+                    const sampP = [], sampT = [], sampL = [];
+                    let prevLat = new THREE.Vector3(0, 0, 1);
+                    for (let i = 0; i <= SEGS; i++) {
+                        const p = bigCurve.getPointAt(i / SEGS);
+                        const tg = bigCurve.getTangentAt(i / SEGS).normalize();
+                        let lat = new THREE.Vector3().crossVectors(tg, new THREE.Vector3(0, 1, 0));
+                        if (lat.lengthSq() < 1e-6) lat.copy(prevLat); else lat.normalize();
+                        if (lat.dot(prevLat) < 0) lat.negate();
+                        prevLat = lat.clone();
+                        sampP.push(p); sampT.push(tg.clone()); sampL.push(lat);
+                    }
+                    const sampUp = [];
+                    for (let i = 0; i <= SEGS; i++) {
+                        sampUp.push(new THREE.Vector3().crossVectors(sampL[i], sampT[i]).normalize());
+                    }
+
+                    // 两根平行钢轨（沿横向偏移）
+                    const railMat = mat(0x8A939C, { roughness: 0.35, metalness: 0.7, flatShading: false });
+                    function railCurve(side) {
+                        const rp = [];
+                        for (let i = 0; i <= SEGS; i++) {
+                            rp.push(new THREE.Vector3(sampP[i].x + sampL[i].x * 0.32 * side, sampP[i].y + 0.05, sampP[i].z + sampL[i].z * 0.32 * side));
+                        }
+                        return new THREE.CatmullRomCurve3(rp, true, 'catmullrom', 0.5);
+                    }
+                    [-1, 1].forEach(function (s) {
+                        const tube = new THREE.Mesh(new THREE.TubeGeometry(railCurve(s), 180, 0.085, 6, true), railMat);
+                        tube.castShadow = false; tube.receiveShadow = false;
+                        mega.add(tube);
+                    });
+
+                    // 枕木（InstancedMesh，沿曲线横向排布）
+                    const _m = new THREE.Matrix4(), _q = new THREE.Quaternion();
+                    const tieGeo = new THREE.BoxGeometry(0.74, 0.06, 0.1);
+                    const tieIM = new THREE.InstancedMesh(tieGeo, mat(0x6B5A48, { roughness: 0.9 }), SEGS + 1);
+                    for (let i = 0; i <= SEGS; i++) {
+                        _m.makeBasis(sampL[i], sampUp[i], sampT[i]);
+                        _q.setFromRotationMatrix(_m);
+                        _m.compose(new THREE.Vector3(sampP[i].x, sampP[i].y - 0.02, sampP[i].z), _q, new THREE.Vector3(1, 1, 1));
+                        tieIM.setMatrixAt(i, _m);
+                    }
+                    tieIM.instanceMatrix.needsUpdate = true;
+                    mega.add(tieIM);
+
+                    // 支撑柱（InstancedMesh，轨底到地面）
+                    const colIdx = [];
+                    for (let i = 0; i <= SEGS; i += 3) { if (sampP[i].y > 0.3 && sampP[i].y < 4.9) colIdx.push(i); }
+                    if (colIdx.length) {
+                        const colIM = new THREE.InstancedMesh(new THREE.BoxGeometry(0.12, 1, 0.12), mat(0x5A6168, { roughness: 0.6, metalness: 0.2 }), colIdx.length);
+                        for (let j = 0; j < colIdx.length; j++) {
+                            const p = sampP[colIdx[j]];
+                            const h = Math.max(0.2, p.y - 0.05);
+                            _m.compose(new THREE.Vector3(p.x, h / 2, p.z), new THREE.Quaternion(), new THREE.Vector3(1, h, 1));
+                            colIM.setMatrixAt(j, _m);
+                        }
+                        colIM.instanceMatrix.needsUpdate = true;
+                        mega.add(colIM);
+                    }
+
+                    // 提升山链条：两轨之间一排横档
+                    const chainMat = mat(0x4A4F55, { roughness: 0.6, metalness: 0.5 });
+                    for (let i = 0; i < 26; i++) {
+                        const f = i / 26;
+                        const rung = box(0.64, 0.035, 0.05, chainMat);
+                        rung.position.set(-3.3, 1.0 + f * 8.0 - 0.02, 0.2 - f * 4.4);
+                        mega.add(rung);
+                    }
+
+                    // 站台 + 标牌
+                    const platform = new THREE.Group();
+                    platform.position.set(-3.3, 0, 2.1);
+                    mega.add(platform);
+                    platform.add(put(box(1.7, 0.12, 2.6, mat(0xB0A38C, { roughness: 0.95 })), 0, 0.55, 0));
+                    platform.add(put(box(1.8, 0.5, 0.12, M.cream), 0, 0.3, -1.25));
+                    const post = cyl(0.06, 0.07, 1.5, steel, 8);
+                    post.position.set(-3.3, 0.85, 3.6); mega.add(post);
+                    const sign = label('过山车', 2.0, 0.5, '#C24A3A', '#FFFFFF');
+                    sign.position.set(-3.3, 1.9, 3.6);
+                    sign.rotation.y = -0.75;
+                    mega.add(sign);
+
+                    // 列车：4 节，头车带尖鼻，沿曲线排布并按法向侧倾
+                    const carBody = mat(0xE85A4A, { roughness: 0.5, metalness: 0.12 });
+                    const carDark = mat(0x2E3238, { roughness: 0.6 });
+                    function makeCar(head) {
+                        const g = new THREE.Group();
+                        g.add(put(box(0.54, 0.18, 0.82, carDark), 0, 0.24, 0));
+                        g.add(put(box(0.48, 0.34, 0.7, carBody), 0, 0.5, 0));
+                        if (head) {
+                            const nose = cone(0.24, 0.55, carBody, 12);
+                            nose.rotation.x = Math.PI / 2;
+                            nose.position.set(0, 0.52, 0.5); g.add(nose);
+                        }
+                        const bar = cyl(0.025, 0.025, 0.5, M.ink, 6);
+                        bar.rotation.z = Math.PI / 2; bar.position.set(0, 0.72, 0.02); g.add(bar);
+                        [[0.2, 0.26], [0.2, -0.26], [-0.2, 0.26], [-0.2, -0.26]].forEach(function (p) {
+                            const w = sph(0.08, M.ink, 8); w.position.set(p[0], 0.14, p[1]); g.add(w);
+                        });
+                        return g;
+                    }
+                    const bigTrain = new THREE.Group(); mega.add(bigTrain);
+                    const cars = [];
+                    for (let i = 0; i < 4; i++) { const c = makeCar(i === 0); bigTrain.add(c); cars.push(c); }
+
+                    // 车厢标架：主法向（指向曲率中心，回环里自然倒置）与重力 up 按曲率插值，
+                    // 直道/缓曲线保持 upright，急转弯与竖直回环完全跟随曲率；闭合曲线分摊
+                    // 首尾微小扭转缺口，避免过站跳变。
+                    const sampUpT = [], sampRightT = [];
+                    (function () {
+                        const WUP = new THREE.Vector3(0, 1, 0);
+                        const projPerp = function (v, tg) { return v.clone().addScaledVector(tg, -v.dot(tg)); };
+                        for (let i = 0; i <= SEGS; i++) {
+                            const tg = sampT[i];
+                            let gUp = projPerp(WUP, tg);
+                            if (gUp.lengthSq() < 1e-6) gUp.set(0, 0, 1);
+                            gUp.normalize();
+                            const ip = (i + 1) % (SEGS + 1), im = (i - 1 + SEGS + 1) % (SEGS + 1);
+                            const d = sampT[ip].clone().sub(sampT[im]);
+                            let n = projPerp(d, tg);
+                            const curv = n.length();
+                            if (curv < 1e-6) { n.copy(gUp); } else { n.multiplyScalar(1 / curv); }
+                            // 仅在回环区间跟随主法向（倒置），其余区间保持重力 upright；边缘平滑过渡
+                            const uu = i / SEGS; let w;
+                            const a = 0.34, b = 0.39, c = 0.59, dd = 0.64;
+                            if (uu <= a || uu >= dd) { w = 0; }
+                            else if (uu >= b && uu <= c) { w = 1; }
+                            else if (uu < b) { const t = (uu - a) / (b - a); w = t * t * (3 - 2 * t); }
+                            else { const t = (uu - c) / (dd - c); w = 1 - t * t * (3 - 2 * t); }
+                            let up = gUp.clone().multiplyScalar(1 - w).addScaledVector(n, w);
+                            if (up.lengthSq() < 1e-6) up.copy(gUp);
+                            up.normalize();
+                            const right = new THREE.Vector3().crossVectors(up, tg).normalize();
+                            up.crossVectors(tg, right).normalize();
+                            sampUpT.push(up);
+                            sampRightT.push(right);
+                        }
+                        const u0 = sampUpT[0], uN = sampUpT[SEGS];
+                        const gap = u0.angleTo(uN);
+                        if (gap > 1e-4) {
+                            const axis = new THREE.Vector3().crossVectors(u0, uN);
+                            const sign = sampT[0].dot(axis) > 0 ? 1 : -1;
+                            const step = sign * gap / SEGS;
+                            const _qq = new THREE.Quaternion();
+                            for (let i = 1; i <= SEGS; i++) {
+                                _qq.setFromAxisAngle(sampT[i], step * i);
+                                sampUpT[i].applyQuaternion(_qq);
+                                sampRightT[i].applyQuaternion(_qq);
+                            }
+                        }
+                    })();
+
+                    let curU = 0.04;
+                    const dU = 0.92 / LEN;
+                    const baseSpeed = 6.2, peakY = 9.0;
+                    function orientAt(u, target) {
+                        let f = u * SEGS;
+                        let i0 = Math.floor(f);
+                        if (i0 < 0) i0 = 0; else if (i0 > SEGS) i0 = SEGS;
+                        let i1 = (i0 + 1) % (SEGS + 1);
+                        const frac = f - i0;
+                        const tg = sampT[i0].clone().lerp(sampT[i1], frac).normalize();
+                        const up = sampUpT[i0].clone().lerp(sampUpT[i1], frac).normalize();
+                        const right = sampRightT[i0].clone().lerp(sampRightT[i1], frac).normalize();
+                        // 插值后重新正交化，保证右手系：right = up × tg
+                        up.addScaledVector(tg, -up.dot(tg)).normalize();
+                        right.crossVectors(up, tg).normalize();
+                        up.crossVectors(tg, right).normalize();
+                        _m.makeBasis(right, up, tg);
+                        _q.setFromRotationMatrix(_m);
+                        target.quaternion.copy(_q);
+                    }
+                    megaUpdate = function (dt, t) {
+                        const cp0 = bigCurve.getPointAt(curU);
+                        let spd = baseSpeed * (1 + (peakY - cp0.y) * 0.16);
+                        spd = Math.min(14, Math.max(3.2, spd));
+                        curU = (curU + spd * dt / LEN) % 1;
+                        if (curU < 0) curU += 1;
+                        for (let i = 0; i < cars.length; i++) {
+                            let u = (curU - i * dU + 1) % 1;
+                            cars[i].position.copy(bigCurve.getPointAt(u));
+                            orientAt(u, cars[i]);
+                        }
+                    };
+                })();
+
                 /* ── 寺庙：红墙金顶 + 飞檐 + 香炉 ── */
                 const temple = districtRoot(25, 25);
                 temple.add(put(box(8, 0.18, 6, mat(0xC9B99B, { roughness: 1 })), 0, 0.09, 0));
@@ -5658,6 +5921,8 @@
                     radome.rotation.y = t * 0.6;
 
                     beacon.visible = Math.sin(t * 2.5) > -0.2;
+
+                    megaUpdate(dt, t);
                 }
 
                 return { update: update, wheel: wheel, cabins: cabins, ship: ship, coasterTrain: coasterTrain, cups: cups, beacon: beacon };
