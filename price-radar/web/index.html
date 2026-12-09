@@ -490,9 +490,22 @@ footer{margin-top:70px;border-top:1px solid var(--line);padding:26px 0 38px;back
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
 }
+
+/* ---------- embed mode: index.html?embed=1 ---------- */
+body.embed .topbar,
+body.embed footer,
+body.embed .skip,
+body.embed .hero-link{display:none}
+body.embed main{padding-bottom:28px}
+body.embed .hero{padding-top:42px}
+body.embed .section{scroll-margin-top:16px}
+@media(max-width:600px){
+  body.embed .hero{padding-top:26px}
+}
 </style>
 </head>
 <body id="top">
+<script>if(new URLSearchParams(location.search).get('embed')==='1')document.body.classList.add('embed');</script>
 <div class="bg" aria-hidden="true"></div>
 <a class="skip" href="#overview">跳到主要内容</a>
 
@@ -2196,6 +2209,31 @@ function init() {
       renderChart(state.result);
     }, 140);
   });
+
+  /* embed mode: report content height so the parent page can auto-fit the iframe */
+  if (document.body.classList.contains('embed')) {
+    let lastHeight = 0;
+    let raf = 0;
+    const reportHeight = function () {
+      raf = 0;
+      const height = Math.ceil(document.body.getBoundingClientRect().height);
+      if (height > 0 && Math.abs(height - lastHeight) > 1) {
+        lastHeight = height;
+        if (window.parent !== window) {
+          window.parent.postMessage({ type: 'priceradar:height', height: height }, '*');
+        }
+      }
+    };
+    const scheduleHeight = function () {
+      if (!raf) raf = requestAnimationFrame(reportHeight);
+    };
+    if (typeof ResizeObserver === 'function') {
+      new ResizeObserver(scheduleHeight).observe(document.body);
+    }
+    window.addEventListener('load', scheduleHeight);
+    window.addEventListener('resize', scheduleHeight);
+    scheduleHeight();
+  }
 }
 
 /* expose a tiny API for syntax / data checks without a DOM */
