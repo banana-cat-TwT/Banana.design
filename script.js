@@ -5440,3 +5440,22 @@ document.addEventListener('visibilitychange', function() {
 })();
 
 // ===== 淇缁撴潫 ===== 修复结束 =====
+
+// 2D / 3D 维度切换（主页首屏：2D 视频默认，3D WebGPU 场景按需加载）
+function switchDimension(dim) {
+    var is3d = dim === '3d';
+    var d2 = document.getElementById('dim2d');
+    var d3 = document.getElementById('dim3d');
+    var b2 = document.getElementById('btn2d');
+    var b3 = document.getElementById('btn3d');
+    if (d2) d2.classList.toggle('active', !is3d);
+    if (d3) d3.classList.toggle('active', is3d);
+    if (b2) b2.classList.toggle('active', !is3d);
+    if (b3) b3.classList.toggle('active', is3d);
+    if (is3d && d3) {
+        var iframe = d3.querySelector('iframe');
+        if (iframe && !iframe.getAttribute('src')) {
+            iframe.setAttribute('src', iframe.getAttribute('data-src'));
+        }
+    }
+}

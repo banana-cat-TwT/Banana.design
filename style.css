@@ -565,6 +565,28 @@ nav ul li a:hover::after {
     object-fit: cover;
 }
 
+.dimension-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.5s ease;
+    z-index: 1;
+}
+
+.dimension-layer.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.dimension-btn {
+    cursor: pointer;
+    border: none;
+}
+
 .underwater-frame {
     position: absolute;
     top: 0;

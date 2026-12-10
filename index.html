@@ -227,15 +227,16 @@
     <main>
         <section id="hero">
             <div class="hero-animation">
-                <!-- 动态背景切换容器 -->
-                <div class="background-slider" id="backgroundSlider">
-                    <div class="background-slide video-slide active">
-                        <video autoplay muted loop playsinline preload="auto" class="background-video">
-                            <source src="videos/Video Project 5.mp4" type="video/mp4">
-                            您的浏览器不支持 HTML5 视频。
-                        </video>
+                <!-- 2D / 3D 维度切换 -->
+                <div class="dimension-layer active" id="dim2d">
+                    <video autoplay muted loop playsinline preload="auto" class="background-video">
+                        <source src="videos/AI3D-auto/minimaxM4第一次生成测试_web.mp4" type="video/mp4">
+                        您的浏览器不支持 HTML5 视频。
+                    </video>
                 </div>
-                <iframe src="3d-underwater.html" class="underwater-frame" title="MiniMax M4 水下场景" allow="webgpu" allowfullscreen></iframe>
+                <div class="dimension-layer" id="dim3d">
+                    <iframe class="underwater-frame" data-src="3d-underwater.html" title="MiniMax M4 水下场景 3D" allow="webgpu" allowfullscreen></iframe>
+                </div>
                 <div class="parallax-container">
                     <div class="parallax-layer layer-1" data-speed="0.2">2022年到2026年</div>
                 </div>
@@ -250,8 +251,8 @@
                 <div class="hero-content">
                     <p class="hero-subtitle" data-i18n="hero.subtitle"></p>
                     <div class="hero-buttons">
-                        <a href="#works" class="btn-primary" data-i18n="hero.btn.works">查看作品</a>
-                        <a href="#about" class="btn-secondary" data-i18n="hero.btn.about">了解更多</a>
+                        <button class="btn-primary dimension-btn active" id="btn2d" onclick="switchDimension('2d')">2D</button>
+                        <button class="btn-secondary dimension-btn" id="btn3d" onclick="switchDimension('3d')">3D</button>
                     </div>
                 </div>
             </div>
