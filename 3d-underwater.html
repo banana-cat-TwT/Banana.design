@@ -2574,10 +2574,12 @@ const FOG_DENSITY = 1.0, CAUSTIC_GAIN = 1.0, GODRAY_GAIN = 1.0, EXPOSURE = 1.0;
   await device.queue.onSubmittedWorkDone();
   nGpu = 0; nFrame = 0; lastBenchNow = 0;
   requestAnimationFrame(frame);
+  try { parent.postMessage("underwater-ready", "*"); } catch (e) {}
 })().catch(e => {
   const b = document.getElementById('err');
   if (b) { b.style.display = 'flex'; b.textContent = '初始化失败：' + (e && e.message ? e.message : e); }
   document.title = 'ERROR';
+  try { parent.postMessage('underwater-error', '*'); } catch (e) {}
   console.error(e);
 });
 </script>

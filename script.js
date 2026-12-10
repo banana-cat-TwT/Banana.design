@@ -5452,10 +5452,35 @@ function switchDimension(dim) {
     if (d3) d3.classList.toggle('active', is3d);
     if (b2) b2.classList.toggle('active', !is3d);
     if (b3) b3.classList.toggle('active', is3d);
-    if (is3d && d3) {
-        var iframe = d3.querySelector('iframe');
-        if (iframe && !iframe.getAttribute('src')) {
-            iframe.setAttribute('src', iframe.getAttribute('data-src'));
+    if (is3d) load3dScene(d3);
+}
+
+function load3dScene(d3) {
+    if (!d3) return;
+    var iframe = d3.querySelector('iframe');
+    var loading = document.getElementById('dim3dLoading');
+    if (typeof navigator.gpu === 'undefined') {
+        if (loading) {
+            loading.innerHTML = '<p style="max-width:80%;text-align:center;">当前浏览器不支持 WebGPU，无法加载 3D 场景。<br>请使用最新版 Chrome / Edge 桌面浏览器。</p>';
+            loading.style.display = 'flex';
         }
+        return;
+    }
+    if (iframe && !iframe.getAttribute('src')) {
+        if (loading) loading.style.display = 'flex';
+        iframe.setAttribute('src', iframe.getAttribute('data-src'));
+    } else if (loading) {
+        loading.style.display = 'none';
     }
 }
+
+window.addEventListener('message', function (e) {
+    var loading = document.getElementById('dim3dLoading');
+    if (!loading) return;
+    if (e.data === 'underwater-ready') {
+        loading.style.display = 'none';
+    } else if (e.data === 'underwater-error') {
+        loading.innerHTML = '<p style="max-width:80%;text-align:center;">3D 场景初始化失败，请稍后重试或切回 2D 模式。</p>';
+        loading.style.display = 'flex';
+    }
+});
