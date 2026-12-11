@@ -267,6 +267,7 @@
             list-style: none;
             margin: 0;
             padding: 0;
+            display: block;
         }
 
         .chapter-nav li {
@@ -295,6 +296,10 @@
             color: #8a4abb;
             font-weight: bold;
             border-left-color: #8a6abb;
+        }
+
+        .chapter-nav a::after {
+            display: none;
         }
 
         @media (max-width: 1024px) {
