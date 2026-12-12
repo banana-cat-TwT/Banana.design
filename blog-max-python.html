@@ -411,7 +411,11 @@
 
                 <h2 class="section-title">3ds Max 批处理脚本运行演示</h2>
                 <div class="section-content">
-                    <p>3 月这套 MaxScript 批处理流程的实际运行记录，两段操作演示：</p>
+                    <p>3 月这套 MaxScript 批处理流程的实际运行记录，下面是质检脚本的运行界面截图，以及两段操作演示：</p>
+                    <figure style="margin: 1rem 0; text-align: center;">
+                        <img src="image/zhijian1.webp" alt="3ds Max Python 质检脚本运行界面截图" style="width: 100%; max-width: 720px; height: auto; display: block; margin: 0 auto; border-radius: 8px; border: 1px solid rgba(184, 168, 216, 0.35);" loading="lazy">
+                        <figcaption style="font-size: 0.85rem; color: #7a6a9a; margin-top: 0.5rem;">3ds Max Python 质检脚本运行界面，批量统计顶点与面数</figcaption>
+                    </figure>
                 </div>
                 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin: 1rem 0;">
                     <video src="videos/PawTrailmax批处理/1.0版本操作1.mp4" controls muted loop playsinline style="width: 100%; border-radius: 8px; display: block;"></video>
@@ -494,7 +498,14 @@
                         <video src="videos/ComfyUI-2D/SDXL-Base_web.mp4" controls muted loop playsinline preload="none" style="width: 100%; border-radius: 8px; display: block;"></video>
                     </div>
 
+                    <figure style="margin: 1rem 0; text-align: center;">
+                        <img src="image/ComfyUI-2D/当时用自然语言操控AI第一次跑ComfyUI生图的试测图.png" alt="用自然语言操控 AI 第一次跑 ComfyUI 生图时出的试测图" style="width: 100%; max-width: 331px; height: auto; display: block; margin: 0 auto; border-radius: 8px; border: 1px solid rgba(184, 168, 216, 0.35);" loading="lazy">
+                        <figcaption style="font-size: 0.85rem; color: #7a6a9a; margin-top: 0.5rem;">用自然语言操控 AI 第一次跑 ComfyUI 生图时出的试测图</figcaption>
+                    </figure>
+
                     <p>年初那会儿我在算力云上既用 LoRA 跑过图，也搭过混元 3D 的 ComfyUI 工作流跑过模型。远程付费主机像黑盒，任务丢进去就只能干等结果，看不见中间过程。现在换成自己主机跑 ComfyUI，节点式工作流把每一步都摊在眼前，出到哪、卡在哪一眼就能看到，这种及时反馈是远程算力云给不了的。本地跑慢一点也值，因为能清楚知道它运行到了什么地方，心里有底。</p>
+
+                    <p><span class="highlight">结构速查：</span>关于 ComfyUI 的节点链路、采样参数、模型目录和常见报错，我单独整理成了一篇 <a href="blog-comfyui-guide.html" class="btn-jump">ComfyUI 入门与速查</a>。这篇日志只保留实际跑过的记录。</p>
 
                     <p><span class="highlight">对照阅读：</span>想看同一目标下的另一种做法，可以看 <a href="blog-hunyuan-official.html" class="btn-jump">混元 3D 工作流日志</a>里的「官方平台资产生成工作流」和三视图生成视频。那边是<span class="highlight">平台点选式</span>：人按「生成、拓扑、贴图、绑定」逐模块选择并分环节验收，属于半自动；本节这套是<span class="highlight">自然语言 Agent 驱动</span>：由 Agent 拆解任务、调用工具并回收结果。两者自动化程度不同，但任务定义和最终美术验收仍然都要靠人。</p>
 

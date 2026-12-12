@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<!--
+  SPDX-License-Identifier: MIT
+  SPDX-FileCopyrightText: 2026 巴拿拿猫 (BananaCat) · Banana.design (https://banana.design)
+
+  BANANA_DESIGN_BUILD_SIGNATURE :: Banana.design-personal-portfolio-website, ts:20261211
+-->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ComfyUI 入门与速查：节点链路、采样参数与排错 - 巴拿拿猫的个人网站</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        :root {
+            --ink: #3d3557;
+            --ink-soft: #6a5f85;
+            --muted: #8a7fa3;
+            --accent: #8a6abb;
+            --accent-soft: rgba(138, 106, 187, 0.10);
+            --accent-strong: rgba(138, 106, 187, 0.18);
+            --teal: #3f9c96;
+            --line: rgba(138, 106, 187, 0.22);
+        }
+
+        body {
+            background: linear-gradient(180deg, #f8f5fd 0%, #efeaf9 45%, #faf8fe 100%);
+            background-attachment: fixed;
+            color: var(--ink);
+            font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.9;
+            cursor: none;
+        }
+
+        .blog-detail-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .blog-detail-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .blog-detail-title {
+            font-size: 2rem;
+            margin-bottom: 0.8rem;
+            color: #5a4a7a;
+            text-shadow: 0 0 20px rgba(184, 168, 216, 0.3);
+        }
+
+        .blog-detail-subtitle {
+            font-size: 1rem;
+            color: var(--muted);
+            margin-bottom: 1.2rem;
+        }
+
+        .blog-tags {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .blog-tag {
+            padding: 0.35rem 0.8rem;
+            background: var(--accent-soft);
+            color: #6a4a9a;
+            border-radius: 20px;
+            font-size: 0.82rem;
+            border: 1px solid var(--line);
+        }
+
+        .blog-detail-content {
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 12px;
+            padding: 2.2rem;
+            box-shadow: 0 8px 32px rgba(138, 106, 187, 0.10);
+            border: 1px solid var(--line);
+        }
+
+        .section-title {
+            font-size: 1.35rem;
+            color: #6a4a9a;
+            margin: 2.4rem 0 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .section-title:first-of-type {
+            margin-top: 0;
+        }
+
+        .section-content p {
+            margin-bottom: 1rem;
+        }
+
+        .section-content ul,
+        .section-content ol {
+            padding-left: 1.4rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-content li {
+            margin-bottom: 0.5rem;
+        }
+
+        .highlight {
+            color: #8a4abb;
+            font-weight: 600;
+        }
+
+        .term {
+            font-family: 'Consolas', 'Monaco', monospace;
+            background: var(--accent-soft);
+            border: 1px solid var(--line);
+            border-radius: 4px;
+            padding: 0.05rem 0.35rem;
+            font-size: 0.88em;
+            color: #5f3f92;
+        }
+
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+            margin: 1rem 0 1.4rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.92rem;
+            min-width: 520px;
+        }
+
+        th {
+            background: var(--accent-soft);
+            color: #5a4a7a;
+            text-align: left;
+            padding: 10px 12px;
+            border-bottom: 2px solid var(--line);
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--line);
+            vertical-align: top;
+            color: var(--ink-soft);
+        }
+
+        tbody tr:hover {
+            background: rgba(138, 106, 187, 0.04);
+        }
+
+        td strong {
+            color: var(--ink);
+        }
+
+        pre.code {
+            background: #2f2a3f;
+            color: #ebe6f7;
+            padding: 1.1rem 1.2rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.85rem;
+            line-height: 1.75;
+            margin: 1rem 0 1.2rem;
+        }
+
+        .note {
+            background: rgba(63, 156, 150, 0.08);
+            border-left: 3px solid var(--teal);
+            padding: 0.85rem 1rem;
+            border-radius: 0 8px 8px 0;
+            margin: 1rem 0 1.2rem;
+            font-size: 0.94rem;
+        }
+
+        .warn {
+            background: rgba(233, 69, 96, 0.07);
+            border-left: 3px solid #e94560;
+            padding: 0.85rem 1rem;
+            border-radius: 0 8px 8px 0;
+            margin: 1rem 0 1.2rem;
+            font-size: 0.94rem;
+        }
+
+        .chain {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.45rem;
+            margin: 0.9rem 0 1.3rem;
+        }
+
+        .chain-label {
+            font-weight: 600;
+            color: #6a4a9a;
+            margin-right: 0.2rem;
+            min-width: 2rem;
+        }
+
+        .pill {
+            background: var(--accent-soft);
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            padding: 0.25rem 0.8rem;
+            font-size: 0.85rem;
+            color: #5a4a7a;
+            white-space: nowrap;
+        }
+
+        .pill.is-hot {
+            background: var(--accent-strong);
+            border-color: var(--accent);
+            color: #6a3fa8;
+            font-weight: 600;
+        }
+
+        .chain-arrow {
+            color: var(--muted);
+            font-size: 0.85rem;
+        }
+
+        figure.diagram {
+            margin: 1.4rem 0;
+            padding: 1.2rem 1rem 0.8rem;
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+        }
+
+        figure.diagram svg {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        figcaption {
+            font-size: 0.82rem;
+            color: var(--muted);
+            text-align: center;
+            margin-top: 0.6rem;
+        }
+
+        .diagram .node rect {
+            fill: #ffffff;
+            stroke: var(--line);
+        }
+
+        .diagram .node.is-focus rect {
+            fill: var(--accent-strong);
+            stroke: var(--accent);
+        }
+
+        .diagram .node-title {
+            fill: var(--ink);
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .diagram .node-sub {
+            fill: var(--muted);
+            font-size: 11px;
+        }
+
+        .diagram .node.is-focus .node-title,
+        .diagram .node.is-focus .node-sub {
+            fill: #5f3f92;
+        }
+
+        .diagram .edge {
+            stroke: #a99bbf;
+            stroke-width: 1.6;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            fill: none;
+        }
+
+        .diagram .edge-head {
+            fill: #a99bbf;
+        }
+
+        .btn-jump {
+            display: inline-block;
+            padding: 0.3rem 0.85rem;
+            margin: 0.15rem 0.2rem;
+            background: linear-gradient(135deg, #8a6abb, #a890d8);
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 0.85rem;
+            border: 1px solid rgba(138, 106, 187, 0.5);
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .btn-jump:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 22px rgba(138, 106, 187, 0.32);
+            color: #ffffff;
+        }
+
+        .btn-back {
+            display: inline-block;
+            padding: 0.7rem 1.6rem;
+            background: linear-gradient(135deg, #8a6abb, #a890d8);
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            border: 1px solid rgba(138, 106, 187, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        .btn-back:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(138, 106, 187, 0.32);
+            color: #ffffff;
+        }
+
+        .read-next {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1rem;
+            margin: 1.2rem 0;
+        }
+
+        .read-next a {
+            display: block;
+            padding: 1rem 1.1rem;
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            text-decoration: none;
+            transition: all 0.25s ease;
+        }
+
+        .read-next a:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 22px rgba(138, 106, 187, 0.16);
+        }
+
+        .read-next .rn-title {
+            display: block;
+            color: #5a4a7a;
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .read-next .rn-desc {
+            display: block;
+            color: var(--muted);
+            font-size: 0.82rem;
+            line-height: 1.6;
+        }
+
+        .chapter-nav {
+            position: fixed;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 5000;
+            width: 210px;
+            max-height: 82vh;
+            overflow-y: auto;
+            padding: 14px 10px;
+            background: rgba(255, 255, 255, 0.78);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            box-shadow: 0 8px 32px rgba(138, 106, 187, 0.14);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .chapter-nav::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .chapter-nav::-webkit-scrollbar-thumb {
+            background: rgba(138, 106, 187, 0.35);
+            border-radius: 2px;
+        }
+
+        .chapter-nav-title {
+            font-size: 0.78rem;
+            color: var(--muted);
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin: 0 0 8px 6px;
+        }
+
+        .chapter-nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: block;
+        }
+
+        .chapter-nav li {
+            margin: 2px 0;
+        }
+
+        .chapter-nav a {
+            display: block;
+            padding: 6px 10px;
+            font-size: 0.82rem;
+            line-height: 1.35;
+            color: #5a4a7a;
+            text-decoration: none;
+            border-radius: 8px;
+            border-left: 3px solid transparent;
+            transition: all 0.2s ease;
+        }
+
+        .chapter-nav a:hover {
+            background: var(--accent-soft);
+            color: #8a4abb;
+        }
+
+        .chapter-nav a.active {
+            background: var(--accent-strong);
+            color: #8a4abb;
+            font-weight: bold;
+            border-left-color: var(--accent);
+        }
+
+        .chapter-nav a::after {
+            display: none;
+        }
+
+        @media (max-width: 1460px) {
+            .chapter-nav {
+                display: none;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .blog-detail-content {
+                padding: 1.4rem;
+            }
+
+            .blog-detail-title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+
+    <!-- 51.la 访客统计 V6 -->
+    <script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+    <script>LA.init({id:"3Qu6OIFKMWrFWPyF",ck:"3Qu6OIFKMWrFWPyF"})</script>
+<script src="anti-bot.js" defer></script>
+</head>
+<body>
+    <script src="gate.js"></script>
+    <!-- Watermark Canvas -->
+    <canvas id="watermark-canvas" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9998; opacity: 0.03;"></canvas>
+
+    <header>
+        <h1>巴拿拿猫的个人网站</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html#works">作品展示</a></li>
+                <li><a href="index.html#characters">角色展示</a></li>
+                <li><a href="index.html#games">小游戏</a></li>
+                <li><a href="index.html#blog">开发日志</a></li>
+                <li><a href="index.html#about">关于我</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <nav class="chapter-nav" id="chapterNav" aria-label="章节导航"></nav>
+
+    <main>
+        <div class="blog-detail-container">
+            <div class="blog-detail-header">
+                <h1 class="blog-detail-title">ComfyUI 入门与速查</h1>
+                <p class="blog-detail-subtitle">节点链路、采样参数、模型目录与排错，一篇讲清楚</p>
+                <div class="blog-tags">
+                    <span class="blog-tag">ComfyUI</span>
+                    <span class="blog-tag">节点工作流</span>
+                    <span class="blog-tag">2D 生图</span>
+                    <span class="blog-tag">3D 生成</span>
+                    <span class="blog-tag">速查</span>
+                </div>
+            </div>
+
+            <div class="blog-detail-content section-content">
+
+                <h2 class="section-title">它到底是什么</h2>
+                <p>ComfyUI 本质不是「一个界面」，而是<span class="highlight">一张节点图加一个图执行器</span>。前端只是浏览器里的一块画布，真正干活的是后端 Python 进程，你保存下来的工作流就是一张有向无环图。</p>
+                <p>这和 Stable Diffusion WebUI 那种固定表单的根本差别在于：WebUI 把环节写死了，ComfyUI 把每个环节都拆成可插拔的节点。所以同一张图里既能接 SDXL 生图，也能再接混元 3D 或 TRELLIS 做三维重建，中间还能插一层脚本节点做批处理。</p>
+                <p>代价也很明确：自由度换来的是必须先看懂数据流，才能改得动。下面这条最小链路就是全部起点。</p>
+
+                <h2 class="section-title">最小可用链路</h2>
+                <p>五个节点就能出一张图。所有复杂的 2D 工作流都是在这条链路上加减分支的结果。</p>
+
+                <figure class="diagram">
+                    <svg viewBox="0 0 720 248" role="img" aria-label="ComfyUI 五个核心节点构成的最小生成链路">
+                        <defs>
+                            <marker id="guideArrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+                                <path class="edge-head" d="M1 1 L7 4 L1 7 Z"></path>
+                            </marker>
+                        </defs>
+
+                        <g class="node">
+                            <rect x="24" y="48" width="140" height="56" rx="8"></rect>
+                            <text class="node-title" x="94" y="74" text-anchor="middle">Checkpoint</text>
+                            <text class="node-sub" x="94" y="94" text-anchor="middle">模型·CLIP·VAE</text>
+                        </g>
+
+                        <g class="node">
+                            <rect x="201" y="48" width="140" height="56" rx="8"></rect>
+                            <text class="node-title" x="271" y="74" text-anchor="middle">CLIP Encode</text>
+                            <text class="node-sub" x="271" y="94" text-anchor="middle">提示词转条件</text>
+                        </g>
+
+                        <g class="node is-focus">
+                            <rect x="378" y="48" width="140" height="56" rx="8"></rect>
+                            <text class="node-title" x="448" y="74" text-anchor="middle">KSampler</text>
+                            <text class="node-sub" x="448" y="94" text-anchor="middle">去噪主循环</text>
+                        </g>
+
+                        <g class="node">
+                            <rect x="555" y="48" width="140" height="56" rx="8"></rect>
+                            <text class="node-title" x="625" y="74" text-anchor="middle">VAE Decode</text>
+                            <text class="node-sub" x="625" y="94" text-anchor="middle">潜空间还原</text>
+                        </g>
+
+                        <g class="node">
+                            <rect x="378" y="168" width="140" height="56" rx="8"></rect>
+                            <text class="node-title" x="448" y="194" text-anchor="middle">Empty Latent</text>
+                            <text class="node-sub" x="448" y="214" text-anchor="middle">画布尺寸</text>
+                        </g>
+
+                        <path class="edge" d="M164 76 H198" marker-end="url(#guideArrow)"></path>
+                        <path class="edge" d="M341 76 H375" marker-end="url(#guideArrow)"></path>
+                        <path class="edge" d="M518 76 H552" marker-end="url(#guideArrow)"></path>
+                        <path class="edge" d="M448 168 V107" marker-end="url(#guideArrow)"></path>
+                    </svg>
+                    <figcaption>图 1 · 最小可用链路，高亮的是唯一真正耗时的节点</figcaption>
+                </figure>
+
+                <ul>
+                    <li><strong>Checkpoint 一个节点输出三样东西</strong>：<span class="term">MODEL</span>（去噪网络权重）、<span class="term">CLIP</span>（把文字编码成向量）、<span class="term">VAE</span>（潜空间和像素之间的翻译器）。新手常问「模型都加载了为什么还要单独的 VAE 节点」，因为这是三份不同的权重，只是打包在同一个文件里。</li>
+                    <li><strong>Empty Latent 不是图片</strong>，是一个纯噪声张量。所以宽高必须是 8 的倍数，因为 VAE 的下采样倍率是 8。</li>
+                    <li><strong>CLIP 编码要接两条</strong>，正向和负向各一条，一起灌进 KSampler 的 positive 和 negative 输入。少接一条会直接报错，或者条件完全失效。</li>
+                    <li><strong>KSampler 是唯一耗时节点</strong>，其余都是毫秒级。调参时等的时间几乎全在这里。</li>
+                    <li><strong>VAE Decode 之后才有图</strong>，KSampler 输出的仍然是潜空间数据，不能直接看。</li>
+                </ul>
+
+                <h2 class="section-title">三个最容易搞混的点</h2>
+
+                <h3 style="font-size:1.08rem; color:#5a4a7a; margin:1.4rem 0 0.6rem;">一、模型加载好，不等于能用</h3>
+                <p>主模型文件里虽然带了 VAE，但经常和实际出图需求不匹配，表现就是画面发灰、发糊、颜色发闷。这时候要在<span class="term">VAE Decode</span>前面显式接一个 <span class="term">VAE Loader</span> 去覆盖它。这是 ComfyUI 里最高频的「玄学问题」，其实一点不玄。</p>
+
+                <h3 style="font-size:1.08rem; color:#5a4a7a; margin:1.4rem 0 0.6rem;">二、denoise 是整条链路的分水岭</h3>
+                <p><span class="term">denoise</span> 等于 1.0 时是纯文生图，从纯噪声开始去噪；小于 1.0 时是保留原图信息做重绘。图生图、高清放大、局部重绘、ControlNet 修正，全靠这一个数字区分，而不是靠换节点。很多人以为换了个工作流，其实只是改了这个值。</p>
+
+                <h3 style="font-size:1.08rem; color:#5a4a7a; margin:1.4rem 0 0.6rem;">三、它只重算改过的节点</h3>
+                <p>ComfyUI 执行前会做依赖排序，并缓存每个节点的输出。改 seed 会让整条采样链重跑；只换 VAE，则只重算解码那一步。理解这点，你就能靠拆分节点来省钱省时间，也能明白为什么有时候改了参数却「没反应」。</p>
+
+                <h2 class="section-title">采样参数速查</h2>
+                <p>参数面板有十几个选项，真正需要记的只有六个。</p>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>参数</th>
+                                <th>作用</th>
+                                <th>实际区间</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>steps</strong></td>
+                                <td>去噪迭代次数</td>
+                                <td>20 到 30，超过 40 收益极小</td>
+                            </tr>
+                            <tr>
+                                <td><strong>cfg</strong></td>
+                                <td>提示词约束强度</td>
+                                <td>4 到 7，太高会烧色、发硬、变糊</td>
+                            </tr>
+                            <tr>
+                                <td><strong>sampler_name</strong></td>
+                                <td>采样算法</td>
+                                <td>dpmpp_2m 最稳，euler_a 出图更快</td>
+                            </tr>
+                            <tr>
+                                <td><strong>scheduler</strong></td>
+                                <td>噪声调度曲线</td>
+                                <td>karras 通常比 normal 细腻</td>
+                            </tr>
+                            <tr>
+                                <td><strong>seed</strong></td>
+                                <td>随机种子</td>
+                                <td>要复现和做对比就固定它</td>
+                            </tr>
+                            <tr>
+                                <td><strong>denoise</strong></td>
+                                <td>重绘幅度</td>
+                                <td>1.0 文生图，0.3 到 0.6 重绘与放大</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="note">
+                    <strong>蒸馏模型的例外：</strong>SDXL Turbo、Lightning 这类蒸馏模型不吃常规参数，通常 4 到 8 步、cfg 压到 1 到 2 就出图。用常规参数去跑它们，反而会糊成一片。
+                </div>
+
+                <h2 class="section-title">模型目录与文件放置</h2>
+                <p>ComfyUI 是按目录扫描模型的，放错位置，节点下拉框里就永远看不到那个文件。这是新手最常见的「下好了却用不了」。</p>
+
+<pre class="code">ComfyUI/
+├── models/
+│   ├── checkpoints/      主模型，几 GB 的大文件
+│   ├── loras/            风格与角色微调
+│   ├── vae/              单独的 VAE 权重
+│   ├── controlnet/       结构控制
+│   ├── clip_vision/      图像编码器，给 IPAdapter 用
+│   └── upscale_models/   放大模型
+└── custom_nodes/         自定义节点，每个节点一个文件夹</pre>
+
+                <div class="warn">
+                    <strong>两个隐性坑：</strong>一是部分模型（某些 Flux 衍生版）除了主模型还需要单独的 text encoder 文件，只下主文件是跑不起来的；二是文件名带特殊字符或者中文括号，偶尔会导致扫描失败，建议只用英文、数字和下划线。
+                </div>
+
+                <h2 class="section-title">生态与扩展</h2>
+                <ul>
+                    <li><strong>ComfyUI Manager</strong>：装完第一时间就该装它。能搜索安装自定义节点、一键修复「节点全红」，也能导出依赖清单，方便换机器复现环境。</li>
+                    <li><strong>自定义节点</strong>：本质就是一个 Python 类。用 <span class="term">INPUT_TYPES</span> 声明输入口，用 <span class="term">RETURN_TYPES</span> 声明输出口，再把业务逻辑写进执行函数。所以自己写个节点去接内部接口是完全可行的，这也是它比 WebUI 更容易进生产流程的原因。</li>
+                    <li><strong>工作流就是 JSON</strong>，可以直接分享给别人。但 JSON 只存节点类型和参数，不存权重，所以别人加载你的工作流时缺节点就会变成一片红。</li>
+                    <li><strong>API 模式</strong>：打开开发者模式后可以导出 API 格式的 JSON，配合 <span class="term">/prompt</span> 接口和 WebSocket 进度推送，就能用脚本批量跑。所谓「让 Agent 调用 ComfyUI」，落地方式走的就是这条路。</li>
+                </ul>
+
+                <h2 class="section-title">2D 与 3D 的链路差异</h2>
+                <p>两个方向用的是同一套节点引擎，但链路长度差了一个量级，这也是三维工作流日志更啰嗦、排错更慢的根本原因。</p>
+
+                <div class="chain">
+                    <span class="chain-label">2D</span>
+                    <span class="pill">提示词</span>
+                    <span class="chain-arrow">→</span>
+                    <span class="pill">CLIP 编码</span>
+                    <span class="chain-arrow">→</span>
+                    <span class="pill is-hot">采样</span>
+                    <span class="chain-arrow">→</span>
+                    <span class="pill">VAE 解码</span>
+                    <span class="chain-arrow">→</span>
+                    <span class="pill">出图</span>
+                </div>
+
+                <div class="chain">
+                    <span class="chain-label">3D</span>
+                    <span class="pill">参考图</span>
+                    <span class="chain-arrow">→</span>
+                    <span class="pill">多视角渲染</span>
+                    <span class="chain-arrow">→</span>
+                    <span class="pill is-hot">几何重建</span>
+                    <span class="chain-arrow">→</span>
+                    <span class="pill">重拓扑</span>
+                    <span class="chain-arrow">→</span>
+                    <span class="pill">贴图烘焙</span>
+                    <span class="chain-arrow">→</span>
+                    <span class="pill">导出 glb</span>
+                    <span class="chain-arrow">→</span>
+                    <span class="pill">Blender 复检</span>
+                </div>
+
+                <p>关键差别在于产物的可判读性。2D 的产物是一张图，看一眼就知道好坏；3D 的产物是网格，出了问题往往要到 DCC 里才发现法线反了、面数炸了、UV 错位了、贴图接缝对不上。所以三维生成不是「更难出图」，而是<span class="highlight">出错位置离你更远</span>，反馈链条更长。</p>
+
+                <h2 class="section-title">本地主机与算力云</h2>
+                <p>这是两个不同的产品形态，不是同一个东西的快慢版本。</p>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>维度</th>
+                                <th>本地主机跑 ComfyUI</th>
+                                <th>算力云远程主机</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>过程可见性</strong></td>
+                                <td>节点逐个亮起，能暂停、能改参数、能中途断掉</td>
+                                <td>只看到任务队列和最终结果</td>
+                            </tr>
+                            <tr>
+                                <td><strong>反馈节奏</strong></td>
+                                <td>秒级到分钟级，出错当场定位到节点</td>
+                                <td>排队加传输，一步就是一次等待</td>
+                            </tr>
+                            <tr>
+                                <td><strong>成本结构</strong></td>
+                                <td>一次性硬件投入，之后可以反复跑</td>
+                                <td>按小时计费，空跑也在烧</td>
+                            </tr>
+                            <tr>
+                                <td><strong>算力上限</strong></td>
+                                <td>受本机显存约束</td>
+                                <td>可以临时调用大显存</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p>一句话概括这个差别：算力云给你的是<span class="highlight">任务的输入和输出</span>，本地 ComfyUI 给你的是<span class="highlight">过程的每一步</span>。前者适合参数已经调好、只想批量出货的成品工作流；后者适合还在摸索、需要看清哪一步卡住的阶段。</p>
+
+                <p>所以「本地跑慢一点也值」这句话更准确的说法是：慢的代价是固定的，而看不见过程带来的试错代价是不固定的，后者会随工作流复杂度快速上升。三维链路一长，这个差距就被放大了。</p>
+
+                <h2 class="section-title">报错对照清单</h2>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>现象</th>
+                                <th>原因</th>
+                                <th>处理</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>节点全红</strong></td>
+                                <td>缺自定义节点，或作者改了参数名导致老工作流不兼容</td>
+                                <td>Manager 里的 Install Missing Custom Nodes，再逐个更新</td>
+                            </tr>
+                            <tr>
+                                <td><strong>CUDA out of memory</strong></td>
+                                <td>显存不足</td>
+                                <td>降分辨率、降批次，启动加 --lowvram，换 fp16</td>
+                            </tr>
+                            <tr>
+                                <td><strong>下拉框里找不到模型</strong></td>
+                                <td>文件放错目录，或文件名有特殊字符</td>
+                                <td>放到 models 下对应子目录后刷新页面</td>
+                            </tr>
+                            <tr>
+                                <td><strong>出图发灰发糊</strong></td>
+                                <td>VAE 不匹配</td>
+                                <td>显式接 VAE Loader 覆盖主模型自带的那个</td>
+                            </tr>
+                            <tr>
+                                <td><strong>torch.cuda.is_available() 返回 False</strong></td>
+                                <td>显卡驱动和 torch 的 CUDA 版本不匹配</td>
+                                <td>按本机驱动版本重装对应 CUDA 的 torch</td>
+                            </tr>
+                            <tr>
+                                <td><strong>别人能跑，我这里报错</strong></td>
+                                <td>节点版本或 Python 环境不一致</td>
+                                <td>用 Manager 导出和导入依赖清单对齐环境</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h2 class="section-title">延伸阅读</h2>
+                <p>这篇只讲通用结构，具体跑过什么、踩了什么坑，都在下面几篇实践日志里。</p>
+
+                <div class="read-next">
+                    <a href="blog-max-python.html">
+                        <span class="rn-title">AI Agent 驱动的 3D 资产自动化生产线</span>
+                        <span class="rn-desc">从脚本质检到 Agent 调用工具，包含本次 2D 生图与 3D 工作流的实跑记录与视频。</span>
+                    </a>
+                    <a href="blog-hunyuan-3d.html">
+                        <span class="rn-title">混元3D ComfyUI 管线探索日志</span>
+                        <span class="rn-desc">单视图与多视图生成的节点流程记录，以及流程简化的尝试。</span>
+                    </a>
+                    <a href="blog-hunyuan-official.html">
+                        <span class="rn-title">混元3D官方平台AI模型生成研究日志</span>
+                        <span class="rn-desc">同一模型的平台点选式入口，适合和节点式流程对照看。</span>
+                    </a>
+                    <a href="blog-lora-trllis.html">
+                        <span class="rn-title">Lora 与 Trellis 三维大模型集成开发日志</span>
+                        <span class="rn-desc">三维大模型接入 ComfyUI 时的模型组合与环境问题。</span>
+                    </a>
+                </div>
+
+                <div style="text-align: center; margin-top: 2.4rem;">
+                    <a href="index.html#blog" class="btn-back">返回开发日志</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // ===== 左侧章节导航栏 =====
+        (function () {
+            var nav = document.getElementById('chapterNav');
+            if (!nav) return;
+            var sections = document.querySelectorAll('.section-title');
+            if (!sections.length) return;
+
+            var title = document.createElement('div');
+            title.className = 'chapter-nav-title';
+            title.textContent = '章节导航';
+            nav.appendChild(title);
+
+            var ul = document.createElement('ul');
+            sections.forEach(function (h, i) {
+                if (!h.id) h.id = 'section-' + (i + 1);
+                var li = document.createElement('li');
+                var a = document.createElement('a');
+                a.href = '#' + h.id;
+                a.textContent = (i + 1) + '. ' + h.textContent.trim();
+                li.appendChild(a);
+                ul.appendChild(li);
+            });
+            nav.appendChild(ul);
+
+            var links = nav.querySelectorAll('a');
+
+            nav.addEventListener('click', function (e) {
+                var a = e.target.closest('a');
+                if (!a) return;
+                e.preventDefault();
+                var target = document.querySelector(a.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+
+            function updateActive() {
+                var currentId = null;
+                var offset = 140;
+                sections.forEach(function (h) {
+                    if (h.getBoundingClientRect().top <= offset) currentId = h.id;
+                });
+                links.forEach(function (a) {
+                    a.classList.toggle('active', a.getAttribute('href') === '#' + currentId);
+                });
+            }
+            window.addEventListener('scroll', updateActive, { passive: true });
+            updateActive();
+        })();
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
