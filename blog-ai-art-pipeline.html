@@ -465,7 +465,7 @@
                 <p>训练集用 SDXL 自生成一批贴近目标风格的图，数量 15 到 20 张，统一分辨率 1024。自生成的好处是版权干净，出题方要求的「版权证明」直接就有了。</p>
 
                 <h3 style="color:#6a4a9a; margin:1.4rem 0 0.6rem;">打标</h3>
-                <p>每张图配一个同名 <span class="term">.txt</span>，用 <span class="term">WD14 Tagger</span> 自动打标后人工修正。核心是给这个风格定一个<span class="highlight">触发词</span>，放 caption 最前面，训练时把「不变的是风格」交给触发词，「变化的是内容」写进描述。</p>
+                <p>每张图配一个同名 <span class="term">.txt</span>，用 <span class="term">WD14 Tagger</span> 自动打标后人工修正。核心是给这个风格定一个<span class="highlight">风格关键词</span>，放 caption 最前面，训练时把「不变的是风格」交给这个关键词，「变化的是内容」写进描述。</p>
 
                 <h3 style="color:#6a4a9a; margin:1.4rem 0 0.6rem;">训练参数</h3>
                 <p>参数题里已经定好，按这套跑即可，关键几个是：</p>
@@ -524,8 +524,8 @@
                         </tbody>
                     </table>
                 </div>
-                <p>提示词里，风格触发词放最前面，角色描述严格按基准图写（发色、瞳色、服饰、道具、背景），负向词把变形、坏手、水印这些通病压下去。</p>
-                <pre class="code">正向：masterpiece, best quality, 风格触发词, 1girl, solo, purple hair, lavender hair,
+                <p>提示词里，风格关键词放最前面，角色描述严格按基准图写（发色、瞳色、服饰、道具、背景），负向词把变形、坏手、水印这些通病压下去。</p>
+                <pre class="code">正向：masterpiece, best quality, 风格关键词, 1girl, solo, purple hair, lavender hair,
 flower hair ornament, purple eyes, holding a pipa, playing pipa, magenta kimono,
 pink and black costume, gold trim, wide sleeves, anime game character illustration,
 cel shading, clean lineart, vibrant colors, dark starry background
@@ -560,7 +560,7 @@ extra fingers, missing fingers, mutated hands, ugly face, watermark, text, signa
                             <tr><th>通用管线</th><th>本次实操</th></tr>
                         </thead>
                         <tbody>
-                            <tr><td><strong>建立数据集</strong></td><td>SDXL 自生成 15-20 张 + WD14 打标 + 触发词</td></tr>
+                            <tr><td><strong>建立数据集</strong></td><td>SDXL 自生成 15-20 张 + WD14 打标 + 风格关键词</td></tr>
                             <tr><td><strong>训练定制化模型</strong></td><td>Kohya_ss 炼 SDXL LoRA，rank16/alpha8/1500 步</td></tr>
                             <tr><td><strong>搭建工程化工作流</strong></td><td>ComfyUI 节点工作流，ControlNet 锁姿态构图</td></tr>
                             <tr><td><strong>接入服务</strong></td><td>工作流导出为可复现资产，交付团队复用</td></tr>
