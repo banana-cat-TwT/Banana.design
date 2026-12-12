@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<!--
+  SPDX-License-Identifier: MIT
+  SPDX-FileCopyrightText: 2026 巴拿拿猫 (BananaCat) · Banana.design (https://banana.design)
+
+  BANANA_DESIGN_BUILD_SIGNATURE :: Banana.design-personal-portfolio-website, ts:20261212
+-->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 美术生产管线实操：数据集、LoRA 微调与工程化工作流 - 巴拿拿猫的个人网站</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        :root {
+            --ink: #3d3557;
+            --ink-soft: #6a5f85;
+            --muted: #8a7fa3;
+            --accent: #8a6abb;
+            --accent-soft: rgba(138, 106, 187, 0.10);
+            --accent-strong: rgba(138, 106, 187, 0.18);
+            --teal: #3f9c96;
+            --line: rgba(138, 106, 187, 0.22);
+        }
+
+        body {
+            background: linear-gradient(180deg, #f8f5fd 0%, #efeaf9 45%, #faf8fe 100%);
+            background-attachment: fixed;
+            color: var(--ink);
+            font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.9;
+            cursor: none;
+        }
+
+        .blog-detail-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .blog-detail-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .blog-detail-title {
+            font-size: 2rem;
+            margin-bottom: 0.8rem;
+            color: #5a4a7a;
+            text-shadow: 0 0 20px rgba(184, 168, 216, 0.3);
+        }
+
+        .blog-detail-subtitle {
+            font-size: 1rem;
+            color: var(--muted);
+            margin-bottom: 1.2rem;
+        }
+
+        .blog-tags {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .blog-tag {
+            padding: 0.35rem 0.8rem;
+            background: var(--accent-soft);
+            color: #6a4a9a;
+            border-radius: 20px;
+            font-size: 0.82rem;
+            border: 1px solid var(--line);
+        }
+
+        .blog-detail-content {
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 12px;
+            padding: 2.2rem;
+            box-shadow: 0 8px 32px rgba(138, 106, 187, 0.10);
+            border: 1px solid var(--line);
+        }
+
+        .section-title {
+            font-size: 1.35rem;
+            color: #6a4a9a;
+            margin: 2.4rem 0 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .section-title:first-of-type {
+            margin-top: 0;
+        }
+
+        .section-content p {
+            margin-bottom: 1rem;
+        }
+
+        .section-content ul,
+        .section-content ol {
+            padding-left: 1.4rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-content li {
+            margin-bottom: 0.5rem;
+        }
+
+        .highlight {
+            color: #8a4abb;
+            font-weight: 600;
+        }
+
+        .term {
+            font-family: 'Consolas', 'Monaco', monospace;
+            background: var(--accent-soft);
+            border: 1px solid var(--line);
+            border-radius: 4px;
+            padding: 0.05rem 0.35rem;
+            font-size: 0.88em;
+            color: #5f3f92;
+        }
+
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+            margin: 1rem 0 1.4rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.92rem;
+            min-width: 520px;
+        }
+
+        th {
+            background: var(--accent-soft);
+            color: #5a4a7a;
+            text-align: left;
+            padding: 10px 12px;
+            border-bottom: 2px solid var(--line);
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--line);
+            vertical-align: top;
+            color: var(--ink-soft);
+        }
+
+        tbody tr:hover {
+            background: rgba(138, 106, 187, 0.04);
+        }
+
+        td strong {
+            color: var(--ink);
+        }
+
+        pre.code {
+            background: #2f2a3f;
+            color: #ebe6f7;
+            padding: 1.1rem 1.2rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.85rem;
+            line-height: 1.75;
+            margin: 1rem 0 1.2rem;
+        }
+
+        .note {
+            background: rgba(63, 156, 150, 0.08);
+            border-left: 3px solid var(--teal);
+            padding: 0.85rem 1rem;
+            border-radius: 0 8px 8px 0;
+            margin: 1rem 0 1.2rem;
+            font-size: 0.94rem;
+        }
+
+        .warn {
+            background: rgba(233, 69, 96, 0.07);
+            border-left: 3px solid #e94560;
+            padding: 0.85rem 1rem;
+            border-radius: 0 8px 8px 0;
+            margin: 1rem 0 1.2rem;
+            font-size: 0.94rem;
+        }
+
+        .chain {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.45rem;
+            margin: 0.9rem 0 1.3rem;
+        }
+
+        .chain-label {
+            font-weight: 600;
+            color: #6a4a9a;
+            margin-right: 0.2rem;
+            min-width: 2rem;
+        }
+
+        .pill {
+            background: var(--accent-soft);
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            padding: 0.25rem 0.8rem;
+            font-size: 0.85rem;
+            color: #5a4a7a;
+            white-space: nowrap;
+        }
+
+        .pill.is-hot {
+            background: var(--accent-strong);
+            border-color: var(--accent);
+            color: #6a3fa8;
+            font-weight: 600;
+        }
+
+        .chain-arrow {
+            color: var(--muted);
+            font-size: 0.85rem;
+        }
+
+        .btn-back {
+            display: inline-block;
+            padding: 0.7rem 1.6rem;
+            background: linear-gradient(135deg, #8a6abb, #a890d8);
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            border: 1px solid rgba(138, 106, 187, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        .btn-back:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(138, 106, 187, 0.32);
+            color: #ffffff;
+        }
+
+        .read-next {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1rem;
+            margin: 1.2rem 0;
+        }
+
+        .read-next a {
+            display: block;
+            padding: 1rem 1.1rem;
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            text-decoration: none;
+            transition: all 0.25s ease;
+        }
+
+        .read-next a:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 22px rgba(138, 106, 187, 0.16);
+        }
+
+        .read-next .rn-title {
+            display: block;
+            color: #5a4a7a;
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .read-next .rn-desc {
+            display: block;
+            color: var(--muted);
+            font-size: 0.82rem;
+            line-height: 1.6;
+        }
+
+        .chapter-nav {
+            position: fixed;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 5000;
+            width: 210px;
+            max-height: 82vh;
+            overflow-y: auto;
+            padding: 14px 10px;
+            background: rgba(255, 255, 255, 0.78);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            box-shadow: 0 8px 32px rgba(138, 106, 187, 0.14);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .chapter-nav::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .chapter-nav::-webkit-scrollbar-thumb {
+            background: rgba(138, 106, 187, 0.35);
+            border-radius: 2px;
+        }
+
+        .chapter-nav-title {
+            font-size: 0.78rem;
+            color: var(--muted);
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin: 0 0 8px 6px;
+        }
+
+        .chapter-nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: block;
+        }
+
+        .chapter-nav li {
+            margin: 2px 0;
+        }
+
+        .chapter-nav a {
+            display: block;
+            padding: 6px 10px;
+            font-size: 0.82rem;
+            line-height: 1.35;
+            color: #5a4a7a;
+            text-decoration: none;
+            border-radius: 8px;
+            border-left: 3px solid transparent;
+            transition: all 0.2s ease;
+        }
+
+        .chapter-nav a:hover {
+            background: var(--accent-soft);
+            color: #8a4abb;
+        }
+
+        .chapter-nav a.active {
+            background: var(--accent-strong);
+            color: #8a4abb;
+            font-weight: bold;
+            border-left-color: var(--accent);
+        }
+
+        .chapter-nav a::after {
+            display: none;
+        }
+
+        @media (max-width: 1460px) {
+            .chapter-nav {
+                display: none;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .blog-detail-content {
+                padding: 1.4rem;
+            }
+
+            .blog-detail-title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+
+    <!-- 51.la 访客统计 V6 -->
+    <script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+    <script>LA.init({id:"3Qu6OIFKMWrFWPyF",ck:"3Qu6OIFKMWrFWPyF"})</script>
+<script src="anti-bot.js" defer></script>
+</head>
+<body>
+    <script src="gate.js"></script>
+    <!-- Watermark Canvas -->
+    <canvas id="watermark-canvas" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9998; opacity: 0.03;"></canvas>
+
+    <header>
+        <h1>巴拿拿猫的个人网站</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html#works">作品展示</a></li>
+                <li><a href="index.html#characters">角色展示</a></li>
+                <li><a href="index.html#games">小游戏</a></li>
+                <li><a href="index.html#blog">开发日志</a></li>
+                <li><a href="index.html#about">关于我</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <nav class="chapter-nav" id="chapterNav" aria-label="章节导航"></nav>
+
+    <main>
+        <div class="blog-detail-container">
+            <div class="blog-detail-header">
+                <h1 class="blog-detail-title">AI 美术生产管线实操</h1>
+                <p class="blog-detail-subtitle">从建立数据集、训练定制化模型，到搭 ComfyUI 工作流并接入服务供团队使用</p>
+                <div class="blog-tags">
+                    <span class="blog-tag">AI 美术</span>
+                    <span class="blog-tag">数据集</span>
+                    <span class="blog-tag">LoRA 训练</span>
+                    <span class="blog-tag">ComfyUI</span>
+                    <span class="blog-tag">工程化</span>
+                    <span class="blog-tag">API 服务</span>
+                </div>
+            </div>
+
+            <div class="blog-detail-content section-content">
+
+                <h2 class="section-title">这条管线在做什么</h2>
+                <p>游戏 AI 美术岗的核心生产流程，拆开就是一句话：<span class="highlight">把一种目标风格，做成一条可以反复调用、能交给团队用的生产线</span>。它不只是「会出图」，而是覆盖从数据到模型再到服务的完整闭环，用在单角色、UI 以及各类风格化资产上。</p>
+                <p>整条管线可以画成这样：</p>
+                <div class="chain">
+                    <span class="chain-label">主线</span>
+                    <span class="pill">建立数据集</span>
+                    <span class="chain-arrow">→</span>
+                    <span class="pill is-hot">训练定制化模型</span>
+                    <span class="chain-arrow">→</span>
+                    <span class="pill">搭建工程化工作流</span>
+                    <span class="chain-arrow">→</span>
+                    <span class="pill">接入公司服务</span>
+                    <span class="chain-arrow">→</span>
+                    <span class="pill">团队调用</span>
+                </div>
+                <div class="chain">
+                    <span class="chain-label">闭环</span>
+                    <span class="pill">生成初步资产</span>
+                    <span class="chain-arrow">→</span>
+                    <span class="pill">人工筛选</span>
+                    <span class="chain-arrow">→</span>
+                    <span class="pill">回流更新数据集</span>
+                    <span class="chain-arrow">→</span>
+                    <span class="pill is-hot">再训练更贴的模型</span>
+                </div>
+                <p>下面按四个环节把每一步怎么做、用什么工具、注意什么讲清楚，最后补上「闭源模型风格模仿」和「数据集迭代优化」这两条策略。</p>
+
+                <h2 class="section-title">第一步：建立数据集</h2>
+                <p>数据集决定了定制化模型的上限，这一步花的时间往往比训练本身还多。目标通常分两类：<span class="highlight">角色 LoRA</span>（固定一个角色形象）和<span class="highlight">风格 LoRA</span>（固定一套美术风格，用在角色和 UI 上）。</p>
+                <ul>
+                    <li><strong>数量</strong>：风格 LoRA 一般 20 到 50 张能起步，角色 LoRA 15 到 30 张、覆盖多角度多姿势。质量比数量重要得多。</li>
+                    <li><strong>来源</strong>：项目已有美术资产、合规参考图，或者先用闭源/开源模型造一批种子图（见后面的风格模仿策略）。</li>
+                    <li><strong>清洗</strong>：去重、去掉水印和杂边、统一分辨率。SDXL 建议短边 1024，角色图可以抠成白底或纯色底，减少背景干扰。</li>
+                    <li><strong>打标 caption</strong>：每张图配一个同名 <span class="term">.txt</span> 文件，里面是一句描述。风格或角色的<span class="highlight">触发词固定放最前面</span>，后面跟画面里会变化的内容（姿势、视角、配色、背景）。</li>
+                </ul>
+                <p>打标是新手最容易做错的一步。原则是：<span class="highlight">把「不变的部分」交给触发词，把「变化的部分」写进 caption</span>。比如训练一个固定角色，发型和服装是这个角色的恒定特征，就不必每张都细写，交给触发词；而姿势和表情每张都不同，要写清楚。</p>
+                <pre class="code">dataset/
+└── char/
+    └── 10_bcchar/            目录名约定：重复次数_触发词
+        ├── img_001.png
+        ├── img_001.txt
+        ├── img_002.png
+        └── img_002.txt
+
+img_001.txt 内容示例：
+bcchar, 1girl, solo, full body, standing, white background, simple background</pre>
+                <p>自动打标可以用 <span class="term">WD14 Tagger</span>（偏动漫）或 <span class="term">BLIP</span>（偏写实）先跑一遍，再人工逐条修正，比纯手写快很多。</p>
+
+                <h2 class="section-title">第二步：训练定制化模型</h2>
+                <p>定制化在这个环节基本等价于 <span class="highlight">LoRA 微调</span>。选 LoRA 而不是全量微调，是因为它显存占用小、产出文件只有几十到几百 MB、可以插拔叠加、和底模解耦，训练完直接丢给工作流用，也好在团队里分发。</p>
+                <p>常用工具三选一：<span class="term">sd-scripts</span>（命令行、可控性最强）、<span class="term">kohya_ss</span>（给 sd-scripts 套了图形界面）、<span class="term">AI-Toolkit</span>（界面对 SDXL 和 Flux 更友好）。底模按项目要求选，2D 风格化常用 <span class="term">SDXL Base 1.0</span>。</p>
+                <p>真正需要理解的参数就这几个：</p>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr><th>参数</th><th>作用</th><th>起步建议</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>resolution</strong></td><td>训练分辨率</td><td>SDXL 用 1024,1024</td></tr>
+                            <tr><td><strong>network_dim (rank)</strong></td><td>LoRA 容量，越大越能记细节</td><td>16 到 32，别盲目调高</td></tr>
+                            <tr><td><strong>network_alpha</strong></td><td>缩放，常取 dim 的一半</td><td>dim 32 配 alpha 16</td></tr>
+                            <tr><td><strong>learning_rate</strong></td><td>学习率</td><td>unet 1e-4，text_encoder 5e-5</td></tr>
+                            <tr><td><strong>max_train_epochs</strong></td><td>训练轮数</td><td>8 到 12，配合中途存档挑版本</td></tr>
+                            <tr><td><strong>train_batch_size</strong></td><td>批大小</td><td>显存紧张就 1</td></tr>
+                            <tr><td><strong>optimizer</strong></td><td>优化器</td><td>AdamW8bit 省显存</td></tr>
+                            <tr><td><strong>mixed_precision</strong></td><td>混合精度</td><td>fp16</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <pre class="code">python sdxl_train_network.py ^
+  --pretrained_model_name_or_path="sdxl_base.safetensors" ^
+  --train_data_dir="dataset/char" ^
+  --output_dir="output" --output_name="bcchar_v1" ^
+  --resolution="1024,1024" ^
+  --network_module=networks.lora --network_dim=32 --network_alpha=16 ^
+  --learning_rate=1e-4 --unet_lr=1e-4 --text_encoder_lr=5e-5 ^
+  --max_train_epochs=10 --save_every_n_epochs=2 ^
+  --train_batch_size=1 --mixed_precision="fp16" ^
+  --optimizer_type="AdamW8bit" --lr_scheduler="cosine" ^
+  --cache_latents --gradient_checkpointing</pre>
+                <p><span class="highlight">本地还是算力云</span>：SDXL LoRA 本地 12GB 显存以上比较舒服，8GB 也能靠 <span class="term">cache_latents</span> 加 <span class="term">gradient_checkpointing</span> 硬跑，只是慢。显存不够就上算力云，按小时租一张大显存的卡，训完把 <span class="term">.safetensors</span> 拉回来。</p>
+                <div class="note">训练时按 <span class="term">save_every_n_epochs</span> 多存几个中间版本。最终效果最好的往往不是最后一版，而是中间某一版，靠对比图挑出来。</div>
+
+                <h2 class="section-title">第三步：搭建工程化工作流</h2>
+                <p>训出来的 LoRA 放进 ComfyUI 的 <span class="term">models/loras/</span> 目录，然后在工作流里用 <span class="term">LoraLoader</span> 串起来：</p>
+                <div class="chain">
+                    <span class="chain-label">链路</span>
+                    <span class="pill">Checkpoint</span>
+                    <span class="chain-arrow">→</span>
+                    <span class="pill is-hot">LoraLoader</span>
+                    <span class="chain-arrow">→</span>
+                    <span class="pill">CLIP Encode</span>
+                    <span class="chain-arrow">→</span>
+                    <span class="pill">KSampler</span>
+                    <span class="chain-arrow">→</span>
+                    <span class="pill">VAE Decode</span>
+                    <span class="chain-arrow">→</span>
+                    <span class="pill">SaveImage</span>
+                </div>
+                <p>注意 <span class="term">LoraLoader</span> 要同时接 <span class="term">MODEL</span> 和 <span class="term">CLIP</span> 两路，LoRA 权重从 0.6 到 0.8 起步，正向提示词最前面带上训练时的触发词。</p>
+                <p>「工程化」和「自己跑着玩」的区别就在这几件事上：</p>
+                <ul>
+                    <li><strong>模板化</strong>：触发词、推荐采样参数、底模和 VAE 都固定进工作流，别人打开就能用。</li>
+                    <li><strong>输入抽参</strong>：把会变的部分（画面描述、seed、宽高）抽成明确的输入项，其余锁死。</li>
+                    <li><strong>可复现</strong>：工作流保存为 JSON 纳入版本管理，导出的就是一份可分发的资产。</li>
+                    <li><strong>可批量</strong>：用「Save (API Format)」导出 API 格式 JSON，为下一步服务化做准备。</li>
+                </ul>
+
+                <h2 class="section-title">第四步：接入服务供团队使用</h2>
+                <p>ComfyUI 本身就是个服务，启动后自带 <span class="term">/prompt</span>（提交工作流）、<span class="term">/history</span>（查结果）、<span class="term">/view</span>（取图）三个接口。接入公司服务的做法是<span class="highlight">在它外面包一层后端</span>，把「风格 + 描述」这种业务请求翻译成具体工作流，团队不需要接触节点。</p>
+                <p>下面是一个可以直接跑的最小服务，FastAPI 包一层，按风格 ID 选工作流、填提示词、提交并轮询结果：</p>
+                <pre class="code"># 依赖：pip install fastapi uvicorn requests
+import json, time, uuid, requests
+from fastapi import FastAPI
+from pydantic import BaseModel
+
+COMFY = "http://127.0.0.1:8188"
+app = FastAPI()
+
+# 每种风格对应一条预置工作流和它的触发词
+WORKFLOWS = {
+    "char": {"json": "wf_char.json", "trigger": "bcchar"},
+    "ui":   {"json": "wf_ui.json",   "trigger": "bcui"},
+}
+
+class GenReq(BaseModel):
+    style: str
+    prompt: str
+    seed: int = 0
+
+def submit_and_wait(wf):
+    cid = str(uuid.uuid4())
+    pid = requests.post(COMFY + "/prompt",
+        json={"prompt": wf, "client_id": cid}, timeout=30).json()["prompt_id"]
+    for _ in range(300):
+        h = requests.get(COMFY + "/history/" + pid, timeout=30).json()
+        if pid in h and h[pid].get("status", {}).get("completed"):
+            return h[pid]
+        time.sleep(1)
+    raise TimeoutError(pid)
+
+@app.post("/generate")
+def generate(req: GenReq):
+    cfg = WORKFLOWS[req.style]
+    wf = json.load(open(cfg["json"], encoding="utf-8"))
+    # 自动定位 KSampler 和正向提示词节点
+    ks = next(n for n, v in wf.items() if v.get("class_type") == "KSampler")
+    pos = wf[ks]["inputs"]["positive"][0]
+    wf[pos]["inputs"]["text"] = cfg["trigger"] + ", " + req.prompt
+    wf[ks]["inputs"]["seed"] = req.seed or (uuid.uuid4().int % 2147483647)
+    result = submit_and_wait(wf)
+    imgs = [im["filename"]
+            for out in result.get("outputs", {}).values()
+            for im in out.get("images", [])]
+    return {"images": imgs}</pre>
+                <p>起服务用 <span class="term">uvicorn 文件名:app --host 0.0.0.0 --port 8000</span>，团队只要 POST 一个 JSON 到 <span class="term">/generate</span>，传风格 ID 和描述就能拿到图。接公司内网时，把 <span class="term">COMFY</span> 指向那台跑 ComfyUI 的机器即可。</p>
+                <div class="note">这段是骨架，真实接入时再补鉴权、任务队列、并发限制和结果存储。但核心链路不变：业务请求 → 填工作流 JSON → 提交 ComfyUI → 返回图片。</div>
+
+                <h2 class="section-title">策略一：闭源模型风格模仿</h2>
+                <p>实际项目里经常遇到一种情况：目标风格很具体，但<span class="highlight">手上没有现成数据</span>，第一步就卡住了。这时的做法是先用闭源或开源模型做风格模仿，把参考风格跑出来，产出初步资产。</p>
+                <ul>
+                    <li>用 Midjourney、即梦、GPT 图像这类闭源模型，或者开源模型加参考图，按目标风格批量生成一批图。</li>
+                    <li>这批图有两个用途：一是先供项目人员用着，不阻塞进度；二是作为<span class="highlight">种子数据集</span>，喂回第一步去训练自己的模型。</li>
+                </ul>
+                <div class="warn">风格模仿涉及版权和风格授权，商用项目里要过内部评审，确认参考来源和使用边界，不能默认「能生成就能用」。</div>
+
+                <h2 class="section-title">策略二：数据集迭代优化</h2>
+                <p>第一版模型很难一次到位，所以管线要留一个<span class="highlight">自我迭代的闭环</span>：初步产出资产后，人工筛选出最贴近目标风格的图，回流进数据集，重新打标、补足短板的角度和构图，再训一版。</p>
+                <div class="chain">
+                    <span class="chain-label">迭代</span>
+                    <span class="pill">生成</span>
+                    <span class="chain-arrow">→</span>
+                    <span class="pill">筛选</span>
+                    <span class="chain-arrow">→</span>
+                    <span class="pill">回流数据集</span>
+                    <span class="chain-arrow">→</span>
+                    <span class="pill is-hot">再训练</span>
+                    <span class="chain-arrow">→</span>
+                    <span class="pill">更贴近目标风格</span>
+                </div>
+                <p>每一版都比上一版更贴，这就是「数据集迭代优化」的实质：<span class="highlight">模型不是训一次就结束，而是跟着数据一起长</span>。版本号、数据集快照、训练参数都要留档，才能说清每一版改了什么、为什么更好。</p>
+
+                <h2 class="section-title">避坑清单</h2>
+                <ul>
+                    <li><strong>数据质量优先于数量</strong>：十张干净统一的图，胜过五十张杂乱带水印的图。</li>
+                    <li><strong>触发词别和常见词撞车</strong>：用一个独特、无歧义的词，避免和底模已有概念冲突。</li>
+                    <li><strong>rank 别盲目调高</strong>：容量过大容易过拟合，风格被焊死，稍微换个描述就崩。</li>
+                    <li><strong>打标把不变特征交给触发词</strong>：什么都写进 caption，模型反而学不到「这个角色是谁」。</li>
+                    <li><strong>训练中途多存版本</strong>：最后一版不一定最好，靠对比图挑。</li>
+                    <li><strong>显存不够有降级手段</strong>：降 batch、开 gradient_checkpointing、cache_latents、用 8bit 优化器，还不行就上算力云。</li>
+                </ul>
+
+                <h2 class="section-title">延伸阅读</h2>
+                <div class="read-next">
+                    <a href="blog-comfyui-guide.html">
+                        <span class="rn-title">ComfyUI 入门与速查</span>
+                        <span class="rn-desc">节点链路、采样参数、模型目录与排错，工程化工作流的基础。</span>
+                    </a>
+                    <a href="blog-max-python.html">
+                        <span class="rn-title">AI Agent 驱动的 3D 资产自动化生产线</span>
+                        <span class="rn-desc">AI 工具管线自动化的实践记录，含 ComfyUI 工作流演示。</span>
+                    </a>
+                    <a href="blog-hunyuan-official.html">
+                        <span class="rn-title">混元 3D 官方工作流日志</span>
+                        <span class="rn-desc">三维生成工作流的搭建与排错，同属资产生产线的一环。</span>
+                    </a>
+                </div>
+
+                <div style="text-align: center; margin-top: 2.4rem;">
+                    <a href="index.html#blog" class="btn-back">返回开发日志</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // ===== 左侧章节导航栏 =====
+        (function () {
+            var nav = document.getElementById('chapterNav');
+            if (!nav) return;
+            var sections = document.querySelectorAll('.section-title');
+            if (!sections.length) return;
+
+            var title = document.createElement('div');
+            title.className = 'chapter-nav-title';
+            title.textContent = '章节导航';
+            nav.appendChild(title);
+
+            var ul = document.createElement('ul');
+            sections.forEach(function (h, i) {
+                if (!h.id) h.id = 'section-' + (i + 1);
+                var li = document.createElement('li');
+                var a = document.createElement('a');
+                a.href = '#' + h.id;
+                a.textContent = (i + 1) + '. ' + h.textContent.trim();
+                li.appendChild(a);
+                ul.appendChild(li);
+            });
+            nav.appendChild(ul);
+
+            var links = nav.querySelectorAll('a');
+
+            nav.addEventListener('click', function (e) {
+                var a = e.target.closest('a');
+                if (!a) return;
+                e.preventDefault();
+                var target = document.querySelector(a.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+
+            function updateActive() {
+                var currentId = null;
+                var offset = 140;
+                sections.forEach(function (h) {
+                    if (h.getBoundingClientRect().top <= offset) currentId = h.id;
+                });
+                links.forEach(function (a) {
+                    a.classList.toggle('active', a.getAttribute('href') === '#' + currentId);
+                });
+            }
+            window.addEventListener('scroll', updateActive, { passive: true });
+            updateActive();
+        })();
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
