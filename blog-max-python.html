@@ -596,6 +596,16 @@
                         <figcaption style="font-size: 0.85rem; color: #7a6a9a; margin-top: 0.5rem;">AI 出的一组二次元风格角色半身图</figcaption>
                     </figure>
 
+                    <p><span class="highlight">LoRA 炼丹与角色重绘：</span>除了直接用底模生图，我还完整跑过一条「先炼风格 LoRA，再挂进 ComfyUI 重绘角色」的链路，分两段走。</p>
+
+                    <p>先炼 LoRA。训练集不扒网图，而是用 SDXL 底模自己生成 20 张风格统一的二次元立绘，红白黑配色加金色装饰、蓝天白云背景、赛璐璐加厚涂，主体换不同发色、服装和姿势来避免过拟合，版权也干净。打标用 WD14 Tagger 批量出标签，在最前面统一加触发词 taoleartstyle，再把只属于背景的蓝天、白云标签删掉几个，防止 LoRA 学到死背景。</p>
+
+                    <p>训练在 Kohya_ss 里跑，关键参数：底模 SDXL base、分辨率 1024×1024、rank 16、alpha 8、优化器 AdamW8bit、学习率 1e-4、scheduler cosine_with_restarts、warmup 5%、共 1500 步、每 500 步存一版，用 TensorBoard 看 loss 曲线，最后取风格和泛化最平衡的那一版。炼完拿三组通用 prompt 做迁移测试，人物、动物、场景各一句，看风格有没有正确带过去，同时看有没有过拟合到死背景、手部畸变。</p>
+
+                    <p>再重绘。把炼好的 LoRA 挂进 ComfyUI：Load Checkpoint 载 SDXL base，接 LoraLoader 叠风格，目标角色线稿同时喂给 ControlNet 的 OpenPose 锁姿态、Lineart 锁构图，进 KSampler 采样、VAE Decode 解码，最后 RealESRGAN 超分修细节。ControlNet 必须用 SDXL 版，采样器 DPM++ 2M Karras、30 步、CFG 7，画幅 1024×1536 竖版立绘，固定 seed。</p>
+
+                    <p>LoRA 权重做了 0.6 / 0.8 / 1.0 三档对比：0.6 风格偏弱，1.0 出现背景固化和手部畸变，最后 0.8 是风格和角色平衡的取值。三个核心优化点：风格不够就强化触发词和风格词、权重提到 0.8；姿态崩就叠加 OpenPose 加 Lineart 锁关键点和构图；过拟合就加场景词多样性、权重压到 0.9 以下、负向加坏手坏手指，再用超分修细节。</p>
+
                     <p>年初那会儿我在算力云上既用 LoRA 跑过图，也搭过混元 3D 的 ComfyUI 工作流跑过模型。远程付费主机像黑盒，任务丢进去就只能干等结果，看不见中间过程。现在换成自己主机跑 ComfyUI，节点式工作流把每一步都摊在眼前，出到哪、卡在哪一眼就能看到，这种及时反馈是远程算力云给不了的。本地跑慢一点也值，因为能清楚知道它运行到了什么地方，心里有底。</p>
 
                     <p><span class="highlight">结构速查：</span>关于 ComfyUI 的节点链路、采样参数、模型目录和常见报错，我单独整理成了一篇 <a href="blog-comfyui-guide.html" class="btn-jump">ComfyUI 入门与速查</a>。这篇日志只保留实际跑过的记录。</p>
