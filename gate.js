@@ -4,6 +4,17 @@
  * 通过前隐藏页面真实内容，通过后写入 localStorage（按域名共享）；每天 0 点或连续 4 小时未打开即失效，需重新输入。
  */
 (function () {
+    // 维护模式开关：true=维护中（访客跳转 maintenance.html），恢复网站时改成 false
+    var MAINTENANCE = true;
+    if (MAINTENANCE) {
+        var _maintBypass = false;
+        try { _maintBypass = localStorage.getItem('bc_maint_bypass') === '1'; } catch (e) {}
+        if (!_maintBypass && location.pathname.toLowerCase().indexOf('maintenance.html') === -1) {
+            location.replace('maintenance.html');
+            return;
+        }
+    }
+
     var GATE_HASH = '7c7c2e23';
     var AUTH_SALT = 'bc_site_2026';
     var STORAGE_KEY = 'bc_site_pass';
