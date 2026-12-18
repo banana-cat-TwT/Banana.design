@@ -5278,12 +5278,10 @@ function setupVideoLazyLoad() {
         });
     }, { rootMargin: '200px', threshold: 0.1 });
 
+    // 只登记观察，不立即播放：视频进入视口后才加载，避免首屏同时下载全部视频
     document.querySelectorAll('video').forEach(function(v) {
-        observer.observe(v);
-        // 同时尝试立即播放（如果可见的话）
         v.muted = true;
-        var p = v.play();
-        if (p && p.catch) p.catch(function(){});
+        observer.observe(v);
     });
 }
 
@@ -5295,7 +5293,11 @@ function onFirstVideoInteraction() {
         document.removeEventListener('click', onFirstVideoInteraction);
         return;
     }
+    var vh = window.innerHeight;
     document.querySelectorAll('video').forEach(function(v) {
+        // 只重试视口附近的视频，避免一次性加载全站视频
+        var r = v.getBoundingClientRect();
+        if (r.bottom < -200 || r.top > vh + 200) return;
         v.muted = true;
         if (v.readyState < 2) v.load();
         var p = v.play();
@@ -5304,6 +5306,7 @@ function onFirstVideoInteraction() {
     document.removeEventListener('touchstart', onFirstVideoInteraction);
     document.removeEventListener('click', onFirstVideoInteraction);
 }
+
 document.addEventListener('touchstart', onFirstVideoInteraction, { passive: true });
 document.addEventListener('click', onFirstVideoInteraction);
 
@@ -5318,7 +5321,10 @@ document.addEventListener('visibilitychange', function() {
         return;
     }
     setTimeout(function() {
+        var vh = window.innerHeight;
         document.querySelectorAll('video').forEach(function(v) {
+            var r = v.getBoundingClientRect();
+            if (r.bottom < -200 || r.top > vh + 200) return; // 只恢复视口附近的视频
             v.muted = true;
             var p = v.play();
             if (p && p.catch) p.catch(function(){});
