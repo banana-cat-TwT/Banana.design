@@ -848,6 +848,89 @@
                     </div>
                 </div>
 
+                <h2 class="section-title">AI 3D Studio · 2026 年 12 月进展</h2>
+                <div class="section-content">
+                    <p>上一节记录的是「先把产品框架搭起来」的阶段：六个模块、模拟任务、数据库留到后面再说。之后的开发把这份框架往前推了一步——<span class="highlight">多了两个模块，脚本执行从「模拟」变成了真的起本地进程</span>，安装包也打出来了。这一节按时间接着写，不回改上文，也不把 12 月才有的能力倒写成 V0.1 一开始就具备。</p>
+                    <p><span class="highlight">关于做法：</span>这个工具由 AI 辅助打造——产品定位、模块划分和验收标准由我定，界面与代码实现主要由 AI 完成，我负责把它跑起来、挑出问题、决定下一步做什么。</p>
+                    <p><span class="highlight">当前版本：</span>应用内状态栏直接显示 <code>AI 3D STUDIO v0.1.0</code>，package.json 里的版本号同为 0.1.0。release 目录中已经有 Windows 安装包 <code>AI 3D Studio-Setup-0.1.0.exe</code>（约 88 MB，2026 年 12 月 19 日构建）：非一键安装、可按用户装到自选目录、带桌面与开始菜单快捷方式。</p>
+                    <p><span class="highlight">模块从六个扩到八个：</span>原有 Dashboard、Projects、Workflow、3D Workspace、Asset Library、Task Center 之外，新增两个——</p>
+                    <ul>
+                        <li><span class="highlight">Scripts 脚本执行：</span>在界面里选好 Blender 可执行文件、Python 脚本、blend 文件、工作目录与脚本参数，点一次就真起本地进程，日志逐行回传到界面；</li>
+                        <li><span class="highlight">Settings 设置：</span>深浅色主题、自动保存开关、资产根目录（对应流水线的 03_Assets）、Blender 路径、应用级网络代理，以及 Tripo / Meshy / 混元 / OiiOii 四个平台的 API Key 本机保存。</li>
+                    </ul>
+                    <div class="tip">
+                        <p><strong>边界说明：</strong>版本号仍是 0.1.0，AI 生成能力还没接进来——顶栏「运行工作流」按节点生成的是模拟任务，四个平台的 Key 只写在本机、不发起任何真实请求。这一轮补的是「能自己干活」的那部分：本地脚本执行、数据落盘、代理与打包。</p>
+                    </div>
+                </div>
+
+                <h2 class="section-title">脚本执行：在界面里把 Blender 跑起来</h2>
+                <div class="section-content">
+                    <p>12 月新增里最实用的是这一块。以前跑 Blender 脚本要开命令行、拼参数、盯输出，现在从界面点一次就走完。实现上是在 Electron 主进程里 spawn 一个 Blender 子进程，调用形式是 <code>blender --background [blend] --python script -- [args]</code>。几个按实际代码记的细节：</p>
+                    <ul>
+                        <li><span class="highlight">参数拼装：</span>默认 headless 执行——先 <code>--background</code>，可选载入 blend 文件，可选挂 <code>--python 脚本</code>，脚本参数用 <code>--</code> 隔开往后追加；不填 blend 就开空场景跑。</li>
+                        <li><span class="highlight">日志逐行回传：</span>子进程的 stdout / stderr 按行切分后通过 IPC 推给界面，界面上再按「系统 / 标准输出 / 错误输出」三类分开着色；不足一行的残留会在进程结束时冲刷出来，日志框自动滚到底。</li>
+                        <li><span class="highlight">可控终止：</span>每个任务带 runId，运行中的进程记在一张表里，取消时发 SIGTERM；单次执行带 10 分钟超时，到点就终止进程并标为失败，不会挂死在后台。</li>
+                        <li><span class="highlight">版本探测：</span>「检测版本」按钮走 <code>--version</code>，30 秒超时，用来确认填进去的 Blender 路径到底能不能启动。</li>
+                        <li><span class="highlight">BU001 流水线预设：</span>把之前那套 Blender 流水线脚本做成 7 个一键填入的预设——00 导入规范化、01 LOD 生成、02 UV 准备、03 烘焙、04 FBX 导出、05 动画 FBX、网格校验。填入的只是默认参数，进界面后仍可手改。</li>
+                        <li><span class="highlight">环境判断：</span>浏览器预览模式下没有主进程，页面顶部会直接标「浏览器预览模式，执行不可用」，点执行只提示、不报错。</li>
+                    </ul>
+                    <p>换句话说，这一段真正的「自动」不是 AI 在跑，而是<span class="highlight">工具替人把命令行的活干完了</span>：路径、参数、日志、中断都收在一个界面里，出错时能直接看出是哪一步崩的。</p>
+                </div>
+
+                <h2 class="section-title">本地数据、应用级代理与打包</h2>
+                <div class="section-content">
+                    <p>为了让「装上去就能用」，12 月这轮还补了三件底层的事：</p>
+                    <ul>
+                        <li><span class="highlight">本地数据落盘：</span>V0.1 阶段先不引入数据库，用主进程的 JSON 文件 <code>gpt3d-store.json</code>（位于 <code>%APPDATA%/ai-3d-studio/</code>）；写入时先落 <code>.tmp</code> 再重命名替换，避免写到一半把文件写坏。浏览器模式下自动降级为 localStorage，同一套 store 代码两边都能跑。数据库升级留给后续版本。</li>
+                        <li><span class="highlight">应用级代理：</span>设置页填一个代理地址（<code>http://127.0.0.1:7890</code> 或 <code>socks5://127.0.0.1:1080</code>）就能作用到整个应用——主进程把它转成 Electron 的 proxyRules 交给 session，启动时还会从本地 store 恢复上次的配置；旁边的「测试连通性」会经代理请求一个轻量端点，8 秒超时后给出成功或失败。国际平台的请求走不通时，这一项比来回改系统代理省事。</li>
+                        <li><span class="highlight">打包：</span>用 electron-builder 打 Windows NSIS 安装包，asar 打包，只带渲染层产物、主进程与 preload、以及元数据，装完就是一个正常的桌面应用；主进程还加了单实例锁，重复启动只会把已有窗口拉到前面。</li>
+                    </ul>
+                    <p><span class="highlight">渲染层与主进程的分工：</span>界面不直接碰文件系统和进程，全部通过 preload 暴露的白名单接口（本地存储、文件与目录选择、在资源管理器中定位、应用信息、代理、脚本执行）走 IPC。权限收在一处，后面接真实 API 时不用再动界面这一层。</p>
+                </div>
+
+                <h2 class="section-title">游戏资产一键生成工作台 · 网页版七条线进展</h2>
+                <div class="section-content">
+                    <p>这一节记的是另一套东西。前面几节的 AI 3D Studio 是 Electron 桌面版，讲的是本地脚本执行、数据落盘和应用打包。这里记的是网页版，一个外壳加七个独立的生成模块。两者不是同一套代码，也不是同一条版本线，别并到一起看。</p>
+                    <p><span class="highlight">关于做法。</span>这套工具同样由 AI 辅助打造。产品定位、七条线的步骤划分与验收标准由我定，界面与代码实现主要由 AI 完成，我负责把它跑起来、挑出问题、决定下一步。代码不在本机，在云端工作区。</p>
+                    <p><span class="highlight">整体结构。</span>七条线各自是一套独立的 iframe 模块，跟外壳用 postMessage 通信，模块之间不直接互相调用。外壳负责切换模块、传参和收结果。每条线内部按步骤往下走，上一步的产物交给下一步用。</p>
+                </div>
+
+                <h2 class="section-title">七条线的步骤与产物</h2>
+                <div class="section-content">
+                    <p><span class="highlight">物品线</span>六步，程序化生成十一类物品，另有通用占位兜底。这条线最早是一个独立演示页，后来并进外壳。</p>
+                    <p><span class="highlight">角色线</span>七步，程序化人形。骨架用 Humanoid-24 与 Humanoid-32，蒙皮用线性混合蒙皮。产出是概念图、贴图、UV、角色卡和 manifest。</p>
+                    <p><span class="highlight">动画线</span>六步，出待机、行走、奔跑、攻击四个片段。支撑腿用两骨 IK 定，脚部逐帧锁定。产出是动作清单、接触表和 manifest。</p>
+                    <p><span class="highlight">特效线</span>六步，覆盖火焰、烟雾、能量冲击和雨水。产物分两档，一份序列帧图集，一份给引擎用的参数清单。</p>
+                    <p><span class="highlight">装备线</span>六步，头盔、胸甲、双肩甲、腰带、武器。刚性绑定到骨点，穿模校验用胶囊近似。后来改成多套装，每套独立生成，但共用同一副骨架和挂点契约。只做单套时保留原来的流程。</p>
+                    <p><span class="highlight">场景线</span>六步，分室内、户外、夜景三类，十六种模块化道具。角色装备和场景之间有互相遮挡。</p>
+                    <p><span class="highlight">宣传图线</span>六步，三种成片模板，角色展示、战斗片段、氛围先导。产出是分镜脚本、分镜表、关键帧图集、时间轴、可播放成片和海报。</p>
+                </div>
+
+                <h2 class="section-title">过程中修掉的几类问题</h2>
+                <div class="section-content">
+                    <p>下面几条只记现象和原因，不夸大成体系化的重构。</p>
+                    <ul>
+                        <li><span class="highlight">局部重跑时下游读空。</span>只重跑某一步时，上游产物没有被带进上下文，下游步骤读到的是空的，直接中断。</li>
+                        <li><span class="highlight">没有 WebGL 时操作空对象。</span>没有 WebGL 的环境里，骨骼操作会直接对空对象执行，这一步没有先判断上下文是否可用。</li>
+                        <li><span class="highlight">重跑起点被后一次覆盖。</span>连续改多个参数时，重跑起点被后一次改动覆盖，排在前面的上游改动因此漏掉。</li>
+                        <li><span class="highlight">降级提示被统计信息顶掉。</span>没有 WebGL 时界面上本来有降级提示，位置被统计信息占了，提示看不到。</li>
+                    </ul>
+                </div>
+
+                <h2 class="section-title">收尾</h2>
+                <div class="section-content">
+                    <p>收尾还有四件事没做完，按现状列在这里。</p>
+                    <ul>
+                        <li>接真实生成服务。目前各条的 provider 还是本地 mock，契约和替换位已经留好。</li>
+                        <li>契约自动化测试。仓库目前没有测试文件。</li>
+                        <li>规格里的验收清单还没逐项走完，需要实测勾选。</li>
+                        <li>物品线还在用 vendor 补丁的方式并入，外壳注册表里的步骤文案和模块实际运行的版本不一致，需要收口统一。</li>
+                    </ul>
+                    <div class="tip">
+                        <p><strong>素材说明。</strong>这一节暂时没有配图和录屏，位置先留空，等补齐再放，不拿别的图顶上。</p>
+                    </div>
+                </div>
+
                 <h2 class="section-title" id="news-automation">新闻自动化工作流 · GitHub Actions × DeepSeek</h2>
                 <div class="section-content">
                     <p>这套「AI 产出 + 人定规则」的自动化思路，我也迁移到了网站运营上：给个人网站的「每日新闻」板块搭了一条全自动流水线：每天固定时间，云端自动抓取多路新闻源、用 AI 归纳成结构化日报、写进网站、再自动部署上线，全程无需我开电脑、无人值守。</p>
