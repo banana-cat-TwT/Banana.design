@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>场景 / 环境 · 线条模块</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23efe6d5'/%3E%3Cpath d='M5 24h22M8 24V13l8-6 8 6v11' fill='none' stroke='%23b25230' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpath d='M13.5 24v-6h5v6' fill='none' stroke='%23b25230' stroke-width='1.3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="mod" id="mod">
+
+  <section class="composer" aria-label="场景描述">
+    <div class="composer__field">
+      <div class="field__meta">
+        <label class="micro" for="prompt">Brief · 场景描述</label>
+        <span class="field__count mono" id="count">0 / 120</span>
+      </div>
+      <div class="field">
+        <input id="prompt" type="text" maxlength="120" autocomplete="off" spellcheck="false"
+          placeholder="描述你要的场景，例如：夜间营地，火盆与货箱，低角度剪影">
+        <button id="clear" class="field__clear" type="button" aria-label="清空描述" hidden>
+          <svg viewBox="0 0 14 14" width="12" height="12" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="chips" id="chips" role="group" aria-label="示例描述"></div>
+    </div>
+    <div class="composer__run">
+      <button id="run" class="runbtn" type="button" disabled>
+        <span class="runbtn__label">生成场景</span>
+        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button id="cancel" class="cancelbtn" type="button" hidden>取消运行</button>
+      <p class="runhint" id="runhint">6 步 · 约 7 秒 · 本地模拟 · 可只生成环境</p>
+    </div>
+  </section>
+
+  <section class="upstream" id="upstream" data-state="missing" aria-label="上游产物">
+    <span class="upstream__dot" aria-hidden="true"></span>
+    <div class="upstream__main">
+      <span class="micro">Upstream · 角色 / 装备 / 动画 / 物品 / 特效</span>
+      <p id="upstream-text">还没有上游产物：可以直接生成只有环境的空场景。</p>
+    </div>
+    <div class="upstream__actions">
+      <button class="btn btn--sm btn--primary" id="btn-character" type="button">去跑单人角色线</button>
+      <button class="btn btn--sm" id="btn-equipment" type="button" hidden>去跑装备线</button>
+      <button class="btn btn--sm btn--ghost" id="btn-fx" type="button" hidden>去跑特效线</button>
+      <button class="btn btn--sm btn--ghost" id="btn-spec" type="button" hidden>场景规格</button>
+    </div>
+  </section>
+
+  <section class="railblock" aria-label="流水线步骤">
+    <div class="progressline">
+      <div class="progressline__meta">
+        <span class="micro" id="phase">Idle · 待机</span>
+        <span class="progressline__pct mono" id="pct">0%</span>
+      </div>
+      <div class="progressbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress">
+        <i id="bar"></i>
+      </div>
+    </div>
+    <ol class="rail" id="rail" data-steps="6"></ol>
+    <p class="rail__hint" id="railhint">可以直接生成只有环境的空场景；接入角色 / 装备 / 特效后会一起摆进场景。</p>
+  </section>
+
+  <div class="banner" id="banner" hidden></div>
+
+  <section class="workspace" aria-label="运行工作区">
+    <div class="console">
+      <div class="console__tabs" role="tablist" aria-label="日志与产物">
+        <button class="ctab is-active" id="tab-log" data-tab="log" role="tab" aria-selected="true" type="button">
+          日志 <span class="mono" id="logcount">0</span>
+        </button>
+        <button class="ctab" id="tab-art" data-tab="art" role="tab" aria-selected="false" type="button">
+          产物 <span class="mono" id="artcount">0</span>
+        </button>
+        <span class="console__mode mono">LOCAL · PROXY</span>
+      </div>
+      <div class="console__body" id="logpane" role="tabpanel" aria-labelledby="tab-log">
+        <ol class="logs" id="logs" aria-live="off"></ol>
+        <button class="tobottom" id="tobottom" type="button" hidden>回到底部 ↓</button>
+      </div>
+      <div class="console__body" id="artpane" role="tabpanel" aria-labelledby="tab-art" hidden>
+        <ul class="artifacts" id="artifacts"></ul>
+      </div>
+    </div>
+
+    <div class="viewport" id="viewport" data-bg="dark">
+      <div class="viewport__bar">
+        <div class="modes shots" role="group" aria-label="镜头预设">
+          <button type="button" data-shot="eye">平视</button>
+          <button type="button" data-shot="high">俯视</button>
+          <button type="button" data-shot="low">低角度</button>
+          <button type="button" data-shot="wide">广角</button>
+          <button type="button" data-shot="close">特写</button>
+        </div>
+        <div class="tools">
+          <button type="button" id="tool-turntable" title="转台" aria-label="转台" aria-pressed="false">
+            <svg viewBox="0 0 18 18" width="15" height="15" aria-hidden="true"><path d="M14.5 9a5.5 5.5 0 1 1-1.9-4.2M14.5 3.4V6h-2.6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+          </button>
+          <button type="button" id="tool-grid" title="尺度网格" aria-label="尺度网格" aria-pressed="false">
+            <svg viewBox="0 0 18 18" width="15" height="15" aria-hidden="true"><path d="M3 6.5h12M3 11.5h12M6.5 3v12M11.5 3v12" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>
+          </button>
+          <button type="button" id="tool-plan" title="平面图" aria-label="平面图" aria-pressed="false">
+            <svg viewBox="0 0 18 18" width="15" height="15" aria-hidden="true"><rect x="3" y="3" width="12" height="12" rx="1" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M3 7h6V3M9 15V9h6" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>
+          </button>
+          <span class="tools__sep" aria-hidden="true"></span>
+          <button type="button" id="tool-full" title="全屏" aria-label="全屏" aria-pressed="false">
+            <svg viewBox="0 0 18 18" width="15" height="15" aria-hidden="true"><path d="M3.5 7V3.5H7M11 3.5h3.5V7M14.5 11v3.5H11M7 14.5H3.5V11" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="clipbar outfitrow" id="outfitrow" hidden>
+        <div class="modes outfits" id="outfitlist" role="group" aria-label="套装"></div>
+        <span class="clipbar__hint" id="outfitHint">换套只换装配，角色与动作不变</span>
+      </div>
+
+      <div class="clipbar">
+        <div class="modes clips" role="group" aria-label="角色动作">
+          <button type="button" data-clip="idle" disabled>待机</button>
+          <button type="button" data-clip="walk" disabled>行走</button>
+          <button type="button" data-clip="run" disabled>奔跑</button>
+          <button type="button" data-clip="attack" disabled>攻击</button>
+        </div>
+        <span class="clipbar__hint" id="clipsHint">未接入角色：场景里不会出现角色</span>
+      </div>
+
+      <div class="viewport__stage" id="stage">
+        <canvas id="scene" width="620" height="420" tabindex="0" role="img" aria-label="场景预览视口，尚未生成"></canvas>
+
+        <div class="empty" id="empty">
+          <div class="empty__mark" aria-hidden="true">06</div>
+          <p id="empty-title">还没有场景</p>
+          <span id="empty-desc">点击「生成场景」会依次完成解析、灰盒、模块化资产、地形散布、布光与导出；没有上游产物时只生成环境。</span>
+          <button class="btn btn--sm empty__cta" id="empty-cta" type="button">只生成环境</button>
+        </div>
+
+        <div class="vpbadge">PREVIEW PROXY · 演示代理</div>
+        <div class="vphud" id="hud" hidden></div>
+
+        <div class="transport" id="transport" hidden>
+          <button type="button" id="btn-play" aria-label="播放 / 暂停" aria-pressed="true">Ⅱ</button>
+          <span class="mono" id="t-time">0.00 / 0.00s</span>
+          <input type="range" id="scrub" min="0" max="1" step="0.01" value="0" aria-label="动作时间轴">
+          <span class="mono" id="t-clip">IDLE</span>
+        </div>
+
+        <div class="vpfoot">
+          <span id="caminfo">拖拽旋转 · 滚轮缩放 · 双击复位镜头</span>
+          <span class="mono" id="vpmeta"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="meta" id="meta" aria-label="场景元信息">
+    <div class="meta__item"><span class="micro">Area</span><b id="m-area">—</b></div>
+    <div class="meta__item"><span class="micro">Props</span><b class="mono" id="m-props">—</b></div>
+    <div class="meta__item"><span class="micro">Modules</span><b class="mono" id="m-modules">—</b></div>
+    <div class="meta__item"><span class="micro">Tris</span><b class="mono" id="m-tris">—</b></div>
+    <div class="meta__item"><span class="micro">Light</span><b class="mono" id="m-light">—</b></div>
+    <div class="meta__item"><span class="micro">Seed</span><b class="mono" id="m-seed">—</b></div>
+    <div class="meta__item"><span class="micro">QA</span><b class="mono" id="m-qa">—</b></div>
+  </section>
+
+  <section class="resultbar" id="resultbar" hidden aria-label="完成区">
+    <span class="resultbar__badge"><i></i>场景已生成 · 本地代理</span>
+    <span class="resultbar__note" id="resultnote"></span>
+    <div class="resultbar__actions">
+      <button class="btn btn--sm" id="btn-plan" type="button">下载布局平面</button>
+      <button class="btn btn--sm" id="btn-sheet" type="button">下载灰盒三视图</button>
+      <button class="btn btn--sm" id="btn-light" type="button">下载布光表</button>
+      <button class="btn btn--sm" id="btn-kit" type="button">下载资产清单</button>
+      <button class="btn btn--sm" id="btn-manifest" type="button">下载 manifest</button>
+      <button class="btn btn--sm btn--ghost" id="btn-rerun" type="button">再生成一次</button>
+    </div>
+  </section>
+
+  <div class="drawer" id="drawer" hidden>
+    <div class="drawer__backdrop" data-close-drawer></div>
+    <aside class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+      <header class="drawer__head">
+        <div>
+          <p class="micro" id="drawer-kicker">Artifact</p>
+          <h2 id="drawer-title">产物详情</h2>
+        </div>
+        <button class="iconbtn" id="drawer-close" type="button" aria-label="关闭详情">
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        </button>
+      </header>
+      <div class="drawer__body" id="drawerBody"></div>
+    </aside>
+  </div>
+
+  <p class="sr-only" id="sr" aria-live="polite"></p>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

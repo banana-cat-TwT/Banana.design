@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>宣传图 / PV · 线条模块</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23efe6d5'/%3E%3Crect x='6' y='9' width='20' height='14' rx='2' fill='none' stroke='%23b25230' stroke-width='1.5'/%3E%3Cpath d='M13 12.5l6 3.5-6 3.5z' fill='%23b25230'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="mod" id="mod">
+
+  <section class="composer" aria-label="成片描述">
+    <div class="composer__field">
+      <div class="field__meta">
+        <label class="micro" for="prompt">Brief · 成片描述</label>
+        <span class="field__count mono" id="count">0 / 120</span>
+      </div>
+      <div class="field">
+        <input id="prompt" type="text" maxlength="120" autocomplete="off" spellcheck="false"
+          placeholder="描述宣传片主题，例如：角色展示，装备细节，招式定格">
+        <button id="clear" class="field__clear" type="button" aria-label="清空描述" hidden>
+          <svg viewBox="0 0 14 14" width="12" height="12" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="chips" id="chips" role="group" aria-label="示例描述"></div>
+    </div>
+    <div class="composer__run">
+      <button id="run" class="runbtn" type="button" disabled>
+        <span class="runbtn__label">生成成片</span>
+        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button id="cancel" class="cancelbtn" type="button" hidden>取消运行</button>
+      <p class="runhint" id="runhint">6 步 · 约 7 秒 · 本地模拟 · 缺素材会标注</p>
+    </div>
+  </section>
+
+  <section class="upstream" id="upstream" data-state="missing" aria-label="上游产物">
+    <span class="upstream__dot" aria-hidden="true"></span>
+    <div class="upstream__main">
+      <span class="micro">Upstream · 角色 / 动作 / 装备 / 特效 / 场景</span>
+      <p id="upstream-text">还没有上游产物：角色展示需要角色素材，氛围先导需要场景素材。</p>
+    </div>
+    <div class="upstream__actions">
+      <button class="btn btn--sm btn--primary" id="btn-character" type="button">去跑单人角色线</button>
+      <button class="btn btn--sm" id="btn-animation" type="button" hidden>去跑动画线</button>
+      <button class="btn btn--sm btn--ghost" id="btn-equipment" type="button" hidden>去跑装备线</button>
+      <button class="btn btn--sm btn--ghost" id="btn-fx" type="button" hidden>去跑特效线</button>
+      <button class="btn btn--sm btn--ghost" id="btn-scene" type="button" hidden>去跑场景线</button>
+    </div>
+  </section>
+
+  <section class="railblock" aria-label="流水线步骤">
+    <div class="progressline">
+      <div class="progressline__meta">
+        <span class="micro" id="phase">Idle · 待机</span>
+        <span class="progressline__pct mono" id="pct">0%</span>
+      </div>
+      <div class="progressbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress">
+        <i id="bar"></i>
+      </div>
+    </div>
+    <ol class="rail" id="rail" data-steps="6"></ol>
+    <p class="rail__hint" id="railhint">先把素材接进来：角色展示要角色，战斗片段要角色 + 动作，氛围先导要场景。</p>
+  </section>
+
+  <div class="banner" id="banner" hidden></div>
+
+  <section class="workspace" aria-label="运行工作区">
+    <div class="console">
+      <div class="console__tabs" role="tablist" aria-label="日志与产物">
+        <button class="ctab is-active" id="tab-log" data-tab="log" role="tab" aria-selected="true" type="button">
+          日志 <span class="mono" id="logcount">0</span>
+        </button>
+        <button class="ctab" id="tab-art" data-tab="art" role="tab" aria-selected="false" type="button">
+          产物 <span class="mono" id="artcount">0</span>
+        </button>
+        <span class="console__mode mono">LOCAL · PROXY</span>
+      </div>
+      <div class="console__body" id="logpane" role="tabpanel" aria-labelledby="tab-log">
+        <ol class="logs" id="logs" aria-live="off"></ol>
+        <button class="tobottom" id="tobottom" type="button" hidden>回到底部 ↓</button>
+      </div>
+      <div class="console__body" id="artpane" role="tabpanel" aria-labelledby="tab-art" hidden>
+        <ul class="artifacts" id="artifacts"></ul>
+      </div>
+    </div>
+
+    <div class="viewport" id="viewport" data-bg="dark">
+      <div class="segbar">
+        <div class="modes segs" id="segbar" role="group" aria-label="段落跳转"></div>
+        <span class="segbar__hint" id="seghint">空格播放 / 暂停 · 点胶片条跳镜</span>
+        <div class="tools">
+          <button type="button" id="tool-safe" title="安全框" aria-label="安全框" aria-pressed="false">
+            <svg viewBox="0 0 18 18" width="15" height="15" aria-hidden="true"><path d="M3 6V3.5h2.5M15 6V3.5h-2.5M3 12v2.5h2.5M15 12v2.5h-2.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><rect x="6.2" y="6.2" width="5.6" height="5.6" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>
+          </button>
+          <button type="button" id="tool-full" title="全屏" aria-label="全屏" aria-pressed="false">
+            <svg viewBox="0 0 18 18" width="15" height="15" aria-hidden="true"><path d="M3.5 7V3.5H7M11 3.5h3.5V7M14.5 11v3.5H11M7 14.5H3.5V11" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="filmstage" id="filmstage">
+        <canvas id="film" width="640" height="360" tabindex="0" role="img" aria-label="成片预览，尚未生成"></canvas>
+        <div class="safeguide" id="safe" hidden><span class="safeguide__tag">SAFE AREA 90%</span></div>
+
+        <div class="empty" id="empty">
+          <div class="empty__mark" aria-hidden="true">07</div>
+          <p id="empty-title">先接入素材</p>
+          <span id="empty-desc">宣传片由前六条线的产物组合而成：角色、动作、装备、特效、场景。缺哪段就明说，不会拿别的素材硬凑。</span>
+          <ul class="empty__list" id="empty-list"></ul>
+          <button class="btn btn--sm empty__cta" id="empty-cta" type="button">去跑单人角色线</button>
+        </div>
+
+        <div class="vpbadge">PREVIEW PROXY · 演示代理</div>
+        <div class="vphud" id="hud" hidden></div>
+
+        <div class="transport" id="transport" hidden>
+          <button type="button" id="btn-play" aria-label="播放 / 暂停" aria-pressed="false">▶</button>
+          <span class="mono" id="t-time">00:00.0 / 00:00.0</span>
+          <input type="range" id="scrub" min="0" max="1" step="0.01" value="0" aria-label="成片时间轴">
+          <span class="mono" id="t-shot">K-01</span>
+        </div>
+
+        <div class="vpfoot">
+          <span id="caminfo">空格播放 · 点段落跳到段首 · 点胶片条跳镜</span>
+          <span class="mono" id="vpmeta"></span>
+        </div>
+      </div>
+
+      <div class="filmstrip" id="filmstrip" aria-label="分镜胶片条"></div>
+
+      <div class="outfitassign" id="outfitassign" hidden>
+        <span class="micro">Outfit · 段落套装</span>
+        <div class="outfitassign__body" id="outfitassign-body"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="meta" id="meta" aria-label="成片元信息">
+    <div class="meta__item"><span class="micro">Template</span><b id="m-template">—</b></div>
+    <div class="meta__item"><span class="micro">Duration</span><b class="mono" id="m-duration">—</b></div>
+    <div class="meta__item"><span class="micro">Shots</span><b class="mono" id="m-shots">—</b></div>
+    <div class="meta__item"><span class="micro">Segments</span><b class="mono" id="m-segments">—</b></div>
+    <div class="meta__item"><span class="micro">Keyframes</span><b class="mono" id="m-frames">—</b></div>
+    <div class="meta__item"><span class="micro">Subtitles</span><b class="mono" id="m-subs">—</b></div>
+    <div class="meta__item"><span class="micro">QA</span><b class="mono" id="m-qa">—</b></div>
+  </section>
+
+  <section class="resultbar" id="resultbar" hidden aria-label="完成区">
+    <span class="resultbar__badge"><i></i>成片已生成 · 本地代理</span>
+    <span class="resultbar__note" id="resultnote"></span>
+    <div class="resultbar__actions">
+      <button class="btn btn--sm" id="btn-storyboard" type="button">下载分镜脚本</button>
+      <button class="btn btn--sm" id="btn-sheet" type="button">下载分镜表</button>
+      <button class="btn btn--sm" id="btn-frames" type="button">下载关键帧图集</button>
+      <button class="btn btn--sm" id="btn-timeline" type="button">下载时间轴</button>
+      <button class="btn btn--sm" id="btn-film" type="button">下载成片包</button>
+      <button class="btn btn--sm btn--ghost" id="btn-poster" type="button">下载海报</button>
+      <button class="btn btn--sm btn--ghost" id="btn-manifest" type="button">下载 manifest</button>
+      <button class="btn btn--sm btn--ghost" id="btn-rerun" type="button">再生成一次</button>
+    </div>
+  </section>
+
+  <div class="drawer" id="drawer" hidden>
+    <div class="drawer__backdrop" data-close-drawer></div>
+    <aside class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+      <header class="drawer__head">
+        <div>
+          <p class="micro" id="drawer-kicker">Artifact</p>
+          <h2 id="drawer-title">产物详情</h2>
+        </div>
+        <button class="iconbtn" id="drawer-close" type="button" aria-label="关闭详情">
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        </button>
+      </header>
+      <div class="drawer__body" id="drawerBody"></div>
+    </aside>
+  </div>
+
+  <p class="sr-only" id="sr" aria-live="polite"></p>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

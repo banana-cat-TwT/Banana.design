@@ -1,0 +1,143 @@
+/* ==================================================================
+   特效线模块 · 复用角色线 / 动画线的视觉语言，只补充画布、帧条与参数清单
+   ================================================================== */
+@import url("../animation/styles.css");
+
+/* ------------------------------ 视口 ------------------------------ */
+.viewport.fx { height: 560px; }
+#fxcanvas {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  display: block; touch-action: none;
+}
+#fxcanvas[hidden] { display: none; }
+.viewport.fx .vpbadge { top: 10px; bottom: auto; }
+.viewport.fx .vpfoot { padding: 13px 10px 6px; }
+.viewport.fx .vpfoot #caminfo {
+  max-width: 66%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.empty__cta { margin-top: 6px; pointer-events: auto; }
+.empty span { max-width: 330px; }
+
+/* ------------------------------ 档位切换 ------------------------------ */
+.fxviews button { min-width: 74px; }
+
+/* ------------------------------ 序列帧条 ------------------------------ */
+.filmstrip {
+  flex: 0 0 auto; display: flex; flex-direction: column;
+  border-top: 1px solid var(--vp-line); background: var(--vp-chrome);
+}
+.filmstrip[hidden] { display: none; }
+.filmstrip__head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 6px 10px 3px; color: var(--vp-dim);
+}
+.filmstrip__head .micro { font-size: 8px; letter-spacing: .1em; color: var(--vp-dim); }
+.filmstrip__head .mono { font-size: 8px; color: var(--vp-dim); }
+.filmstrip__row {
+  display: flex; gap: 5px; overflow-x: auto; padding: 2px 8px 7px;
+  scrollbar-width: thin;
+}
+.filmstrip__row::-webkit-scrollbar { height: 4px; }
+.filmstrip__row::-webkit-scrollbar-thumb { background: var(--vp-line); border-radius: 2px; }
+.framebtn {
+  position: relative; flex: 0 0 auto; width: 54px; height: 54px; padding: 0;
+  border: 1px solid var(--vp-line); border-radius: 5px; overflow: hidden;
+  background:
+    radial-gradient(120% 100% at 50% 0%, #2b241a 0%, #17130d 70%);
+  cursor: pointer;
+}
+.framebtn canvas { width: 100%; height: 100%; display: block; }
+.framebtn i {
+  position: absolute; left: 3px; bottom: 1px;
+  font-family: var(--mono); font-size: 7.5px; font-style: normal;
+  color: rgba(242, 234, 217, .66); letter-spacing: .02em;
+}
+.framebtn:hover { border-color: var(--vp-ink); }
+.framebtn[aria-pressed="true"] {
+  border-color: var(--terra);
+  box-shadow: inset 0 0 0 1px var(--terra);
+}
+.framebtn[aria-pressed="true"] i { color: #ffd9c2; }
+
+/* ------------------------------ 参数清单 ------------------------------ */
+.specpane {
+  position: absolute; inset: 0; z-index: 6; overflow: auto;
+  padding: 12px 14px 44px; color: var(--vp-ink);
+  background: linear-gradient(180deg, rgba(128, 110, 82, .05), transparent 40%);
+}
+.specpane[hidden] { display: none; }
+.spec-head {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
+  padding-bottom: 8px; margin-bottom: 10px; border-bottom: 1px solid var(--vp-line);
+}
+.spec-title { font-family: var(--serif); font-size: 16px; font-weight: 600; letter-spacing: .01em; }
+.spec-sub { font-family: var(--mono); font-size: 8.5px; color: var(--vp-dim); }
+.spec-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px;
+}
+.spec-card {
+  border: 1px solid var(--vp-line); border-radius: 7px;
+  padding: 8px 10px 9px; background: rgba(128, 110, 82, .055);
+}
+.spec-card--wide { grid-column: 1 / -1; }
+.spec-card h4 {
+  font-family: var(--mono); font-size: 8px; font-weight: 500;
+  letter-spacing: .14em; text-transform: uppercase;
+  color: var(--vp-dim); margin-bottom: 6px;
+}
+.spec-rows { display: flex; flex-direction: column; gap: 3px; }
+.spec-row {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 10px; font-size: 10px; line-height: 1.5;
+}
+.spec-row b {
+  font-family: var(--mono); font-size: 8.5px; font-weight: 400;
+  color: var(--vp-dim); white-space: nowrap;
+}
+.spec-row span { font-family: var(--mono); font-size: 9.5px; text-align: right; }
+.spec-curve { display: block; width: 100%; height: 44px; margin-top: 3px; }
+.spec-gradient {
+  height: 12px; border-radius: 3px; border: 1px solid var(--vp-line);
+  margin: 3px 0 5px;
+}
+.spec-stops {
+  display: flex; justify-content: space-between;
+  font-family: var(--mono); font-size: 8px; color: var(--vp-dim);
+}
+.spec-chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.spec-chip {
+  font-family: var(--mono); font-size: 8px; padding: 2px 7px;
+  border: 1px solid var(--vp-line); border-radius: 999px; color: var(--vp-dim);
+}
+.spec-map { width: 100%; border-collapse: collapse; margin-top: 2px; }
+.spec-map th, .spec-map td {
+  text-align: left; padding: 3px 4px; border-bottom: 1px solid var(--vp-line);
+  font-size: 9px; font-weight: 400;
+}
+.spec-map th { font-family: var(--mono); font-size: 7.5px; letter-spacing: .1em; color: var(--vp-dim); }
+.spec-map td:first-child { font-family: var(--mono); font-size: 8.5px; color: var(--vp-dim); white-space: nowrap; }
+.spec-map td:last-child { font-family: var(--mono); font-size: 9px; text-align: right; }
+.spec-empty {
+  display: grid; place-items: center; height: 100%;
+  padding: 24px; text-align: center;
+  font-size: 10.5px; line-height: 1.9; color: var(--vp-dim);
+}
+
+/* ------------------------------ 日志标签 ------------------------------ */
+.log[data-tag="EMITTER"] .log__tag { color: var(--violet); }
+.log[data-tag="BAKE"] .log__tag { color: var(--blue); }
+.log[data-tag="ATLAS"] .log__tag { color: var(--gold); }
+.log[data-tag="SPEC"] .log__tag { color: var(--sage); }
+
+/* ------------------------------ 响应式 ------------------------------ */
+@media (max-width: 980px) {
+  .viewport.fx { height: 520px; }
+}
+@media (max-width: 720px) {
+  .viewport.fx { height: 470px; }
+  .spec-grid { grid-template-columns: minmax(0, 1fr); }
+  .fxviews button { min-width: 0; }
+  .framebtn { width: 46px; height: 46px; }
+  .transport { left: 8px; right: 8px; bottom: 24px; gap: 7px; }
+  .transport #t-type { display: none; }
+}
