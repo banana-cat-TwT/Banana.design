@@ -427,7 +427,7 @@
                     <video src="videos/PawTrailmax批处理/1.0版本操作2_web.mp4" controls muted loop playsinline style="width: 100%; border-radius: 8px; display: block;"></video>
                 </div>
 
-                <h2 class="section-title">自然语言驱动的 AI 3D 自动化工作流</h2>
+                <h2 class="section-title">AI Agent 驱动的 3D 资产自动化生成</h2>
                 <div class="section-content">
                     <p>这套流程的主要操作入口不是手动连接 ComfyUI 节点，而是<span class="highlight">用自然语言描述资产需求与生产规范，由 AI Agent 拆解任务并调用生成模型、脚本和工具完成执行</span>。节点编排与自然语言驱动是两种不同的工作流组织方式：前者由人显式连接处理节点，后者由 Agent 根据任务目标组织调用顺序，并回收各阶段结果。</p>
 
@@ -449,7 +449,7 @@
                     <p>下面这个「一键成形」演示，本身就是 AI 用一句话生成的一个 3D 小玩具（纯前端、非生产工具）：输入一句话，六步 3D 生成流水线依次点亮，并在本地程序化拼装出一件可旋转查看的造型，用来直观理解「一句话到可旋转 3D 造型」的链路。它只是把上面这条自动化工作流做了一次可视化小演示。</p>
 
                     <div class="tip">
-                        <p><strong>在线演示：</strong><a href="one-click-3d-demo.html" target="_blank" class="btn-jump">一键成形 · 3D 生成流水线演示</a>（AI 一句话生成的 3D 小玩具，输入一句话观看六步流水线依次点亮并生成可旋转造型，纯前端交互，无需后端）</p>
+                        <p><strong>在线演示：</strong><a href="game-asset-hub/index.html" target="_blank" class="btn-jump">一键成形 · 3D 生成流水线演示</a>（AI 一句话生成的 3D 小玩具，输入一句话观看六步流水线依次点亮并生成可旋转造型，纯前端交互，无需后端）</p>
                     </div>
 
                     <p>下面这张截图是初期的做法：先让 AI 自行思考、梳理出一份角色资产的整体工作流规范，作为后续 Agent 拆解任务、调用工具时的输入基准。规范以自然语言清单的形式先行约定——从资产名称、目标平台（移动端 Unity）与风格参考（元梦之星），到三头身比例与尺寸、LOD 面数预算、UV 与贴图规格，再到动画需求、导出命名与交付验收标准。</p>
@@ -496,6 +496,94 @@
                         <video src="videos/AI3D-auto/时隔快1年再次搞ComfyUI的3D工作流_web.mp4" controls muted loop playsinline preload="none" style="width: 100%; border-radius: 8px; display: block;"></video>
                     </div>
 
+                    <figure style="margin: 1rem 0; text-align: center;">
+                        <img src="image/blender-mcp/workbuddy运行自动化生成时的截图4.png" alt="WorkBuddy 运行自动化生成时的界面截图（四）" style="width: 100%; max-width: 720px; height: auto; display: block; margin: 0 auto; border-radius: 8px; border: 1px solid rgba(184, 168, 216, 0.35);" loading="lazy">
+                        <figcaption style="font-size: 0.85rem; color: #7a6a9a; margin-top: 0.5rem;">WorkBuddy 运行自动化生成时的界面截图（四）</figcaption>
+                    </figure>
+
+                    <figure style="margin: 1rem 0; text-align: center;">
+                        <img src="image/blender-mcp/workbuddy自己截的成果图和workbuddy运行自动化生成时的截图3.png" alt="WorkBuddy 自己截取的成果图与运行自动化生成时的截图（三）" style="width: 100%; max-width: 720px; height: auto; display: block; margin: 0 auto; border-radius: 8px; border: 1px solid rgba(184, 168, 216, 0.35);" loading="lazy">
+                        <figcaption style="font-size: 0.85rem; color: #7a6a9a; margin-top: 0.5rem;">WorkBuddy 自己截取的成果图，以及它运行自动化生成时的界面截图（三）</figcaption>
+                    </figure>
+
+                    <figure style="margin: 1rem 0; text-align: center;">
+                        <img src="image/blender-mcp/workbuddy自己截的成果图和workbuddy运行自动化生成时的截图2.png" alt="WorkBuddy 自己截取的成果图与运行自动化生成时的截图（二）" style="width: 100%; max-width: 720px; height: auto; display: block; margin: 0 auto; border-radius: 8px; border: 1px solid rgba(184, 168, 216, 0.35);" loading="lazy">
+                        <figcaption style="font-size: 0.85rem; color: #7a6a9a; margin-top: 0.5rem;">WorkBuddy 自己截取的成果图，以及它运行自动化生成时的界面截图（二）</figcaption>
+                    </figure>
+
+                    <figure style="margin: 1rem 0; text-align: center;">
+                        <img src="image/blender-mcp/workbuddy自己截的成果图和workbuddy运行自动化生成时的截图.png" alt="WorkBuddy 自己截取的成果图与运行自动化生成时的截图" style="width: 100%; max-width: 720px; height: auto; display: block; margin: 0 auto; border-radius: 8px; border: 1px solid rgba(184, 168, 216, 0.35);" loading="lazy">
+                        <figcaption style="font-size: 0.85rem; color: #7a6a9a; margin-top: 0.5rem;">WorkBuddy 自己截取的成果图，以及它运行自动化生成时的界面截图</figcaption>
+                    </figure>
+
+                    <figure style="margin: 1rem 0; text-align: center;">
+                        <img src="image/blender-mcp/workbuddy自己截的成果图.png" alt="WorkBuddy 自己截取的生成成果图" style="width: 100%; max-width: 720px; height: auto; display: block; margin: 0 auto; border-radius: 8px; border: 1px solid rgba(184, 168, 216, 0.35);" loading="lazy">
+                        <figcaption style="font-size: 0.85rem; color: #7a6a9a; margin-top: 0.5rem;">WorkBuddy 自己截取的生成成果图</figcaption>
+                    </figure>
+
+                    <figure style="margin: 1rem 0; text-align: center;">
+                        <img src="image/blender-mcp/workbuddy一句话自动生成3d.png" alt="WorkBuddy 一句话生成一套草木石头低多边面模型" style="width: 100%; max-width: 720px; height: auto; display: block; margin: 0 auto; border-radius: 8px; border: 1px solid rgba(184, 168, 216, 0.35);" loading="lazy">
+                        <figcaption style="font-size: 0.85rem; color: #7a6a9a; margin-top: 0.5rem;">WorkBuddy 一句话生成一套草木、石头低多边面模型</figcaption>
+                    </figure>
+
+                    <p><span class="highlight">工具调用实例 —— Tripo 到 3ds Max 实时桥接：</span>在「工具调用」这一步，Agent 会按需调用 DCC 工具完成模型交接。下面的截图与视频记录了 Tripo 生成结果通过实时桥接插件接入 3ds Max、并由三视图生成高模的过程。桥接插件嵌入在 3ds Max 右侧命令面板底部，自上而下是连接状态（<code>Connection</code>）、服务端口（<code>60630</code>）、传输进度条、缓存目录（<code>Cache Directory</code>）与日志区（<code>Log</code>）；日志出现 <code>Loaded mesh from cache directory</code> 即表示模型已成功桥接进 3ds Max。</p>
+
+                    <figure style="margin: 1rem 0; text-align: center;">
+                        <img src="image/autodeepseek/tripo-max-实时桥接界面截图.png" alt="Tripo 到 3ds Max 实时桥接插件界面截图" style="width: 100%; max-width: 720px; height: auto; display: block; margin: 0 auto; border-radius: 8px; border: 1px solid rgba(184, 168, 216, 0.35);" loading="lazy">
+                        <figcaption style="font-size: 0.85rem; color: #7a6a9a; margin-top: 0.5rem;">Tripo 到 3ds Max 实时桥接插件界面（右侧命令面板底部）</figcaption>
+                    </figure>
+
+                    <p>连接建立后，插件会从等待状态切换为已连接。下面这张截图就是 Tripo 实时连接成功后的界面：</p>
+
+                    <figure style="margin: 1rem 0; text-align: center;">
+                        <img src="image/autodeepseek/tripo实时连接成功的界面长这样.png" alt="Tripo 实时连接成功的界面截图" style="width: 100%; max-width: 720px; height: auto; display: block; margin: 0 auto; border-radius: 8px; border: 1px solid rgba(184, 168, 216, 0.35);" loading="lazy">
+                        <figcaption style="font-size: 0.85rem; color: #7a6a9a; margin-top: 0.5rem;">Tripo 实时连接成功后的界面状态</figcaption>
+                    </figure>
+
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin: 1rem 0;">
+                        <video src="videos/AI3D-auto/TRIPO到3DSMAX实时桥接三视图生成高模测试1_web.mp4" controls muted loop playsinline style="width: 100%; border-radius: 8px; display: block;"></video>
+                        <video src="videos/AI3D-auto/TRIPO到3DSMAX实时桥接三视图生成高模测试2_web.mp4" controls muted loop playsinline style="width: 100%; border-radius: 8px; display: block;"></video>
+                        <video src="videos/AI3D-auto/TRIPO到3DSMAX实时桥接演示_web.mp4" controls muted loop playsinline style="width: 100%; border-radius: 8px; display: block;"></video>
+                    </div>
+
+                    <p><span class="highlight">API Key 安全配置：</span>调用 Tripo 服务前需要先配置 API Key。这里通过 PowerShell 里的 Tripo CLI 完成鉴权，key 不写死在项目脚本或代码中，而是验证后保存到本地配置文件 <code>~/.tripo/config.json</code>，终端里也只以掩码形式显示（<code>tsk_Qntf...Ydnb</code>）。这样做是为了避免 key 以明文出现在代码仓库、日志或共享环境里被盗用——接入第三方生成服务时，这类 key 泄露是很常见的风险。</p>
+
+                    <figure style="margin: 1rem 0; text-align: center;">
+                        <img src="image/autodeepseek/tripoapikey在powershell生效的截图.png" alt="Tripo API Key 在 PowerShell 中验证并保存的截图" style="width: 100%; max-width: 720px; height: auto; display: block; margin: 0 auto; border-radius: 8px; border: 1px solid rgba(184, 168, 216, 0.35);" loading="lazy">
+                        <figcaption style="font-size: 0.85rem; color: #7a6a9a; margin-top: 0.5rem;">Tripo API Key 在 PowerShell 中验证并保存（掩码显示）</figcaption>
+                    </figure>
+
+                    <p>模型本身也有明确的来源与版本对应。下面是 Tripo 生成所用模型在 HuggingFace 上对应的仓库截图，便于追踪模型版本与复现生成结果：</p>
+
+                    <figure style="margin: 1rem 0; text-align: center;">
+                        <img src="image/autodeepseek/tripo-huggingface对应的仓库截图.png" alt="Tripo 在 HuggingFace 上对应的模型仓库截图" style="width: 100%; max-width: 720px; height: auto; display: block; margin: 0 auto; border-radius: 8px; border: 1px solid rgba(184, 168, 216, 0.35);" loading="lazy">
+                        <figcaption style="font-size: 0.85rem; color: #7a6a9a; margin-top: 0.5rem;">Tripo 生成模型在 HuggingFace 上对应的仓库</figcaption>
+                    </figure>
+
+                    <p><span class="highlight">流程演进：</span>早期以「算力云 + Python 脚本 + OpenClaw」跑通近 1000 个详细角色 CSV 的 text-to-3D 生成任务；后续生产方式迭代为「DeepSeek / Claude / GPT + MCP」，让自然语言指令能够更直接地驱动工具调用与流程协作，以适配项目所需的大量 3D PBR 资产生产与优化。</p>
+
+                    <p>早期「算力云 + Python 脚本 + OpenClaw」阶段的完整部署与数据处理过程，单独记录在 <a href="blog-cloud-computing.html" class="btn-jump">算力云平台部署日志</a> 里，本篇可以看作它的进阶版。</p>
+
+                    <p>下面是其中一个角色 CSV 文档的条件截图，可以看到每个角色都带着一长串字段条件：从身份与文件名、性别与分类、体型与视角，到发色发型、服装主题、标签主色、头饰鞋履，再到贴图几何与就绪标记等，这些字段就是 text-to-3D 生成时的输入基准。</p>
+
+                    <figure style="margin: 1rem 0; text-align: center;">
+                        <img src="image/autodeepseek/其中一个795条CSV的文档每个角色包含的条件.png" alt="其中一个 795 条 CSV 文档里每个角色包含的字段条件截图" style="width: 100%; max-width: 720px; height: auto; display: block; margin: 0 auto; border-radius: 8px; border: 1px solid rgba(184, 168, 216, 0.35);" loading="lazy">
+                        <figcaption style="font-size: 0.85rem; color: #7a6a9a; margin-top: 0.5rem;">其中一个 795 条 CSV 文档里每个角色包含的字段条件</figcaption>
+                    </figure>
+
+                    <figure style="margin: 1rem 0; text-align: center;">
+                        <video src="videos/AI3D-auto/795条角色csv的其中一个条件描述长这样，涉及商业保密协议只能放这么多_web.mp4" controls playsinline muted preload="metadata" style="width: 100%; max-width: 720px; border-radius: 12px; display: block; margin: 0 auto; border: 1px solid rgba(184, 168, 216, 0.35);"></video>
+                        <figcaption style="font-size: 0.85rem; color: #7a6a9a; margin-top: 0.5rem;">795 条角色 CSV 中其中一个条件描述的实际样子（涉及商业保密协议，只能展示这么多）</figcaption>
+                    </figure>
+
+                    <div class="tip">
+                        <p><strong>自动化边界：</strong>自然语言只是任务入口，真正决定流程能否运行的是输入规范、工具接口、状态记录、异常处理和结果校验。该流程减少的是重复操作与手工串联，并不意味着完全无人参与；生成结果的造型、拓扑、材质与项目可用性仍需要人工验收。</p>
+                    </div>
+                    <p><span class="highlight">相关实践：</span><a href="blog-3d-tool.html" class="btn-jump">3D自动化基础工具</a>负责DCC脚本生成与执行，<a href="blog-hunyuan-3d.html" class="btn-jump">混元3D ComfyUI管线</a>记录节点式生成流程，<a href="blog-ai-fps-character.html" class="btn-jump">半人工半AI的FPS角色实验</a>则验证生成、拓扑、材质与人工精修如何衔接。三篇分别对应工具执行层、节点生成层和完整资产案例。<a href="game-handtop.html" class="btn-jump">HandTop 机甲陀螺对战</a>则是「AI 生成 + 文档驱动优化」的落地实证：美术资产基本由 AI 生成，人负责写修改文档与优化方案来把关质量。另有「新闻自动化工作流」的实践，把同一套「AI 产出 + 人定规则」的思路应用到网站内容自动化上，见文末 <a href="#news-automation" class="btn-jump">新闻自动化工作流</a> 一节。</p>
+                </div>
+
+                <h2 class="section-title">自然语言驱动的 ComfyUI 2D/3D 生图工作流</h2>
+                <div class="section-content">
                     <p><span class="highlight">ComfyUI 2D 生图工作流展示：</span>这是两条 2D 图像生成方向的工作流演示，一条是 SDXL Turbo 快速出图，一条是 SDXL Base 常规质量出图，都跑通了从提示词到成图的完整流程。</p>
 
                     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin: 1rem 0;">
@@ -649,91 +737,6 @@
                     <p><span class="highlight">延伸阅读：</span>2D 生图和 LoRA 这条链路整理成了 <a href="blog-ai-art-pipeline.html" class="btn-jump">AI 美术生产管线：从零到一</a>，从底模选型、炼丹到重绘串成一条可复用的线。</p>
 
                     <p><span class="highlight">算力云部署：</span>当时 LoRA 是在算力云上跑的，那台远程主机怎么从零部署、一天内跑通训练流程，记在 <a href="blog-cloud-computing.html" class="btn-jump">云计算部署开发日志</a>。</p>
-
-                    <figure style="margin: 1rem 0; text-align: center;">
-                        <img src="image/blender-mcp/workbuddy运行自动化生成时的截图4.png" alt="WorkBuddy 运行自动化生成时的界面截图（四）" style="width: 100%; max-width: 720px; height: auto; display: block; margin: 0 auto; border-radius: 8px; border: 1px solid rgba(184, 168, 216, 0.35);" loading="lazy">
-                        <figcaption style="font-size: 0.85rem; color: #7a6a9a; margin-top: 0.5rem;">WorkBuddy 运行自动化生成时的界面截图（四）</figcaption>
-                    </figure>
-
-                    <figure style="margin: 1rem 0; text-align: center;">
-                        <img src="image/blender-mcp/workbuddy自己截的成果图和workbuddy运行自动化生成时的截图3.png" alt="WorkBuddy 自己截取的成果图与运行自动化生成时的截图（三）" style="width: 100%; max-width: 720px; height: auto; display: block; margin: 0 auto; border-radius: 8px; border: 1px solid rgba(184, 168, 216, 0.35);" loading="lazy">
-                        <figcaption style="font-size: 0.85rem; color: #7a6a9a; margin-top: 0.5rem;">WorkBuddy 自己截取的成果图，以及它运行自动化生成时的界面截图（三）</figcaption>
-                    </figure>
-
-                    <figure style="margin: 1rem 0; text-align: center;">
-                        <img src="image/blender-mcp/workbuddy自己截的成果图和workbuddy运行自动化生成时的截图2.png" alt="WorkBuddy 自己截取的成果图与运行自动化生成时的截图（二）" style="width: 100%; max-width: 720px; height: auto; display: block; margin: 0 auto; border-radius: 8px; border: 1px solid rgba(184, 168, 216, 0.35);" loading="lazy">
-                        <figcaption style="font-size: 0.85rem; color: #7a6a9a; margin-top: 0.5rem;">WorkBuddy 自己截取的成果图，以及它运行自动化生成时的界面截图（二）</figcaption>
-                    </figure>
-
-                    <figure style="margin: 1rem 0; text-align: center;">
-                        <img src="image/blender-mcp/workbuddy自己截的成果图和workbuddy运行自动化生成时的截图.png" alt="WorkBuddy 自己截取的成果图与运行自动化生成时的截图" style="width: 100%; max-width: 720px; height: auto; display: block; margin: 0 auto; border-radius: 8px; border: 1px solid rgba(184, 168, 216, 0.35);" loading="lazy">
-                        <figcaption style="font-size: 0.85rem; color: #7a6a9a; margin-top: 0.5rem;">WorkBuddy 自己截取的成果图，以及它运行自动化生成时的界面截图</figcaption>
-                    </figure>
-
-                    <figure style="margin: 1rem 0; text-align: center;">
-                        <img src="image/blender-mcp/workbuddy自己截的成果图.png" alt="WorkBuddy 自己截取的生成成果图" style="width: 100%; max-width: 720px; height: auto; display: block; margin: 0 auto; border-radius: 8px; border: 1px solid rgba(184, 168, 216, 0.35);" loading="lazy">
-                        <figcaption style="font-size: 0.85rem; color: #7a6a9a; margin-top: 0.5rem;">WorkBuddy 自己截取的生成成果图</figcaption>
-                    </figure>
-
-                    <figure style="margin: 1rem 0; text-align: center;">
-                        <img src="image/blender-mcp/workbuddy一句话自动生成3d.png" alt="WorkBuddy 一句话生成一套草木石头低多边面模型" style="width: 100%; max-width: 720px; height: auto; display: block; margin: 0 auto; border-radius: 8px; border: 1px solid rgba(184, 168, 216, 0.35);" loading="lazy">
-                        <figcaption style="font-size: 0.85rem; color: #7a6a9a; margin-top: 0.5rem;">WorkBuddy 一句话生成一套草木、石头低多边面模型</figcaption>
-                    </figure>
-
-                    <p><span class="highlight">工具调用实例 —— Tripo 到 3ds Max 实时桥接：</span>在「工具调用」这一步，Agent 会按需调用 DCC 工具完成模型交接。下面的截图与视频记录了 Tripo 生成结果通过实时桥接插件接入 3ds Max、并由三视图生成高模的过程。桥接插件嵌入在 3ds Max 右侧命令面板底部，自上而下是连接状态（<code>Connection</code>）、服务端口（<code>60630</code>）、传输进度条、缓存目录（<code>Cache Directory</code>）与日志区（<code>Log</code>）；日志出现 <code>Loaded mesh from cache directory</code> 即表示模型已成功桥接进 3ds Max。</p>
-
-                    <figure style="margin: 1rem 0; text-align: center;">
-                        <img src="image/autodeepseek/tripo-max-实时桥接界面截图.png" alt="Tripo 到 3ds Max 实时桥接插件界面截图" style="width: 100%; max-width: 720px; height: auto; display: block; margin: 0 auto; border-radius: 8px; border: 1px solid rgba(184, 168, 216, 0.35);" loading="lazy">
-                        <figcaption style="font-size: 0.85rem; color: #7a6a9a; margin-top: 0.5rem;">Tripo 到 3ds Max 实时桥接插件界面（右侧命令面板底部）</figcaption>
-                    </figure>
-
-                    <p>连接建立后，插件会从等待状态切换为已连接。下面这张截图就是 Tripo 实时连接成功后的界面：</p>
-
-                    <figure style="margin: 1rem 0; text-align: center;">
-                        <img src="image/autodeepseek/tripo实时连接成功的界面长这样.png" alt="Tripo 实时连接成功的界面截图" style="width: 100%; max-width: 720px; height: auto; display: block; margin: 0 auto; border-radius: 8px; border: 1px solid rgba(184, 168, 216, 0.35);" loading="lazy">
-                        <figcaption style="font-size: 0.85rem; color: #7a6a9a; margin-top: 0.5rem;">Tripo 实时连接成功后的界面状态</figcaption>
-                    </figure>
-
-                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin: 1rem 0;">
-                        <video src="videos/AI3D-auto/TRIPO到3DSMAX实时桥接三视图生成高模测试1_web.mp4" controls muted loop playsinline style="width: 100%; border-radius: 8px; display: block;"></video>
-                        <video src="videos/AI3D-auto/TRIPO到3DSMAX实时桥接三视图生成高模测试2_web.mp4" controls muted loop playsinline style="width: 100%; border-radius: 8px; display: block;"></video>
-                        <video src="videos/AI3D-auto/TRIPO到3DSMAX实时桥接演示_web.mp4" controls muted loop playsinline style="width: 100%; border-radius: 8px; display: block;"></video>
-                    </div>
-
-                    <p><span class="highlight">API Key 安全配置：</span>调用 Tripo 服务前需要先配置 API Key。这里通过 PowerShell 里的 Tripo CLI 完成鉴权，key 不写死在项目脚本或代码中，而是验证后保存到本地配置文件 <code>~/.tripo/config.json</code>，终端里也只以掩码形式显示（<code>tsk_Qntf...Ydnb</code>）。这样做是为了避免 key 以明文出现在代码仓库、日志或共享环境里被盗用——接入第三方生成服务时，这类 key 泄露是很常见的风险。</p>
-
-                    <figure style="margin: 1rem 0; text-align: center;">
-                        <img src="image/autodeepseek/tripoapikey在powershell生效的截图.png" alt="Tripo API Key 在 PowerShell 中验证并保存的截图" style="width: 100%; max-width: 720px; height: auto; display: block; margin: 0 auto; border-radius: 8px; border: 1px solid rgba(184, 168, 216, 0.35);" loading="lazy">
-                        <figcaption style="font-size: 0.85rem; color: #7a6a9a; margin-top: 0.5rem;">Tripo API Key 在 PowerShell 中验证并保存（掩码显示）</figcaption>
-                    </figure>
-
-                    <p>模型本身也有明确的来源与版本对应。下面是 Tripo 生成所用模型在 HuggingFace 上对应的仓库截图，便于追踪模型版本与复现生成结果：</p>
-
-                    <figure style="margin: 1rem 0; text-align: center;">
-                        <img src="image/autodeepseek/tripo-huggingface对应的仓库截图.png" alt="Tripo 在 HuggingFace 上对应的模型仓库截图" style="width: 100%; max-width: 720px; height: auto; display: block; margin: 0 auto; border-radius: 8px; border: 1px solid rgba(184, 168, 216, 0.35);" loading="lazy">
-                        <figcaption style="font-size: 0.85rem; color: #7a6a9a; margin-top: 0.5rem;">Tripo 生成模型在 HuggingFace 上对应的仓库</figcaption>
-                    </figure>
-
-                    <p><span class="highlight">流程演进：</span>早期以「算力云 + Python 脚本 + OpenClaw」跑通近 1000 个详细角色 CSV 的 text-to-3D 生成任务；后续生产方式迭代为「DeepSeek / Claude / GPT + MCP」，让自然语言指令能够更直接地驱动工具调用与流程协作，以适配项目所需的大量 3D PBR 资产生产与优化。</p>
-
-                    <p>早期「算力云 + Python 脚本 + OpenClaw」阶段的完整部署与数据处理过程，单独记录在 <a href="blog-cloud-computing.html" class="btn-jump">算力云平台部署日志</a> 里，本篇可以看作它的进阶版。</p>
-
-                    <p>下面是其中一个角色 CSV 文档的条件截图，可以看到每个角色都带着一长串字段条件：从身份与文件名、性别与分类、体型与视角，到发色发型、服装主题、标签主色、头饰鞋履，再到贴图几何与就绪标记等，这些字段就是 text-to-3D 生成时的输入基准。</p>
-
-                    <figure style="margin: 1rem 0; text-align: center;">
-                        <img src="image/autodeepseek/其中一个795条CSV的文档每个角色包含的条件.png" alt="其中一个 795 条 CSV 文档里每个角色包含的字段条件截图" style="width: 100%; max-width: 720px; height: auto; display: block; margin: 0 auto; border-radius: 8px; border: 1px solid rgba(184, 168, 216, 0.35);" loading="lazy">
-                        <figcaption style="font-size: 0.85rem; color: #7a6a9a; margin-top: 0.5rem;">其中一个 795 条 CSV 文档里每个角色包含的字段条件</figcaption>
-                    </figure>
-
-                    <figure style="margin: 1rem 0; text-align: center;">
-                        <video src="videos/AI3D-auto/795条角色csv的其中一个条件描述长这样，涉及商业保密协议只能放这么多_web.mp4" controls playsinline muted preload="metadata" style="width: 100%; max-width: 720px; border-radius: 12px; display: block; margin: 0 auto; border: 1px solid rgba(184, 168, 216, 0.35);"></video>
-                        <figcaption style="font-size: 0.85rem; color: #7a6a9a; margin-top: 0.5rem;">795 条角色 CSV 中其中一个条件描述的实际样子（涉及商业保密协议，只能展示这么多）</figcaption>
-                    </figure>
-
-                    <div class="tip">
-                        <p><strong>自动化边界：</strong>自然语言只是任务入口，真正决定流程能否运行的是输入规范、工具接口、状态记录、异常处理和结果校验。该流程减少的是重复操作与手工串联，并不意味着完全无人参与；生成结果的造型、拓扑、材质与项目可用性仍需要人工验收。</p>
-                    </div>
-                    <p><span class="highlight">相关实践：</span><a href="blog-3d-tool.html" class="btn-jump">3D自动化基础工具</a>负责DCC脚本生成与执行，<a href="blog-hunyuan-3d.html" class="btn-jump">混元3D ComfyUI管线</a>记录节点式生成流程，<a href="blog-ai-fps-character.html" class="btn-jump">半人工半AI的FPS角色实验</a>则验证生成、拓扑、材质与人工精修如何衔接。三篇分别对应工具执行层、节点生成层和完整资产案例。<a href="game-handtop.html" class="btn-jump">HandTop 机甲陀螺对战</a>则是「AI 生成 + 文档驱动优化」的落地实证：美术资产基本由 AI 生成，人负责写修改文档与优化方案来把关质量。另有「新闻自动化工作流」的实践，把同一套「AI 产出 + 人定规则」的思路应用到网站内容自动化上，见文末 <a href="#news-automation" class="btn-jump">新闻自动化工作流</a> 一节。</p>
                 </div>
 
                 <h2 class="section-title" id="ai3d-tools">AI 3D 生成工具横评 · Tripo / Meshy / 混元</h2>
