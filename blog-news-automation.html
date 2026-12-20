@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新闻自动化工作流 · GitHub Actions × DeepSeek - 巴拿拿猫的个人网站</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #f6f1fb, #efe6f7, #e8dbf2);
+            cursor: none;
+        }
+
+        .blog-detail-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .blog-detail-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .blog-detail-title {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #5a4a7a;
+            text-shadow: 0 0 20px rgba(184, 168, 216, 0.3);
+        }
+
+        .blog-detail-subtitle {
+            font-size: 1rem;
+            color: #7a6a9a;
+            margin-bottom: 1.5rem;
+        }
+
+        .blog-tags {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .blog-tag {
+            padding: 0.4rem 0.8rem;
+            background: rgba(138, 106, 187, 0.12);
+            color: #6a4a9a;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            border: 1px solid rgba(138, 106, 187, 0.25);
+        }
+
+        .blog-detail-content {
+            background: rgba(255, 255, 255, 0.65);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 8px 32px rgba(138, 106, 187, 0.12);
+            border: 1px solid rgba(184, 168, 216, 0.35);
+            color: #4a3a6a;
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: #6a4a9a;
+            border-bottom: 1px solid rgba(138, 106, 187, 0.25);
+            padding-bottom: 0.5rem;
+            margin-top: 2rem;
+        }
+
+        .section-title:first-of-type {
+            margin-top: 0;
+        }
+
+        .section-content {
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .code-block {
+            background: rgba(106, 90, 138, 0.08);
+            border-radius: 8px;
+            padding: 1rem;
+            overflow-x: auto;
+            margin: 1rem 0;
+            border-left: 3px solid #8a6abb;
+        }
+
+        .code-block pre {
+            margin: 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.9rem;
+            color: #4a3a6a;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .gallery-container {
+            margin-top: 2rem;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .gallery-item {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(138, 106, 187, 0.15);
+            border: 1px solid rgba(184, 168, 216, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-3px);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .btn-back {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background: linear-gradient(135deg, #8a6abb, #a890d8);
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin-top: 2rem;
+            border: 1px solid rgba(138, 106, 187, 0.5);
+        }
+
+        .btn-back:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(138, 106, 187, 0.35);
+        }
+
+        .highlight {
+            color: #8a4abb;
+            font-weight: bold;
+        }
+
+        .custom-cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, rgba(138, 106, 187, 0.9) 0%, rgba(168, 144, 216, 0.7) 50%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 999999;
+            transform: translate(-50%, -50%);
+            transition: transform 0.1s ease-out;
+            box-shadow: 0 0 10px rgba(138, 106, 187, 0.5);
+        }
+
+        .custom-cursor.clicking {
+            transform: translate(-50%, -50%) scale(0.8);
+        }
+
+        .cursor-trail {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: radial-gradient(circle, rgba(168, 144, 216, 0.9) 0%, rgba(138, 106, 187, 0.5) 50%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 999998;
+            animation: trailFade 1s ease-out forwards;
+        }
+
+        @keyframes trailFade {
+            0% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.2);
+            }
+        }
+
+        .warning {
+            background: rgba(233, 69, 96, 0.08);
+            border-left: 3px solid #e94560;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .tip {
+            background: rgba(100, 180, 150, 0.1);
+            border-left: 3px solid #5fb89a;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        /* ===== 正文跳转链接按钮 ===== */
+        .btn-jump {
+            display: inline-block;
+            padding: 0.3rem 0.85rem;
+            margin: 0.1rem 0.15rem;
+            background: linear-gradient(135deg, #8a6abb, #a890d8);
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 0.85rem;
+            line-height: 1.5;
+            border: 1px solid rgba(138, 106, 187, 0.5);
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .btn-jump:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 22px rgba(138, 106, 187, 0.35);
+            color: #ffffff;
+        }
+
+        /* ===== 左侧章节导航栏 ===== */
+        .chapter-nav {
+            position: fixed;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 5000;
+            width: 210px;
+            max-height: 82vh;
+            overflow-y: auto;
+            padding: 14px 10px;
+            background: rgba(255, 255, 255, 0.72);
+            border: 1px solid rgba(184, 168, 216, 0.35);
+            border-radius: 14px;
+            box-shadow: 0 8px 32px rgba(138, 106, 187, 0.14);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .chapter-nav::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .chapter-nav::-webkit-scrollbar-thumb {
+            background: rgba(138, 106, 187, 0.35);
+            border-radius: 2px;
+        }
+
+        .chapter-nav-title {
+            font-size: 0.78rem;
+            color: #7a6a9a;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin: 0 0 8px 6px;
+        }
+
+        .chapter-nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: block;
+        }
+
+        .chapter-nav li {
+            margin: 2px 0;
+        }
+
+        .chapter-nav a {
+            display: block;
+            padding: 6px 10px;
+            font-size: 0.82rem;
+            line-height: 1.35;
+            color: #5a4a7a;
+            text-decoration: none;
+            border-radius: 8px;
+            border-left: 3px solid transparent;
+            transition: all 0.2s ease;
+        }
+
+        .chapter-nav a:hover {
+            background: rgba(138, 106, 187, 0.12);
+            color: #8a4abb;
+        }
+
+        .chapter-nav a.active {
+            background: rgba(138, 106, 187, 0.16);
+            color: #8a4abb;
+            font-weight: bold;
+            border-left-color: #8a6abb;
+        }
+
+        .chapter-nav a::after {
+            display: none;
+        }
+
+        @media (max-width: 1024px) {
+            .chapter-nav {
+                display: none;
+            }
+        }
+    </style>
+
+    <!-- 51.la 访客统计 V6 -->
+    <script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+    <script>LA.init({id:"3Qu6OIFKMWrFWPyF",ck:"3Qu6OIFKMWrFWPyF"})</script>
+<script src="anti-bot.js" defer></script>
+</head>
+<body>
+    <script src="gate.js"></script>
+    <!-- Watermark Canvas -->
+    <canvas id="watermark-canvas" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9998; opacity: 0.03;"></canvas>
+
+    <header>
+        <h1>巴拿拿猫的个人网站</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html#works">作品展示</a></li>
+                <li><a href="index.html#characters">角色展示</a></li>
+                <li><a href="index.html#games">小游戏</a></li>
+                <li><a href="index.html#blog">开发日志</a></li>
+                <li><a href="index.html#about">关于我</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <nav class="chapter-nav" id="chapterNav" aria-label="章节导航"></nav>
+
+    <main>
+    <div class="blog-detail-container">
+        <div class="blog-detail-header">
+            <h1 class="blog-detail-title">新闻自动化工作流 · GitHub Actions × DeepSeek</h1>
+            <p class="blog-detail-subtitle">云端定时抓取 · AI 归纳 · 自动写入与部署 · 无人值守</p>
+            <div class="blog-tags">
+                <span class="blog-tag">GitHub Actions</span>
+                <span class="blog-tag">DeepSeek</span>
+                <span class="blog-tag">每日新闻</span>
+                <span class="blog-tag">全云端自动化</span>
+            </div>
+        </div>
+
+        <div class="blog-detail-content">
+                <h2 class="section-title" id="news-automation">新闻自动化工作流 · GitHub Actions × DeepSeek</h2>
+                <div class="section-content">
+                    <p>这套「AI 产出 + 人定规则」的自动化思路，我也迁移到了网站运营上：给个人网站的「每日新闻」板块搭了一条全自动流水线：每天固定时间，云端自动抓取多路新闻源、用 AI 归纳成结构化日报、写进网站、再自动部署上线，全程无需我开电脑、无人值守。</p>
+
+                    <p><span class="highlight">工作流拆解：</span></p>
+                    <ul>
+                        <li><span class="highlight">1. 定时触发：</span>GitHub Actions 每天固定时间（北京时间 15:00）自动启动，跑在云端，本机关机也不影响；</li>
+                        <li><span class="highlight">2. 多源抓取：</span>同时抓 Google News、Bing News、IT之家、cnBeta 四个源，任一挂了不影响其它；</li>
+                        <li><span class="highlight">3. AI 归纳：</span>把抓到的标题清单丢给 DeepSeek，归纳成结构化日报，不是 RSS 拼接，是 AI 理解后重写；</li>
+                        <li><span class="highlight">4. 自动写入：</span>脚本自动改写首页「今日新闻」三张卡与日期，同时往「往期回顾」里插当天存档；</li>
+                        <li><span class="highlight">5. 自动部署：</span>改完自动 commit、push，GitHub Pages 自动上线。</li>
+                    </ul>
+
+                    <p>整条链路跑起来后，仓库里看到的不是「我手动提交」，而是这个自动推送机器人（<code>banana-news-bot</code>）留下的提交记录：抓新闻、AI 归纳、写入、commit、push，全由它一个 bot 自动完成：</p>
+
+                    <figure style="margin: 1rem 0; text-align: center;">
+                        <img src="image/bananacat/自动推送机器人的提交记录.png" alt="自动推送机器人 banana-news-bot 的 git 提交记录" style="width: 100%; max-width: 720px; height: auto; display: block; margin: 0 auto; border-radius: 8px; border: 1px solid rgba(184, 168, 216, 0.35);" loading="lazy">
+                        <figcaption style="font-size: 0.85rem; color: #7a6a9a; margin-top: 0.5rem;">自动推送机器人（banana-news-bot）的 git 提交记录，之前有人问「新闻板块是不是自动化推送」，这张图就是整条链路由 bot 自动完成的直接证据</figcaption>
+                    </figure>
+
+                    <p><span class="highlight">三个设计要点：</span></p>
+                    <ul>
+                        <li><span class="highlight">质量兜底：</span>抓不到足够新闻就直接报错退出、不写垃圾内容；提示词写死「只依据标题清单、禁止编造」，避免 AI 幻觉；</li>
+                        <li><span class="highlight">安全防护：</span>API key 存 GitHub Secrets 加密，日志自动打码，还加一道自检：发现 key 明文写进页面就中止提交；权限收敛到最小（contents: write），并加防并发锁；</li>
+                        <li><span class="highlight">全云端、零人工：</span>从抓取到上线全链路无人值守，是最能证明「自动化」不是演示、而是能独立运行的真实系统。</li>
+                    </ul>
+
+                    <p><span class="highlight">人工兜底与边界：</span>自动化的只是「执行」，规则仍然由人定：抓哪些源、归纳成什么结构、多少条算「够」、异常怎么处理，都是事先设计好的。另外有一个真实踩过的坑：<span class="highlight">AI token 不足会直接中断自动化推送</span>。归纳新闻靠 DeepSeek 接口，token 配额耗尽时调用会失败，当天的抓取 → 归纳 → 推送整条链就会中途停下，所以仍要定期看日志、确认 token 余额，把它当成需要人工兜底的运维项。</p>
+
+                    <div class="tip">
+                        <p><strong>边界说明：</strong>这是「规则由人定 + 执行与校验自动化」，不是「让 AI 自由发挥」。人定期看日志微调规则，保证方向始终受控。</p>
+                    </div>
+
+                    <p>除了上面这套云端全自动的每日新闻推送，网站其他部分的改动推送走的是另一条「人不在才启动」的自动化。平时我在电脑旁，改完自己手动提交上线；一旦我本人不在电脑旁（比如只带手机出门），就把改动交给 AI 助手，由它自动走代理完成 commit 和 push，把内容推上 GitHub 上线。换句话说，这套推送自动化是「主机不在身边才启用」的兜底工作流，人回到电脑前就退回手动，不会常年空转。</p>
+                </div>
+
+                <a href="index.html#blog" class="btn-back">返回博客列表</a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>BananaCatOnl1</h3>
+                <p>探索技术与创作的边界</p>
+                <p>记录开发者的成长历程</p>
+            </div>
+            <div class="footer-section">
+                <h3>联系方式</h3>
+                <p>邮箱: <span class="js-banana-email"></span></p>
+            </div>
+            <div class="footer-section">
+                <h3>社交媒体</h3>
+                <div class="social-links">
+                    <a href="#" class="social-icon icon-wechat"></a>
+                    <a href="#" class="social-icon icon-weibo"></a>
+                    <a href="#" class="social-icon icon-github"></a>
+                </div>
+            </div>
+        </div>
+        <p class="footer-bottom">&copy; 2026 巴拿拿猫的个人网站</p>
+    </footer>
+
+        <script>
+        // 联系方式混淆渲染：只对真人显示，爬虫抓源码拿不到
+        (function () {
+            var PHONE = '198' + '5925' + '6157';
+            var EMAIL = PHONE + '@' + '163' + '.com';
+            var n = document.querySelector('.js-banana-email');
+            if (n) n.textContent = EMAIL;
+        })();
+    </script>
+
+        <script>
+        // ===== 水印 =====
+        function generateWatermark() {
+            const canvas = document.getElementById('watermark-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            const text = 'BananaCat Portfolio | ' + new Date().toLocaleDateString();
+            ctx.font = '24px Arial';
+            ctx.fillStyle = '#000';
+            ctx.globalAlpha = 0.5;
+            const spacing = 120;
+            const rotation = -Math.PI / 8;
+            for (let x = -200; x < canvas.width + 200; x += spacing) {
+                for (let y = -200; y < canvas.height + 200; y += spacing) {
+                    ctx.save();
+                    ctx.translate(x, y);
+                    ctx.rotate(rotation);
+                    ctx.fillText(text, 0, 0);
+                    ctx.restore();
+                }
+            }
+        }
+        generateWatermark();
+        setInterval(generateWatermark, 30000);
+        window.addEventListener('resize', generateWatermark);
+        </script>
+
+    <script>
+        const cursor = document.createElement('div');
+        cursor.className = 'custom-cursor';
+        document.body.appendChild(cursor);
+
+        let trailCount = 0;
+        const maxTrails = 50;
+
+        function createTrail(x, y) {
+            if (trailCount >= maxTrails) return;
+
+            const trail = document.createElement('div');
+            trail.className = 'cursor-trail';
+            trail.style.left = x + 'px';
+            trail.style.top = y + 'px';
+            trail.style.width = Math.random() * 6 + 4 + 'px';
+            trail.style.height = trail.style.width;
+            document.body.appendChild(trail);
+
+            trailCount++;
+
+            setTimeout(() => {
+                trail.remove();
+                trailCount--;
+            }, 600);
+        }
+
+        document.addEventListener('mousemove', function(e) {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+            createTrail(e.clientX, e.clientY);
+        });
+
+        document.addEventListener('mousedown', function() {
+            cursor.classList.add('clicking');
+        });
+
+        document.addEventListener('mouseup', function() {
+            cursor.classList.remove('clicking');
+        });
+    </script>
+    <script>
+        // ===== 左侧章节导航栏 =====
+        (function () {
+            var nav = document.getElementById('chapterNav');
+            if (!nav) return;
+            var sections = document.querySelectorAll('.section-title');
+            if (!sections.length) return;
+
+            var title = document.createElement('div');
+            title.className = 'chapter-nav-title';
+            title.textContent = '章节导航';
+            nav.appendChild(title);
+
+            var ul = document.createElement('ul');
+            sections.forEach(function (h, i) {
+                if (!h.id) h.id = 'section-' + (i + 1);
+                var li = document.createElement('li');
+                var a = document.createElement('a');
+                a.href = '#' + h.id;
+                a.textContent = (i + 1) + '. ' + h.textContent.trim();
+                li.appendChild(a);
+                ul.appendChild(li);
+            });
+            nav.appendChild(ul);
+
+            var links = nav.querySelectorAll('a');
+
+            nav.addEventListener('click', function (e) {
+                var a = e.target.closest('a');
+                if (!a) return;
+                e.preventDefault();
+                var target = document.querySelector(a.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+
+            function updateActive() {
+                var currentId = null;
+                var offset = 140;
+                sections.forEach(function (h) {
+                    if (h.getBoundingClientRect().top <= offset) currentId = h.id;
+                });
+                links.forEach(function (a) {
+                    a.classList.toggle('active', a.getAttribute('href') === '#' + currentId);
+                });
+            }
+            window.addEventListener('scroll', updateActive, { passive: true });
+            updateActive();
+        })();
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
