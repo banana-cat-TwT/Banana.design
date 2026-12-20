@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI 三通道贴图加视差遮蔽（POM）材质工作流：一张平面渲出立体瓦片，Blender 插件一键建材质，UE 侧用 JSON 配置批量生成材质实例。">
+    <title>AI 三通道贴图与 POM 材质工作流 - 巴拿拿猫的个人网站</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #EEF3F6 0%, #E3EBF0 50%, #EDF2F5 100%);
+            cursor: none;
+        }
+
+        .blog-detail-container {
+            max-width: 940px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .blog-detail-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .blog-detail-title {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #33505F;
+            text-shadow: 0 0 20px rgba(140, 175, 195, 0.35);
+        }
+
+        .blog-detail-subtitle {
+            font-size: 1rem;
+            color: #6D8794;
+            margin-bottom: 1.5rem;
+        }
+
+        .blog-tags {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .blog-tag {
+            padding: 0.4rem 0.9rem;
+            background: rgba(120, 165, 190, 0.14);
+            color: #3D6478;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            border: 1px solid rgba(120, 165, 190, 0.4);
+        }
+
+        .blog-detail-content {
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 8px 32px rgba(90, 130, 155, 0.14);
+            border: 1px solid rgba(165, 195, 210, 0.45);
+            color: #40565F;
+            line-height: 1.8;
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: #35637A;
+            border-bottom: 1px solid rgba(120, 165, 190, 0.35);
+            padding-bottom: 0.5rem;
+            margin-top: 2rem;
+        }
+
+        .section-title:first-of-type {
+            margin-top: 0;
+        }
+
+        .section-content {
+            margin-bottom: 1.5rem;
+        }
+
+        .capability-card {
+            background: rgba(232, 242, 247, 0.8);
+            border-radius: 12px;
+            padding: 1.1rem 1.3rem;
+            margin: 0.9rem 0;
+            border-left: 3px solid #82AEC4;
+        }
+
+        .capability-card h4 {
+            color: #35637A;
+            margin: 0 0 0.4rem 0;
+        }
+
+        .capability-card p {
+            margin: 0.2rem 0;
+            color: #54707C;
+        }
+
+        .code-block {
+            background: rgba(48, 72, 86, 0.06);
+            border-left: 3px solid #7FA9BE;
+            border-radius: 8px;
+            padding: 1rem;
+            overflow-x: auto;
+            margin: 1rem 0;
+        }
+
+        .code-block pre {
+            margin: 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.86rem;
+            color: #3A5563;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .boundary-box {
+            background: rgba(255, 249, 238, 0.8);
+            border: 1px solid rgba(225, 195, 140, 0.6);
+            border-radius: 12px;
+            padding: 1rem 1.2rem;
+            margin: 1rem 0;
+            color: #8A6A3A;
+            font-size: 0.95rem;
+        }
+
+        .tip-box {
+            background: rgba(228, 246, 238, 0.8);
+            border: 1px solid rgba(140, 205, 175, 0.6);
+            border-radius: 12px;
+            padding: 1rem 1.2rem;
+            margin: 1rem 0;
+            color: #3F7A5E;
+            font-size: 0.95rem;
+        }
+
+        .btn-back {
+            display: inline-block;
+            padding: 0.75rem 1.6rem;
+            background: #D9E9F1;
+            color: #35637A;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin-top: 2rem;
+            border: 2px solid #B6D3E0;
+        }
+
+        .btn-back:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(90, 130, 155, 0.3);
+        }
+
+        .highlight {
+            color: #2C7A9E;
+            font-weight: bold;
+        }
+
+        .status-pill {
+            display: inline-block;
+            padding: 0.25rem 0.9rem;
+            background: rgba(168, 230, 207, 0.4);
+            color: #3E8A6E;
+            border: 1px solid rgba(168, 230, 207, 0.7);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+
+        .custom-cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, rgba(150, 195, 215, 0.95) 0%, rgba(120, 165, 190, 0.7) 50%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 999999;
+            transform: translate(-50%, -50%);
+            transition: transform 0.1s ease-out;
+            box-shadow: 0 0 10px rgba(120, 165, 190, 0.5);
+        }
+
+        .custom-cursor.clicking {
+            transform: translate(-50%, -50%) scale(0.8);
+        }
+
+        .cursor-trail {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background: radial-gradient(circle, rgba(150, 195, 215, 0.9) 0%, rgba(120, 165, 190, 0.5) 50%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 999998;
+            animation: trailFade 0.6s ease-out forwards;
+        }
+
+        @keyframes trailFade {
+            0% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+            100% { opacity: 0; transform: translate(-50%, -50%) scale(0.2); }
+        }
+    </style>
+
+    <!-- 51.la 访客统计 V6 -->
+    <script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+    <script>LA.init({id:"3Qu6OIFKMWrFWPyF",ck:"3Qu6OIFKMWrFWPyF"})</script>
+<script src="anti-bot.js" defer></script>
+</head>
+<body>
+    <script src="gate.js"></script>
+    <!-- Watermark Canvas -->
+    <canvas id="watermark-canvas" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9998; opacity: 0.03;"></canvas>
+
+    <div class="blog-detail-container">
+        <div class="blog-detail-header">
+            <h1 class="blog-detail-title">AI 三通道贴图与 POM 材质工作流</h1>
+            <p class="blog-detail-subtitle">2026年12月20日 · 一张平面渲出立体瓦片，不建模、不开 Painter</p>
+            <div class="blog-tags">
+                <span class="blog-tag">POM 视差遮蔽</span>
+                <span class="blog-tag">三通道贴图</span>
+                <span class="blog-tag">Blender 插件</span>
+                <span class="blog-tag">UE 批量材质</span>
+                <span class="blog-tag">材质自动化</span>
+            </div>
+        </div>
+
+        <div class="blog-detail-content">
+            <h2 class="section-title">🧱 为什么想做这个</h2>
+            <div class="section-content">
+                <p>场景里的屋顶、地砖、石墙这类铺满画面的次级表面，如果每个都走建模加手工贴图的流程，时间基本都耗在重复劳动上。刷到一个关于「是否可以放下 Substance Painter」的讨论之后，我决定把里面那套思路完整复现一遍，做成自己可复用的工具链。</p>
+                <p>核心想法很简单：<span class="highlight">AI 出多通道无缝贴图，材质里做视差遮蔽（POM），一个平面渲出有厚度的立体瓦片</span>。不开建模软件堆面数，也不用 painter 一层层画。整个东西拆成两端，出图端和引擎端，每一端都做成了能一键跑的工具。<span class="status-pill">可用，持续迭代中</span></p>
+            </div>
+
+            <h2 class="section-title">🗺️ 整体链路</h2>
+            <div class="section-content">
+                <div class="capability-card">
+                    <h4>A 端 · 出图</h4>
+                    <p>用 AI 生成 BaseColor、Height、Normal 三张无缝贴图。BaseColor 先出，再拿它当参考出 Height，保证通道之间对得齐。</p>
+                </div>
+                <div class="capability-card">
+                    <h4>B 端 · Blender</h4>
+                    <p>一个插件面板，选好贴图、点一下按钮，64 步视差遮蔽材质自动建好并赋给物体。另附一份独立脚本，作为插件装不上时的备用方案。</p>
+                </div>
+                <div class="capability-card">
+                    <h4>B 端 · UE</h4>
+                    <p>跳过 Blender。UE 自带原生的视差遮蔽材质函数，所以这一版做的是<span class="highlight">读一份 JSON 配置，批量生成材质实例</span>，一条配一行，改完重跑即可。</p>
+                </div>
+                <p>这三块是拆开交付的，出图端不管引擎，两个引擎端也各自独立，用哪条路取决于资产最后落在哪。</p>
+            </div>
+
+            <h2 class="section-title">🎨 A 端：三通道怎么出才对</h2>
+            <div class="section-content">
+                <p>这里最容易翻车的不是生成质量，而是<span class="highlight">通道之间的对齐</span>。如果 Height 和 BaseColor 的纹理走向差一点，视差一开就会撕开裂缝。</p>
+                <p>所以流程固定死：</p>
+                <p>① 先出 BaseColor，定下瓦片的排列方式、缝宽、脏迹分布；</p>
+                <p>② 把 BaseColor 作为<span class="highlight">参考图</span>回灌给出 Height 的那一步，让它照着同一张图生成灰度高度；</p>
+                <p>③ Normal 可以从 Height 直接推，也可以单独出，属于可选项。最小可用组合是 BaseColor 加 Height 两张。</p>
+                <div class="tip-box">
+                    <p style="margin:0;">质量这条是硬要求。图像模型默认给 1K，会悄悄把细节降掉，而高度图一软、一有台阶，后面 POM 做多少步都救不回来。所以每一条提示词里都固定带一段「最高质量、8K 输出」的限定，不允许删。批量接口半价，用批量跑高分辨率，成本是可控的。</p>
+                </div>
+                <p>生成完之后还有一道自检：把三张图叠在一起看，确认每一块瓦片都落在同一个位置。错一格，视差就会在那一格撕开。</p>
+            </div>
+
+            <h2 class="section-title">🔧 B 端之一：Blender 一键建 POM 材质</h2>
+            <div class="section-content">
+                <p>Blender 这一侧的交付是一个插件加一份备用脚本：</p>
+                <p>· <span class="highlight">插件版</span>：装一次，之后在 3D 视图按 N，侧栏出现 POM 工具的页签，选贴图，点「Build POM Material」，材质直接建好并赋给当前物体；如果没选物体，会自动建一个平面。</p>
+                <p>· <span class="highlight">独立脚本版</span>：把脚本贴进脚本编辑器，改开头三行贴图路径，运行即可。用于插件装不上、或者只想跑一次的场景。</p>
+                <p>面板上留了三个可调项，实际调的时候基本只动这三个：</p>
+                <div class="code-block">
+<pre>Scale     视差深度，默认 0.08，砖太深或太浅就在 0.05 到 0.1 之间调
+Steps     光线步进次数，默认 64，视口卡就降到 32
+Flip      视差方向反了勾一下，脚本里对应把 -1.0 改成 1.0</pre>
+                </div>
+                <p>换贴图之后不需要重新装插件，再点一次按钮重建材质就行。</p>
+            </div>
+
+            <h2 class="section-title">⚙️ B 端之二：UE 侧配置化批量生成</h2>
+            <div class="section-content">
+                <p>UE 有引擎自带的视差遮蔽材质函数，不需要像 Blender 那样自己连 64 个节点，也不需要 .blend 文件。所以这一版换了思路：<span class="highlight">主材质只建一次，之后全部交给配置</span>。</p>
+                <p>工具读一份 JSON，每一条对应一个材质实例，贴图路径、视差深度、平铺次数、步进范围全部写在配置里。想加一套新瓦片，复制一段改名字重跑，不用在编辑器里点。</p>
+                <div class="code-block">
+<pre>{
+  "materials": [
+    {
+      "name": "MI_RoofTile_A",
+      "base_color": "F:/3D/UE_POM/maps/roof_base.png",
+      "height":     "F:/3D/UE_POM/maps/roof_height.png",
+      "normal":     "F:/3D/UE_POM/maps/roof_normal.png",
+      "orm":        "F:/3D/UE_POM/maps/roof_orm.png",
+      "params": { "HeightRatio": 0.09, "Tiling": 4, "MinSteps": 8, "MaxSteps": 48 }
+    }
+  ]
+}</pre>
+                </div>
+                <p>脚本对贴图导入做了两件强制的事，因为这两件事忘了就必定出错：</p>
+                <p>① Height 贴图的 sRGB 必须关掉，否则高度数值会被人为拉伸，视差深度立刻失真；</p>
+                <p>② Normal 和打包的 ORM（R 通道环境光遮蔽、G 通道粗糙度、B 通道金属度）同样必须关闭 sRGB，导入时由脚本统一设置，不靠手点。</p>
+                <div class="tip-box">
+                    <p style="margin:0;">步进次数也给了约定：近景表面拉到 64，远景和地面用 32。默认的 8 到 48 是中间档，先在默认值看效果，再按距离调，比一上来就拉满更省性能。</p>
+                </div>
+            </div>
+
+            <h2 class="section-title">💥 踩过的坑</h2>
+            <div class="section-content">
+                <div class="boundary-box">
+                    <p style="margin:0;">· 通道错位是最致命的，图看着都正常，一开视差就裂。所以叠图自检是必须的一步，不是可选项。</p>
+                    <p style="margin:0.35rem 0 0 0;">· Height 若被当成普通彩色图导入，sRGB 会把它压歪，深度参数怎么调都不对。</p>
+                    <p style="margin:0.35rem 0 0 0;">· 64 步在掠射角度下仍可能出现台阶状条纹，这是离散采样的固有现象，靠调插值和远处的淡出解决，不是调参能完全压掉的。</p>
+                    <p style="margin:0.35rem 0 0 0;">· POM 只改表面深浅，<span class="highlight">物体外轮廓不会变</span>。指望它做出真实的凸出剪影是不现实的，这是所有视差类做法共同的边界。</p>
+                    <p style="margin:0.35rem 0 0 0;">· UE 侧脚本在沙箱里只做了语法与字段校验，没有在真实的 Unreal 里跑过。材质节点的引脚名在不同版本间会有差异，脚本里对连接失败做了日志输出，报错贴回来改一行就能修。</p>
+                    <p style="margin:0.35rem 0 0 0;">· 引擎自带函数路径在个别版本里位置不同，日志会直接提示。真找不到，手工建一次主材质，后续所有实例还是脚本批量出。</p>
+                </div>
+            </div>
+
+            <h2 class="section-title">🚧 后面要补的</h2>
+            <div class="section-content">
+                <p>按影响大小排了个顺序，前三项是真正决定这套东西能不能上核心资产的：</p>
+                <p>① <span class="highlight">切空间视差</span>。现在的视差偏移是按平面朝上算的，放到曲面或倾斜面上就会变形。改成用切线、副切线构造真正的切空间视线方向之后，同一套材质就能用在角色、道具、任何有 UV 的模型上。这一步做完，才谈得上替代 painter 处理重点资产。</p>
+                <p>② <span class="highlight">插值加距离淡出</span>。把现在二选一的跳步改成在最后两次采样之间线性插值，再按屏幕空间导数在远处淡出回普通法线贴图，台阶条纹和远景闪烁一起解决，同时能把步数降到 32。</p>
+                <p>③ <span class="highlight">批量加质检</span>。把脚本包成命令行，支持整个文件夹无头处理；再加一道自动检测接缝的步骤，比对左右边缘和上下边缘，拼不上的图直接标红。</p>
+                <p>再往后是 UV 自适应步数、高度图 mip 链预采样、以及把多层贴图（瓦片加苔藓加脏迹）用程序化遮罩叠起来，那是这套做法真正往「不开 painter」方向推的部分。</p>
+            </div>
+
+            <h2 class="section-title">🧭 一点判断</h2>
+            <div class="section-content">
+                <p>这套工作流诚实的定位是：<span class="highlight">它替代的是铺满画面的次级表面，不是全部</span>。背景建筑、地面、墙面这类用量大但不需要逐个雕刻的部分，用它出效果非常快；核心角色、近景重点道具，还是得靠手工打磨。</p>
+                <p>把省下来的时间放在真正需要人判断的地方，这才是这套工具链的价值。</p>
+            </div>
+
+            <h2 class="section-title">🔗 相关的几篇</h2>
+            <div class="section-content">
+                <p>· <a href="blog-procedural-city.html" style="color:#2C7A9E;">双引擎程序化城市生成器</a>：同样是「一份配置两边生效」的思路，那套管的是体块，这套管的是表面。</p>
+                <p>· <a href="blog-tachilive.html" style="color:#2C7A9E;">TachiLive 立绘活化工具</a>：另一个把 AI 接进美术流程的桌面工具。</p>
+                <p>· <a href="blog-blender-remote.html" style="color:#2C7A9E;">Blender 实时遥控与无人值守自动化</a>：材质建好之后，批量建模和出片那一段在这里。</p>
+            </div>
+
+        </div>
+
+        <center><a href="index.html#blog" class="btn-back">返回博客列表</a></center>
+    </div>
+
+    <script>
+        // ===== 水印 =====
+        function generateWatermark() {
+            const canvas = document.getElementById('watermark-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            const text = 'BananaCat Portfolio | ' + new Date().toLocaleDateString();
+            ctx.font = '24px Arial';
+            ctx.fillStyle = '#000';
+            ctx.globalAlpha = 0.5;
+            const spacing = 120;
+            const rotation = -Math.PI / 8;
+            for (let x = -200; x < canvas.width + 200; x += spacing) {
+                for (let y = -200; y < canvas.height + 200; y += spacing) {
+                    ctx.save();
+                    ctx.translate(x, y);
+                    ctx.rotate(rotation);
+                    ctx.fillText(text, 0, 0);
+                    ctx.restore();
+                }
+            }
+        }
+        generateWatermark();
+        setInterval(generateWatermark, 30000);
+        window.addEventListener('resize', generateWatermark);
+
+        // ===== 自定义光标 =====
+        const cursor = document.createElement('div');
+        cursor.className = 'custom-cursor';
+        document.body.appendChild(cursor);
+
+        let trailCount = 0;
+        const maxTrails = 50;
+
+        function createTrail(x, y) {
+            if (trailCount >= maxTrails) return;
+            const trail = document.createElement('div');
+            trail.className = 'cursor-trail';
+            trail.style.left = x + 'px';
+            trail.style.top = y + 'px';
+            trail.style.width = Math.random() * 6 + 4 + 'px';
+            trail.style.height = trail.style.width;
+            document.body.appendChild(trail);
+            trailCount++;
+            setTimeout(() => {
+                trail.remove();
+                trailCount--;
+            }, 600);
+        }
+
+        document.addEventListener('mousemove', function(e) {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+            createTrail(e.clientX, e.clientY);
+        });
+
+        document.addEventListener('mousedown', function() {
+            cursor.classList.add('clicking');
+        });
+
+        document.addEventListener('mouseup', function() {
+            cursor.classList.remove('clicking');
+        });
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
