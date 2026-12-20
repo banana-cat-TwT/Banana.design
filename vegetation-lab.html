@@ -1,0 +1,115 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Vegetation Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf0e8;color:#203c32;font:14px "Segoe UI",Arial,sans-serif}header,footer,.row,.tools,button{display:flex;align-items:center}header,footer,.row{justify-content:space-between}header{height:68px;background:#fff;padding:0 26px;border-bottom:1px solid #dde3dc}strong{font-size:20px;letter-spacing:-.7px;display:flex;align-items:center;gap:12px}small,h3,footer{font-size:11px;font-weight:650;letter-spacing:1.3px;text-transform:uppercase}small{color:#49705f}main{display:grid;grid-template-columns:1fr 316px;height:calc(100dvh - 68px)}section{position:relative;overflow:hidden;background:radial-gradient(ellipse at 47% 46%,#fcfcf4,#e0e8df)}canvas{width:100%;height:100%;cursor:grab;touch-action:none}canvas:active{cursor:grabbing}aside{background:#fff;overflow:auto;padding:20px 24px;border-left:1px solid #dce4dc}h2{font-size:19px;margin:0;letter-spacing:-.5px}button,input{font:inherit;color:inherit}button{background:white;border:1px solid #d4dfd7;border-radius:9px;padding:9px 13px;cursor:pointer;justify-content:center;gap:8px}button:hover{background:#e7efe8}#reset{border:none;font-size:13px;color:#477360}input[type=number]{width:44%;border:1px solid #ccd8cf;padding:10px;border-radius:8px;font-family:monospace}#shuffle{background:#225940;color:white;width:52%;padding:11px}#shuffle:hover{background:#337552}h3{margin:22px 0 16px;border-top:1px solid #e2e8e1;padding-top:20px;color:#6b7c72}label{display:block;margin-top:16px}input[type=range]{width:100%;margin:12px 0 0;accent-color:#296747;height:5px;cursor:pointer}input[type=checkbox]{appearance:none;background:#c4ccc5;width:34px;height:20px;border-radius:20px;cursor:pointer;margin:0}input:checked{background:#28684c}input[type=checkbox]:after{content:"";display:block;width:14px;height:14px;background:white;border-radius:50%;margin:3px;transition:.18s}input:checked:after{transform:translateX(14px)}output{font:13px monospace;font-weight:bold}p{font-size:12px;color:#687a70;line-height:1.6}.title{position:absolute;left:28px;top:24px;pointer-events:none}h1{font:normal 34px Georgia;margin:6px 0}.tools{position:absolute;right:22px;top:24px;gap:5px}.tools button{font-size:20px;width:38px;height:38px}.tools #fit{font-size:13px;width:auto}footer{position:absolute;bottom:22px;left:24px;right:24px;letter-spacing:0;text-transform:none;font-size:13px;pointer-events:none}#counts{background:#ffffffed;border:1px solid #d8e0d7;border-radius:10px;padding:13px 16px;display:flex;gap:18px}i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}footer span{color:#577164;font-weight:400}svg{display:block}
+@media(max-width:850px){main{grid-template-columns:1fr 264px}aside{padding:16px}footer span{display:none}h1{font-size:25px}.title{left:14px}.tools{right:12px}#counts{font-size:11px;gap:9px}}
+@media(max-width:680px){header{height:52px;padding:0 12px}strong{font-size:16px}small{font-size:9px}main{display:block;height:auto}section{height:54dvh;min-height:345px}aside{overflow:visible}.title,.tools{top:12px}footer{bottom:10px;left:10px}h1{font-size:21px}#counts{padding:9px}aside{padding:18px 22px}}
+</style>
+<header><strong><svg width="34" height="34" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#20533e"/><path fill="#d9ed9e" d="M18 4L10 16H14L7 25H16V30H20V25H29L22 16H26Z"/></svg>Vegetation Lab</strong><small>Browser simulation</small></header>
+<main><section><canvas aria-label="Interactive isometric forest with a river and crossing trail"></canvas>
+<div class=title><small>64 × 64 m &nbsp; / &nbsp; Live preview</small><h1>River valley</h1></div>
+<div class=tools><button id=minus aria-label="Zoom out">−</button><button id=plus aria-label="Zoom in">+</button><button id=fit>Fit view</button></div>
+<footer><div id=counts></div><span>Drag to pan &nbsp; · &nbsp; Scroll to zoom</span></footer></section>
+<aside><div class=row><h2>Generator</h2><button id=reset>Reset</button></div>
+<label for=seed>Layout seed</label><div class=row style="margin-top:8px"><input id=seed type=number value=731 step=1><button id=shuffle>New seed ↻</button></div>
+<h3>Density / 100 m²</h3><div id=density></div>
+<h3>Terrain rules</h3><div id=rules></div>
+<label class=row>Exclude trail<input id=road type=checkbox checked></label>
+<label class=row>Show exclusion zones<input id=zones type=checkbox></label>
+<h3>Animation</h3><label class=row>Wind<input id=wind type=checkbox checked></label><div id=motion></div>
+<p>Illustrative terrain and foliage. This browser simulation runs independently of Unity.</p>
+</aside></main>
+<script>
+const $=id=>document.getElementById(id),cv=document.querySelector('canvas'),ctx=cv.getContext('2d'),land=document.createElement('canvas'),g=land.getContext('2d'),{sin,cos,abs,exp,sqrt,PI}=Math;
+const names=['Trees','Shrubs','Grass'],colors=['#195f49','#78a148','#b9b646'],defaults={tree:1.6,bush:5,grass:125,slope:15,level:0,strength:.7,speed:1.2};
+function slider(box,id,name,max,step,unit='',i=-1){
+ $(box).insertAdjacentHTML('beforeend','<label><div class=row><span>'+(i<0?'':'<i style="background:'+colors[i]+'"></i>')+name+'</span><output id="'+id+'Val"></output></div><input aria-label="'+name+'" id="'+id+'" type=range min=0 max="'+max+'" step="'+step+'" value="'+defaults[id]+'"></label>');
+ $(id).oninput=()=>{$(id+'Val').textContent=$(id).value+unit;if(box!='motion')schedule()};$(id).oninput()
+}
+let timer,zoom=1,dx=0,dy=0,S,W,H,plants=[],seed=731;
+function schedule(){clearTimeout(timer);timer=setTimeout(generate,45)}
+slider('density','tree','Trees',5,.1,'',0);slider('density','bush','Shrubs',18,.5,'',1);slider('density','grass','Grass',220,1,'',2);
+slider('rules','slope','Max tree slope',45,1,'°');slider('rules','level','Min elevation',10,.5,' m');slider('motion','strength','Strength',2,.1);slider('motion','speed','Speed',5,.1,'×');
+function rnd(){let a=seed=seed+0x9e3779b9|0;a=Math.imul(a^a>>>16,0x85ebca6b);a=Math.imul(a^a>>>13,0xc2b2ae35);return ((a^a>>>16)>>>0)/4294967296}
+const river=z=>25+5*sin(z*.123)+2*cos(z*.23),trail=x=>36+4*sin(x*.123+.5),sq=x=>x*x;
+function elev(x,z){let d=abs(x-river(z));return Math.min(1,Math.max(0,(d-2.6)/6))*(1.4+1.1*sin(x*.18)*cos(z*.15)+11*exp(-sq((x-42)/11)-sq((z-10)/9))+5*exp(-sq((x-9)/12)-sq((z-23)/11))+3.4*exp(-sq((x-52)/13)-sq((z-51)/8)))}
+function slope(x,z){let a=elev(x,z);return Math.atan(Math.hypot(elev(x+.15,z)-a,elev(x,z+.15)-a)/.15)*180/PI}
+function P(x,z,y=elev(x,z)){return [(x-z)*.866,(x+z-64)*.45-y]}
+function poly(c,fill,...v){c.fillStyle=fill;c.beginPath();for(let p of v)c.lineTo(...p);c.closePath();c.fill()}
+function oval(c,color,x,y,w,h){c.fillStyle=color;c.beginPath();c.ellipse(x,y,w,h,0,0,PI*2);c.fill()}
+function tone(rgb,k){return 'rgb('+rgb.map(v=>Math.round(v*k)).join(',')+')'}
+function generate(){
+ plants=[];let bins=new Map(),count=[0,0,0];
+ for(let i=0;i<3;i++){
+ seed=(+$('seed').value+i*15485863)|0;
+ let target=Math.round(+$(['tree','bush','grass'][i]).value*40.96);
+ for(let j=0;j<target*4&&count[i]<target;j++){
+ let x=64*rnd(),z=64*rnd(),s=1+(rnd()-.5)*[.4,.5,.4][i],r=[1.65,.65,.19][i]*s,y=elev(x,z);
+ if(Math.min(x,z,64-x,64-z)<r||abs(x-river(z))<2.7+r||($('road').checked&&abs(z-trail(x))<1.28+r)||y<+$('level').value||slope(x,z)>[+$('slope').value,24,32][i])continue;
+ let b=Math.floor(x/4)+Math.floor(z/4)*32,hit=false;
+ for(let u=-1;u<=1;u++)for(let v=-1;v<=1;v++)for(let a of bins.get(b+u+32*v)||[])if(sq(x-a.x)+sq(z-a.z)<sq(a.r+r))hit=true;
+ if(hit)continue;
+ let [X,Y]=P(x,z),a={x,z,X,Y,r,i,h:s*([4,.55,.24][i]+rnd()*[4,.8,.28][i]),t:rnd(),phase:x*.49+z*.31};
+ if(!bins.has(b))bins.set(b,[]);bins.get(b).push(a);plants.push(a);count[i]++
+ }}
+ plants.sort((a,b)=>a.x+a.z-b.x-b.z);
+ $('counts').innerHTML=count.map((n,i)=>'<div><i style="background:'+colors[i]+'"></i>'+n.toLocaleString()+' '+names[i].toLowerCase()+'</div>').join('');
+ terrain();draw()
+}
+const K=22;land.width=116*K;land.height=78*K;
+function terrain(){
+ seed=790;g.setTransform(K,0,0,K,58*K,36*K);g.clearRect(-58,-36,116,78);
+ for(let side=0;side<2;side++)for(let a=0;a<64;a+=.5){
+ let point=(b,h)=>side?P(b,64,h):P(64,b,h);
+ for(let [h,l,col] of [[-3.4,-5.6,[80,74,61]],[-1.3,-3.4,[125,95,68]],[undefined,-1.3,[157,121,79]]]){
+ poly(g,tone(col,(side?.85:1.06)*(.94+rnd()*.12)),point(a,h),point(a+.54,h),point(a+.54,l),point(a,l))
+ }}
+ for(let x=0;x<64;x+=.5)for(let z=0;z<64;z+=.5){
+ let d=abs(x+.25-river(z+.25)),path=abs(z+.25-trail(x+.25))<1.3,y=elev(x,z),rock=slope(x,z)>32,water=d<2.65;
+ let c=water?(d<1.9?[51,156,163]:[101,194,183]):path?[222,188,127]:rock?[142,143,124]:d<3.4?[184,194,119]:[151+13*sin(z*.31),182+13*cos(x*.29),91];
+ if($('zones').checked&&(water||path&&$('road').checked||y<+$('level').value||rock))c=[239,120,85];
+ let f=1+(.5-rnd())*.085+(water?0:Math.max(-.3,Math.min(.22,(elev(x+.5,z)-elev(x,z+.5))*.47)));
+ let A=P(x,z),B=P(x+.535,z),C=P(x+.535,z+.535),D=P(x,z+.535);
+ g.lineWidth=.045;g.strokeStyle=tone(c,f);poly(g,g.strokeStyle,A,B,C,D);g.stroke();
+ if(water&&rnd()<.1){let [a,b]=A;poly(g,'#d9f8e899',[a,b],[a+.53,b-.19],[a+.1,b+.05])}
+ if(path&&!water&&rnd()<.22)oval(g,'#9d795344',A[0],A[1],.14,.07)
+ }
+ for(let j=0;j<87;j++){let z=rnd()*64,x=river(z)+(rnd()<.5?-1:1)*(2.1+rnd()),[a,b]=P(x,z),r=.12+rnd()*.42;
+ if(abs(z-trail(x))<2)continue;
+ oval(g,'#27483c55',a+.1,b,r*1.3,r*.55);poly(g,'#717869',[a-r,b],[a-r*.4,b-r],[a+.6*r,b-r*.7],[a+r,b],[a,b+r*.24]);poly(g,'#c5c5aa',[a-r,b],[a-r*.4,b-r],[a+.6*r,b-r*.7],[a,b-r*.3])}
+ for(let x=15;x<29;x+=.42){let p=(x,k)=>P(x,trail(x)+k,1.52+.48*sin((x-15)*PI/14));poly(g,tone([158,109,65],.86+rnd()*.3),p(x,-1.4),p(x+.4,-1.4),p(x+.4,1.4),p(x,1.4))}
+ for(let a of plants)if(a.i!=2){
+ g.save();g.translate(a.X,a.Y);g.rotate(.26);oval(g,'#163d3340',a.h*.23,0,a.r+a.h*.23,a.r*.6);oval(g,'#0f392e42',0,0,a.r*.91,a.r*.43);g.restore()}
+}
+let time=0,last=0;
+function draw(){
+ ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,W,H);let k=S*zoom;
+ ctx.setTransform(k,0,0,k,W/2+dx,H/2+dy);
+ oval(ctx,'#123e2510',0,9,44,19);ctx.drawImage(land,-58,-36,116,78);
+ let power=$('wind').checked?+$('strength').value:0;
+ for(let a of plants){
+ let {X:x,Y:y,h,r,t,i}=a,w=power*(.72*sin(a.phase+time*2.1)+.28*sin(a.phase*2.7+time*3.6));
+ if(i===2){
+ let b=x+w*h*.35;poly(ctx,t<.33?'#598336':t<.66?'#889f32':'#d2d566',[x-.12,y],[b-.23,y-h*.8],[x-.03,y-.09],[b,y-h],[x+.06,y-.12],[b+.24,y-h*.76],[x+.11,y]);continue}
+ if(i===1){
+ let c=t<.33?[78,129,53]:t<.66?[143,162,53]:[63,119,72];x+=w*h*.05;
+ for(let u of [-.52,.51,0]){let b=x+u*r,d=y-h*(u?.28:.57);oval(ctx,tone(c,.68),b,d,r*.64,h*.45);oval(ctx,tone(c,u===0?1.15:1),b-r*.09,d-h*.13,r*.54,h*.31);oval(ctx,'#fffc9f55',b-r*.25,d-h*.26,r*.24,h*.1)}
+ continue}
+ ctx.fillStyle='#674d33';ctx.fillRect(x-r*.1,y-h*.55,r*.2,h*.58);
+ let c=t<.33?[27,94,76]:t<.66?[45,117,79]:[68,129,98];
+ for(let j=0;j<4;j++){
+ let b=x+w*h*.035*(j+1)/4,d=y-h*(.18+.153*j),R=r*(1-.155*j),tip=[b+w*h*.028,d-h*(.48-.04*j)],f=.81+j*.12;
+ let edge=[[b-R,d],[b-.56*R,d-.04*h],[b-.7*R,d+.02*h],[b-.27*R,d],[b-.31*R,d+.051*h],[b+.05*R,d+.016*h],[b+.41*R,d+.045*h],[b+.33*R,d],[b+R,d-.008*h]];
+ poly(ctx,tone(c,f*.72),tip,...edge);poly(ctx,tone(c,f*1.23),tip,...edge.slice(0,4));poly(ctx,tone(c,f),tip,...edge.slice(3,6));poly(ctx,tone(c,f*.59),tip,...edge.slice(7))
+ }}
+}
+function resize(){let ratio=Math.min(2,devicePixelRatio);W=cv.width=cv.clientWidth*ratio;H=cv.height=cv.clientHeight*ratio;S=Math.min(W/119,H/(cv.clientWidth<600?94:88));draw()}
+function animate(now){if(now-last>33){time+=Math.min(.1,(now-last)/1000)* +$('speed').value;last=now;if($('wind').checked)draw()}requestAnimationFrame(animate)}
+function scale(f){let next=Math.min(5,Math.max(.6,zoom*f));dx*=next/zoom;dy*=next/zoom;zoom=next;draw()}
+$('plus').onclick=()=>scale(1.25);$('minus').onclick=()=>scale(.8);$('fit').onclick=()=>{dx=dy=0;zoom=1;draw()};
+cv.onwheel=e=>{e.preventDefault();scale(e.deltaY<0?1.12:1/1.12)};
+cv.onpointerdown=e=>cv.setPointerCapture(e.pointerId);cv.onpointermove=e=>{if(cv.hasPointerCapture(e.pointerId)){dx+=e.movementX*W/cv.clientWidth;dy+=e.movementY*H/cv.clientHeight;draw()}};
+$('seed').oninput=$('zones').onchange=$('road').onchange=schedule;$('wind').onchange=draw;
+$('shuffle').onclick=()=>{$('seed').value=Math.floor(Math.random()*100000);generate()};
+$('reset').onclick=()=>{for(let id in defaults){$(id).value=defaults[id];$(id).oninput()}$('seed').value=731;$('zones').checked=false;$('road').checked=$('wind').checked=true;$('fit').click()};
+window.onresize=resize;resize();clearTimeout(timer);generate();requestAnimationFrame(animate);
+</script></html>
