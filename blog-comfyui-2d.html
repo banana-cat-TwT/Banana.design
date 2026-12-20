@@ -367,6 +367,10 @@
 
                     <p>实际跑起来，分辨率 1200 乘 768，第一遍约 33 秒，缩放 latent 只要 0.03 秒，第二遍约 68 秒。整条链路最费时间的不是放大，而是第二遍细化。参考视频：<a href="https://b23.tv/pStZqBh" target="_blank" rel="noopener" style="color:#8a4abb;">极简工作流，Anima 如何在不影响原生构图的情况下优雅地加载画风光影 LoRA</a>。</p>
 
+                    <p><span class="highlight">极速路线与模型选型：</span>同一套思路还能往速度上压，写实方向也能出细节，单张 42 秒左右。模型用的是 AniFrame 这个系列，页面上的版本已经更新到 v1.2，bf16 权重体积约 265 MB，属于轻量档，普通机器也跑得动。参考视频：<a href="https://b23.tv/LaFRZ2o" target="_blank" rel="noopener" style="color:#8a4abb;">Anima 工作流，写实极速，这样的细节只需要 42 秒</a>。</p>
+
+                    <p><span class="highlight">顺便记一下评论区里的模型对比：</span>有人问 Kera2 和 Anima 最大的不同，下面的回答挺具体。Kera2 的理解力更好，能直接吃中文提示词，写实和二次元都能出；Anima 的定位更偏二次元。门槛也不一样，Kera2 至少要吃 8 到 12G 显存，Anima 6G 就能跑起来。还有一条提到 Anima 原生支持的角色更多。这些是评论区里的使用经验，不同机器和用途下会有出入，选之前最好按自己的显存和画风需求各跑几张。</p>
+
                     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin: 1rem 0;">
                         <video src="videos/ComfyUI-2D/SDXL-Turbo_web.mp4" controls muted loop playsinline preload="none" style="width: 100%; border-radius: 8px; display: block;"></video>
                         <video src="videos/ComfyUI-2D/SDXL-Base_web.mp4" controls muted loop playsinline preload="none" style="width: 100%; border-radius: 8px; display: block;"></video>
