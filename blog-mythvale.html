@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="MYTHVALE 垂直切片：从一句话需求出发，做出可探索、可战斗、可成长的 3D demo，包含网页单文件版与 Unity 灰盒框架版两条实现路线。">
+    <title>MYTHVALE 垂直切片开发记录 - 巴拿拿猫的个人网站</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #141027 0%, #1B1636 50%, #12102A 100%);
+            cursor: none;
+        }
+
+        .blog-detail-container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .blog-detail-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .blog-detail-title {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #A88BFF;
+            text-shadow: 0 0 24px rgba(168, 139, 255, 0.45);
+        }
+
+        .blog-detail-subtitle {
+            font-size: 1rem;
+            color: #9B93B8;
+            margin-bottom: 1.5rem;
+        }
+
+        .blog-tags {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .blog-tag {
+            padding: 0.4rem 0.9rem;
+            background: rgba(168, 139, 255, 0.12);
+            color: #B7A0FF;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            border: 1px solid rgba(168, 139, 255, 0.32);
+        }
+
+        .blog-detail-content {
+            background: rgba(22, 20, 44, 0.88);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 8px 36px rgba(0, 0, 0, 0.45);
+            border: 1px solid rgba(168, 139, 255, 0.22);
+            color: #C8C2DC;
+            line-height: 1.8;
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: #A88BFF;
+            border-bottom: 1px solid rgba(168, 139, 255, 0.26);
+            padding-bottom: 0.5rem;
+            margin-top: 2rem;
+        }
+
+        .section-title:first-of-type {
+            margin-top: 0;
+        }
+
+        .section-content {
+            margin-bottom: 1.5rem;
+        }
+
+        .capability-card {
+            background: rgba(38, 34, 68, 0.8);
+            border-radius: 12px;
+            padding: 1.1rem 1.3rem;
+            margin: 0.9rem 0;
+            border-left: 3px solid #7B5FD4;
+        }
+
+        .capability-card h4 {
+            color: #B7A0FF;
+            margin: 0 0 0.4rem 0;
+        }
+
+        .capability-card p {
+            margin: 0.2rem 0;
+            color: #ADA6C4;
+        }
+
+        .code-block {
+            background: rgba(10, 9, 20, 0.8);
+            border-left: 3px solid #7B5FD4;
+            border-radius: 8px;
+            padding: 1rem;
+            overflow-x: auto;
+            margin: 1rem 0;
+        }
+
+        .code-block pre {
+            margin: 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.86rem;
+            color: #B7A0FF;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .boundary-box {
+            background: rgba(58, 40, 22, 0.5);
+            border: 1px solid rgba(225, 175, 120, 0.38);
+            border-radius: 12px;
+            padding: 1rem 1.2rem;
+            margin: 1rem 0;
+            color: #E2BE92;
+            font-size: 0.95rem;
+        }
+
+        .tip-box {
+            background: rgba(22, 48, 52, 0.7);
+            border: 1px solid rgba(120, 200, 210, 0.32);
+            border-radius: 12px;
+            padding: 1rem 1.2rem;
+            margin: 1rem 0;
+            color: #9FD8DC;
+            font-size: 0.95rem;
+        }
+
+        table.spec {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            font-size: 0.9rem;
+        }
+
+        table.spec th,
+        table.spec td {
+            border: 1px solid rgba(168, 139, 255, 0.2);
+            padding: 0.5rem 0.7rem;
+            text-align: left;
+        }
+
+        table.spec th {
+            background: rgba(168, 139, 255, 0.1);
+            color: #B7A0FF;
+        }
+
+        table.spec td {
+            color: #B8B2CC;
+        }
+
+        .btn-back {
+            display: inline-block;
+            padding: 0.75rem 1.6rem;
+            background: rgba(168, 139, 255, 0.14);
+            color: #B7A0FF;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin-top: 2rem;
+            border: 2px solid rgba(168, 139, 255, 0.38);
+        }
+
+        .btn-back:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(168, 139, 255, 0.25);
+        }
+
+        .highlight {
+            color: #8FE3D0;
+            font-weight: bold;
+        }
+
+        .status-pill {
+            display: inline-block;
+            padding: 0.25rem 0.9rem;
+            background: rgba(143, 227, 208, 0.16);
+            color: #8FE3D0;
+            border: 1px solid rgba(143, 227, 208, 0.42);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+
+        .custom-cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, rgba(168, 139, 255, 0.95) 0%, rgba(123, 95, 212, 0.7) 50%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 999999;
+            transform: translate(-50%, -50%);
+            transition: transform 0.1s ease-out;
+            box-shadow: 0 0 10px rgba(168, 139, 255, 0.5);
+        }
+
+        .custom-cursor.clicking {
+            transform: translate(-50%, -50%) scale(0.8);
+        }
+
+        .cursor-trail {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background: radial-gradient(circle, rgba(168, 139, 255, 0.9) 0%, rgba(123, 95, 212, 0.5) 50%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 999998;
+            animation: trailFade 0.6s ease-out forwards;
+        }
+
+        @keyframes trailFade {
+            0% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+            100% { opacity: 0; transform: translate(-50%, -50%) scale(0.2); }
+        }
+    </style>
+
+    <!-- 51.la 访客统计 V6 -->
+    <script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+    <script>LA.init({id:"3Qu6OIFKMWrFWPyF",ck:"3Qu6OIFKMWrFWPyF"})</script>
+<script src="anti-bot.js" defer></script>
+</head>
+<body>
+    <script src="gate.js"></script>
+    <!-- Watermark Canvas -->
+    <canvas id="watermark-canvas" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9998; opacity: 0.04;"></canvas>
+
+    <div class="blog-detail-container">
+        <div class="blog-detail-header">
+            <h1 class="blog-detail-title">MYTHVALE 垂直切片开发记录</h1>
+            <p class="blog-detail-subtitle">2026年12月16日 · 从一句话需求到可探索、可战斗、可成长的 3D demo</p>
+            <div class="blog-tags">
+                <span class="blog-tag">3D 垂直切片</span>
+                <span class="blog-tag">Three.js</span>
+                <span class="blog-tag">Unity 框架</span>
+                <span class="blog-tag">程序化资产</span>
+                <span class="blog-tag">关卡与彩蛋</span>
+            </div>
+        </div>
+
+        <div class="blog-detail-content">
+            <h2 class="section-title">🌌 需求只有一段话</h2>
+            <div class="section-content">
+                <p>起点是一段用英文写的需求：做一个 3D 可交互的游戏 demo，玩法类似探索一个小世界加角色成长，要有常规关卡，还要有两个彩蛋或者搞笑关卡，画风参考双城之战和英雄联盟那种高饱和奇幻色彩，最终要能变成长期运营的游戏，但这一步先做可玩的第一版。</p>
+                <p>这个需求里其实藏着一个很容易被忽略的判断：<span class="highlight">不做一个庞大而复杂的 MMORPG，先做真正能跑、能探索、能战斗、能成长的垂直切片</span>。垂直切片的意思是纵向打通一小块，而不是横向铺一堆半成品。<span class="status-pill">两版可玩</span></p>
+            </div>
+
+            <h2 class="section-title">🧭 两条实现路线</h2>
+            <div class="section-content">
+                <p>这个项目最后落地成两个版本，形态差别挺大，值得放在一起看：</p>
+                <div class="capability-card">
+                    <h4>网页版 · Three.js + Vite</h4>
+                    <p>可离线运行的单文件游戏，约 505 KB，双击就能在浏览器里玩。另有一份完整源码工程，含生产构建、依赖锁文件与文档。三个可玩关卡，程序化低模美术。</p>
+                </div>
+                <div class="capability-card">
+                    <h4>Unity 版 · 灰盒框架</h4>
+                    <p>Unity 6000.3.27f1 工程，用 C# 把核心系统拆成模块，配一个编辑器菜单一键生成整套场景。美术是原始几何体灰盒，定位是<span class="highlight">可玩的框架</span>而不是成品。</p>
+                </div>
+                <p>两个版本解决的是不同问题。网页版拿去给人看、给人玩，分发成本为零；Unity 版是给后续正式开发留的地基，系统拆分和场景搭建都是可继承的。</p>
+            </div>
+
+            <h2 class="section-title">🎮 网页版做到了什么</h2>
+            <div class="section-content">
+                <p>世界设定叫 MYTHVALE，主角是 Nix Calder，一个狐耳的电梯技工，在富裕的 Crown 和贫民区 Sump 之间偷运货。开场那几句话写得挺有味道：Crown 买走了日出，下面的人按分钟租光。</p>
+                <table class="spec">
+                    <tr>
+                        <th>系统</th>
+                        <th>状态</th>
+                    </tr>
+                    <tr><td>第三人称移动与相机</td><td>完成</td></tr>
+                    <tr><td>霓虹城市与动画角色</td><td>完成</td></tr>
+                    <tr><td>跳跃与冲刺</td><td>完成</td></tr>
+                    <tr><td>NPC 交互与对话</td><td>完成</td></tr>
+                    <tr><td>收集物与敌人战斗</td><td>完成</td></tr>
+                    <tr><td>经验、升级与技能解锁</td><td>完成</td></tr>
+                    <tr><td>主关卡与胜利条件</td><td>完成</td></tr>
+                    <tr><td>两个隐藏关卡</td><td>完成</td></tr>
+                    <tr><td>小地图、血量、冷却与目标</td><td>完成</td></tr>
+                    <tr><td>程序化音效</td><td>完成</td></tr>
+                    <tr><td>暂停、重生、重玩</td><td>完成</td></tr>
+                </table>
+                <p>操作是 WASD 移动、鼠标转向、Shift 冲刺、空格跳、E 交互，战斗有两个技能，左键扇形攻击，数字 2 是范围爆发。主关卡叫 The Tithe Engine，流程是靠近悬浮的青蓝核心按 E，收集两块水晶碎片或者打掉哨兵，攒到 60 经验解锁二级和爆发技能，然后进北侧的金色圆环，清掉五个敌人，最后启动引擎结束剧情。</p>
+                <p>两个彩蛋做得挺有意思。<span class="highlight">鸭子的审计部</span>：起点右侧有只戴礼帽的鸭子，按 E 触发，然后去抓三只逃跑的鸭子税务审计员。<span class="highlight">最后一声铃响</span>：起点左侧的铜铃按三次，然后跳三次逐渐扩大的音波。都是那种一分钟能玩完、但会让人笑一下的设计。</p>
+                <div class="tip-box">
+                    <p style="margin:0;">交付时附了一张验证表，八项全过：生产构建、离线单文件渲染、收集与升级解锁、五敌遭遇战、主剧情结局、鸭子挑战、铃铛挑战、压缩包完整性。主流程实测跑完是 210 经验和 80 点血量。</p>
+                </div>
+            </div>
+
+            <h2 class="section-title">🧱 Unity 版是怎么搭的</h2>
+            <div class="section-content">
+                <p>Unity 版最值得看的是它的组织方式。<span class="highlight">不是手摆场景，而是一个编辑器菜单从零生成整个关卡</span>：点 MYTHVALE 下面的生成垂直切片场景，它会自己建目录、建材质、建地面、围一圈石柱、放神龛、生成玩家、挂相机枢轴、放敌人和四块水晶碎片、建管理器与 HUD、设置灯光和雾，最后存成场景文件。</p>
+                <div class="code-block">
+<pre>Assets/_Mythvale/
+├── Editor/MVVerticalSliceBuilder.cs   一键生成整套场景
+├── Scenes/SC_MV_VerticalSlice.unity
+├── Scripts/
+│   ├── Core/       MVGameManager, MVSaveService
+│   ├── Player/     MVPlayerController, MVPlayerStats,
+│   │               MVProgression, MVInventory
+│   ├── Combat/     MVCombatant, MVAbilitySystem, MVEnemyBrain
+│   ├── World/      MVWorldPickup, MVInteractable
+│   ├── Quests/     MVQuestManager
+│   ├── UI/         MVRuntimeHUD
+│   └── Camera/     MVOrbitCamera
+└── Materials/      草地、古石、旅人、灵体、奥术水晶</pre>
+                </div>
+                <p>系统拆分很干净：管理器负责流程，存档单独一个服务，玩家能力拆成数值、成长、背包三块，战斗拆成受击者、技能、敌人行为三块，世界物件拆成可拾取和可交互。这种拆法的好处是任何一个模块都能单独替换，不用动其它部分。</p>
+                <p>操作和网页版不同，走的是另一套技能命名：Q 脉冲、E 冲刺、R 陨星，F 与神龛交互，F5 存档、F9 读档。美术全是原始几何体，平面当地面、立方体当石柱、胶囊当主角、球体当灵体敌人和水晶，配了方向光、环境光和指数雾。</p>
+            </div>
+
+            <h2 class="section-title">⚠️ 老实说的边界</h2>
+            <div class="section-content">
+                <div class="boundary-box">
+                    <p style="margin:0;">· 网页版是紧凑的垂直切片，美术是程序化低模，敌人 AI 比较简单，场景里有一部分是装饰性的，进度只在本次会话内有效。</p>
+                    <p style="margin:0.35rem 0 0 0;">· 三个关卡共用同一套竞技场基础，靠不同布景和机制区分，不是三张完全独立的关卡。</p>
+                    <p style="margin:0.35rem 0 0 0;">· 没有做显卡性能实测，作者自己也标注了这一点。</p>
+                    <p style="margin:0.35rem 0 0 0;">· Unity 版是灰盒框架，README 里写得很直接：这是可玩的垂直切片框架，不是完成品，后续需要把原始几何体换成正式模型、动画、音频与特效。</p>
+                    <p style="margin:0.35rem 0 0 0;">· 本地手上只有 Unity 工程与两份文档，网页版的单文件与源码包留在对话端，<span class="highlight">我没有亲手跑过这两个版本</span>，上面的完成状态来自交付时的自检表。</p>
+                </div>
+            </div>
+
+            <h2 class="section-title">🧭 这件事说明了什么</h2>
+            <div class="section-content">
+                <p>AI 现在能把一段需求直接推到一个能跑、能玩、有开头有结尾的垂直切片，包括关卡流程、技能、升级、两个彩蛋、暂停重生这些细节。这不是玩具级的「跑个方块」，是接近可交付形态的东西。</p>
+                <p>但真正决定项目走向的仍然是需求里的那几句判断：<span class="highlight">先做切片不要做 MMORPG，先要能跑不要先要好看，彩蛋要一分钟玩完还能笑</span>。这些取舍 AI 不会自己想到，它只会照着做。</p>
+            </div>
+
+            <h2 class="section-title">🔗 相关的几篇</h2>
+            <div class="section-content">
+                <p>· <a href="blog-deepseek-v4-game.html" style="color:#8FE3D0;">AI 一句话生成游戏合集</a>：同一套生成思路下的其它案例与版本对比。</p>
+                <p>· <a href="blog-mech-duel.html" style="color:#8FE3D0;">铁拳对决 · 像素机甲格斗</a>：另一个可玩的小游戏，走的是纯代码生成 2D 的路线。</p>
+                <p>· <a href="blog-desktop-pet.html" style="color:#8FE3D0;">桌宠系统制作日志</a>：同一批 AI 协作里的桌面端小工具。</p>
+            </div>
+
+        </div>
+
+        <center><a href="index.html#blog" class="btn-back">返回博客列表</a></center>
+    </div>
+
+    <script>
+        function generateWatermark() {
+            const canvas = document.getElementById('watermark-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            const text = 'BananaCat Portfolio | ' + new Date().toLocaleDateString();
+            ctx.font = '24px Arial';
+            ctx.fillStyle = '#fff';
+            ctx.globalAlpha = 0.5;
+            const spacing = 120;
+            const rotation = -Math.PI / 8;
+            for (let x = -200; x < canvas.width + 200; x += spacing) {
+                for (let y = -200; y < canvas.height + 200; y += spacing) {
+                    ctx.save();
+                    ctx.translate(x, y);
+                    ctx.rotate(rotation);
+                    ctx.fillText(text, 0, 0);
+                    ctx.restore();
+                }
+            }
+        }
+        generateWatermark();
+        setInterval(generateWatermark, 30000);
+        window.addEventListener('resize', generateWatermark);
+
+        const cursor = document.createElement('div');
+        cursor.className = 'custom-cursor';
+        document.body.appendChild(cursor);
+
+        let trailCount = 0;
+        const maxTrails = 50;
+
+        function createTrail(x, y) {
+            if (trailCount >= maxTrails) return;
+            const trail = document.createElement('div');
+            trail.className = 'cursor-trail';
+            trail.style.left = x + 'px';
+            trail.style.top = y + 'px';
+            trail.style.width = Math.random() * 6 + 4 + 'px';
+            trail.style.height = trail.style.width;
+            document.body.appendChild(trail);
+            trailCount++;
+            setTimeout(() => {
+                trail.remove();
+                trailCount--;
+            }, 600);
+        }
+
+        document.addEventListener('mousemove', function(e) {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+            createTrail(e.clientX, e.clientY);
+        });
+
+        document.addEventListener('mousedown', function() {
+            cursor.classList.add('clicking');
+        });
+
+        document.addEventListener('mouseup', function() {
+            cursor.classList.remove('clicking');
+        });
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>

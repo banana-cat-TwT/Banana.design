@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="FIRST THAW 初融：用一段 Blender Python 生成整块初融雪地，噪声地形、Voronoi 岩石、融雪水位、落叶与材质全部由参数控制。">
+    <title>FIRST THAW 程序化初融雪地 - 巴拿拿猫的个人网站</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #F2F6FA 0%, #E4EDF6 50%, #EFF4FA 100%);
+            cursor: none;
+        }
+
+        .blog-detail-container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .blog-detail-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .blog-detail-title {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #2E4A66;
+            text-shadow: 0 0 20px rgba(150, 190, 225, 0.45);
+        }
+
+        .blog-detail-subtitle {
+            font-size: 1rem;
+            color: #6E8AA6;
+            margin-bottom: 1.5rem;
+        }
+
+        .blog-tags {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .blog-tag {
+            padding: 0.4rem 0.9rem;
+            background: rgba(110, 150, 190, 0.14);
+            color: #2E5A80;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            border: 1px solid rgba(110, 150, 190, 0.38);
+        }
+
+        .blog-detail-content {
+            background: rgba(255, 255, 255, 0.88);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 8px 32px rgba(80, 120, 160, 0.14);
+            border: 1px solid rgba(170, 200, 225, 0.55);
+            color: #3A5270;
+            line-height: 1.8;
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: #2E5A80;
+            border-bottom: 1px solid rgba(110, 150, 190, 0.32);
+            padding-bottom: 0.5rem;
+            margin-top: 2rem;
+        }
+
+        .section-title:first-of-type {
+            margin-top: 0;
+        }
+
+        .section-content {
+            margin-bottom: 1.5rem;
+        }
+
+        .capability-card {
+            background: rgba(236, 244, 251, 0.9);
+            border-radius: 12px;
+            padding: 1.1rem 1.3rem;
+            margin: 0.9rem 0;
+            border-left: 3px solid #7FA8CC;
+        }
+
+        .capability-card h4 {
+            color: #2E5A80;
+            margin: 0 0 0.4rem 0;
+        }
+
+        .capability-card p {
+            margin: 0.2rem 0;
+            color: #4E6A86;
+        }
+
+        .code-block {
+            background: rgba(46, 74, 102, 0.07);
+            border-left: 3px solid #7FA8CC;
+            border-radius: 8px;
+            padding: 1rem;
+            overflow-x: auto;
+            margin: 1rem 0;
+        }
+
+        .code-block pre {
+            margin: 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.86rem;
+            color: #2E4A66;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .boundary-box {
+            background: rgba(255, 249, 238, 0.88);
+            border: 1px solid rgba(225, 195, 140, 0.6);
+            border-radius: 12px;
+            padding: 1rem 1.2rem;
+            margin: 1rem 0;
+            color: #8A6A3A;
+            font-size: 0.95rem;
+        }
+
+        .tip-box {
+            background: rgba(232, 244, 248, 0.9);
+            border: 1px solid rgba(150, 195, 215, 0.6);
+            border-radius: 12px;
+            padding: 1rem 1.2rem;
+            margin: 1rem 0;
+            color: #3F6E7A;
+            font-size: 0.95rem;
+        }
+
+        table.spec {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            font-size: 0.9rem;
+        }
+
+        table.spec th,
+        table.spec td {
+            border: 1px solid rgba(150, 185, 215, 0.5);
+            padding: 0.5rem 0.7rem;
+            text-align: left;
+        }
+
+        table.spec th {
+            background: rgba(214, 232, 245, 0.75);
+            color: #2E5A80;
+        }
+
+        table.spec td {
+            color: #46607C;
+        }
+
+        .btn-back {
+            display: inline-block;
+            padding: 0.75rem 1.6rem;
+            background: #DEEAF5;
+            color: #2E5A80;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin-top: 2rem;
+            border: 2px solid #BAD4E8;
+        }
+
+        .btn-back:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(80, 120, 160, 0.3);
+        }
+
+        .highlight {
+            color: #1F6EA8;
+            font-weight: bold;
+        }
+
+        .status-pill {
+            display: inline-block;
+            padding: 0.25rem 0.9rem;
+            background: rgba(180, 215, 240, 0.55);
+            color: #2E5A80;
+            border: 1px solid rgba(150, 195, 225, 0.8);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+
+        .custom-cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, rgba(150, 195, 230, 0.95) 0%, rgba(110, 160, 200, 0.7) 50%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 999999;
+            transform: translate(-50%, -50%);
+            transition: transform 0.1s ease-out;
+            box-shadow: 0 0 10px rgba(110, 160, 200, 0.5);
+        }
+
+        .custom-cursor.clicking {
+            transform: translate(-50%, -50%) scale(0.8);
+        }
+
+        .cursor-trail {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background: radial-gradient(circle, rgba(150, 195, 230, 0.9) 0%, rgba(110, 160, 200, 0.5) 50%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 999998;
+            animation: trailFade 0.6s ease-out forwards;
+        }
+
+        @keyframes trailFade {
+            0% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+            100% { opacity: 0; transform: translate(-50%, -50%) scale(0.2); }
+        }
+    </style>
+
+    <!-- 51.la 访客统计 V6 -->
+    <script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+    <script>LA.init({id:"3Qu6OIFKMWrFWPyF",ck:"3Qu6OIFKMWrFWPyF"})</script>
+<script src="anti-bot.js" defer></script>
+</head>
+<body>
+    <script src="gate.js"></script>
+    <canvas id="watermark-canvas" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9998; opacity: 0.03;"></canvas>
+
+    <div class="blog-detail-container">
+        <div class="blog-detail-header">
+            <h1 class="blog-detail-title">FIRST THAW · 程序化初融雪地</h1>
+            <p class="blog-detail-subtitle">2026年12月21日 · 一段脚本生成一整块正在融化的雪地，从地形到材质全由参数说话</p>
+            <div class="blog-tags">
+                <span class="blog-tag">Blender</span>
+                <span class="blog-tag">程序化材质</span>
+                <span class="blog-tag">Cycles</span>
+                <span class="blog-tag">节点网络</span>
+                <span class="blog-tag">参数化</span>
+            </div>
+        </div>
+
+        <div class="blog-detail-content">
+            <h2 class="section-title">❄️ 想做什么</h2>
+            <div class="section-content">
+                <p>雪最难看的时候不是大雪覆盖，而是<span class="highlight">正在融的那几个小时</span>：白的边缘开始变灰蓝，雪薄下去的地方露出腐殖土和碎石，低洼处积起一汪浅水，落叶半陷在雪泥里。这种状态层次特别多，手工搭一遍很费时间，而且改一次布局就得重做。</p>
+                <p>FIRST THAW 就是把这一整套做成一段 Blender 脚本：跑一次，从空地生成一个正在融化的雪地半球，带地形起伏、岩石、水洼、落叶、材质和灯光，然后直接出图。<span class="status-pill">语法校验通过，未实跑</span></p>
+            </div>
+
+            <h2 class="section-title">🖼️ 参考素材</h2>
+            <div class="section-content">
+                <p>动手之前先看了几张参考：一张俯视，能看到连成一体的土壤通道和孤立的蓝色洼地；一张特写，雪边缘是冷色调的颗粒状湿边，石头有清晰的棱面，叶子有裂片和锯齿，还有细枝；另外还有一张旧节点图，但里面的参数值看不清。</p>
+                <figure style="margin:1rem 0;">
+                    <img src="image/FirstThaw/ref1.webp" alt="初融雪地俯视参考" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(170,200,225,0.55); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; color:#7C97B0; margin-top:0.5rem;">俯视参考：连通的土壤通道与孤立的蓝色洼地</figcaption>
+                </figure>
+                <figure style="margin:1rem 0;">
+                    <img src="image/FirstThaw/ref2.webp" alt="初融雪地特写参考" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(170,200,225,0.55); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; color:#7C97B0; margin-top:0.5rem;">特写参考：颗粒状湿边、棱面石子、裂片叶与细枝</figcaption>
+                </figure>
+                <p>这里有个诚实的说明：旧节点图的参数还原不出来，所以脚本里的颜色是<span class="highlight">按参考图做的美术判断，不是测量值</span>。这一点作者自己写在文档里了。</p>
+            </div>
+
+            <h2 class="section-title">🎛️ 十一个旋钮</h2>
+            <div class="section-content">
+                <p>整套东西只有十一个参数，改这几个数就能换一种雪。</p>
+                <table class="spec">
+                    <tr>
+                        <th>参数</th>
+                        <th>默认</th>
+                        <th>管什么</th>
+                    </tr>
+                    <tr><td>SEED</td><td>41</td><td>整数，改它雪面偏移、石头位置、落叶分布全变</td></tr>
+                    <tr><td>SNOW</td><td>0.59</td><td>积雪比例，0 到 1，是融化调整前的目标值</td></tr>
+                    <tr><td>MELT</td><td>0.36</td><td>融化程度，越高雪越薄越碎，水面抬得越高</td></tr>
+                    <tr><td>ROCKS</td><td>0.58</td><td>每个 Voronoi 单元出石头的概率，会考虑被雪埋掉的部分</td></tr>
+                    <tr><td>LEAVES</td><td>1.0</td><td>落叶密度，基准是整颗球一百五十六个落点，约三分之一是细枝</td></tr>
+                    <tr><td>ICE</td><td>0.32</td><td>低洼处的水位，调零就没有水洼</td></tr>
+                    <tr><td>SUBDIV</td><td>9</td><td>二十面体细分级别，布局调试用 7，出成品用 9</td></tr>
+                    <tr><td>SIZE</td><td>4096</td><td>输出方形尺寸</td></tr>
+                    <tr><td>SAMPLES</td><td>256</td><td>Cycles 采样数，带去噪</td></tr>
+                    <tr><td>REFERENCE</td><td>空</td><td>可选，指到一张特写图，从里面取色</td></tr>
+                    <tr><td>RENDER</td><td>False</td><td>改 True 就在生成完直接渲染</td></tr>
+                </table>
+            </div>
+
+            <h2 class="section-title">🧩 脚本干了什么</h2>
+            <div class="section-content">
+                <p>流程是线性的，从建场景到出图一路跑下去：</p>
+                <div class="capability-card">
+                    <h4>① 先把渲染环境摆好</h4>
+                    <p>新建一个独立场景，切到 Cycles，设好采样、去噪、分辨率、十六位 PNG 输出和暗色背景。这一步的意义是让脚本在任何人的机器上跑出来都是同一套设置，不用手点。</p>
+                </div>
+                <div class="capability-card">
+                    <h4>② 五种材质先建好</h4>
+                    <p>腐殖土、页岩、水、粒雪、雪泥，五种表面各一套节点网络。用到的节点是原理化 BSDF 配属性、纹理坐标、噪声纹理、数学、混合和凹凸这一套组合，靠节点就做出雪的细颗粒与土的粗糙。</p>
+                </div>
+                <div class="capability-card">
+                    <h4>③ 主体是一颗细分过的球</h4>
+                    <p>用二十面体球当地形基底，细分九级，然后按噪声场把每个顶点推出去，形成起伏。石头用 Voronoi 单元判定，落下来的地方抬高顶点，同时把面染成页岩色。</p>
+                </div>
+                <div class="capability-card">
+                    <h4>④ 用高度决定是雪还是土</h4>
+                    <p>每个顶点算三样东西：高度、颜色、面材质索引。低于水位的面换成水材质，中间段是雪泥和页岩，高处才铺粒雪。所谓「融化」本质上就是<span class="highlight">把水位的判定线抬起来</span>，雪线以下全部露出来。</p>
+                </div>
+                <div class="capability-card">
+                    <h4>⑤ 撒落叶和细枝</h4>
+                    <p>按密度在球面上撒落叶与细枝，全部挂在球上，所以转视角不会飘走。叶子和枝条的颜色也受积雪与融化影响，不会出现纯绿的叶子趴在厚雪上那种违和感。</p>
+                </div>
+                <div class="capability-card">
+                    <h4>⑥ 灯光相机和统计</h4>
+                    <p>建相机、打四盏圆盘光，然后打印出五种地表类型各占多少比例。这个输出很关键，等于给了你一个数值层面的自检，不然光看图判断不了雪到底占了多少。</p>
+                </div>
+                <p>最后如果 RENDER 设成真，就直接渲染当前相机。脚本不会自动覆盖旧渲染，也不会自动保存工程，都需要手动处理。</p>
+            </div>
+
+            <h2 class="section-title">🎨 参考图取色是怎么做的</h2>
+            <div class="section-content">
+                <p>REFERENCE 这个参数指到一张特写图之后，脚本会在图上取七个十九乘十九的区块，各自算中值，取完的色值在<span class="highlight">线性色彩空间</span>里用，只读颜色不读别的东西。</p>
+                <p>这个做法有个真实的副作用：特写图本身是带光照的，所以采出来的颜色已经把光也算进去了。要完全中性地复刻，得有一张无光照明图，而手头没有。这一点也写在文档里，没有藏。</p>
+            </div>
+
+            <h2 class="section-title">✅ 怎么验它是对的</h2>
+            <div class="section-content">
+                <p>文档里留了一份检查清单，思路是先在低配置上确认布局，再上高配置出成品：</p>
+                <p>· 先用细分七、尺寸七百六十八、采样十六跑一遍，确认场景里有相机、四盏灯、位移过的球和落叶层，控制台打出五个非零的地表比例；</p>
+                <p>· 固定种子跑两次，比对雪的分布是否完全一致，只改种子再跑一次，确认通道和石头确实变了；</p>
+                <p>· 把球绕竖轴转九十度看侧面，检查有没有浮空的枝、埋进雪里的叶、被切掉的剪影和明显的接缝；</p>
+                <p>· 把融化拉到零点八看裸露的土是不是变多、雪是不是变薄，把水位调零确认水洼消失，把石头概率调零确认没有石面；</p>
+                <p>· 最后恢复细分九、四零九六尺寸、二五六采样，在百分之百比例下看雪的晶体感、水面高光、土的细节和叶子的边缘。</p>
+            </div>
+
+            <h2 class="section-title">⚠️ 目前到哪一步</h2>
+            <div class="section-content">
+                <div class="boundary-box">
+                    <p style="margin:0;">· 脚本只做了 Python 语法层面的检查，<span class="highlight">没有在真实 Blender 里跑过</span>，渲染结果与节点实际表现都还没验证。</p>
+                    <p style="margin:0.35rem 0 0 0;">· 颜色来自参考图的美术判断，不是测量数据，所以不同人跑出来会觉得偏冷或偏灰。</p>
+                    <p style="margin:0.35rem 0 0 0;">· 大尺寸加高采样连续跑很吃内存，重复运行前建议清一下场景。</p>
+                    <p style="margin:0.35rem 0 0 0;">· 宏观点起伏和遮罩烘在网格位置与顶点色里，微观颗粒才走节点。所以只复制材质到别的物体上是带不走这些效果的。</p>
+                    <p style="margin:0.35rem 0 0 0;">· 脚本不自动存工程也不自动存图，得手动另存十六位 PNG。</p>
+                </div>
+            </div>
+
+            <h2 class="section-title">🔭 还能往哪走</h2>
+            <div class="section-content">
+                <p>① 把水位判定换成真正的水体几何，让水洼有厚度和边缘；</p>
+                <p>② 加一层湿痕，雪融边缘的反射率单独控制；</p>
+                <p>③ 把这套参数导出成 JSON，和材质工具那边共用一份配置；</p>
+                <p>④ 移植成几何节点版本，这样在视口里能实时调而不用重跑脚本。</p>
+            </div>
+
+            <h2 class="section-title">🧭 一点感想</h2>
+            <div class="section-content">
+                <p>这类脚本最大的价值不是省一次建模，而是<span class="highlight">把「一种质感」变成一组可调的数字</span>。今天要融三成的雪，明天要融七成的雪，改一个数字就行，不用重画。</p>
+                <p>它的代价也很清楚：参数定死了表达范围，想要超出这套规则的质感，还是得回到手工。</p>
+            </div>
+
+            <h2 class="section-title">🔗 相关的几篇</h2>
+            <div class="section-content">
+                <p>· <a href="blog-pom-texture.html" style="color:#1F6EA8;">AI 三通道贴图与 POM 材质工作流</a>：另一个把材质变成参数与配置的尝试。</p>
+                <p>· <a href="blog-blender-remote.html" style="color:#1F6EA8;">Blender 实时遥控与无人值守自动化</a>：同样是脚本驱动 Blender，那边管几何和出片。</p>
+                <p>· <a href="blog-vegetation-lab.html" style="color:#1F6EA8;">程序化植被生成与交互实验室</a>：程序化思路在植被上的另一处应用。</p>
+            </div>
+
+        </div>
+
+        <center><a href="index.html#blog" class="btn-back">返回博客列表</a></center>
+    </div>
+
+    <script>
+        function generateWatermark() {
+            const canvas = document.getElementById('watermark-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            const text = 'BananaCat Portfolio | ' + new Date().toLocaleDateString();
+            ctx.font = '24px Arial';
+            ctx.fillStyle = '#000';
+            ctx.globalAlpha = 0.5;
+            const spacing = 120;
+            const rotation = -Math.PI / 8;
+            for (let x = -200; x < canvas.width + 200; x += spacing) {
+                for (let y = -200; y < canvas.height + 200; y += spacing) {
+                    ctx.save();
+                    ctx.translate(x, y);
+                    ctx.rotate(rotation);
+                    ctx.fillText(text, 0, 0);
+                    ctx.restore();
+                }
+            }
+        }
+        generateWatermark();
+        setInterval(generateWatermark, 30000);
+        window.addEventListener('resize', generateWatermark);
+
+        const cursor = document.createElement('div');
+        cursor.className = 'custom-cursor';
+        document.body.appendChild(cursor);
+
+        let trailCount = 0;
+        const maxTrails = 50;
+
+        function createTrail(x, y) {
+            if (trailCount >= maxTrails) return;
+            const trail = document.createElement('div');
+            trail.className = 'cursor-trail';
+            trail.style.left = x + 'px';
+            trail.style.top = y + 'px';
+            trail.style.width = Math.random() * 6 + 4 + 'px';
+            trail.style.height = trail.style.width;
+            document.body.appendChild(trail);
+            trailCount++;
+            setTimeout(() => {
+                trail.remove();
+                trailCount--;
+            }, 600);
+        }
+
+        document.addEventListener('mousemove', function(e) {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+            createTrail(e.clientX, e.clientY);
+        });
+
+        document.addEventListener('mousedown', function() {
+            cursor.classList.add('clicking');
+        });
+
+        document.addEventListener('mouseup', function() {
+            cursor.classList.remove('clicking');
+        });
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>

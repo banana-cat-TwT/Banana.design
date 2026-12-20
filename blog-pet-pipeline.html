@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="桌宠资源自动化生成流水线：从一张底图出发，按帧表批量生成十一行动画、十六方向视线循环，自动切片、校验、盲测与打包。">
+    <title>桌宠资源自动化生成流水线 - 巴拿拿猫的个人网站</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #FDF6EC 0%, #F7EAD8 50%, #FBF2E4 100%);
+            cursor: none;
+        }
+
+        .blog-detail-container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .blog-detail-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .blog-detail-title {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #6B4520;
+            text-shadow: 0 0 20px rgba(215, 168, 100, 0.4);
+        }
+
+        .blog-detail-subtitle {
+            font-size: 1rem;
+            color: #96754C;
+            margin-bottom: 1.5rem;
+        }
+
+        .blog-tags {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .blog-tag {
+            padding: 0.4rem 0.9rem;
+            background: rgba(200, 150, 90, 0.14);
+            color: #7A5326;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            border: 1px solid rgba(200, 150, 90, 0.42);
+        }
+
+        .blog-detail-content {
+            background: rgba(255, 252, 246, 0.9);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 8px 32px rgba(170, 130, 80, 0.16);
+            border: 1px solid rgba(220, 190, 145, 0.55);
+            color: #59422A;
+            line-height: 1.8;
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: #7A5326;
+            border-bottom: 1px solid rgba(200, 150, 90, 0.32);
+            padding-bottom: 0.5rem;
+            margin-top: 2rem;
+        }
+
+        .section-title:first-of-type {
+            margin-top: 0;
+        }
+
+        .section-content {
+            margin-bottom: 1.5rem;
+        }
+
+        .capability-card {
+            background: rgba(252, 244, 232, 0.92);
+            border-radius: 12px;
+            padding: 1.1rem 1.3rem;
+            margin: 0.9rem 0;
+            border-left: 3px solid #CFA469;
+        }
+
+        .capability-card h4 {
+            color: #7A5326;
+            margin: 0 0 0.4rem 0;
+        }
+
+        .capability-card p {
+            margin: 0.2rem 0;
+            color: #6A543C;
+        }
+
+        .code-block {
+            background: rgba(90, 66, 42, 0.07);
+            border-left: 3px solid #CFA469;
+            border-radius: 8px;
+            padding: 1rem;
+            overflow-x: auto;
+            margin: 1rem 0;
+        }
+
+        .code-block pre {
+            margin: 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.86rem;
+            color: #59422A;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .boundary-box {
+            background: rgba(255, 246, 234, 0.9);
+            border: 1px solid rgba(226, 186, 140, 0.68);
+            border-radius: 12px;
+            padding: 1rem 1.2rem;
+            margin: 1rem 0;
+            color: #96683A;
+            font-size: 0.95rem;
+        }
+
+        .tip-box {
+            background: rgba(234, 245, 232, 0.9);
+            border: 1px solid rgba(150, 195, 140, 0.6);
+            border-radius: 12px;
+            padding: 1rem 1.2rem;
+            margin: 1rem 0;
+            color: #4E7A42;
+            font-size: 0.95rem;
+        }
+
+        table.spec {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            font-size: 0.88rem;
+        }
+
+        table.spec th,
+        table.spec td {
+            border: 1px solid rgba(210, 180, 140, 0.55);
+            padding: 0.45rem 0.65rem;
+            text-align: left;
+        }
+
+        table.spec th {
+            background: rgba(246, 234, 216, 0.85);
+            color: #7A5326;
+        }
+
+        table.spec td {
+            color: #634B31;
+        }
+
+        .btn-back {
+            display: inline-block;
+            padding: 0.75rem 1.6rem;
+            background: #F2E4C8;
+            color: #7A5326;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin-top: 2rem;
+            border: 2px solid #DEC49A;
+        }
+
+        .btn-back:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(170, 130, 80, 0.3);
+        }
+
+        .highlight {
+            color: #A8792E;
+            font-weight: bold;
+        }
+
+        .status-pill {
+            display: inline-block;
+            padding: 0.25rem 0.9rem;
+            background: rgba(168, 230, 207, 0.4);
+            color: #3E8A6E;
+            border: 1px solid rgba(168, 230, 207, 0.7);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+
+        .custom-cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, rgba(226, 190, 140, 0.95) 0%, rgba(196, 158, 106, 0.7) 50%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 999999;
+            transform: translate(-50%, -50%);
+            transition: transform 0.1s ease-out;
+            box-shadow: 0 0 10px rgba(196, 158, 106, 0.5);
+        }
+
+        .custom-cursor.clicking {
+            transform: translate(-50%, -50%) scale(0.8);
+        }
+
+        .cursor-trail {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background: radial-gradient(circle, rgba(226, 190, 140, 0.9) 0%, rgba(196, 158, 106, 0.5) 50%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 999998;
+            animation: trailFade 0.6s ease-out forwards;
+        }
+
+        @keyframes trailFade {
+            0% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+            100% { opacity: 0; transform: translate(-50%, -50%) scale(0.2); }
+        }
+    </style>
+
+    <!-- 51.la 访客统计 V6 -->
+    <script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+    <script>LA.init({id:"3Qu6OIFKMWrFWPyF",ck:"3Qu6OIFKMWrFWPyF"})</script>
+<script src="anti-bot.js" defer></script>
+</head>
+<body>
+    <script src="gate.js"></script>
+    <canvas id="watermark-canvas" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9998; opacity: 0.03;"></canvas>
+
+    <div class="blog-detail-container">
+        <div class="blog-detail-header">
+            <h1 class="blog-detail-title">桌宠资源自动化生成流水线</h1>
+            <p class="blog-detail-subtitle">2026年12月20日 · 一张底图到一整张动画图集，中间全是脚本</p>
+            <div class="blog-tags">
+                <span class="blog-tag">资源流水线</span>
+                <span class="blog-tag">精灵图集</span>
+                <span class="blog-tag">自动化校验</span>
+                <span class="blog-tag">盲测质检</span>
+                <span class="blog-tag">桌宠</span>
+            </div>
+        </div>
+
+        <div class="blog-detail-content">
+            <h2 class="section-title">🐾 这条流水线解决什么</h2>
+            <div class="section-content">
+                <p>桌宠这东西看着简单，一张小动物图在桌面上动来动去，但它对资源的要求其实很硬：<span class="highlight">十一行动画、十六个视线方向、每一帧尺寸和基线都要严格对齐</span>。手工切图、对齐、检查透明通道，一整套下来比画还费时间，而且十个宠物就得重来十次。</p>
+                <p>所以这次不画资源，做了一条流水线：给一张底图，剩下的动画帧生成、切片、拼图集、校验、出预览、打包全部自动跑完。<span class="status-pill">十三项任务全部完成</span></p>
+            </div>
+
+            <h2 class="section-title">📐 规格是硬约束</h2>
+            <div class="section-content">
+                <p>图集是八列十一行，每个格子一百九十二乘二百零八像素，成品尺寸一千五百三十六乘二千二百八十八，Sprite 版本号二。十一行对应十一个状态，每行用的格子数和每帧时长都不一样：</p>
+                <table class="spec">
+                    <tr>
+                        <th>行</th>
+                        <th>状态</th>
+                        <th>用到的列</th>
+                        <th>时长</th>
+                    </tr>
+                    <tr><td>0</td><td>待机</td><td>0 到 5，第 6 格放中性姿势</td><td>280 / 110 / 110 / 140 / 140 / 320 毫秒</td></tr>
+                    <tr><td>1</td><td>向右跑</td><td>0 到 7</td><td>120 毫秒，末帧 220</td></tr>
+                    <tr><td>2</td><td>向左跑</td><td>0 到 7</td><td>120 毫秒，末帧 220</td></tr>
+                    <tr><td>3</td><td>挥手</td><td>0 到 3</td><td>140 毫秒，末帧 280</td></tr>
+                    <tr><td>4</td><td>跳跃</td><td>0 到 4</td><td>140 毫秒，末帧 280</td></tr>
+                    <tr><td>5</td><td>失败</td><td>0 到 7</td><td>140 毫秒，末帧 240</td></tr>
+                    <tr><td>6</td><td>等待</td><td>0 到 5</td><td>150 毫秒，末帧 260</td></tr>
+                    <tr><td>7</td><td>执行中</td><td>0 到 5</td><td>120 毫秒，末帧 220</td></tr>
+                    <tr><td>8</td><td>审阅</td><td>0 到 5</td><td>150 毫秒，末帧 280</td></tr>
+                    <tr><td>9</td><td>视线 A</td><td>0 到 7</td><td>0 到 157.5 度，每 22.5 度一格</td></tr>
+                    <tr><td>10</td><td>视线 B</td><td>0 到 7</td><td>180 到 337.5 度，接上一行成环</td></tr>
+                </table>
+                <p>几个细节很容易被忽略，但都是硬性的：</p>
+                <p>· 每行用完最后一格之后，剩下的格子<span class="highlight">必须完全透明</span>，不能留残影；</p>
+                <p>· 视线两行的格子全都要用，因为那是完整的十六方向循环；</p>
+                <p>· 零度是正上方十二点，正面属于死区，会回落到普通待机动画；</p>
+                <p>· 向左跑原则上应该独立生成，实在要省成本可以从向右跑逐帧水平镜像，<span class="highlight">但必须保持帧顺序且需要显式批准</span>，镜像产物来源要标清楚是镜像来的。</p>
+                <p>这些规则不是拍脑袋定的，是从「宠物在桌面上会怎么被用户看」倒推出来的。用户拖鼠标一圈，宠物得真的跟着转，不然一眼就假。</p>
+            </div>
+
+            <h2 class="section-title">🔗 十三个任务怎么排</h2>
+            <div class="section-content">
+                <p>整个生成过程被拆成十三个任务，写在一份清单里，每个任务记录自己的输入图、依赖、产出路径和是否允许派生。依赖关系排得有讲究：</p>
+                <div class="capability-card">
+                    <h4>第一步：先出底图</h4>
+                    <p>底图是一切的身份锚点，后面每一行动画都要把它当参考图带进去，保证毛色、道具、五官不跑偏。</p>
+                </div>
+                <div class="capability-card">
+                    <h4>第二步：九行标准动画并行</h4>
+                    <p>待机、左右跑、挥手、跳跃、失败、等待、执行、审阅，这九行都只依赖底图，所以可以同时开跑。每行还配了一份重试提示词，某一帧不合格就单独重跑那一行。</p>
+                </div>
+                <div class="capability-card">
+                    <h4>第三步：先定四个正方向</h4>
+                    <p>视线循环不能直接生成十六个方向，那样一定会糊。做法是先出零度、九十度、一百八十度、二百七十度四个正方向，而且每个正方向还准备了修复提示，不合格就单独补。</p>
+                </div>
+                <div class="capability-card">
+                    <h4>第四步：补完十六方向</h4>
+                    <p>四个正方向批准之后，才拿它们当锚点，去插中间的两个半段方向。这两行要求<span class="highlight">连贯合成</span>，不允许把每个格子单独生成再拼起来，因为单独生成的方向之间会跳。</p>
+                </div>
+                <div class="capability-card">
+                    <h4>第五步：拼图集与质检</h4>
+                    <p>所有行齐了之后，脚本按固定顺序把它们拼进一张大图集，然后跑一串校验与出图。</p>
+                </div>
+                <p>这份清单里最后十三个任务的状态全是完成，没有失败也没有跳过。每一张原图都留了带时间戳的尝试目录，哪一版最终被采纳可以追溯。</p>
+            </div>
+
+            <h2 class="section-title">⚙️ 脚本各干哪一段</h2>
+            <div class="section-content">
+                <div class="code-block">
+<pre>accept.py     把返回的 base64 图解码成原图，落到 decoded 目录
+standard.py   按 192 x 208 切帧、统一缩放居中，再触发出图与预览
+finish.ps1    收尾串场：拼图集、校验、出接触表、方向 QA、盲测、预览</pre>
+                </div>
+                <p>收尾脚本那一条链是整个流水线里最像工程的部分，一行接一行，任何一步不通过就停下：</p>
+                <p>① 拼接扩展图集，把普通行、已经登记好的视线第九行、第十行合成一张；</p>
+                <p>② 校验图集，强制要求是版本二，不通过直接终止；</p>
+                <p>③ 出一张接触表，把整张图集摊平在一张图上，人一眼就能看出哪一格歪；</p>
+                <p>④ 出方向 QA 表，专门把十六个方向排成环看连贯性；</p>
+                <p>⑤ 跑方向连续性测量，把「看着顺不顺」变成可比较的数值；</p>
+                <p>⑥ 出盲测表，同时生成一份答案键，让人在不看答案的情况下判断方向对不对；</p>
+                <p>⑦ 最后生成各状态的预览图与一段成片视频。</p>
+                <div class="tip-box">
+                    <p style="margin:0;">盲测这一步看着多余，其实是这套流水线里最值钱的设计。生成模型很容易把方向画错一点，人如果先看到标注就会顺着解释成对。把答案藏起来先判，判完再对答案，才能得到真实的错误率。</p>
+                </div>
+            </div>
+
+            <h2 class="section-title">🧪 透明通道也是校验项</h2>
+            <div class="section-content">
+                <p>桌宠要浮在桌面上，所以背景必须真透明。切片脚本里对输入图做了三条强制检查：必须带 alpha 通道、背景必须透明、四角必须透明但不能整张全透明。最后那条尤其重要，因为生成模型有时候会交一张全透明的空图，看起来没报错，其实是废的。</p>
+                <figure style="margin:1rem 0;">
+                    <img src="image/PetPipeline/pet_thumb.webp" alt="桌宠图集缩略" loading="lazy" style="width:100%; max-width:520px; margin:0 auto; border-radius:12px; border:1px solid rgba(220,190,145,0.6); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; color:#9C7C52; margin-top:0.5rem;">拼好的图集缩略，十一行状态与十六方向都在一张图里</figcaption>
+                </figure>
+                <figure style="margin:1rem 0;">
+                    <img src="image/PetPipeline/pet_detail.webp" alt="桌宠细节" loading="lazy" style="width:100%; max-width:460px; margin:0 auto; border-radius:12px; border:1px solid rgba(220,190,145,0.6); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; color:#9C7C52; margin-top:0.5rem;">细节检视图，用来确认缩放与基线是否一致</figcaption>
+                </figure>
+            </div>
+
+            <h2 class="section-title">📦 最后交付什么</h2>
+            <div class="section-content">
+                <p>跑完之后打包成一个压缩包，里面是成品图集、预览图与说明。中间产物全部保留：每一行的原始生成图、修复图、切好的单帧、登记信息、校验报告、盲测答案键，都在对应目录里躺着。</p>
+                <p>保留这些是有用的。同一个宠物后面要改一行动画，能直接定位到那一张原图和那一次的尝试记录，不用从头再生成一遍。</p>
+            </div>
+
+            <h2 class="section-title">⚠️ 边界</h2>
+            <div class="section-content">
+                <div class="boundary-box">
+                    <p style="margin:0;">· 这是资源生产流水线，不是游戏本体，它产出的是可以直接塞进桌宠程序的图集，不含运行时逻辑。</p>
+                    <p style="margin:0.35rem 0 0 0;">· 生成质量依赖图像模型，方向与身份一致性靠参考图牵引，仍需要人工判盲测与修复个别格子。</p>
+                    <p style="margin:0.35rem 0 0 0;">· 向左跑这一行允许镜像派生，但镜像会把角色身上的不对称细节也一起翻过去，所以需要显式批准才用。</p>
+                    <p style="margin:0.35rem 0 0 0;">· 视线两行要求连贯合成，意味着它比普通行更吃生成次数，成本更高。</p>
+                    <p style="margin:0.35rem 0 0 0;">· 校验能拦住「格式不对」和「透明错」，但拦不住「动作不自然」，那一层还是得人看。</p>
+                </div>
+            </div>
+
+            <h2 class="section-title">🧭 为什么值得做成流水线</h2>
+            <div class="section-content">
+                <p>单个桌宠手工作业也能做，但做第二个、第三个的时候就崩了，因为每一只都要重新对齐、重新检查透明、重新拼图集。做成流水线之后，<span class="highlight">新增一只宠物的成本就是把底图换掉</span>，剩下的全部机械执行，而且每次执行的质量下限是稳定的。</p>
+                <p>这套结构其实可以迁到任何「按帧表生产资源」的场合，角色行走图、表情集、道具图标，规则不一样但骨架一样：规格先写死、依赖关系排清楚、校验脚本兜底、盲测防自欺。</p>
+            </div>
+
+            <h2 class="section-title">🔗 相关的几篇</h2>
+            <div class="section-content">
+                <p>· <a href="blog-desktop-pet.html" style="color:#A8792E;">桌宠系统制作日志</a>：这套资源最终被用上的那个桌面程序。</p>
+                <p>· <a href="blog-tachilive.html" style="color:#A8792E;">TachiLive 立绘活化工具</a>：另一个把 AI 接进角色制作流程的工具。</p>
+                <p>· <a href="blog-vegetation-lab.html" style="color:#A8792E;">程序化植被生成与交互实验室</a>：同样是「规则定死、批量生成、脚本校验」的思路。</p>
+            </div>
+
+        </div>
+
+        <center><a href="index.html#blog" class="btn-back">返回博客列表</a></center>
+    </div>
+
+    <script>
+        function generateWatermark() {
+            const canvas = document.getElementById('watermark-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            const text = 'BananaCat Portfolio | ' + new Date().toLocaleDateString();
+            ctx.font = '24px Arial';
+            ctx.fillStyle = '#000';
+            ctx.globalAlpha = 0.5;
+            const spacing = 120;
+            const rotation = -Math.PI / 8;
+            for (let x = -200; x < canvas.width + 200; x += spacing) {
+                for (let y = -200; y < canvas.height + 200; y += spacing) {
+                    ctx.save();
+                    ctx.translate(x, y);
+                    ctx.rotate(rotation);
+                    ctx.fillText(text, 0, 0);
+                    ctx.restore();
+                }
+            }
+        }
+        generateWatermark();
+        setInterval(generateWatermark, 30000);
+        window.addEventListener('resize', generateWatermark);
+
+        const cursor = document.createElement('div');
+        cursor.className = 'custom-cursor';
+        document.body.appendChild(cursor);
+
+        let trailCount = 0;
+        const maxTrails = 50;
+
+        function createTrail(x, y) {
+            if (trailCount >= maxTrails) return;
+            const trail = document.createElement('div');
+            trail.className = 'cursor-trail';
+            trail.style.left = x + 'px';
+            trail.style.top = y + 'px';
+            trail.style.width = Math.random() * 6 + 4 + 'px';
+            trail.style.height = trail.style.width;
+            document.body.appendChild(trail);
+            trailCount++;
+            setTimeout(() => {
+                trail.remove();
+                trailCount--;
+            }, 600);
+        }
+
+        document.addEventListener('mousemove', function(e) {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+            createTrail(e.clientX, e.clientY);
+        });
+
+        document.addEventListener('mousedown', function() {
+            cursor.classList.add('clicking');
+        });
+
+        document.addEventListener('mouseup', function() {
+            cursor.classList.remove('clicking');
+        });
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
