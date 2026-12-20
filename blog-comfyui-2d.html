@@ -361,6 +361,12 @@
 
                     <p>参考视频：<a href="https://b23.tv/QayNTa4" target="_blank" rel="noopener" style="color:#8a4abb;">Minimax-H3 图像高清修复新王，一个节点直出 12K</a>。</p>
 
+                    <p><span class="highlight">挂画风与光影 LoRA 又不打乱构图：</span>这类 LoRA 最容易出的问题是，挂上之后画风是变了，人物姿态和画面结构也跟着被重排。解决办法是把出图拆成两遍。第一遍跑满降噪，24 步、CFG 4.5，采样器 dpmpp_2m_sde_gpu 配 beta57，先让构图、姿态、场景关系定下来。然后把 latent 按 1.5 倍放大，第二遍换成 16 步、CFG 3.5 的 euler 配 simple，降噪压到 0.55，只做细化。第二遍降噪低，模型没多少余地去重排画面，构图自然被保住，而画风与光影是在这一步被补进去的。</p>
+
+                    <p>强度靠 LoRA 权重分组来控制。多个 LoRA 用 rgthree 的 Power Lora Loader 挂在一起，逐个给权重：画风类压到 0.08 这种很低的位置，只取氛围；基础增强类给 0.81；另外几个风格与细节补丁给满 1.00。哪个拉过头就把哪个往下调，不用重建整条工作流。</p>
+
+                    <p>实际跑起来，分辨率 1200 乘 768，第一遍约 33 秒，缩放 latent 只要 0.03 秒，第二遍约 68 秒。整条链路最费时间的不是放大，而是第二遍细化。参考视频：<a href="https://b23.tv/pStZqBh" target="_blank" rel="noopener" style="color:#8a4abb;">极简工作流，Anima 如何在不影响原生构图的情况下优雅地加载画风光影 LoRA</a>。</p>
+
                     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin: 1rem 0;">
                         <video src="videos/ComfyUI-2D/SDXL-Turbo_web.mp4" controls muted loop playsinline preload="none" style="width: 100%; border-radius: 8px; display: block;"></video>
                         <video src="videos/ComfyUI-2D/SDXL-Base_web.mp4" controls muted loop playsinline preload="none" style="width: 100%; border-radius: 8px; display: block;"></video>
