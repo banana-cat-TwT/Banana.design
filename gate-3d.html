@@ -249,6 +249,46 @@
             border-color: rgba(232, 168, 124, 0.85);
             box-shadow: 0 14px 34px rgba(224, 139, 90, 0.3), 0 0 0 3px rgba(232, 168, 124, 0.16);
         }
+        /* Map-pin look: a longer needle under the tail plus a small anchor dot */
+        .pill::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: -11px;
+            margin-left: -2px;
+            width: 4px;
+            height: 9px;
+            border-radius: 2px;
+            background: linear-gradient(180deg, rgba(224, 139, 90, 0.75), rgba(224, 139, 90, 0));
+        }
+        /* Hovering one label dims the rest so the eye follows a single anchor */
+        body.pill-hover .pill:not(:hover):not(.on) {
+            opacity: 0.4;
+            filter: saturate(0.75);
+        }
+        /* Labels stay hidden until the sandbox has landed */
+        body.boot .pill { opacity: 0; }
+        /* Screen feedback layers: warm flash on unlock, red vignette on a wrong password */
+        #fx-flash {
+            position: fixed;
+            inset: 0;
+            z-index: 60;
+            pointer-events: none;
+            opacity: 0;
+            background: radial-gradient(circle at 50% 45%, rgba(255, 244, 219, 0.96), rgba(255, 214, 150, 0.55) 42%, rgba(255, 236, 200, 0) 74%);
+            transition: opacity .55s ease;
+        }
+        #fx-flash.warm { opacity: 1; }
+        #fx-vignette {
+            position: fixed;
+            inset: 0;
+            z-index: 59;
+            pointer-events: none;
+            opacity: 0;
+            box-shadow: inset 0 0 130px 34px rgba(196, 78, 66, 0.5);
+            transition: opacity .32s ease;
+        }
+        #fx-vignette.on { opacity: 1; }
 
         /* Bottom timeline */
         .stepper {
@@ -497,6 +537,9 @@
         <label class="env-time"><span id="env-clock">日出</span><input id="env-time" type="range" min="0" max="1000" value="0" aria-label="时间"></label>
     </div>
 
+    <div id="fx-vignette"></div>
+    <div id="fx-flash"></div>
+
     <!-- Auth logic: kept in sync with gate.js (djb2 hash + 4-hour / daily expiry) -->
     <script>
         (function () {
@@ -570,14 +613,24 @@
                 });
                 var st = document.getElementById('stepper-state');
                 if (st) st.textContent = '解锁成功，正在进入';
+                // Warm flash while the camera dives into the sandbox
+                var fxFlash = document.getElementById('fx-flash');
+                if (fxFlash) fxFlash.classList.add('warm');
                 // Push the camera toward the sandbox as a closing move
                 if (window.__gate3d && window.__gate3d.celebrate) window.__gate3d.celebrate();
-                setTimeout(function () { location.replace(getNext()); }, 1000);
+                setTimeout(function () { location.replace(getNext()); }, 1500);
             }
             function deny() {
                 err.textContent = '密码不正确，请重试';
                 input.value = '';
                 input.focus();
+                // Scene feedback: red vignette, sandbox shake and a short storm
+                var fxVig = document.getElementById('fx-vignette');
+                if (fxVig) {
+                    fxVig.classList.add('on');
+                    setTimeout(function () { fxVig.classList.remove('on'); }, 520);
+                }
+                if (window.__gate3d && window.__gate3d.reject) window.__gate3d.reject();
                 card.animate(
                     [{ transform: 'translateX(0)' }, { transform: 'translateX(-9px)' }, { transform: 'translateX(9px)' }, { transform: 'translateX(-5px)' }, { transform: 'translateX(5px)' }, { transform: 'translateX(0)' }],
                     { duration: 340, easing: 'ease-in-out' }
@@ -4438,13 +4491,16 @@
             const minDist = () => fitDistance() * 0.56;
             const maxDist = () => fitDistance() * 1.5;
 
-            view.dist = view.tDist = fitDistance();
+            view.tDist = fitDistance();
+            // Start slightly farther out so the camera eases in as the sandbox lands
+            view.dist = view.tDist * 1.75;
 
             let auto = true;
             let dragging = false;
             let idle = 0;
             let active = 0;
             let celebrated = false;
+            let shakeT = 0;
 
             function resetView() {
                 view.tYaw = HOME.yaw;
@@ -4796,6 +4852,11 @@
             /* ========== Main loop ========== */
             const clock = new THREE.Clock();
             let firstFrame = true;
+            // Sandbox build-in state: the whole scene is wrapped in a group that drops into place
+            let bootStage = null;
+            let bootT = 0;
+            const BOOT_DROP = 30;
+            const BOOT_DUR = 1.55;
 
             // Seasonal foliage colors: spring (yellow-green) -> summer (deep green) -> autumn (orange-red) -> winter (snow white)
             const leafSeasons = [
@@ -6193,6 +6254,16 @@
                 const t = clock.elapsedTime;
                 tuneResolution(dt);
 
+                // Build-in: drop and scale the sandbox up during the first moments
+                if (bootStage && bootT < BOOT_DUR) {
+                    bootT = Math.min(BOOT_DUR, bootT + dt);
+                    const bp = bootT / BOOT_DUR;
+                    const be = 1 - Math.pow(1 - bp, 3);
+                    bootStage.position.y = -BOOT_DROP * (1 - be);
+                    bootStage.scale.setScalar(0.84 + 0.16 * be);
+                    if (bootT >= BOOT_DUR) document.body.classList.remove('boot');
+                }
+
                 // Seasons: 20 seconds each, with foliage colors blending smoothly (yellow-green -> deep green -> orange-red -> snow white)
                 applySeason((t / 20) % 4);
 
@@ -6424,6 +6495,17 @@
                 const portrait = camera.aspect < 0.95;
                 const lookY = 0.6 + (portrait ? (active > 0 && !celebrated ? -4.4 : -3.3) : 0);
                 camera.lookAt(view.cx, lookY, view.cz);
+
+                // Wrong-password feedback: jitter the camera for a moment
+                if (shakeT > 0) {
+                    shakeT = Math.max(0, shakeT - dt);
+                    const shp = shakeT / 0.6;
+                    const amp = 0.5 * shp * shp;
+                    camera.position.x += Math.sin(t * 71) * amp;
+                    camera.position.y += Math.sin(t * 89) * amp * 0.7;
+                    camera.position.z += Math.cos(t * 67) * amp;
+                    camera.lookAt(view.cx, lookY, view.cz);
+                }
 
                 // Breathing halo and slight lift for the focused section
                 for (let i = 0; i < zoneGroups.length; i++) {
@@ -6767,16 +6849,41 @@
             setTimeout(onResize, 400);
 
             /* ========== Public interface (unlock celebration) ========== */
+            // Hovering one label dims the rest so the eye follows a single anchor
+            document.querySelectorAll('.pill').forEach(function (el) {
+                el.addEventListener('pointerenter', function () { document.body.classList.add('pill-hover'); });
+                el.addEventListener('pointerleave', function () { document.body.classList.remove('pill-hover'); });
+            });
+
+            // Build-in animation: drop the whole sandbox into place on first load
+            document.body.classList.add('boot');
+            bootStage = new THREE.Group();
+            for (let i = scene.children.length - 1; i >= 0; i--) bootStage.add(scene.children[i]);
+            scene.add(bootStage);
+            bootStage.position.y = -BOOT_DROP;
+            bootStage.scale.setScalar(0.84);
+
             window.__gate3d = {
                 celebrate: function () {
                     celebrated = true;
                     auto = false;
-                    view.tDist = fitDistance() * 0.72;
-                    view.tPitch = 0.84;
-                    view.tYaw = view.yaw + 1.15;
+                    // Dive into the sandbox instead of only pulling back
+                    view.tDist = fitDistance() * 0.24;
+                    view.tPitch = 0.4;
+                    view.tYaw = view.yaw + 0.95;
                     view.tcx = 0;
                     view.tcz = 0;
                     if (stepEls[active]) pencilEl.classList.remove('show');
+                },
+                reject: function () {
+                    // Wrong password: shake the camera, drop into a storm, flash lightning
+                    shakeT = 0.6;
+                    flash = Math.max(flash, 1.5);
+                    setWeather('storm');
+                    clearTimeout(window.__gate3dStormTimer);
+                    window.__gate3dStormTimer = setTimeout(function () {
+                        setWeather('auto');
+                    }, 2600);
                 },
                 focus: focusZone,
                 setWeather: setWeather
