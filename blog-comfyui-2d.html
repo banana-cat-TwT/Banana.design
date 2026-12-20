@@ -353,6 +353,10 @@
                 <div class="section-content">
                     <p><span class="highlight">ComfyUI 2D 生图工作流展示：</span>这是两条 2D 图像生成方向的工作流演示，一条是 SDXL Turbo 快速出图，一条是 SDXL Base 常规质量出图，都跑通了从提示词到成图的完整流程。</p>
 
+                    <p><span class="highlight">提示词生成器：</span>这条工作流里还接了一个提示词生成器，位置在出图之前。写提示词其实是最费时间的一步，要把脑子里的画面拆成模型认得的标签，风格、画质、构图、光照一项项往上补。接了生成器之后，一句口语化的描述可以先被扩写成成体系的提示词，再送进采样器，人工只需要在结果上删改，不用从零拼标签，同一批图的风格也更容易拉齐。</p>
+
+                    <p>它替代的是起草这一步，不是定稿。生成器扩写出来的词不一定全对，风格标签有时会和原本的意图打架，最后那几刀还是得人自己删。</p>
+
                     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin: 1rem 0;">
                         <video src="videos/ComfyUI-2D/SDXL-Turbo_web.mp4" controls muted loop playsinline preload="none" style="width: 100%; border-radius: 8px; display: block;"></video>
                         <video src="videos/ComfyUI-2D/SDXL-Base_web.mp4" controls muted loop playsinline preload="none" style="width: 100%; border-radius: 8px; display: block;"></video>
