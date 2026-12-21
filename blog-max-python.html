@@ -586,6 +586,12 @@
                 <div class="section-content">
                     <p>上一节「工具调用」里的 text-to-3D / image-to-3D，正是整条流水线最核心的「出模型」环节。我把三家主流的 AI 3D 生成平台——<span class="highlight">Tripo、Meshy、混元 3D</span>——都跑了一轮横评，各自的详细研究日志单独成篇。这里先把它们放进这条生产线的语境里，讲清楚每家适合干什么、不适合干什么，便于在流水线里按环节选型。</p>
 
+                    <p>以 Tripo 为例，平台自身就提供了一套节点化的原生工作流，把「上传参考图 → 多视图生成 → 3D 网格 → 自动绑定 → 纹理生成 → 网格输出」串成一条线。下图左侧上传角色参考图，中间拆出上、右、左、背四个视角后聚合成 3D 素模，右侧经过绑定和纹理生成，最后导出成品。</p>
+                    <figure style="margin: 1rem 0; text-align: center;">
+                        <img src="image/tripo/tripo角色原生工作流.webp" alt="Tripo 原生工作流界面：图生 3D、自动绑定与纹理生成" style="width: 100%; max-width: 1000px; height: auto; display: block; margin: 0 auto; border-radius: 8px; border: 1px solid rgba(184, 168, 216, 0.35);" loading="lazy">
+                        <figcaption style="font-size: 0.85rem; color: #7a6a9a; margin-top: 0.5rem;">Tripo 原生工作流：上传参考图、四视角生成 3D、自动绑定、纹理生成</figcaption>
+                    </figure>
+
                     <p><span class="highlight">一句话定位：</span>三家都能「出模型」，但擅长的环节各不相同——</p>
                     <ul>
                         <li><span class="highlight">Tripo：</span>高模面数上限最高（约 2000 万三角面），适合需要高细节的写实 / 复杂资产，且支持到 3ds Max / Blender 的实时桥接；代价是生成慢（300–400 秒）、绑定与拆分偏弱；</li>
