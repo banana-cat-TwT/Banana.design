@@ -513,6 +513,8 @@
 
                     <p><span class="highlight">LoRA 炼丹与角色重绘：</span>除了直接用底模生图，我还完整跑过一条「先炼风格 LoRA，再挂进 ComfyUI 重绘角色」的链路，分两段走。</p>
 
+                    <p><span class="highlight">一句话定位：</span>自采数据、自定风格，独立完成二次元角色 LoRA 的素材生成、训练与调参，实现同一角色的风格一致性重绘。</p>
+
                     <p>先炼 LoRA。训练集不扒网图，而是用 SDXL 底模自己生成 20 张风格统一的二次元立绘，红白黑配色加金色装饰、蓝天白云背景、赛璐璐加厚涂，主体换不同发色、服装和姿势来避免过拟合，版权也干净。打标用 WD14 Tagger 批量出标签，在最前面统一加触发词 taoleartstyle，再把只属于背景的蓝天、白云标签删掉几个，防止 LoRA 学到死背景。</p>
 
                     <p>训练在 Kohya_ss 里跑，关键参数：底模 SDXL base、分辨率 1024×1024、rank 16、alpha 8、优化器 AdamW8bit、学习率 1e-4、scheduler cosine_with_restarts、warmup 5%、共 1500 步、每 500 步存一版，用 TensorBoard 看 loss 曲线，最后取风格和泛化最平衡的那一版。炼完拿三组通用 prompt 做迁移测试，人物、动物、场景各一句，看风格有没有正确带过去，同时看有没有过拟合到死背景、手部畸变。</p>
