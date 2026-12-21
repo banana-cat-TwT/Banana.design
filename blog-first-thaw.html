@@ -270,6 +270,23 @@
                 <p>这里有个诚实的说明：旧节点图的参数还原不出来，所以脚本里的颜色是<span class="highlight">按参考图做的美术判断，不是测量值</span>。这一点作者自己写在文档里了。</p>
             </div>
 
+            <h2 class="section-title">🖥️ 浏览器版材质预览</h2>
+            <div class="section-content">
+                <p>脚本之外还配了一个浏览器版的材质预览，参数和脚本一一对应：种子、雪覆盖率、融化量、岩石密度、叶片密度、冰面高度，全放在一个面板里。左侧是材质球，能在球面和平面之间切换，调完就能存快照。两张是不同参数的截图，视频是操作演示。</p>
+                <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:1rem; margin:1rem 0;">
+                    <figure style="margin:0;">
+                        <img src="image/GPT/GPT一轮程序化雪地材质生成1.webp" alt="程序化雪地材质预览工具，种子 41" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(170,200,225,0.55); display:block;">
+                        <figcaption style="text-align:center; font-size:0.85rem; color:#7C97B0; margin-top:0.5rem;">种子 41：雪覆盖率 11%、融化量 32%、岩石密度 67%</figcaption>
+                    </figure>
+                    <figure style="margin:0;">
+                        <img src="image/GPT/GPT一轮程序化雪地材质生成2.webp" alt="程序化雪地材质预览工具，另一组参数" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(170,200,225,0.55); display:block;">
+                        <figcaption style="text-align:center; font-size:0.85rem; color:#7C97B0; margin-top:0.5rem;">换一组参数，雪与裸露地面的比例跟着变</figcaption>
+                    </figure>
+                </div>
+                <video src="videos/GPT/GPT一轮程序化雪地材质生成1_web.mp4" controls muted loop playsinline preload="none" style="width:100%; max-width:720px; border-radius:8px; display:block; margin:1rem auto 0;"></video>
+                <p>这个浏览器预览是近似，底部也标了一句：Blender 里用的是另一套噪声场和几何，两者出来的细节不会完全一样。要最终效果，还是以脚本跑出来的为准。</p>
+            </div>
+
             <h2 class="section-title">🎛️ 十一个旋钮</h2>
             <div class="section-content">
                 <p>整套东西只有十一个参数，改这几个数就能换一种雪。</p>
