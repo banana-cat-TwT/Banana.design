@@ -262,6 +262,8 @@
                     <p style="margin:0;">质量这条是硬要求。图像模型默认给 1K，会悄悄把细节降掉，而高度图一软、一有台阶，后面 POM 做多少步都救不回来。所以每一条提示词里都固定带一段「最高质量、8K 输出」的限定，不允许删。批量接口半价，用批量跑高分辨率，成本是可控的。</p>
                 </div>
                 <p>生成完之后还有一道自检：把三张图叠在一起看，确认每一块瓦片都落在同一个位置。错一格，视差就会在那一格撕开。</p>
+                <p>下面是批量出高度图的实拍，一次跑一整套瓦片的高度通道，不用一张张点：</p>
+                <video src="videos/GPT/POM批量视差高度生成1_web.mp4" controls muted loop playsinline preload="none" style="width:100%; max-width:720px; border-radius:8px; display:block; margin:1rem auto 0;"></video>
             </div>
 
             <h2 class="section-title">🔧 B 端之一：Blender 一键建 POM 材质</h2>
