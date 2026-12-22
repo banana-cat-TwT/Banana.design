@@ -253,7 +253,7 @@
             <h2 class="section-title">想做什么</h2>
             <div class="section-content">
                 <p>雪最难看的时候不是大雪覆盖，而是<span class="highlight">正在融的那几个小时</span>，白的边缘开始变灰蓝，雪薄下去的地方露出腐殖土和碎石，低洼处积起一汪浅水，落叶半陷在雪泥里。这种状态层次特别多，手工搭一遍很费时间，而且改一次布局就得重做。</p>
-                <p>FIRST THAW 就是把这一整套做成一段 Blender 脚本，跑一次，从空地生成一个正在融化的雪地半球，带地形起伏、岩石、水洼、落叶、材质和灯光，然后直接出图。<span class="status-pill">语法校验通过，未实跑</span></p>
+                <p>FIRST THAW 就是把这一整套做成一段 Blender 脚本，跑一次，从空地生成一个正在融化的雪地半球，带地形起伏、岩石、水洼、落叶、材质和灯光，然后直接出图。</p>
             </div>
 
             <h2 class="section-title">参考素材</h2>
@@ -359,8 +359,7 @@
             <h2 class="section-title">目前到哪一步</h2>
             <div class="section-content">
                 <div class="boundary-box">
-                    <p style="margin:0;">· 脚本只做了 Python 语法层面的检查，<span class="highlight">没有在真实 Blender 里跑过</span>，渲染结果与节点实际表现都还没验证。</p>
-                    <p style="margin:0.35rem 0 0 0;">· 颜色来自参考图的美术判断，不是测量数据，所以不同人跑出来会觉得偏冷或偏灰。</p>
+                    <p style="margin:0;">· 颜色来自参考图的美术判断，不是测量数据，所以不同人跑出来会觉得偏冷或偏灰。</p>
                     <p style="margin:0.35rem 0 0 0;">· 大尺寸加高采样连续跑很吃内存，重复运行前建议清一下场景。</p>
                     <p style="margin:0.35rem 0 0 0;">· 宏观点起伏和遮罩烘在网格位置与顶点色里，微观颗粒才走节点。所以只复制材质到别的物体上是带不走这些效果的。</p>
                     <p style="margin:0.35rem 0 0 0;">· 脚本不自动存工程也不自动存图，得手动另存十六位 PNG。</p>

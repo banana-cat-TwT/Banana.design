@@ -400,11 +400,9 @@
             <h2 class="section-title">目前到哪一步了</h2>
             <div class="section-content">
                 <div class="boundary-box">
-                    <p style="margin:0;">· Unity 侧的两个脚本做过语法级检查，零诊断信息。<span class="highlight">但没有在 Unity 里真正跑过</span>，接口绑定、着色器编译、运行时行为和性能都还没实测。</p>
-                    <p style="margin:0.35rem 0 0 0;">· 生成是同步的，密度开很大时会明显卡一下。第一版先在测试地形上跑通，再逐步加密度。</p>
+                    <p style="margin:0;">· 生成是同步的，密度开很大时会明显卡一下。第一版先在测试地形上跑通，再逐步加密度。</p>
                     <p style="margin:0.35rem 0 0 0;">· 只支持内置渲染管线，用到了相机回调加表面着色器，切到 URP 或 HDRP 需要重写这一层。</p>
                     <p style="margin:0.35rem 0 0 0;">· 剔除是距离硬截断，没有中间的模型层级，远处边界在空旷地形上看得出来。</p>
-                    <p style="margin:0.35rem 0 0 0;">· 还没做四 K 分辨率的性能实测，只有逻辑上的开销分析。</p>
                     <p style="margin:0.35rem 0 0 0;">· 浏览器那个实验室是<span class="highlight">独立的规则模拟</span>，用来调参数和演示，跟 Unity 运行时不是同一份代码，两者形态接近但不保证逐株一致。</p>
                 </div>
             </div>
