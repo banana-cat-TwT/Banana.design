@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="AI 程序化地形材质库 Strata：ChatGPT 生成的 WebGL2 PBR 材质系统，8 套自然地形材质，4096 原生纹理，Cook-Torrance GGX，附可交互预览器。">
+    <meta name="description" content="AI 程序化地形材质库 Strata，ChatGPT 生成的 WebGL2 PBR 材质系统，8 套自然地形材质，4096 原生纹理，Cook-Torrance GGX，附可交互预览器。">
     <title>AI 程序化地形材质库 Strata - 巴拿拿猫的个人网站</title>
     <link rel="stylesheet" href="style.css">
     <style>
@@ -13,7 +13,7 @@
         }
 
         .blog-detail-container {
-            max-width: 960px;
+            max-width: 1000px;
             margin: 0 auto;
             padding: 2rem;
         }
@@ -258,7 +258,7 @@
     <div class="blog-detail-container">
         <div class="blog-detail-header">
             <h1 class="blog-detail-title">AI 程序化地形材质库 Strata</h1>
-            <p class="blog-detail-subtitle">2026年12月21日 · ChatGPT 生成的 WebGL2 PBR 材质系统，8 套自然地形材质配可交互预览器</p>
+            <p class="blog-detail-subtitle">2026年12月 · ChatGPT 生成的 WebGL2 PBR 材质系统，8 套自然地形材质配可交互预览器</p>
             <div class="blog-tags">
                 <span class="blog-tag">PBR 材质</span>
                 <span class="blog-tag">WebGL2</span>
@@ -271,24 +271,15 @@
 
         <div class="blog-detail-content">
 
-            <h2 class="section-title">🗿 直接先玩</h2>
-            <div class="section-content">
-                <p>下面是整套材质预览器，自包含单页，加载后就能转球、换材质、调参数。左栏选材质，中间拖动旋转缩放，右栏调粗糙度、金属度、法线强度和光照环境。</p>
-                <div class="lab-frame">
-                    <iframe src="strata-studio.html" title="Strata 地形材质预览器" loading="lazy"></iframe>
-                </div>
-                <a class="btn-open" href="strata-studio.html" target="_blank">在新窗口打开预览器</a>
-            </div>
-
-            <h2 class="section-title">🗂 这是什么</h2>
+            <h2 class="section-title">这是什么</h2>
             <div class="section-content">
                 <p>这是一个<span class="highlight">程序化 PBR 地形材质系统</span>，整个项目由 ChatGPT 生成，含 8 套自然地形材质的 4096×4096 原生纹理，以及一个基于 WebGL2 的实时预览器。名字叫 Strata，取地层、岩层之意。</p>
-                <p>它不是那种只能出个图的贴图生成，而是一套完整的材质体系：每套材质都有 BaseColor、Normal、Height、ORM（AO + 粗糙度 + 金属度）几张贴图，交给一个 Cook-Torrance GGX 的 PBR 着色器实时渲染，能在球体、平铺平面、条带三种形态上直接看效果。</p>
+                <p>它不是那种只能出个图的贴图生成，而是一套完整的材质体系，每套材质都有 BaseColor、Normal、Height、ORM（AO + 粗糙度 + 金属度）几张贴图，交给一个 Cook-Torrance GGX 的 PBR 着色器实时渲染，能在球体、平铺平面、条带三种形态上直接看效果。</p>
             </div>
 
-            <h2 class="section-title">🗂 八套材质</h2>
+            <h2 class="section-title">八套材质</h2>
             <div class="section-content">
-                <p>按环境分成四类，从冷到水到焦土再到大地：</p>
+                <p>按环境分成四类，从冷到水到焦土再到大地。</p>
                 <table class="spec">
                     <tr><th>编号</th><th>分类</th><th>材质</th><th>说明</th></tr>
                     <tr><td>01</td><td>COLD</td><td>Fresh snow 新雪</td><td>粉末雪覆盖在冻硬的砂砾上</td></tr>
@@ -305,29 +296,29 @@
                 </div>
             </div>
 
-            <h2 class="section-title">⚙️ 材质是怎么算出来的</h2>
+            <h2 class="section-title">材质是怎么算出来的</h2>
             <div class="section-content">
                 <p>着色用的是<span class="highlight">Cook-Torrance GGX</span>，菲涅尔从 IOR 推出来，环境光是解析的 HDR，AO 只作用于环境项。水体和冰用的是近似的吸收，不是完整体积传输，所以冰看着透，但算量可控。</p>
-                <p>每套材质的 IOR 是单独定的，不是统一一个值：</p>
+                <p>每套材质的 IOR 是单独定的，不是统一一个值。</p>
                 <div class="code-block">
 <pre>雪 1.31      海水与积水 1.333      冰 1.309
 焦土与干地 1.50      春季土壤 1.42      岩石 1.49</pre>
                 </div>
-                <p>贴图规格也比较硬：全部 4096×4096 原生，Height 是 16 位无损，法线直接从高度用中心差分重算，BaseColor 是 16 位 sRGB，ORM 是线性 8 位。金属度全为 0，这是一套纯电介质材质。</p>
+                <p>贴图规格也比较硬，全部 4096×4096 原生，Height 是 16 位无损，法线直接从高度用中心差分重算，BaseColor 是 16 位 sRGB，ORM 是线性 8 位。金属度全为 0，这是一套纯电介质材质。</p>
             </div>
 
-            <h2 class="section-title">🎛 预览器能做什么</h2>
+            <h2 class="section-title">预览器能做什么</h2>
             <div class="section-content">
-                <p>预览器本身也是整套系统的一部分，不是临时搭的壳子：</p>
-                <p>· <span class="highlight">三种形态</span>：球体、平铺平面、条带，同一套材质在不同几何上各看一遍。</p>
-                <p>· <span class="highlight">A/B 对比</span>：两个球体同角度并排，换参数直接比差异。</p>
-                <p>· <span class="highlight">参数面板</span>：苔藓强度、平铺次数、粗糙度偏移、金属度、法线强度、IOR、高度缩放，还有光照环境的方位角、仰角、强度、色温、HDR 强度。</p>
-                <p>· <span class="highlight">Link ZIPs</span>：能直接读原始 T_ 压缩包，不用先解压，也不会上传，只在本机当前会话内读取。</p>
+                <p>预览器本身也是整套系统的一部分，不是临时搭的壳子。</p>
+                <p>· <span class="highlight">三种形态</span>，球体、平铺平面、条带，同一套材质在不同几何上各看一遍。</p>
+                <p>· <span class="highlight">A/B 对比</span>，两个球体同角度并排，换参数直接比差异。</p>
+                <p>· <span class="highlight">参数面板</span>，苔藓强度、平铺次数、粗糙度偏移、金属度、法线强度、IOR、高度缩放，还有光照环境的方位角、仰角、强度、色温、HDR 强度。</p>
+                <p>· <span class="highlight">Link ZIPs</span>，能直接读原始 T_ 压缩包，不用先解压，也不会上传，只在本机当前会话内读取。</p>
             </div>
 
-            <h2 class="section-title">📸 第一轮材质库实拍</h2>
+            <h2 class="section-title">第一轮材质库实拍</h2>
             <div class="section-content">
-                <p>第一轮生成的材质库实拍，全是程序化、动态生成的材质。右侧参数面板有好几个节点可以调，截图只截了一半，下面还有更多没露出来的。图特意放小了，四张并一排，防止被整个抄走：</p>
+                <p>第一轮生成的材质库实拍，全是程序化、动态生成的材质。右侧参数面板有好几个节点可以调，截图只截了一半，下面还有更多没露出来的。图特意放小了，四张并一排，防止被整个抄走。</p>
                 <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:1rem 0;">
                     <figure style="margin:0;">
                         <img src="image/strata/ocean-water.webp" alt="海水材质预览" loading="lazy" style="width:100%; border-radius:6px; border:1px solid rgba(190,175,145,0.4); display:block;">
@@ -348,32 +339,32 @@
                 </div>
             </div>
 
-            <h2 class="section-title">🧭 目前到哪一步</h2>
+            <h2 class="section-title">目前到哪一步</h2>
             <div class="section-content">
-                <p>网页预览器是自包含单页，8 套材质各带紧凑预览，已经能完整跑起来。下面是几张实拍：</p>
+                <p>网页预览器是自包含单页，8 套材质各带紧凑预览，已经能完整跑起来。下面是几张实拍。</p>
                 <figure style="margin:1rem 0;">
                     <img src="image/strata/rotating.webp" alt="苔藓岩石材质球体预览" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(190,175,145,0.4); display:block;">
                     <figcaption style="text-align:center; font-size:0.85rem; color:#8A7A5C; margin-top:0.5rem;">苔藓岩石，球体形态，右侧参数面板可见</figcaption>
                 </figure>
                 <figure style="margin:1rem 0;">
                     <img src="image/strata/abmax.webp" alt="苔藓岩石与冻冰的 A/B 对比" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(190,175,145,0.4); display:block;">
-                    <figcaption style="text-align:center; font-size:0.85rem; color:#8A7A5C; margin-top:0.5rem;">A/B 对比：左苔藓岩石，右冻冰，同一角度并排</figcaption>
+                    <figcaption style="text-align:center; font-size:0.85rem; color:#8A7A5C; margin-top:0.5rem;">A/B 对比，左苔藓岩石，右冻冰，同一角度并排</figcaption>
                 </figure>
                 <figure style="margin:1rem 0;">
                     <img src="image/strata/master.webp" alt="苔藓岩石平面平铺预览" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(190,175,145,0.4); display:block;">
                     <figcaption style="text-align:center; font-size:0.85rem; color:#8A7A5C; margin-top:0.5rem;">苔藓岩石平铺视图，左栏八套材质列表</figcaption>
                 </figure>
                 <div class="boundary-box">
-                    <p style="margin:0;"><strong>边界：</strong>生产用纹理是 T_01 到 T_08 的原始压缩包，每套 300MB 上下，体积太大没有入库，仓库里只放网页预览器和这几张截图。生成这整套材质和着色器的那个 .NET 命令行工具（Surface）也没放进仓库。所以这里展示的是网页端预览，4K 母版纹理还在本地。</p>
+                    <p style="margin:0;"><strong>边界，</strong>生产用纹理是 T_01 到 T_08 的原始压缩包，每套 300MB 上下，体积太大没有入库，仓库里只放网页预览器和这几张截图。生成这整套材质和着色器的那个 .NET 命令行工具（Surface）也没放进仓库。所以这里展示的是网页端预览，4K 母版纹理还在本地。</p>
                 </div>
             </div>
 
-            <h2 class="section-title">🔗 相关的几篇</h2>
+            <h2 class="section-title">相关的几篇</h2>
             <div class="section-content">
-                <p>· <a href="blog-pom-texture.html">AI 三通道贴图与 POM 材质工作流</a>：同样是 AI 出贴图，那篇是 POM 视差，这篇是标准 PBR。</p>
-                <p>· <a href="blog-vegetation-lab.html">程序化植被生成与交互实验室</a>：另一个自包含的浏览器端程序化工具。</p>
-                <p>· <a href="blog-first-thaw.html">FIRST THAW 程序化初融雪地</a>：雪地材质在 Blender 侧的脚本实现。</p>
-                <p>· <a href="blog-max-python.html">AI Agent 驱动的 3D 资产自动化生产线</a>：材质生成在这条流水线里的位置。</p>
+                <p>· <a href="blog-pom-texture.html">AI 三通道贴图与 POM 材质工作流</a>，同样是 AI 出贴图，那篇是 POM 视差，这篇是标准 PBR。</p>
+                <p>· <a href="blog-vegetation-lab.html">程序化植被生成与交互实验室</a>，另一个自包含的浏览器端程序化工具。</p>
+                <p>· <a href="blog-first-thaw.html">FIRST THAW 程序化初融雪地</a>，雪地材质在 Blender 侧的脚本实现。</p>
+                <p>· <a href="blog-max-python.html">AI Agent 驱动的 3D 资产自动化生产线</a>，材质生成在这条流水线里的位置。</p>
             </div>
 
         </div>

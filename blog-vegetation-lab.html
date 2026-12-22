@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="程序化植被生成工具：Unity 侧按坡度、海拔、遮罩、排除区规则撒树灌木草，浏览器侧配了一个可调种子与密度的实时植被实验室。">
+    <meta name="description" content="程序化植被生成工具，Unity 侧按坡度、海拔、遮罩、排除区规则撒树灌木草，浏览器侧配了一个可调种子与密度的实时植被实验室。">
     <title>程序化植被生成与交互实验室 - 巴拿拿猫的个人网站</title>
     <link rel="stylesheet" href="style.css">
     <style>
@@ -13,7 +13,7 @@
         }
 
         .blog-detail-container {
-            max-width: 960px;
+            max-width: 1000px;
             margin: 0 auto;
             padding: 2rem;
         }
@@ -276,7 +276,7 @@
     <div class="blog-detail-container">
         <div class="blog-detail-header">
             <h1 class="blog-detail-title">程序化植被生成与交互实验室</h1>
-            <p class="blog-detail-subtitle">2026年12月20日 · 让树、灌木和草自己长满地形，还能现场调密度和风</p>
+            <p class="blog-detail-subtitle">2026年12月 · 让树、灌木和草自己长满地形，还能现场调密度和风</p>
             <div class="blog-tags">
                 <span class="blog-tag">程序化生成</span>
                 <span class="blog-tag">植被系统</span>
@@ -287,27 +287,13 @@
         </div>
 
         <div class="blog-detail-content">
-            <h2 class="section-title">🌿 直接先玩</h2>
-            <div class="section-content">
-                <p>这是同一套生成规则的浏览器版，等距视角的河谷地形。右边可以换种子、调三个物种的密度、调最大树坡和最低海拔，还能开关风力、改风速和强度。下面这一段是嵌进来的，也可以在<a href="vegetation-lab.html" target="_blank" style="color:#23704A;">新窗口里全屏打开</a>。</p>
-                <div class="lab-frame">
-                    <iframe src="vegetation-lab.html" title="程序化植被实验室" loading="lazy"></iframe>
-                </div>
-                <div style="text-align:center;">
-                    <a href="vegetation-lab.html" target="_blank" class="btn-open">全屏打开植被实验室</a>
-                </div>
-                <div class="tip-box">
-                    <p style="margin:0;">左下角会实时显示三类植物的数量。把密度拉到最大能明显看到树、灌木、草在抢地，草铺不进去的区域就是被树和灌木先占掉的。打开「显示排除区」能看到小路两侧被挡掉的带子。</p>
-                </div>
-            </div>
-
             <h2 class="section-title">📷 GPT 一轮生成的两组快照</h2>
             <div class="section-content">
                 <p>这是 GPT 一轮生成浏览器工具时的实拍。右侧换种子、调三个物种密度，左侧等距地形跟着变，左下角实时报树、灌木、草的数量。两张是不同参数的静态快照，视频是实时操作演示。</p>
                 <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:1rem; margin:1rem 0;">
                     <figure style="margin:0;">
                         <img src="image/GPT/GPT一轮程序化植被生成1.webp" alt="程序化植被浏览器工具，种子 89238" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(90,160,120,0.4); display:block;">
-                        <figcaption style="text-align:center; font-size:0.85rem; color:#6B8A7A; margin-top:0.5rem;">种子 89238：24 棵树、328 丛灌木、2048 株草</figcaption>
+                        <figcaption style="text-align:center; font-size:0.85rem; color:#6B8A7A; margin-top:0.5rem;">种子 89238，24 棵树、328 丛灌木、2048 株草</figcaption>
                     </figure>
                     <figure style="margin:0;">
                         <img src="image/GPT/GPT一轮程序化植被生成2.webp" alt="程序化植被浏览器工具，另一组参数" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(90,160,120,0.4); display:block;">
@@ -315,19 +301,19 @@
                     </figure>
                 </div>
                 <video src="videos/GPT/GPT一轮程序化植被生成1_web.mp4" controls muted loop playsinline preload="none" style="width:100%; max-width:720px; border-radius:8px; display:block; margin:1rem auto 0;"></video>
-                <p style="margin-top:1rem;">下面这段是动态交互的演示，植被在场景里动起来的样子：</p>
+                <p style="margin-top:1rem;">下面这段是动态交互的演示，植被在场景里动起来的样子。</p>
                 <video src="videos/GPT/GPT3D程序化生成动态植被交互1_web.mp4" controls muted loop playsinline preload="none" style="width:100%; max-width:560px; border-radius:8px; display:block; margin:1rem auto 0;"></video>
             </div>
 
-            <h2 class="section-title">🧭 这东西是干什么的</h2>
+            <h2 class="section-title">这东西是干什么的</h2>
             <div class="section-content">
                 <p>做场景最烦的是地面上的东西。树、灌木、草如果一棵棵摆，一座山就得摆一整天，改个地形还得全推翻重来。这套工具的目标就是<span class="highlight">只要地形在，植被自己长出来</span>，而且长出来的结果可控、可复现。</p>
-                <p>它分两部分：Unity 里是一个编辑器工具加运行时组件，负责真正在引擎里生成网格；浏览器里是一个独立的可视化实验室，用来快速看规则效果、调参数、给人演示，不依赖 Unity。<span class="status-pill">Unity 侧待实机验证</span></p>
+                <p>它分两部分，Unity 里是一个编辑器工具加运行时组件，负责真正在引擎里生成网格；浏览器里是一个独立的可视化实验室，用来快速看规则效果、调参数、给人演示，不依赖 Unity。<span class="status-pill">Unity 侧待实机验证</span></p>
             </div>
 
-            <h2 class="section-title">🌲 三个物种，各有一套脾气</h2>
+            <h2 class="section-title">三个物种，各有一套脾气</h2>
             <div class="section-content">
-                <p>不是把所有植物当同一种东西撒，而是分了三个物种，每个物种有自己的密度、体型、坡度上限和剔除距离：</p>
+                <p>不是把所有植物当同一种东西撒，而是分了三个物种，每个物种有自己的密度、体型、坡度上限和剔除距离。</p>
                 <table class="spec">
                     <tr>
                         <th>物种</th>
@@ -366,10 +352,10 @@
                 <p>剔除距离是另一条。草五十五米外就不画，灌木一百米，树两百四十米。这是距离上的硬截断，没有中间的过渡层级，简单直接，代价是远处会看到边界，需要靠雾效或远景遮挡来盖。</p>
             </div>
 
-            <h2 class="section-title">🎲 撒点的做法</h2>
+            <h2 class="section-title">撒点的做法</h2>
             <div class="section-content">
                 <p>不是随机乱撒，用的是可变半径的泊松盘拒绝采样。简单说，每一个新点都要检查它和已有点之间的距离，只要小于两者半径之和就丢掉重来。</p>
-                <p>更细的一点在这：<span class="highlight">树先占地，然后灌木，最后草</span>。所以树周围会自然留出空间，草会绕开树根长，三层的占地关系是有序的，不会出现草从树干里穿出来这种画面。</p>
+                <p>更细的一点在这，<span class="highlight">树先占地，然后灌木，最后草</span>。所以树周围会自然留出空间，草会绕开树根长，三层的占地关系是有序的，不会出现草从树干里穿出来这种画面。</p>
                 <p>每个物种有一个目标数量，等于面积乘以密度再除以一百，同时对整片地形采样。有个尝试次数上限，默认是四倍，因为有些候选点会因为坡度、海拔、遮罩被拒，实际落下的数量可能少于目标。地形特别挤或者特别陡的时候，把尝试次数调大就行。</p>
                 <p>另外每个物种有总量上限，默认三万。大图上可能还没到目标密度就先撞到上限了，这是有意的保护，防止一次性生成太久卡住编辑器。</p>
                 <div class="code-block">
@@ -385,25 +371,25 @@
                 <p>排除区和阻挡物是给美术用的，不用改代码，拖着摆就行。遮罩更适合批量控制，比如一张画好的空地分布图，白的地方不长草，黑的地方长，边缘记得往外扩一点，不然树冠会伸进空地里。</p>
             </div>
 
-            <h2 class="section-title">🌬️ 风是顶点做的</h2>
+            <h2 class="section-title">风是顶点做的</h2>
             <div class="section-content">
-                <p>植被不动就是塑料。这套的风力不是简单的整体摆动，而是在顶点着色器里做位移，并且<span class="highlight">按部位给不同的权重</span>：草是叶尖弯得最多，树冠轻轻晃，树干基本不动。</p>
+                <p>植被不动就是塑料。这套的风力不是简单的整体摆动，而是在顶点着色器里做位移，并且<span class="highlight">按部位给不同的权重</span>，草是叶尖弯得最多，树冠轻轻晃，树干基本不动。</p>
                 <p>面板上只有两个旋钮，强度控制幅度，速度控制频率。速度调成零会把空间波形冻住，这时候能清楚看到植物是往哪个方向偏的，调试相位很方便。</p>
                 <p>注意一点，植物摆起来的时候叶尖会超出它的占地圆，所以密的地方草尖会互相穿插，这属于正常现象，不影响观感也不影响性能。</p>
             </div>
 
-            <h2 class="section-title">⚡ 渲染上的取舍</h2>
+            <h2 class="section-title">渲染上的取舍</h2>
             <div class="section-content">
-                <p>性能这块做了三层处理，思路都是「能省就省，但不能变样子」：</p>
+                <p>性能这块做了三层处理，思路都是「能省就省，但不能变样子」。</p>
                 <p>① <span class="highlight">每个物种合成一个网格</span>。整片地形的树是一个网格，灌木一个，草一个，每个都是三十二位索引，相机这边每种只剩一次提交。而不是一棵树一个物体那种最贵的做法。</p>
                 <p>② <span class="highlight">整批跳过</span>。某个物种的所有实例都在相机剔除距离之外时，整批直接不画，连提交都省了。</p>
                 <p>③ <span class="highlight">顶点退化</span>。仍在批次里但已经超出距离的单株，在顶点着色器里被压成退化三角形，栅格化阶段直接丢掉，但顶点还在处理。这个做法对超大范围地形特别有用，因为你能一次提交很多，代价只是顶点开销。</p>
                 <p>颜色不走贴图，每个物种给三个同概率的颜色，生成时把选中的颜色和它的明暗渐变<span class="highlight">烘进顶点色</span>。好处是零贴图、零额外材质，一片草看上去也有层次。</p>
             </div>
 
-            <h2 class="section-title">🧪 怎么验它是对的</h2>
+            <h2 class="section-title">怎么验它是对的</h2>
             <div class="section-content">
-                <p>生成器这种东西最怕「看着对但其实不可复现」，所以留了一份检查清单，核心是几条：</p>
+                <p>生成器这种东西最怕「看着对但其实不可复现」，所以留了一份检查清单，核心是几条。</p>
                 <p>· 同一个种子连续生成两次，再换成七三二，再换回七三一，前后两次的布局和数量必须完全一致；</p>
                 <p>· 手工雕几段十度、二十度、二十八度、四十度的坡，验证各物种的坡度门槛是否按预期生效；</p>
                 <p>· 加一条道路矩形、一个建筑碰撞体、一片水面，再画一块白色遮罩，重新生成后从顶视图确认四个区域都空了；</p>
@@ -411,7 +397,7 @@
                 <p>· 存盘、重开、进播放模式，确认只出现一份布局；清空后再存盘重开，确认清空状态也被记住。</p>
             </div>
 
-            <h2 class="section-title">⚠️ 目前到哪一步了</h2>
+            <h2 class="section-title">目前到哪一步了</h2>
             <div class="section-content">
                 <div class="boundary-box">
                     <p style="margin:0;">· Unity 侧的两个脚本做过语法级检查，零诊断信息。<span class="highlight">但没有在 Unity 里真正跑过</span>，接口绑定、着色器编译、运行时行为和性能都还没实测。</p>
@@ -423,7 +409,7 @@
                 </div>
             </div>
 
-            <h2 class="section-title">🔭 下一轮想补的</h2>
+            <h2 class="section-title">下一轮想补的</h2>
             <div class="section-content">
                 <p>① 异步生成，把撒点分帧跑，避免大图卡编辑器；</p>
                 <p>② 真正的多级细节，现在只有硬截断，后面按距离给不同面数的模型；</p>
@@ -432,17 +418,17 @@
                 <p>⑤ 把实验室的种子和参数导出成配置文件，直接喂给 Unity 那一侧，两边共用一套设定。</p>
             </div>
 
-            <h2 class="section-title">🧭 为什么值得做</h2>
+            <h2 class="section-title">为什么值得做</h2>
             <div class="section-content">
                 <p>程序化植被看起来是个小工具，但它解决的是场景制作里最枯燥的一块。规则一旦定好，地形改了植被跟着改，风格变了调几个参数就换一套，<span class="highlight">美术的时间就从摆树挪到了真正要判断的地方</span>。</p>
-                <p>而且这套思路是可以复用的：城市是参数决定体块，植被是参数决定分布，贴图是参数决定通道，本质上是同一件事，把「长什么样」从手工操作里抽出来。</p>
+                <p>而且这套思路是可以复用的，城市是参数决定体块，植被是参数决定分布，贴图是参数决定通道，本质上是同一件事，把「长什么样」从手工操作里抽出来。</p>
             </div>
 
-            <h2 class="section-title">🔗 相关的几篇</h2>
+            <h2 class="section-title">相关的几篇</h2>
             <div class="section-content">
-                <p>· <a href="blog-procedural-city.html" style="color:#23704A;">双引擎程序化城市生成器</a>：同样是参数驱动的生成，那套管的是体块。</p>
-                <p>· <a href="blog-pom-texture.html" style="color:#23704A;">AI 三通道贴图与 POM 材质工作流</a>：地表质感那一段。</p>
-                <p>· <a href="blog-blender-remote.html" style="color:#23704A;">Blender 实时遥控与无人值守自动化</a>：森林地形和植被摆放也是脚本出的。</p>
+                <p>· <a href="blog-procedural-city.html" style="color:#23704A;">双引擎程序化城市生成器</a>，同样是参数驱动的生成，那套管的是体块。</p>
+                <p>· <a href="blog-pom-texture.html" style="color:#23704A;">AI 三通道贴图与 POM 材质工作流</a>，地表质感那一段。</p>
+                <p>· <a href="blog-blender-remote.html" style="color:#23704A;">Blender 实时遥控与无人值守自动化</a>，森林地形和植被摆放也是脚本出的。</p>
             </div>
 
         </div>

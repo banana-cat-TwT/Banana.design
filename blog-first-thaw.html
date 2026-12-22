@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="FIRST THAW 初融：用一段 Blender Python 生成整块初融雪地，噪声地形、Voronoi 岩石、融雪水位、落叶与材质全部由参数控制。">
+    <meta name="description" content="FIRST THAW 初融，用一段 Blender Python 生成整块初融雪地，噪声地形、Voronoi 岩石、融雪水位、落叶与材质全部由参数控制。">
     <title>FIRST THAW 程序化初融雪地 - 巴拿拿猫的个人网站</title>
     <link rel="stylesheet" href="style.css">
     <style>
@@ -13,7 +13,7 @@
         }
 
         .blog-detail-container {
-            max-width: 960px;
+            max-width: 1000px;
             margin: 0 auto;
             padding: 2rem;
         }
@@ -239,7 +239,7 @@
     <div class="blog-detail-container">
         <div class="blog-detail-header">
             <h1 class="blog-detail-title">FIRST THAW · 程序化初融雪地</h1>
-            <p class="blog-detail-subtitle">2026年12月21日 · 一段脚本生成一整块正在融化的雪地，从地形到材质全由参数说话</p>
+            <p class="blog-detail-subtitle">2026年12月 · 一段脚本生成一整块正在融化的雪地，从地形到材质全由参数说话</p>
             <div class="blog-tags">
                 <span class="blog-tag">Blender</span>
                 <span class="blog-tag">程序化材质</span>
@@ -250,33 +250,33 @@
         </div>
 
         <div class="blog-detail-content">
-            <h2 class="section-title">❄️ 想做什么</h2>
+            <h2 class="section-title">想做什么</h2>
             <div class="section-content">
-                <p>雪最难看的时候不是大雪覆盖，而是<span class="highlight">正在融的那几个小时</span>：白的边缘开始变灰蓝，雪薄下去的地方露出腐殖土和碎石，低洼处积起一汪浅水，落叶半陷在雪泥里。这种状态层次特别多，手工搭一遍很费时间，而且改一次布局就得重做。</p>
-                <p>FIRST THAW 就是把这一整套做成一段 Blender 脚本：跑一次，从空地生成一个正在融化的雪地半球，带地形起伏、岩石、水洼、落叶、材质和灯光，然后直接出图。<span class="status-pill">语法校验通过，未实跑</span></p>
+                <p>雪最难看的时候不是大雪覆盖，而是<span class="highlight">正在融的那几个小时</span>，白的边缘开始变灰蓝，雪薄下去的地方露出腐殖土和碎石，低洼处积起一汪浅水，落叶半陷在雪泥里。这种状态层次特别多，手工搭一遍很费时间，而且改一次布局就得重做。</p>
+                <p>FIRST THAW 就是把这一整套做成一段 Blender 脚本，跑一次，从空地生成一个正在融化的雪地半球，带地形起伏、岩石、水洼、落叶、材质和灯光，然后直接出图。<span class="status-pill">语法校验通过，未实跑</span></p>
             </div>
 
-            <h2 class="section-title">🖼️ 参考素材</h2>
+            <h2 class="section-title">参考素材</h2>
             <div class="section-content">
-                <p>动手之前先看了几张参考：一张俯视，能看到连成一体的土壤通道和孤立的蓝色洼地；一张特写，雪边缘是冷色调的颗粒状湿边，石头有清晰的棱面，叶子有裂片和锯齿，还有细枝；另外还有一张旧节点图，但里面的参数值看不清。</p>
+                <p>动手之前先看了几张参考，一张俯视，能看到连成一体的土壤通道和孤立的蓝色洼地；一张特写，雪边缘是冷色调的颗粒状湿边，石头有清晰的棱面，叶子有裂片和锯齿，还有细枝；另外还有一张旧节点图，但里面的参数值看不清。</p>
                 <figure style="margin:1rem 0;">
                     <img src="image/FirstThaw/ref1.webp" alt="初融雪地俯视参考" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(170,200,225,0.55); display:block;">
-                    <figcaption style="text-align:center; font-size:0.85rem; color:#7C97B0; margin-top:0.5rem;">俯视参考：连通的土壤通道与孤立的蓝色洼地</figcaption>
+                    <figcaption style="text-align:center; font-size:0.85rem; color:#7C97B0; margin-top:0.5rem;">俯视参考，连通的土壤通道与孤立的蓝色洼地</figcaption>
                 </figure>
                 <figure style="margin:1rem 0;">
                     <img src="image/FirstThaw/ref2.webp" alt="初融雪地特写参考" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(170,200,225,0.55); display:block;">
-                    <figcaption style="text-align:center; font-size:0.85rem; color:#7C97B0; margin-top:0.5rem;">特写参考：颗粒状湿边、棱面石子、裂片叶与细枝</figcaption>
+                    <figcaption style="text-align:center; font-size:0.85rem; color:#7C97B0; margin-top:0.5rem;">特写参考，颗粒状湿边、棱面石子、裂片叶与细枝</figcaption>
                 </figure>
-                <p>这里有个诚实的说明：旧节点图的参数还原不出来，所以脚本里的颜色是<span class="highlight">按参考图做的美术判断，不是测量值</span>。这一点作者自己写在文档里了。</p>
+                <p>这里有个诚实的说明，旧节点图的参数还原不出来，所以脚本里的颜色是<span class="highlight">按参考图做的美术判断，不是测量值</span>。这一点作者自己写在文档里了。</p>
             </div>
 
-            <h2 class="section-title">🖥️ 浏览器版材质预览</h2>
+            <h2 class="section-title">浏览器版材质预览</h2>
             <div class="section-content">
-                <p>脚本之外还配了一个浏览器版的材质预览，参数和脚本一一对应：种子、雪覆盖率、融化量、岩石密度、叶片密度、冰面高度，全放在一个面板里。左侧是材质球，能在球面和平面之间切换，调完就能存快照。两张是不同参数的截图，视频是操作演示。</p>
+                <p>脚本之外还配了一个浏览器版的材质预览，参数和脚本一一对应，种子、雪覆盖率、融化量、岩石密度、叶片密度、冰面高度，全放在一个面板里。左侧是材质球，能在球面和平面之间切换，调完就能存快照。两张是不同参数的截图，视频是操作演示。</p>
                 <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:1rem; margin:1rem 0;">
                     <figure style="margin:0;">
                         <img src="image/GPT/GPT一轮程序化雪地材质生成1.webp" alt="程序化雪地材质预览工具，种子 41" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(170,200,225,0.55); display:block;">
-                        <figcaption style="text-align:center; font-size:0.85rem; color:#7C97B0; margin-top:0.5rem;">种子 41：雪覆盖率 11%、融化量 32%、岩石密度 67%</figcaption>
+                        <figcaption style="text-align:center; font-size:0.85rem; color:#7C97B0; margin-top:0.5rem;">种子 41，雪覆盖率 11%、融化量 32%、岩石密度 67%</figcaption>
                     </figure>
                     <figure style="margin:0;">
                         <img src="image/GPT/GPT一轮程序化雪地材质生成2.webp" alt="程序化雪地材质预览工具，另一组参数" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(170,200,225,0.55); display:block;">
@@ -284,10 +284,10 @@
                     </figure>
                 </div>
                 <video src="videos/GPT/GPT一轮程序化雪地材质生成1_web.mp4" controls muted loop playsinline preload="none" style="width:100%; max-width:720px; border-radius:8px; display:block; margin:1rem auto 0;"></video>
-                <p>这个浏览器预览是近似，底部也标了一句：Blender 里用的是另一套噪声场和几何，两者出来的细节不会完全一样。要最终效果，还是以脚本跑出来的为准。</p>
+                <p>这个浏览器预览是近似，底部也标了一句，Blender 里用的是另一套噪声场和几何，两者出来的细节不会完全一样。要最终效果，还是以脚本跑出来的为准。</p>
             </div>
 
-            <h2 class="section-title">🎛️ 十一个旋钮</h2>
+            <h2 class="section-title">十一个旋钮</h2>
             <div class="section-content">
                 <p>整套东西只有十一个参数，改这几个数就能换一种雪。</p>
                 <table class="spec">
@@ -310,9 +310,9 @@
                 </table>
             </div>
 
-            <h2 class="section-title">🧩 脚本干了什么</h2>
+            <h2 class="section-title">脚本干了什么</h2>
             <div class="section-content">
-                <p>流程是线性的，从建场景到出图一路跑下去：</p>
+                <p>流程是线性的，从建场景到出图一路跑下去。</p>
                 <div class="capability-card">
                     <h4>① 先把渲染环境摆好</h4>
                     <p>新建一个独立场景，切到 Cycles，设好采样、去噪、分辨率、十六位 PNG 输出和暗色背景。这一步的意义是让脚本在任何人的机器上跑出来都是同一套设置，不用手点。</p>
@@ -327,7 +327,7 @@
                 </div>
                 <div class="capability-card">
                     <h4>④ 用高度决定是雪还是土</h4>
-                    <p>每个顶点算三样东西：高度、颜色、面材质索引。低于水位的面换成水材质，中间段是雪泥和页岩，高处才铺粒雪。所谓「融化」本质上就是<span class="highlight">把水位的判定线抬起来</span>，雪线以下全部露出来。</p>
+                    <p>每个顶点算三样东西，高度、颜色、面材质索引。低于水位的面换成水材质，中间段是雪泥和页岩，高处才铺粒雪。所谓「融化」本质上就是<span class="highlight">把水位的判定线抬起来</span>，雪线以下全部露出来。</p>
                 </div>
                 <div class="capability-card">
                     <h4>⑤ 撒落叶和细枝</h4>
@@ -340,15 +340,15 @@
                 <p>最后如果 RENDER 设成真，就直接渲染当前相机。脚本不会自动覆盖旧渲染，也不会自动保存工程，都需要手动处理。</p>
             </div>
 
-            <h2 class="section-title">🎨 参考图取色是怎么做的</h2>
+            <h2 class="section-title">参考图取色是怎么做的</h2>
             <div class="section-content">
                 <p>REFERENCE 这个参数指到一张特写图之后，脚本会在图上取七个十九乘十九的区块，各自算中值，取完的色值在<span class="highlight">线性色彩空间</span>里用，只读颜色不读别的东西。</p>
-                <p>这个做法有个真实的副作用：特写图本身是带光照的，所以采出来的颜色已经把光也算进去了。要完全中性地复刻，得有一张无光照明图，而手头没有。这一点也写在文档里，没有藏。</p>
+                <p>这个做法有个真实的副作用，特写图本身是带光照的，所以采出来的颜色已经把光也算进去了。要完全中性地复刻，得有一张无光照明图，而手头没有。这一点也写在文档里，没有藏。</p>
             </div>
 
-            <h2 class="section-title">✅ 怎么验它是对的</h2>
+            <h2 class="section-title">怎么验它是对的</h2>
             <div class="section-content">
-                <p>文档里留了一份检查清单，思路是先在低配置上确认布局，再上高配置出成品：</p>
+                <p>文档里留了一份检查清单，思路是先在低配置上确认布局，再上高配置出成品。</p>
                 <p>· 先用细分七、尺寸七百六十八、采样十六跑一遍，确认场景里有相机、四盏灯、位移过的球和落叶层，控制台打出五个非零的地表比例；</p>
                 <p>· 固定种子跑两次，比对雪的分布是否完全一致，只改种子再跑一次，确认通道和石头确实变了；</p>
                 <p>· 把球绕竖轴转九十度看侧面，检查有没有浮空的枝、埋进雪里的叶、被切掉的剪影和明显的接缝；</p>
@@ -356,7 +356,7 @@
                 <p>· 最后恢复细分九、四零九六尺寸、二五六采样，在百分之百比例下看雪的晶体感、水面高光、土的细节和叶子的边缘。</p>
             </div>
 
-            <h2 class="section-title">⚠️ 目前到哪一步</h2>
+            <h2 class="section-title">目前到哪一步</h2>
             <div class="section-content">
                 <div class="boundary-box">
                     <p style="margin:0;">· 脚本只做了 Python 语法层面的检查，<span class="highlight">没有在真实 Blender 里跑过</span>，渲染结果与节点实际表现都还没验证。</p>
@@ -367,7 +367,7 @@
                 </div>
             </div>
 
-            <h2 class="section-title">🔭 还能往哪走</h2>
+            <h2 class="section-title">还能往哪走</h2>
             <div class="section-content">
                 <p>① 把水位判定换成真正的水体几何，让水洼有厚度和边缘；</p>
                 <p>② 加一层湿痕，雪融边缘的反射率单独控制；</p>
@@ -375,17 +375,17 @@
                 <p>④ 移植成几何节点版本，这样在视口里能实时调而不用重跑脚本。</p>
             </div>
 
-            <h2 class="section-title">🧭 一点感想</h2>
+            <h2 class="section-title">一点感想</h2>
             <div class="section-content">
                 <p>这类脚本最大的价值不是省一次建模，而是<span class="highlight">把「一种质感」变成一组可调的数字</span>。今天要融三成的雪，明天要融七成的雪，改一个数字就行，不用重画。</p>
-                <p>它的代价也很清楚：参数定死了表达范围，想要超出这套规则的质感，还是得回到手工。</p>
+                <p>它的代价也很清楚，参数定死了表达范围，想要超出这套规则的质感，还是得回到手工。</p>
             </div>
 
-            <h2 class="section-title">🔗 相关的几篇</h2>
+            <h2 class="section-title">相关的几篇</h2>
             <div class="section-content">
-                <p>· <a href="blog-pom-texture.html" style="color:#1F6EA8;">AI 三通道贴图与 POM 材质工作流</a>：另一个把材质变成参数与配置的尝试。</p>
-                <p>· <a href="blog-blender-remote.html" style="color:#1F6EA8;">Blender 实时遥控与无人值守自动化</a>：同样是脚本驱动 Blender，那边管几何和出片。</p>
-                <p>· <a href="blog-vegetation-lab.html" style="color:#1F6EA8;">程序化植被生成与交互实验室</a>：程序化思路在植被上的另一处应用。</p>
+                <p>· <a href="blog-pom-texture.html" style="color:#1F6EA8;">AI 三通道贴图与 POM 材质工作流</a>，另一个把材质变成参数与配置的尝试。</p>
+                <p>· <a href="blog-blender-remote.html" style="color:#1F6EA8;">Blender 实时遥控与无人值守自动化</a>，同样是脚本驱动 Blender，那边管几何和出片。</p>
+                <p>· <a href="blog-vegetation-lab.html" style="color:#1F6EA8;">程序化植被生成与交互实验室</a>，程序化思路在植被上的另一处应用。</p>
             </div>
 
         </div>

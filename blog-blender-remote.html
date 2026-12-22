@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Blender 自动化两条路：无头批处理五步出资产并导出 glb，加远程指令实时遥控窗口内建模，从一条指令到一整片卡通森林自动出片。">
+    <meta name="description" content="Blender 自动化两条路，无头批处理五步出资产并导出 glb，加远程指令实时遥控窗口内建模，从一条指令到一整片卡通森林自动出片。">
     <title>Blender 实时遥控与无人值守自动化 - 巴拿拿猫的个人网站</title>
     <link rel="stylesheet" href="style.css">
     <style>
@@ -13,7 +13,7 @@
         }
 
         .blog-detail-container {
-            max-width: 940px;
+            max-width: 1000px;
             margin: 0 auto;
             padding: 2rem;
         }
@@ -217,7 +217,7 @@
     <div class="blog-detail-container">
         <div class="blog-detail-header">
             <h1 class="blog-detail-title">Blender 实时遥控与无人值守自动化</h1>
-            <p class="blog-detail-subtitle">2026年12月5日 · 从一条指令建个方块，到一整片森林自动出片</p>
+            <p class="blog-detail-subtitle">2026年12月 · 从一条指令建个方块，到一整片森林自动出片</p>
             <div class="blog-tags">
                 <span class="blog-tag">Blender</span>
                 <span class="blog-tag">自动化建模</span>
@@ -228,16 +228,16 @@
         </div>
 
         <div class="blog-detail-content">
-            <h2 class="section-title">🌱 为什么是两条路</h2>
+            <h2 class="section-title">为什么是两条路</h2>
             <div class="section-content">
                 <p>做资产的时候同一件事往往有两种场合。一种是量大、不需要人盯着，模型、贴图、导出一条龙跑完就行；另一种是要给人看，物体得在视口里一条一条长出来，有过程感。前者要无头后台，后者要真窗口。</p>
-                <p>所以这套东西做了两个模式，共用同一套 bpy 代码写法，但入口完全不同：<span class="highlight">无头批处理</span>负责批量出资产和导出引擎格式，<span class="highlight">实时遥控</span>负责把 Blender 变成一个可以被外部逐条命令驱动的现场工具。<span class="status-pill">本地实跑，有产物</span></p>
+                <p>所以这套东西做了两个模式，共用同一套 bpy 代码写法，但入口完全不同，<span class="highlight">无头批处理</span>负责批量出资产和导出引擎格式，<span class="highlight">实时遥控</span>负责把 Blender 变成一个可以被外部逐条命令驱动的现场工具。<span class="status-pill">本地实跑，有产物</span></p>
             </div>
 
-            <h2 class="section-title">🔌 原理：给 Blender 开一个远程控制台</h2>
+            <h2 class="section-title">原理，给 Blender 开一个远程控制台</h2>
             <div class="section-content">
                 <p>核心只有几十行。接收器脚本塞进 Blender 跑起来后，会在本机开一个端口，用一个每 0.05 秒触发一次的定时器轮询套接字。<span class="highlight">收到代码就 exec，然后标记重绘，视口立刻刷新</span>。</p>
-                <p>等于给 Blender 装了一个远程 Python 控制台。相比走 MCP 那类方案，这个做法更轻：不装插件、不依赖第三方库、不用协议约定，发过去的本来就是 bpy 代码。</p>
+                <p>等于给 Blender 装了一个远程 Python 控制台。相比走 MCP 那类方案，这个做法更轻，不装插件、不依赖第三方库、不用协议约定，发过去的本来就是 bpy 代码。</p>
                 <div class="code-block">
 <pre>接收端    live_server.py    监听 127.0.0.1:55117，bpy.app.timers 轮询
 发送端    send.py            python send.py cmd01_clear.py
@@ -248,7 +248,7 @@
                 <p>定时器跑在 Blender 主线程里，所以既不会阻塞界面，也不会因为线程问题炸掉数据。</p>
             </div>
 
-            <h2 class="section-title">📦 模式一：无头五步，从方块到 glb</h2>
+            <h2 class="section-title">模式一，无头五步，从方块到 glb</h2>
             <div class="section-content">
                 <p>批处理这一侧是一串独立脚本，每一步单独可跑、出错只重跑那一步。全程后台无头，不会弹窗，也不干扰正在开的软件。</p>
                 <div class="capability-card">
@@ -257,7 +257,7 @@
                 </div>
                 <div class="capability-card">
                     <h4>② 建模</h4>
-                    <p>方块变低模岩石，核心就三步：二十面体球、噪声位移、随机缩放。换一个数字就换一个形状，这就是参数化建模的最小单元。</p>
+                    <p>方块变低模岩石，核心就三步，二十面体球、噪声位移、随机缩放。换一个数字就换一个形状，这就是参数化建模的最小单元。</p>
                 </div>
                 <div class="capability-card">
                     <h4>③ 批量</h4>
@@ -271,28 +271,28 @@
                     <h4>⑤ 导出</h4>
                     <p>每个资产单独导出 glb，终端逐行打印结果，可以直接拖进引擎或网页里看。到这一步，从建模到交付闭环。</p>
                 </div>
-                <p>五步跑完的产物按阶段留了图，从单个方块一直到最后四族资产的摆盘：</p>
+                <p>五步跑完的产物按阶段留了图，从单个方块一直到最后四族资产的摆盘。</p>
                 <figure style="margin:1rem 0;">
                     <img src="image/BlenderAuto/step1_cube.webp" alt="脚本生成的第一方块" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(170,200,172,0.5); display:block;">
-                    <figcaption style="text-align:center; font-size:0.85rem; color:#7C9A82; margin-top:0.5rem;">第一步：一行代码建出来的方块，全程没开界面</figcaption>
+                    <figcaption style="text-align:center; font-size:0.85rem; color:#7C9A82; margin-top:0.5rem;">第一步，一行代码建出来的方块，全程没开界面</figcaption>
                 </figure>
                 <figure style="margin:1rem 0;">
                     <img src="image/BlenderAuto/step3_batch.webp" alt="批量生成的九个岩石变体" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(170,200,172,0.5); display:block;">
-                    <figcaption style="text-align:center; font-size:0.85rem; color:#7C9A82; margin-top:0.5rem;">第三步：固定种子，一次出九个岩石变体，可复现</figcaption>
+                    <figcaption style="text-align:center; font-size:0.85rem; color:#7C9A82; margin-top:0.5rem;">第三步，固定种子，一次出九个岩石变体，可复现</figcaption>
                 </figure>
                 <figure style="margin:1rem 0;">
                     <img src="image/BlenderAuto/step4_pack.webp" alt="四族九个资产的摆盘渲染" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(170,200,172,0.5); display:block;">
-                    <figcaption style="text-align:center; font-size:0.85rem; color:#7C9A82; margin-top:0.5rem;">第四步：四族资产一次渲染成图，灯光相机也全是脚本写的</figcaption>
+                    <figcaption style="text-align:center; font-size:0.85rem; color:#7C9A82; margin-top:0.5rem;">第四步，四族资产一次渲染成图，灯光相机也全是脚本写的</figcaption>
                 </figure>
             </div>
 
-            <h2 class="section-title">🎬 模式二：实时遥控，物体在视口里长出来</h2>
+            <h2 class="section-title">模式二，实时遥控，物体在视口里长出来</h2>
             <div class="section-content">
-                <p>遥控这一侧攒了三十多条指令，分几波推进，每条都是独立的 py 文件，通过发送脚本下发：</p>
-                <p>· <span class="highlight">建造波</span>：清场、切材质预览、岩石、水晶、草丛、树、布景，七步把场景立起来；</p>
-                <p>· <span class="highlight">炫技波</span>：材质变色、环形批量刷八块石头、秋天配色的树、日落打光、相机推近、转台旋转、最终渲染；</p>
-                <p>· <span class="highlight">加码波</span>：拓扑线框透视、六百株粒子草地、六颗随机种子的岩石变体、二十五只萤火虫、七十二帧转台序列、终极主视图渲染；</p>
-                <p>· <span class="highlight">正式大场景</span>：清场、地形加湖面、三十棵树、道具与云、天空相机、渲染，再做水位修正和补种十八棵树，出修正版成图。</p>
+                <p>遥控这一侧攒了三十多条指令，分几波推进，每条都是独立的 py 文件，通过发送脚本下发。</p>
+                <p>· <span class="highlight">建造波</span>，清场、切材质预览、岩石、水晶、草丛、树、布景，七步把场景立起来；</p>
+                <p>· <span class="highlight">炫技波</span>，材质变色、环形批量刷八块石头、秋天配色的树、日落打光、相机推近、转台旋转、最终渲染；</p>
+                <p>· <span class="highlight">加码波</span>，拓扑线框透视、六百株粒子草地、六颗随机种子的岩石变体、二十五只萤火虫、七十二帧转台序列、终极主视图渲染；</p>
+                <p>· <span class="highlight">正式大场景</span>，清场、地形加湖面、三十棵树、道具与云、天空相机、渲染，再做水位修正和补种十八棵树，出修正版成图。</p>
                 <p>全程是真窗口，物体在视口里逐个生成，可以现场转视角缩放，证明是真几何体而不是贴图。</p>
                 <figure style="margin:1rem 0;">
                     <img src="image/BlenderAuto/remote_render_take4.webp" alt="远程渲染的终极主视图" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(170,200,172,0.5); display:block;">
@@ -300,16 +300,16 @@
                 </figure>
             </div>
 
-            <h2 class="section-title">🌳 正式场景：低模卡通森林</h2>
+            <h2 class="section-title">正式场景，低模卡通森林</h2>
             <div class="section-content">
                 <p>小道具试完之后，目标是覆盖整个浏览视野的正式场景。<span class="highlight">地形高度用数学噪声生成</span>，树林和道具的摆放复用同一个地形高度函数贴地，所以树不会浮空也不会沉进地里。</p>
-                <p>地表颜色按海拔分四档写进顶点色：沙滩、草地、深林、岩峰，材质用属性节点直接读顶点色。这样不用做植被分布图，也不用一张张手刷权重。</p>
+                <p>地表颜色按海拔分四档写进顶点色，沙滩、草地、深林、岩峰，材质用属性节点直接读顶点色。这样不用做植被分布图，也不用一张张手刷权重。</p>
                 <p>第一版出来水位偏高，整个场景看起来像湖上小岛，所以接了一条修正指令把水位压下去、顶点色重刷成以草地为主、打光降过曝，再补种了十八棵树，才出正式成图。</p>
                 <figure style="margin:1rem 0;">
                     <img src="image/BlenderAuto/forest_hero_v2.webp" alt="卡通森林正式成图" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(170,200,172,0.5); display:block;">
                     <figcaption style="text-align:center; font-size:0.85rem; color:#7C9A82; margin-top:0.5rem;">修正版正式成图，水位、顶点色、光照都经过一轮返工</figcaption>
                 </figure>
-                <p>收尾时还多做了两件事：把当前相机取景存成 .blend 工程文件，方便别人自己打开转视角验收；再渲一段环绕动画，让人一眼看到这是三维场景而不是渲染图。</p>
+                <p>收尾时还多做了两件事，把当前相机取景存成 .blend 工程文件，方便别人自己打开转视角验收；再渲一段环绕动画，让人一眼看到这是三维场景而不是渲染图。</p>
                 <div style="max-width:760px; margin:1rem auto; border-radius:12px; overflow:hidden; box-shadow:0 4px 16px rgba(90,130,95,0.18); border:1px solid rgba(170,200,172,0.5);">
                     <video controls muted loop playsinline preload="metadata" style="width:100%; display:block;">
                         <source src="videos/BlenderAuto/forest_turntable_web.mp4" type="video/mp4">
@@ -318,9 +318,9 @@
                 </div>
             </div>
 
-            <h2 class="section-title">🎞️ 出片：帧序列自己合成</h2>
+            <h2 class="section-title">出片，帧序列自己合成</h2>
             <div class="section-content">
-                <p>转台动画的做法是每 0.05 秒改一次相机位置，绕场景一圈后自动停，不阻塞界面。渲染这一段踩了个版本坑：<span class="highlight">当前用的 5.3 版本已经移除了直接输出视频的选项</span>，只能渲 PNG 帧序列，再用外部脚本合成 MP4。</p>
+                <p>转台动画的做法是每 0.05 秒改一次相机位置，绕场景一圈后自动停，不阻塞界面。渲染这一段踩了个版本坑，<span class="highlight">当前用的 5.3 版本已经移除了直接输出视频的选项</span>，只能渲 PNG 帧序列，再用外部脚本合成 MP4。</p>
                 <p>所以流程变成先渲七十二帧到目录，再用带自带二进制的合成脚本编码成片。中间还遇到一次帧尺寸不是十六的倍数，编码器自动补到某个高度，属于正常现象，不影响观看。</p>
                 <div style="max-width:640px; margin:1rem auto; border-radius:12px; overflow:hidden; box-shadow:0 4px 16px rgba(90,130,95,0.18); border:1px solid rgba(170,200,172,0.5);">
                     <video controls muted loop playsinline preload="metadata" style="width:100%; display:block;">
@@ -330,7 +330,7 @@
                 </div>
             </div>
 
-            <h2 class="section-title">💥 提前知道的翻车点</h2>
+            <h2 class="section-title">提前知道的翻车点</h2>
             <div class="section-content">
                 <div class="boundary-box">
                     <p style="margin:0;">· 终端刷一堆弃用警告，是版本提示某个接口未来会移除，不是报错，脚本照跑。</p>
@@ -341,19 +341,19 @@
                 </div>
             </div>
 
-            <h2 class="section-title">🧭 这套东西的意义</h2>
+            <h2 class="section-title">这套东西的意义</h2>
             <div class="section-content">
-                <p>整条链路里人只负责写规则，生成、摆盘、渲染、导出全交给脚本。遥控模式看起来是炫技，实际上它验证了一件更重要的事：<span class="highlight">Blender 可以被当成一个可编程的服务端，而不只是一个手动操作的软件</span>。</p>
-                <p>这句结论放到工具开发里就是：任何重复性的手工步骤，只要能写成 bpy，就能被排进流水线。无头模式适合批量，遥控模式适合演示和调试，两条路共用同一批代码。</p>
+                <p>整条链路里人只负责写规则，生成、摆盘、渲染、导出全交给脚本。遥控模式看起来是炫技，实际上它验证了一件更重要的事，<span class="highlight">Blender 可以被当成一个可编程的服务端，而不只是一个手动操作的软件</span>。</p>
+                <p>这句结论放到工具开发里就是，任何重复性的手工步骤，只要能写成 bpy，就能被排进流水线。无头模式适合批量，遥控模式适合演示和调试，两条路共用同一批代码。</p>
                 <p>下一篇打算把材质那一端也接进来，贴图生成完直接进材质，再进这套批处理，整条链路就真的没人了。</p>
             </div>
 
-            <h2 class="section-title">🔗 相关的几篇</h2>
+            <h2 class="section-title">相关的几篇</h2>
             <div class="section-content">
-                <p>· <a href="blog-pom-texture.html" style="color:#2E7A48;">AI 三通道贴图与 POM 材质工作流</a>：材质那一端怎么自动化。</p>
-                <p>· <a href="blog-procedural-city.html" style="color:#2E7A48;">双引擎程序化城市生成器</a>：同样是把人工摆放变成参数驱动。</p>
-                <p>· <a href="blog-blender-python.html" style="color:#2E7A48;">Blender Python 小白向入门学习日志</a>：这套东西最开始是从那几条基础语法练起来的。</p>
-                <p>· <a href="blog-blender-mcp-workflow.html" style="color:#2E7A48;">Blender MCP 工作流</a>：另一种让 AI 操作 Blender 的路子，可以对照看。</p>
+                <p>· <a href="blog-pom-texture.html" style="color:#2E7A48;">AI 三通道贴图与 POM 材质工作流</a>，材质那一端怎么自动化。</p>
+                <p>· <a href="blog-procedural-city.html" style="color:#2E7A48;">双引擎程序化城市生成器</a>，同样是把人工摆放变成参数驱动。</p>
+                <p>· <a href="blog-blender-python.html" style="color:#2E7A48;">Blender Python 小白向入门学习日志</a>，这套东西最开始是从那几条基础语法练起来的。</p>
+                <p>· <a href="blog-blender-mcp-workflow.html" style="color:#2E7A48;">Blender MCP 工作流</a>，另一种让 AI 操作 Blender 的路子，可以对照看。</p>
             </div>
 
         </div>

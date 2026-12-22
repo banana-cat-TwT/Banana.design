@@ -351,47 +351,47 @@
         <div class="blog-detail-content">
                 <h2 class="section-title">自然语言驱动的 ComfyUI 2D/3D 生图工作流</h2>
                 <div class="section-content">
-                    <p><span class="highlight">从哪开始跟的：</span>秋叶刚开始做这块的时候我就有在看，中间停了一段，今年又重新跟上了。当时只是学一下，手上真正在做的还是游戏和 3D。</p>
+                    <p><span class="highlight">从哪开始跟的，</span>秋叶刚开始做这块的时候我就有在看，中间停了一段，今年又重新跟上了。当时只是学一下，手上真正在做的还是游戏和 3D。</p>
 
-                    <p><span class="highlight">ComfyUI 2D 生图工作流展示：</span>这是两条 2D 图像生成方向的工作流演示，一条是 SDXL Turbo 快速出图，一条是 SDXL Base 常规质量出图，都跑通了从提示词到成图的完整流程。</p>
+                    <p><span class="highlight">ComfyUI 2D 生图工作流展示，</span>这是两条 2D 图像生成方向的工作流演示，一条是 SDXL Turbo 快速出图，一条是 SDXL Base 常规质量出图，都跑通了从提示词到成图的完整流程。</p>
 
-                    <p><span class="highlight">提示词生成器：</span>这条工作流里还接了一个提示词生成器，位置在出图之前。写提示词其实是最费时间的一步，要把脑子里的画面拆成模型认得的标签，风格、画质、构图、光照一项项往上补。接了生成器之后，一句口语化的描述可以先被扩写成成体系的提示词，再送进采样器，人工只需要在结果上删改，不用从零拼标签，同一批图的风格也更容易拉齐。</p>
+                    <p><span class="highlight">提示词生成器，</span>这条工作流里还接了一个提示词生成器，位置在出图之前。写提示词其实是最费时间的一步，要把脑子里的画面拆成模型认得的标签，风格、画质、构图、光照一项项往上补。接了生成器之后，一句口语化的描述可以先被扩写成成体系的提示词，再送进采样器，人工只需要在结果上删改，不用从零拼标签，同一批图的风格也更容易拉齐。</p>
 
                     <p>它替代的是起草这一步，不是定稿。生成器扩写出来的词不一定全对，风格标签有时会和原本的意图打架，最后那几刀还是得人自己删。</p>
 
-                    <p><span class="highlight">Minimax-H3 高清修复：</span>出完图之后接的是 Minimax-H3，一个节点就能把成图放到 12K 级别。放大最容易翻车的地方是细节被磨平，人脸和金属看着还在，纹理已经糊了。这套除了看细节保留，还专门顶过文字这一项，一般的放大模型碰到文字会直接糊成一片，能扛住才敢往外用。</p>
+                    <p><span class="highlight">Minimax-H3 高清修复，</span>出完图之后接的是 Minimax-H3，一个节点就能把成图放到 12K 级别。放大最容易翻车的地方是细节被磨平，人脸和金属看着还在，纹理已经糊了。这套除了看细节保留，还专门顶过文字这一项，一般的放大模型碰到文字会直接糊成一片，能扛住才敢往外用。</p>
 
-                    <p>参考视频：<a href="https://b23.tv/QayNTa4" target="_blank" rel="noopener" style="color:#8a4abb;">Minimax-H3 图像高清修复新王，一个节点直出 12K</a>。</p>
+                    <p>参考视频，<a href="https://b23.tv/QayNTa4" target="_blank" rel="noopener" style="color:#8a4abb;">Minimax-H3 图像高清修复新王，一个节点直出 12K</a>。</p>
 
-                    <p><span class="highlight">挂画风与光影 LoRA 又不打乱构图：</span>这类 LoRA 最容易出的问题是，挂上之后画风是变了，人物姿态和画面结构也跟着被重排。解决办法是把出图拆成两遍。第一遍跑满降噪，24 步、CFG 4.5，采样器 dpmpp_2m_sde_gpu 配 beta57，先让构图、姿态、场景关系定下来。然后把 latent 按 1.5 倍放大，第二遍换成 16 步、CFG 3.5 的 euler 配 simple，降噪压到 0.55，只做细化。第二遍降噪低，模型没多少余地去重排画面，构图自然被保住，而画风与光影是在这一步被补进去的。</p>
+                    <p><span class="highlight">挂画风与光影 LoRA 又不打乱构图，</span>这类 LoRA 最容易出的问题是，挂上之后画风是变了，人物姿态和画面结构也跟着被重排。解决办法是把出图拆成两遍。第一遍跑满降噪，24 步、CFG 4.5，采样器 dpmpp_2m_sde_gpu 配 beta57，先让构图、姿态、场景关系定下来。然后把 latent 按 1.5 倍放大，第二遍换成 16 步、CFG 3.5 的 euler 配 simple，降噪压到 0.55，只做细化。第二遍降噪低，模型没多少余地去重排画面，构图自然被保住，而画风与光影是在这一步被补进去的。</p>
 
-                    <p>强度靠 LoRA 权重分组来控制。多个 LoRA 用 rgthree 的 Power Lora Loader 挂在一起，逐个给权重：画风类压到 0.08 这种很低的位置，只取氛围；基础增强类给 0.81；另外几个风格与细节补丁给满 1.00。哪个拉过头就把哪个往下调，不用重建整条工作流。</p>
+                    <p>强度靠 LoRA 权重分组来控制。多个 LoRA 用 rgthree 的 Power Lora Loader 挂在一起，逐个给权重，画风类压到 0.08 这种很低的位置，只取氛围；基础增强类给 0.81；另外几个风格与细节补丁给满 1.00。哪个拉过头就把哪个往下调，不用重建整条工作流。</p>
 
-                    <p>实际跑起来，分辨率 1200 乘 768，第一遍约 33 秒，缩放 latent 只要 0.03 秒，第二遍约 68 秒。整条链路最费时间的不是放大，而是第二遍细化。参考视频：<a href="https://b23.tv/pStZqBh" target="_blank" rel="noopener" style="color:#8a4abb;">极简工作流，Anima 如何在不影响原生构图的情况下优雅地加载画风光影 LoRA</a>。</p>
+                    <p>实际跑起来，分辨率 1200 乘 768，第一遍约 33 秒，缩放 latent 只要 0.03 秒，第二遍约 68 秒。整条链路最费时间的不是放大，而是第二遍细化。参考视频，<a href="https://b23.tv/pStZqBh" target="_blank" rel="noopener" style="color:#8a4abb;">极简工作流，Anima 如何在不影响原生构图的情况下优雅地加载画风光影 LoRA</a>。</p>
 
-                    <p><span class="highlight">极速路线与模型选型：</span>同一套思路还能往速度上压，写实方向也能出细节，单张 42 秒左右。模型用的是 AniFrame 这个系列，页面上的版本已经更新到 v1.2，bf16 权重体积约 265 MB，属于轻量档，普通机器也跑得动。参考视频：<a href="https://b23.tv/LaFRZ2o" target="_blank" rel="noopener" style="color:#8a4abb;">Anima 工作流，写实极速，这样的细节只需要 42 秒</a>。</p>
+                    <p><span class="highlight">极速路线与模型选型，</span>同一套思路还能往速度上压，写实方向也能出细节，单张 42 秒左右。模型用的是 AniFrame 这个系列，页面上的版本已经更新到 v1.2，bf16 权重体积约 265 MB，属于轻量档，普通机器也跑得动。参考视频，<a href="https://b23.tv/LaFRZ2o" target="_blank" rel="noopener" style="color:#8a4abb;">Anima 工作流，写实极速，这样的细节只需要 42 秒</a>。</p>
 
-                    <p><span class="highlight">顺便记一下评论区里的模型对比：</span>有人问 Kera2 和 Anima 最大的不同，下面的回答挺具体。Kera2 的理解力更好，能直接吃中文提示词，写实和二次元都能出；Anima 的定位更偏二次元。门槛也不一样，Kera2 至少要吃 8 到 12G 显存，Anima 6G 就能跑起来。还有一条提到 Anima 原生支持的角色更多。这些是评论区里的使用经验，不同机器和用途下会有出入，选之前最好按自己的显存和画风需求各跑几张。</p>
+                    <p><span class="highlight">顺便记一下评论区里的模型对比，</span>有人问 Kera2 和 Anima 最大的不同，下面的回答挺具体。Kera2 的理解力更好，能直接吃中文提示词，写实和二次元都能出；Anima 的定位更偏二次元。门槛也不一样，Kera2 至少要吃 8 到 12G 显存，Anima 6G 就能跑起来。还有一条提到 Anima 原生支持的角色更多。这些是评论区里的使用经验，不同机器和用途下会有出入，选之前最好按自己的显存和画风需求各跑几张。</p>
 
-                    <p><span class="highlight">异常浏览器（Anomalous Model Browser）1.59：</span>ComfyUI 里管模型的插件，能做模型卡片浏览、找图和提示词管理。最实用的一点是补齐工作流缺失的模型，拿到别人的工作流却缺一堆模型的时候，它能一次装齐。前提是分享工作流的人也装了这个插件，或者对方的节点来自 ComfyUI 官方模板，不然对不上。装法是打开 ComfyUI 管理器搜 Anomalous，已经装过的直接点更新再重启。</p>
+                    <p><span class="highlight">异常浏览器（Anomalous Model Browser）1.59，</span>ComfyUI 里管模型的插件，能做模型卡片浏览、找图和提示词管理。最实用的一点是补齐工作流缺失的模型，拿到别人的工作流却缺一堆模型的时候，它能一次装齐。前提是分享工作流的人也装了这个插件，或者对方的节点来自 ComfyUI 官方模板，不然对不上。装法是打开 ComfyUI 管理器搜 Anomalous，已经装过的直接点更新再重启。</p>
 
-                    <p>项目地址：<a href="https://github.com/DemonGatanjieu/Anomalous_Model_Browser" target="_blank" rel="noopener" style="color:#8a4abb;">Anomalous_Model_Browser</a>。一键补齐那期的讲解：<a href="https://b23.tv/ePr1v7h" target="_blank" rel="noopener" style="color:#8a4abb;">拿到别人的 ComfyUI 工作流缺一堆模型？我做的插件能帮你一键补齐</a>。</p>
+                    <p>项目地址，<a href="https://github.com/DemonGatanjieu/Anomalous_Model_Browser" target="_blank" rel="noopener" style="color:#8a4abb;">Anomalous_Model_Browser</a>。一键补齐那期的讲解，<a href="https://b23.tv/ePr1v7h" target="_blank" rel="noopener" style="color:#8a4abb;">拿到别人的 ComfyUI 工作流缺一堆模型？我做的插件能帮你一键补齐</a>。</p>
 
-                    <p><span class="highlight">Qwen2.1 姿势插件：</span>用来精确控制姿势和镜头角度的插件，终极版把角度和姿势的上限基本放开了，单人和双人都能摆。需要复现某个特定构图、或者批量出同一姿势不同角度的图时很省事。显存门槛 8G 就能跑，不算高。参考视频：<a href="https://b23.tv/b8KoE30" target="_blank" rel="noopener" style="color:#8a4abb;">真！Qwen2.1 姿势插件终极版，无限角度加无限姿势，支持单人双人</a>。</p>
+                    <p><span class="highlight">Qwen2.1 姿势插件，</span>用来精确控制姿势和镜头角度的插件，终极版把角度和姿势的上限基本放开了，单人和双人都能摆。需要复现某个特定构图、或者批量出同一姿势不同角度的图时很省事。显存门槛 8G 就能跑，不算高。参考视频，<a href="https://b23.tv/b8KoE30" target="_blank" rel="noopener" style="color:#8a4abb;">真！Qwen2.1 姿势插件终极版，无限角度加无限姿势，支持单人双人</a>。</p>
 
                     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin: 1rem 0;">
                         <video src="videos/ComfyUI-2D/SDXL-Turbo_web.mp4" controls muted loop playsinline preload="none" style="width: 100%; border-radius: 8px; display: block;"></video>
                         <video src="videos/ComfyUI-2D/SDXL-Base_web.mp4" controls muted loop playsinline preload="none" style="width: 100%; border-radius: 8px; display: block;"></video>
                     </div>
 
-                    <p><span class="highlight">关于文档：</span>做这类技术开发，一般都会配套输出文档。早在 2025 年 9、10 月，我在元梦之星项目组翻大量文档、快速了解整个项目、引擎和资产库时，接触到 AI 在引擎里承担的自动化能力（比如自动提醒），引擎本身也内置了 AI 相关的自动化文档。从那时起我便认识到，AI 自动化这类工作会配备设计文档、使用文档和介绍文档，用于向项目组说明这些能力是做什么、怎么用的。下面是初期阶段性输出的流程文档，以及阶段性输出的各文档：</p>
+                    <p><span class="highlight">关于文档，</span>做这类技术开发，一般都会配套输出文档。早在 2025 年 9、10 月，我在元梦之星项目组翻大量文档、快速了解整个项目、引擎和资产库时，接触到 AI 在引擎里承担的自动化能力（比如自动提醒），引擎本身也内置了 AI 相关的自动化文档。从那时起我便认识到，AI 自动化这类工作会配备设计文档、使用文档和介绍文档，用于向项目组说明这些能力是做什么、怎么用的。下面是初期阶段性输出的流程文档，以及阶段性输出的各文档。</p>
 
                     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin: 1rem 0;">
                         <video src="videos/ComfyUI-2D/最初期阶段性输出流程文档1_web.mp4" controls muted loop playsinline preload="none" style="width: 100%; border-radius: 8px; display: block;"></video>
                         <video src="videos/ComfyUI-2D/阶段性输出各文档1_web.mp4" controls muted loop playsinline preload="none" style="width: 100%; border-radius: 8px; display: block;"></video>
                     </div>
 
-                    <p>下面是第一次跑 ComfyUI 生图时的两组过程录制，其中第二组成图质量更好，我把它排在前面。第二组的产物按顺序是：四版小样来回调去塑料感，然后是 AI 出的第一张测试图、一次出的 20 张测试图整组，还有最终挑出来的试测图。把它们和过程视频对照着看，就是当时从零到跑通第一张图的完整过程。</p>
+                    <p>下面是第一次跑 ComfyUI 生图时的两组过程录制，其中第二组成图质量更好，我把它排在前面。第二组的产物按顺序是，四版小样来回调去塑料感，然后是 AI 出的第一张测试图、一次出的 20 张测试图整组，还有最终挑出来的试测图。把它们和过程视频对照着看，就是当时从零到跑通第一张图的完整过程。</p>
 
                     <video src="videos/ComfyUI-2D/用自然语言操控AI第一次跑ComfyUI生图的试测图2_web.mp4" controls muted loop playsinline preload="none" style="width: 100%; max-width: 720px; border-radius: 8px; display: block; margin: 0 auto 1rem;"></video>
 
@@ -473,29 +473,29 @@
                         <figcaption style="font-size: 0.85rem; color: #7a6a9a; margin-top: 0.5rem;">同一组二次元角色提示词，基础模型试错的 15 组跑图对比</figcaption>
                     </figure>
 
-                    <p>我对着原图把这一组又过了一遍，基本没有能直接用的图，问题集中在下面几类：</p>
+                    <p>我对着原图把这一组又过了一遍，基本没有能直接用的图，问题集中在下面几类。</p>
 
                     <ul style="margin: 0 0 1rem 1.5rem; line-height: 1.8;">
-                        <li><strong>空白输出：</strong>11、12 号只有一片灰紫色底，画面上什么都没有，是采样没跑完或者 VAE 解码失败，直接出了空图。</li>
-                        <li><strong>色块碎裂：</strong>这是最普遍的一类，像 1 号、13 号那样，整张画面被撕成马赛克状的碎片色块，像低多边形或者没去噪干净的半成品，五官糊成一片，细节全丢。</li>
-                        <li><strong>脏色块与伪色：</strong>红发和衣物交界处冒出暗紫、褐色杂色块，是色块碎裂连带出来的伪色。</li>
-                        <li><strong>高饱和与过曝：</strong>红与蓝青对比拉得过强，局部色彩溢出，看着发脏发闷。</li>
+                        <li><strong>空白输出，</strong>11、12 号只有一片灰紫色底，画面上什么都没有，是采样没跑完或者 VAE 解码失败，直接出了空图。</li>
+                        <li><strong>色块碎裂，</strong>这是最普遍的一类，像 1 号、13 号那样，整张画面被撕成马赛克状的碎片色块，像低多边形或者没去噪干净的半成品，五官糊成一片，细节全丢。</li>
+                        <li><strong>脏色块与伪色，</strong>红发和衣物交界处冒出暗紫、褐色杂色块，是色块碎裂连带出来的伪色。</li>
+                        <li><strong>高饱和与过曝，</strong>红与蓝青对比拉得过强，局部色彩溢出，看着发脏发闷。</li>
                     </ul>
 
                     <p>这组试错的根子其实在基础模型本身，同一组提示词换不同模型跑，有的直接空白，有的碎成色块，没几个能用的。这些靠换模型、加步数、调分辨率和匹配的 VAE 来缓解，也正是因为要反复试错，才攒下这 15 组对比。</p>
 
-                    <p>对应这四类毛病，解决思路是：</p>
+                    <p>对应这四类毛病，解决思路是。</p>
 
                     <ul style="margin: 0 0 1rem 1.5rem; line-height: 1.8;">
-                        <li><strong>空白输出：</strong>显式接一个匹配的 VAE 覆盖主模型自带的，再看控制台有没有节点报错，还不行就降分辨率或 batch size 排除显存不够。</li>
-                        <li><strong>色块碎裂：</strong>先换基础模型，这是主因；再逐步加步数、换采样器和 scheduler 组合，确认模型文件是完整下载的。</li>
-                        <li><strong>脏色块与伪色：</strong>降 cfg 到 4 到 7 之间，色块问题解决后伪色多半会跟着消失。</li>
-                        <li><strong>高饱和与过曝：</strong>同样先降 cfg，负向提示词里加过度饱和、过曝这类词压一压，scheduler 换 karras 会更细腻。</li>
+                        <li><strong>空白输出，</strong>显式接一个匹配的 VAE 覆盖主模型自带的，再看控制台有没有节点报错，还不行就降分辨率或 batch size 排除显存不够。</li>
+                        <li><strong>色块碎裂，</strong>先换基础模型，这是主因；再逐步加步数、换采样器和 scheduler 组合，确认模型文件是完整下载的。</li>
+                        <li><strong>脏色块与伪色，</strong>降 cfg 到 4 到 7 之间，色块问题解决后伪色多半会跟着消失。</li>
+                        <li><strong>高饱和与过曝，</strong>同样先降 cfg，负向提示词里加过度饱和、过曝这类词压一压，scheduler 换 karras 会更细腻。</li>
                     </ul>
 
                     <p>简单说，这套试错里换基础模型是第一步，模型不对后面怎么调都白搭；模型对了，再回来微调步数、cfg 和 VAE，图就能稳住。</p>
 
-                    <p>AI 出的一组二次元风格角色：</p>
+                    <p>AI 出的一组二次元风格角色。</p>
 
                     <video src="videos/ComfyUI-2D/ai出的一组二次元风格角色1_web.mp4" autoplay controls muted loop playsinline preload="none" style="width: 100%; max-width: 480px; border-radius: 8px; display: block; margin: 0 auto 1rem;"></video>
 
@@ -511,27 +511,27 @@
                         <figcaption style="font-size: 0.85rem; color: #7a6a9a; margin-top: 0.5rem;">AI 出的第二组二次元风格角色半身图</figcaption>
                     </figure>
 
-                    <p><span class="highlight">LoRA 炼丹与角色重绘：</span>除了直接用底模生图，我还完整跑过一条「先炼风格 LoRA，再挂进 ComfyUI 重绘角色」的链路，分两段走。</p>
+                    <p><span class="highlight">LoRA 炼丹与角色重绘，</span>除了直接用底模生图，我还完整跑过一条「先炼风格 LoRA，再挂进 ComfyUI 重绘角色」的链路，分两段走。</p>
 
-                    <p><span class="highlight">一句话定位：</span>自采数据、自定风格，独立完成二次元角色 LoRA 的素材生成、训练与调参，实现同一角色的风格一致性重绘。</p>
+                    <p><span class="highlight">一句话定位，</span>自采数据、自定风格，独立完成二次元角色 LoRA 的素材生成、训练与调参，实现同一角色的风格一致性重绘。</p>
 
                     <p>先炼 LoRA。训练集不扒网图，而是用 SDXL 底模自己生成 20 张风格统一的二次元立绘，红白黑配色加金色装饰、蓝天白云背景、赛璐璐加厚涂，主体换不同发色、服装和姿势来避免过拟合，版权也干净。打标用 WD14 Tagger 批量出标签，在最前面统一加触发词 taoleartstyle，再把只属于背景的蓝天、白云标签删掉几个，防止 LoRA 学到死背景。</p>
 
-                    <p>训练在 Kohya_ss 里跑，关键参数：底模 SDXL base、分辨率 1024×1024、rank 16、alpha 8、优化器 AdamW8bit、学习率 1e-4、scheduler cosine_with_restarts、warmup 5%、共 1500 步、每 500 步存一版，用 TensorBoard 看 loss 曲线，最后取风格和泛化最平衡的那一版。炼完拿三组通用 prompt 做迁移测试，人物、动物、场景各一句，看风格有没有正确带过去，同时看有没有过拟合到死背景、手部畸变。</p>
+                    <p>训练在 Kohya_ss 里跑，关键参数，底模 SDXL base、分辨率 1024×1024、rank 16、alpha 8、优化器 AdamW8bit、学习率 1e-4、scheduler cosine_with_restarts、warmup 5%、共 1500 步、每 500 步存一版，用 TensorBoard 看 loss 曲线，最后取风格和泛化最平衡的那一版。炼完拿三组通用 prompt 做迁移测试，人物、动物、场景各一句，看风格有没有正确带过去，同时看有没有过拟合到死背景、手部畸变。</p>
 
-                    <p>再重绘。把炼好的 LoRA 挂进 ComfyUI：Load Checkpoint 载 SDXL base，接 LoraLoader 叠风格，目标角色线稿同时喂给 ControlNet 的 OpenPose 锁姿态、Lineart 锁构图，进 KSampler 采样、VAE Decode 解码，最后 RealESRGAN 超分修细节。ControlNet 必须用 SDXL 版，采样器 DPM++ 2M Karras、30 步、CFG 7，画幅 1024×1536 竖版立绘，固定 seed。</p>
+                    <p>再重绘。把炼好的 LoRA 挂进 ComfyUI，Load Checkpoint 载 SDXL base，接 LoraLoader 叠风格，目标角色线稿同时喂给 ControlNet 的 OpenPose 锁姿态、Lineart 锁构图，进 KSampler 采样、VAE Decode 解码，最后 RealESRGAN 超分修细节。ControlNet 必须用 SDXL 版，采样器 DPM++ 2M Karras、30 步、CFG 7，画幅 1024×1536 竖版立绘，固定 seed。</p>
 
-                    <p>LoRA 权重做了 0.6 / 0.8 / 1.0 三档对比：0.6 风格偏弱，1.0 出现背景固化和手部畸变，最后 0.8 是风格和角色平衡的取值。三个核心优化点：风格不够就强化触发词和风格词、权重提到 0.8；姿态崩就叠加 OpenPose 加 Lineart 锁关键点和构图；过拟合就加场景词多样性、权重压到 0.9 以下、负向加坏手坏手指，再用超分修细节。</p>
+                    <p>LoRA 权重做了 0.6 / 0.8 / 1.0 三档对比，0.6 风格偏弱，1.0 出现背景固化和手部畸变，最后 0.8 是风格和角色平衡的取值。三个核心优化点，风格不够就强化触发词和风格词、权重提到 0.8；姿态崩就叠加 OpenPose 加 Lineart 锁关键点和构图；过拟合就加场景词多样性、权重压到 0.9 以下、负向加坏手坏手指，再用超分修细节。</p>
 
                     <p>年初那会儿我在算力云上既用 LoRA 跑过图，也搭过混元 3D 的 ComfyUI 工作流跑过模型。远程付费主机像黑盒，任务丢进去就只能干等结果，看不见中间过程。现在换成自己主机跑 ComfyUI，节点式工作流把每一步都摊在眼前，出到哪、卡在哪一眼就能看到，这种及时反馈是远程算力云给不了的。本地跑慢一点也值，因为能清楚知道它运行到了什么地方，心里有底。</p>
 
-                    <p><span class="highlight">结构速查：</span>关于 ComfyUI 的节点链路、采样参数、模型目录和常见报错，我单独整理成了一篇 <a href="blog-comfyui-guide.html" class="btn-jump">ComfyUI 入门与速查</a>。这篇日志只保留实际跑过的记录。</p>
+                    <p><span class="highlight">结构速查，</span>关于 ComfyUI 的节点链路、采样参数、模型目录和常见报错，我单独整理成了一篇 <a href="blog-comfyui-guide.html" class="btn-jump">ComfyUI 入门与速查</a>。这篇日志只保留实际跑过的记录。</p>
 
-                    <p><span class="highlight">对照阅读：</span>想看同一目标下的另一种做法，可以看 <a href="blog-hunyuan-official.html" class="btn-jump">混元 3D 工作流日志</a>里的「官方平台资产生成工作流」和三视图生成视频。那边是<span class="highlight">平台点选式</span>：人按「生成、拓扑、贴图、绑定」逐模块选择并分环节验收，属于半自动；本节这套是<span class="highlight">自然语言 Agent 驱动</span>：由 Agent 拆解任务、调用工具并回收结果。两者自动化程度不同，但任务定义和最终美术验收仍然都要靠人。</p>
+                    <p><span class="highlight">对照阅读，</span>想看同一目标下的另一种做法，可以看 <a href="blog-hunyuan-official.html" class="btn-jump">混元 3D 工作流日志</a>里的「官方平台资产生成工作流」和三视图生成视频。那边是<span class="highlight">平台点选式</span>，人按「生成、拓扑、贴图、绑定」逐模块选择并分环节验收，属于半自动；本节这套是<span class="highlight">自然语言 Agent 驱动</span>，由 Agent 拆解任务、调用工具并回收结果。两者自动化程度不同，但任务定义和最终美术验收仍然都要靠人。</p>
 
-                    <p><span class="highlight">延伸阅读：</span>2D 生图和 LoRA 这条链路整理成了 <a href="blog-ai-art-pipeline.html" class="btn-jump">AI 美术生产管线：从零到一</a>，从底模选型、炼丹到重绘串成一条可复用的线。</p>
+                    <p><span class="highlight">延伸阅读，</span>2D 生图和 LoRA 这条链路整理成了 <a href="blog-ai-art-pipeline.html" class="btn-jump">AI 美术生产管线，从零到一</a>，从底模选型、炼丹到重绘串成一条可复用的线。</p>
 
-                    <p><span class="highlight">算力云部署：</span>当时 LoRA 是在算力云上跑的，那台远程主机怎么从零部署、一天内跑通训练流程，记在 <a href="blog-cloud-computing.html" class="btn-jump">云计算部署开发日志</a>。</p>
+                    <p><span class="highlight">算力云部署，</span>当时 LoRA 是在算力云上跑的，那台远程主机怎么从零部署、一天内跑通训练流程，记在 <a href="blog-cloud-computing.html" class="btn-jump">云计算部署开发日志</a>。</p>
                 </div>
 
                 <a href="index.html#blog" class="btn-back">返回博客列表</a>
@@ -563,7 +563,7 @@
     </footer>
 
         <script>
-        // 联系方式混淆渲染：只对真人显示，爬虫抓源码拿不到
+        // 联系方式混淆渲染，只对真人显示，爬虫抓源码拿不到
         (function () {
             var PHONE = '198' + '5925' + '6157';
             var EMAIL = PHONE + '@' + '163' + '.com';

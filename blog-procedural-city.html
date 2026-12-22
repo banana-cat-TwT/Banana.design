@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="程序化城市生成工具：一份共享配置同时驱动 Unity 与 UE 两套实现，路网、地块、体块三级生成，改一个 JSON 两边城市一起变。">
+    <meta name="description" content="程序化城市生成工具，一份共享配置同时驱动 Unity 与 UE 两套实现，路网、地块、体块三级生成，改一个 JSON 两边城市一起变。">
     <title>双引擎程序化城市生成器 - 巴拿拿猫的个人网站</title>
     <link rel="stylesheet" href="style.css">
     <style>
@@ -13,7 +13,7 @@
         }
 
         .blog-detail-container {
-            max-width: 940px;
+            max-width: 1000px;
             margin: 0 auto;
             padding: 2rem;
         }
@@ -217,7 +217,7 @@
     <div class="blog-detail-container">
         <div class="blog-detail-header">
             <h1 class="blog-detail-title">双引擎程序化城市生成器</h1>
-            <p class="blog-detail-subtitle">2026年12月21日 · 一份配置，两套引擎，改一个 JSON 城市整体变形</p>
+            <p class="blog-detail-subtitle">2026年12月 · 一份配置，两套引擎，改一个 JSON 城市整体变形</p>
             <div class="blog-tags">
                 <span class="blog-tag">程序化生成</span>
                 <span class="blog-tag">Unity</span>
@@ -228,13 +228,13 @@
         </div>
 
         <div class="blog-detail-content">
-            <h2 class="section-title">🏙️ 起因</h2>
+            <h2 class="section-title">起因</h2>
             <div class="section-content">
-                <p>场景里的城市部分一直是最占时间的：楼要一栋栋摆，间距、层高、色彩都得逐个调，改一次整体布局几乎等于重做。我想要的其实很简单，<span class="highlight">把「城市长什么样」这件事抽成一份参数，剩下的交给程序去长</span>。</p>
+                <p>场景里的城市部分一直是最占时间的，楼要一栋栋摆，间距、层高、色彩都得逐个调，改一次整体布局几乎等于重做。我想要的其实很简单，<span class="highlight">把「城市长什么样」这件事抽成一份参数，剩下的交给程序去长</span>。</p>
                 <p>项目里同时有 Unity 和 UE 两条线，所以这东西不能只写一遍。如果两个引擎各写一套，参数迟早会跑偏，最后变成两份互相对不上的代码。于是这次从一开始就按<span class="highlight">共享配置、双引擎实现</span>的结构来做。<span class="status-pill">代码完成，待实机编译</span></p>
             </div>
 
-            <h2 class="section-title">📦 目录结构：共享层 + 两个实现层</h2>
+            <h2 class="section-title">目录结构，共享层 + 两个实现层</h2>
             <div class="section-content">
                 <div class="code-block">
 <pre>ProceduralCity_Full/
@@ -251,7 +251,7 @@
                 <p>00_SHARED 这一层是整个工具的地基。它不含任何一行引擎代码，只有一份参数、一份字段说明、一份伪码。<span class="highlight">谁能读它，谁就能生成同一座城</span>。</p>
             </div>
 
-            <h2 class="section-title">📐 三条同步原则</h2>
+            <h2 class="section-title">三条同步原则</h2>
             <div class="section-content">
                 <div class="capability-card">
                     <h4>① 配置同源</h4>
@@ -267,7 +267,7 @@
                 </div>
             </div>
 
-            <h2 class="section-title">🧩 配置长这样</h2>
+            <h2 class="section-title">配置长这样</h2>
             <div class="section-content">
                 <p>一共十几个字段，覆盖城市规模、路宽、楼高上限、建楼概率、公园比例和四组颜色。颜色统一用 RGBA 四位浮点数组，不用 hex、也不用各引擎自己的颜色序列化格式，这是跨引擎最稳的表示方式。</p>
                 <div class="code-block">
@@ -290,18 +290,18 @@
                 <p>把 city_blocks 从 12 改成 20，把建楼概率从 0.75 压到 0.5，两个引擎里跑出来的城市会一起变密或变稀疏，颜色也会同步跟着变。</p>
             </div>
 
-            <h2 class="section-title">🏗️ 生成三级：路网、地块、体块</h2>
+            <h2 class="section-title">生成三级，路网、地块、体块</h2>
             <div class="section-content">
-                <p>整个生成过程是三步推进的，每一级只依赖上一级：</p>
+                <p>整个生成过程是三步推进的，每一级只依赖上一级。</p>
                 <p><span class="highlight">第一级，路网</span>。按街区数量算出整体范围，然后在一个方向上铺等距的竖向道路，另一个方向铺横向道路。这一步定下了城市的骨架，后面所有内容都落在格子之间。</p>
-                <p><span class="highlight">第二级，街区切地块</span>。每个格子用噪声判定是不是公园，比例由配置里的公园占比控制，命中就只撒树不建楼。没命中的格子做一次递归二分：按长宽比决定这一刀是横切还是竖切，切点位置带随机浮动，切到第三层或者剩下的地块小于五米就停。</p>
-                <p><span class="highlight">第三级，地块长楼</span>。每块地按建楼概率筛一次，留下的按地块尺寸缩进一米作为楼基，高度由三个因素叠加决定：<span class="highlight">离城市中心的距离衰减、一层噪声、随机浮动</span>。越靠中心越高，边缘逐渐压低，整体就有了城市的天际线轮廓。</p>
+                <p><span class="highlight">第二级，街区切地块</span>。每个格子用噪声判定是不是公园，比例由配置里的公园占比控制，命中就只撒树不建楼。没命中的格子做一次递归二分，按长宽比决定这一刀是横切还是竖切，切点位置带随机浮动，切到第三层或者剩下的地块小于五米就停。</p>
+                <p><span class="highlight">第三级，地块长楼</span>。每块地按建楼概率筛一次，留下的按地块尺寸缩进一米作为楼基，高度由三个因素叠加决定，<span class="highlight">离城市中心的距离衰减、一层噪声、随机浮动</span>。越靠中心越高，边缘逐渐压低，整体就有了城市的天际线轮廓。</p>
                 <p>楼的颜色按自身高度在配置里的低色和高色之间插值，再做一点随机扰动。所以矮楼偏灰蓝、高楼偏暖白，一片楼看过去自然有层次，不用手动画。</p>
             </div>
 
-            <h2 class="section-title">⚡ 两边各自的渲染层</h2>
+            <h2 class="section-title">两边各自的渲染层</h2>
             <div class="section-content">
-                <p>算法一致，但两个引擎的性能手段不一样，这一层各管各的：</p>
+                <p>算法一致，但两个引擎的性能手段不一样，这一层各管各的。</p>
                 <div class="code-block">
 <pre>合批     Unity  Mesh.CombineMeshes + 顶点色
          UE     InstancedStaticMeshComponent
@@ -315,28 +315,28 @@
                 <p>Unity 侧走的是合并网格加顶点色，一次 Draw Call 出整座城。UE 侧走实例化静态网格，颜色按桶分组，每种颜色一个组件。两边都没有去碰「一栋楼一个 Actor」那种最贵的做法。</p>
             </div>
 
-            <h2 class="section-title">🎛️ 怎么用</h2>
+            <h2 class="section-title">怎么用</h2>
             <div class="section-content">
-                <p>Unity 侧：把 ProceduralCity 目录整个放进项目的 Assets，编译完菜单会多出 Tools 下的生成器入口。面板上调参数，点生成，场景里出现一个根节点，城市就在下面长出来。要接共享配置，生成之前先加载一次 JSON 转成配置对象。</p>
-                <p>UE 侧：插件目录放进项目的 Plugins，打开项目时提示编译模块选是。之后可以在 Python 控制台里直接调生成和清空两个接口，也可以走蓝图。</p>
+                <p>Unity 侧，把 ProceduralCity 目录整个放进项目的 Assets，编译完菜单会多出 Tools 下的生成器入口。面板上调参数，点生成，场景里出现一个根节点，城市就在下面长出来。要接共享配置，生成之前先加载一次 JSON 转成配置对象。</p>
+                <p>UE 侧，插件目录放进项目的 Plugins，打开项目时提示编译模块选是。之后可以在 Python 控制台里直接调生成和清空两个接口，也可以走蓝图。</p>
                 <div class="tip-box">
-                    <p style="margin:0;">这种「面板点一下」和「一行代码调用」两条路都要留，是因为实际用起来场景不同：调形态时想立刻看到结果，接自动化流程时想纯脚本驱动。少一条就得来回切工具。</p>
+                    <p style="margin:0;">这种「面板点一下」和「一行代码调用」两条路都要留，是因为实际用起来场景不同，调形态时想立刻看到结果，接自动化流程时想纯脚本驱动。少一条就得来回切工具。</p>
                 </div>
             </div>
 
-            <h2 class="section-title">⚠️ 已知限制</h2>
+            <h2 class="section-title">已知限制</h2>
             <div class="section-content">
                 <div class="boundary-box">
-                    <p style="margin:0;">· 开发环境里没有装 Unity 和 UE，所以这一版只做了静态校验：JSON 合法性、括号平衡、两边字段名逐字对齐。<span class="highlight">没有实机编译过</span>，报错需要贴控制台日志逐行修。</p>
+                    <p style="margin:0;">· 开发环境里没有装 Unity 和 UE，所以这一版只做了静态校验，JSON 合法性、括号平衡、两边字段名逐字对齐。<span class="highlight">没有实机编译过</span>，报错需要贴控制台日志逐行修。</p>
                     <p style="margin:0.35rem 0 0 0;">· 两个引擎的随机数发生器不一样，Unity 用 System.Random，UE 用 FRandomStream，同一个种子出来的楼不会逐栋一致。这一版的目标是<span class="highlight">参数同步</span>，改配置两边一起变、形态接近，不是像素级一致。</p>
                     <p style="margin:0.35rem 0 0 0;">· 噪声实现也不同，Unity 的 Perlin 和 UE 的 Perlin 分布略有差异，所以公园位置不会完全相同。</p>
                     <p style="margin:0.35rem 0 0 0;">· UE 那边的颜色分桶依赖材质的参数名，不同版本命名有出入。颜色没上去就换一个带底色参数的材质，几何本身不受影响。</p>
                     <p style="margin:0.35rem 0 0 0;">· UE 这一版是编辑器内生成，要在运行时生成得把模块类型从 Editor 改成 Runtime。</p>
                 </div>
-                <p>如果真要逐栋一致，路子是有的：不走现场生成，改成由共享配置导出一张完整的体块数据表，两边只负责读表渲染。这样随机性只存在一次，两边就必然对齐。这一版没做，是因为参数同步已经够解决眼下的需求，先跑起来再说。</p>
+                <p>如果真要逐栋一致，路子是有的，不走现场生成，改成由共享配置导出一张完整的体块数据表，两边只负责读表渲染。这样随机性只存在一次，两边就必然对齐。这一版没做，是因为参数同步已经够解决眼下的需求，先跑起来再说。</p>
             </div>
 
-            <h2 class="section-title">🔭 下一轮</h2>
+            <h2 class="section-title">下一轮</h2>
             <div class="section-content">
                 <p>① 立面细节，窗户、阳台、屋顶道具，现在体块是光板，加上这些才有居住感；</p>
                 <p>② 道路曲线化，现在全是正交网格，真实城市很少有笔直到底的路；</p>
@@ -344,17 +344,17 @@
                 <p>④ 接进项目场景当背景城镇，这也是做这套工具的直接动因。</p>
             </div>
 
-            <h2 class="section-title">🧭 这套结构真正的价值</h2>
+            <h2 class="section-title">这套结构真正的价值</h2>
             <div class="section-content">
                 <p>写生成器本身不难，难的是<span class="highlight">不让两套实现慢慢跑偏</span>。共享配置加伪码锁算法这套做法，表面上多了一层抽象，实际上省掉的是后期无穷的对账。以后再加第三个引擎，只要照着伪码实现一次，配置照样通用。</p>
                 <p>同一套思路也能用在别的生成内容上，比如道具、植被、地形，凡是「参数决定形态」的东西都可以这么拆。</p>
             </div>
 
-            <h2 class="section-title">🔗 相关的几篇</h2>
+            <h2 class="section-title">相关的几篇</h2>
             <div class="section-content">
-                <p>· <a href="blog-pom-texture.html" style="color:#A8792E;">AI 三通道贴图与 POM 材质工作流</a>：体块有了之后，表面质感那一段在这里，同样是「一份配置两边生效」的思路。</p>
-                <p>· <a href="blog-blender-remote.html" style="color:#A8792E;">Blender 实时遥控与无人值守自动化</a>：另一条把重复劳动变成一键的链路。</p>
-                <p>· <a href="blog-texture-website.html" style="color:#A8792E;">实用网站与插件合集</a>：里面有不少程序化贴图与材质相关的工具。</p>
+                <p>· <a href="blog-pom-texture.html" style="color:#A8792E;">AI 三通道贴图与 POM 材质工作流</a>，体块有了之后，表面质感那一段在这里，同样是「一份配置两边生效」的思路。</p>
+                <p>· <a href="blog-blender-remote.html" style="color:#A8792E;">Blender 实时遥控与无人值守自动化</a>，另一条把重复劳动变成一键的链路。</p>
+                <p>· <a href="blog-texture-website.html" style="color:#A8792E;">实用网站与插件合集</a>，里面有不少程序化贴图与材质相关的工具。</p>
             </div>
 
         </div>
