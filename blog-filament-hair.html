@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI 程序化头发 Groom 生成器 Filament：ChatGPT 生成的头发 Groom 工具，用文字或参考图生成 3D 头发，支持发片与发丝曲线两种导出。">
+    <title>AI 程序化头发 Groom 生成器 Filament - 巴拿拿猫的个人网站</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #FBF1ED 0%, #F6E4DA 50%, #F8ECE5 100%);
+            cursor: none;
+        }
+
+        .blog-detail-container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .blog-detail-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .blog-detail-title {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #6B3A2E;
+            text-shadow: 0 0 20px rgba(200, 120, 80, 0.35);
+        }
+
+        .blog-detail-subtitle {
+            font-size: 1rem;
+            color: #8A5A45;
+            margin-bottom: 1.5rem;
+        }
+
+        .blog-tags {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .blog-tag {
+            padding: 0.4rem 0.9rem;
+            background: rgba(180, 100, 60, 0.13);
+            color: #6B3A2E;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            border: 1px solid rgba(180, 100, 60, 0.4);
+        }
+
+        .blog-detail-content {
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 8px 32px rgba(120, 70, 45, 0.13);
+            border: 1px solid rgba(200, 150, 120, 0.5);
+            color: #4A3028;
+            line-height: 1.8;
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: #6B3A2E;
+            border-bottom: 1px solid rgba(180, 100, 60, 0.35);
+            padding-bottom: 0.5rem;
+            margin-top: 2rem;
+        }
+
+        .section-title:first-of-type {
+            margin-top: 0;
+        }
+
+        .section-content {
+            margin-bottom: 1.5rem;
+        }
+
+        .code-block {
+            background: rgba(90, 50, 35, 0.06);
+            border-left: 3px solid #B46A45;
+            border-radius: 8px;
+            padding: 1rem;
+            overflow-x: auto;
+            margin: 1rem 0;
+        }
+
+        .code-block pre {
+            margin: 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.84rem;
+            color: #5A3A2A;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .boundary-box {
+            background: rgba(255, 249, 243, 0.85);
+            border: 1px solid rgba(220, 175, 140, 0.6);
+            border-radius: 12px;
+            padding: 1rem 1.2rem;
+            margin: 1rem 0;
+            color: #8A5A3A;
+            font-size: 0.95rem;
+        }
+
+        .tip-box {
+            background: rgba(246, 240, 234, 0.85);
+            border: 1px solid rgba(190, 160, 140, 0.6);
+            border-radius: 12px;
+            padding: 1rem 1.2rem;
+            margin: 1rem 0;
+            color: #6E4A35;
+            font-size: 0.95rem;
+        }
+
+        table.spec {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            font-size: 0.9rem;
+        }
+
+        table.spec th,
+        table.spec td {
+            border: 1px solid rgba(200, 150, 120, 0.55);
+            padding: 0.5rem 0.7rem;
+            text-align: left;
+        }
+
+        table.spec th {
+            background: rgba(240, 220, 205, 0.7);
+            color: #6B3A2E;
+        }
+
+        table.spec td {
+            color: #5A4035;
+        }
+
+        .btn-back {
+            display: inline-block;
+            padding: 0.75rem 1.6rem;
+            background: #F0E2D8;
+            color: #6B3A2E;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin-top: 2rem;
+            border: 2px solid #D8BEAA;
+        }
+
+        .btn-back:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(120, 70, 45, 0.3);
+        }
+
+        .highlight {
+            color: #A05530;
+            font-weight: bold;
+        }
+
+        .custom-cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, rgba(200, 120, 80, 0.95) 0%, rgba(150, 85, 50, 0.7) 50%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 999999;
+            transform: translate(-50%, -50%);
+            transition: transform 0.1s ease-out;
+            box-shadow: 0 0 10px rgba(150, 85, 50, 0.5);
+        }
+
+        .custom-cursor.clicking {
+            transform: translate(-50%, -50%) scale(0.8);
+        }
+
+        .cursor-trail {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background: radial-gradient(circle, rgba(200, 120, 80, 0.9) 0%, rgba(150, 85, 50, 0.5) 50%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 999998;
+            animation: trailFade 0.6s ease-out forwards;
+        }
+
+        @keyframes trailFade {
+            0% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+            100% { opacity: 0; transform: translate(-50%, -50%) scale(0.2); }
+        }
+    </style>
+
+    <!-- 51.la 访客统计 V6 -->
+    <script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+    <script>LA.init({id:"3Qu6OIFKMWrFWPyF",ck:"3Qu6OIFKMWrFWPyF"})</script>
+<script src="anti-bot.js" defer></script>
+</head>
+<body>
+    <script src="gate.js"></script>
+    <!-- Watermark Canvas -->
+    <canvas id="watermark-canvas" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9998; opacity: 0.03;"></canvas>
+
+    <div class="blog-detail-container">
+        <div class="blog-detail-header">
+            <h1 class="blog-detail-title">AI 程序化头发 Groom 生成器 Filament</h1>
+            <p class="blog-detail-subtitle">2026年12月22日 · ChatGPT 生成的头发 Groom 工具，用文字或参考图生成 3D 头发，支持发片与发丝曲线两种导出</p>
+            <div class="blog-tags">
+                <span class="blog-tag">程序化头发</span>
+                <span class="blog-tag">Groom</span>
+                <span class="blog-tag">Hair Cards</span>
+                <span class="blog-tag">发丝曲线</span>
+                <span class="blog-tag">ChatGPT 生成</span>
+            </div>
+        </div>
+
+        <div class="blog-detail-content">
+
+            <h2 class="section-title">💇 这是什么</h2>
+            <div class="section-content">
+                <p>这是一个<span class="highlight">程序化头发 Groom 生成器</span>，整个项目由 ChatGPT 生成，代号 Filament。给它一句头发的文字描述，或者丢一张参考图，它就能算出整套头发的几何和贴图，导出成游戏能用的发片，或者影视能用的发丝曲线。</p>
+                <p>它和一般「出张头发图」不一样，产出的是<span class="highlight">可落地的资产</span>：发丝几何、BaseColor / 粗糙度 / 法线 / 透明度四张贴图、外加一份记录了全部参数的 recipe，打包成一个 ZIP，导进 DCC 就能继续用。</p>
+            </div>
+
+            <h2 class="section-title">🧵 从头到发丝：生成流程</h2>
+            <div class="section-content">
+                <p>核心逻辑在 groom.py 里，分五步走：</p>
+                <p>· <span class="highlight">解析</span>：把提示词和参考图转成一组参数，长度、颜色、分缝、卷度、体积、密度、分组。</p>
+                <p>· <span class="highlight">引导曲线</span>：用固定种子生成几百根引导发丝，每根按分缝、漂移、卷度算出弯曲的路径。</p>
+                <p>· <span class="highlight">展开</span>：引导曲线再展开成真正的发丝，或者摊平成发片条带。</p>
+                <p>· <span class="highlight">贴图</span>：BaseColor、粗糙度、法线、透明度四张图用 PIL 程序化画出来。</p>
+                <p>· <span class="highlight">打包</span>：几何、贴图、参数一起进 ZIP。</p>
+            </div>
+
+            <h2 class="section-title">🗣 提示词是怎么被理解的</h2>
+            <div class="section-content">
+                <p>提示词解析不是套大模型，是关键词匹配加查表，规则都写死在代码里。比如长度有七档：</p>
+                <div class="code-block">
+<pre>short .094   pixie .065   bob .137   chin .14
+shoulder .216   long .36   waist .55</pre>
+                </div>
+                <p>颜色有十三种，每种都对应一个十六进制的 RGB：</p>
+                <div class="code-block">
+<pre>black 221a1b   brown 633626   chestnut 803c22   copper ab5025   auburn 88371c
+blond e5b775   platinum f6e4c9   silver b8b6bf   white efeeee
+red ab3020   pink e782aa   purple 754686   blue 274474</pre>
+                </div>
+                <p>「left / right」决定分缝方向，「wind / swept」触发漂移，「straight / curl / wav」决定卷度，「volum / fluffy / sleek」调体积，「thick / thin」调密度。所以一句「Long auburn hair with soft waves, a center part」会解析成：长度 0.36 米、赤褐色、轻微卷曲、中分。</p>
+            </div>
+
+            <h2 class="section-title">🖼 参考图是怎么被读的</h2>
+            <div class="section-content">
+                <p>如果给了参考图，analyze 会把图缩到 128×128，按行扫描出头发区域的左右边界，算出八段轮廓、发色中位数、分缝位置和整体漂移方向。它要求图里是<span class="highlight">贴紧取景的头发、背景反差够大</span>，否则直接报错提示换图。</p>
+                <div class="tip-box">
+                    <p style="margin:0;">云生成模式下，参考图会交给 GPT 解析成结构化的发型描述，再让 Tripo 生成「只有头发、没有脸」的模型，最后把网格尺寸回套到发型的长度和体积参数上。这条路依赖 API Key 和 Tripo CLI，属于可选增强，不是默认路径。</p>
+                </div>
+            </div>
+
+            <h2 class="section-title">🎨 贴图是怎么画出来的</h2>
+            <div class="section-content">
+                <p>四张贴图全是用 PIL 程序化画的：先随机撒 158 根发丝走向，Alpha 通道画出每根发丝的粗细和淡出，法线通道用相邻像素的差分算出来，颜色通道再按发色叠加明暗。所以贴图和几何是同一套参数生成的，天然对得上，不会出现贴图漂移。</p>
+                <p>下面这张是我本地跑 groom.py 生成的发丝贴图预览，赤褐色、垂直向下、末端渐淡，就是 BaseColor 和透明度叠出来的结果：</p>
+                <figure style="margin:1rem 0;">
+                    <img src="image/hair/hair-cards-preview.webp" alt="程序化生成的头发发丝贴图预览" loading="lazy" style="width:100%; max-width:520px; border-radius:12px; border:1px solid rgba(200,150,120,0.4); display:block; margin:0 auto;">
+                    <figcaption style="text-align:center; font-size:0.85rem; color:#8A5A45; margin-top:0.5rem;">发丝贴图预览，158 根发丝从根到尖的渐变色</figcaption>
+                </figure>
+            </div>
+
+            <h2 class="section-title">📦 两种导出</h2>
+            <div class="section-content">
+                <p>输出类型分两种，针对不同用途：</p>
+                <table class="spec">
+                    <tr><th>类型</th><th>格式</th><th>用途</th></tr>
+                    <tr><td>Hair cards 发片</td><td>.obj + MTL，三个 LOD</td><td>游戏实时渲染，面数低，用贴图冒充发丝</td></tr>
+                    <tr><td>Strand curves 发丝曲线</td><td>.usda</td><td>影视离线渲染，真实发丝，带宽度信息</td></tr>
+                </table>
+                <p>两种都带 Y 轴向上、单位是米，导进引擎不用再调坐标系。</p>
+            </div>
+
+            <h2 class="section-title">🖥 网页预览器</h2>
+            <div class="section-content">
+                <p>配套一个叫 Filament · Hair Studio 的网页预览器，Three.js 渲染，左边是提示词、参考图上传和参数滑杆，右边实时显示生成的头，可以切换发片/发丝、调 LOD、换灯光环境色。它走的是本地 Python 服务，生成动作在 server.py 里完成，网页只负责显示。</p>
+            </div>
+
+            <h2 class="section-title">🧭 目前到哪一步</h2>
+            <div class="section-content">
+                <div class="boundary-box">
+                    <p style="margin:0;"><strong>边界：</strong>这份产出是完整的代码，groom.py、server.py 和网页前端都在，但需要本地起 Python 服务才能跑，静态站点上放不了这个预览器，所以这里只写了日志和一张贴图。那张贴图是我本地跑 groom.py 验证出来的，不是 ChatGPT 自带的成品截图。项目里没有 ChatGPT 实际渲染好的头发成品图，这套代码生成了，但没跑出最终渲染图。</p>
+                </div>
+            </div>
+
+            <h2 class="section-title">🔗 相关的几篇</h2>
+            <div class="section-content">
+                <p>· <a href="blog-strata-pbr.html">AI 程序化地形材质库 Strata</a>：同样是 ChatGPT 生成的程序化资产工具，那篇是材质，这篇是毛发。</p>
+                <p>· <a href="blog-max-python.html">AI Agent 驱动的 3D 资产自动化生产线</a>：头发 Groom 在这条流水线里的位置。</p>
+                <p>· <a href="blog-tachilive.html">TachiLive 立绘活化工具</a>：头发相关的另一个方向，立绘活化。</p>
+            </div>
+
+        </div>
+
+        <a class="btn-back" href="index.html#blog">← 返回开发日志</a>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
