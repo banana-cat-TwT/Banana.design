@@ -273,6 +273,16 @@ red ab3020   pink e782aa   purple 754686   blue 274474</pre>
                 </figure>
             </div>
 
+            <h2 class="section-title">🖼 实际跑出来的效果</h2>
+            <div class="section-content">
+                <p>这套工具实际跑过，下面是它生成的预览截图：提示词是「Long auburn hair with soft, cascading waves, a center part and fine, loose strands」，输出发片，600 张发片、4.8 万三角形。</p>
+                <figure style="margin:1rem 0;">
+                    <img src="image/hair/filament-preview.webp" alt="Filament Hair Studio 生成的赤褐色长发预览" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(200,150,120,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; color:#8A5A45; margin-top:0.5rem;">赤褐色长发，中分，柔和波浪，发梢带散丝，深色底布</figcaption>
+                </figure>
+                <p>预览只显示头发本体，没有脸和肩膀，这是 look-dev 阶段孤立头发资产的标准做法。参数是密度 76%、发丝粗细 46%、散丝 27%、卷曲 45%。</p>
+            </div>
+
             <h2 class="section-title">📦 两种导出</h2>
             <div class="section-content">
                 <p>输出类型分两种，针对不同用途：</p>
@@ -292,7 +302,7 @@ red ab3020   pink e782aa   purple 754686   blue 274474</pre>
             <h2 class="section-title">🧭 目前到哪一步</h2>
             <div class="section-content">
                 <div class="boundary-box">
-                    <p style="margin:0;"><strong>边界：</strong>这份产出是完整的代码，groom.py、server.py 和网页前端都在，但需要本地起 Python 服务才能跑，静态站点上放不了这个预览器，所以这里只写了日志和一张贴图。那张贴图是我本地跑 groom.py 验证出来的，不是 ChatGPT 自带的成品截图。项目里没有 ChatGPT 实际渲染好的头发成品图，这套代码生成了，但没跑出最终渲染图。</p>
+                    <p style="margin:0;"><strong>边界：</strong>预览器需要本地起 Python 服务才能跑，静态站点上放不了，所以这里只有日志和截图。上面的预览截图、发片和发丝曲线两个成品 ZIP 都是工具实际生成的，但没在任何 DCC 或引擎里做过导入验证，README 里也明确写了这一点。</p>
                 </div>
             </div>
 
