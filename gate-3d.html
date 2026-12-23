@@ -4801,38 +4801,46 @@ three/build/three.module.js:
             });
 
 
-            // Production Pass 14 — Strata terrain material (Spring Meadow Soil).
-            // Replaces the flat-color ground with GPT-generated Strata BaseColor + Normal maps.
+            // Production Pass 14 — procedural terrain micro-surface.
+            // A seamless, neutral-value texture preserves seasonal tinting while adding
+            // fine soil grain and subtle packed-earth variation to the existing ground.
             (function buildTerrainSurface() {
-                // Strata 程序化地形材质（春草甸）。用 GPT 生成的 Early Spring Meadow Soil
-                // 的 BaseColor + Normal 替换原先的纯色细节，让大地平面带上有真实土壤与草芽的地形纹理。
-                const loader = new THREE.TextureLoader();
-                const repeat = 16;
-                const anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-
-                const colorTex = loader.load('image/strata/spring-meadow-color.webp');
-                colorTex.wrapS = colorTex.wrapT = THREE.RepeatWrapping;
-                colorTex.repeat.set(repeat, repeat);
-                colorTex.anisotropy = anisotropy;
-                colorTex.colorSpace = THREE.SRGBColorSpace;
-                colorTex.generateMipmaps = true;
-                colorTex.minFilter = THREE.LinearMipmapLinearFilter;
-                colorTex.magFilter = THREE.LinearFilter;
-                M.ground.map = colorTex;
-
-                const normalTex = loader.load('image/strata/spring-meadow-normal.webp');
-                normalTex.wrapS = normalTex.wrapT = THREE.RepeatWrapping;
-                normalTex.repeat.set(repeat, repeat);
-                normalTex.anisotropy = anisotropy;
-                normalTex.colorSpace = THREE.NoColorSpace;
-                normalTex.generateMipmaps = true;
-                normalTex.minFilter = THREE.LinearMipmapLinearFilter;
-                normalTex.magFilter = THREE.LinearFilter;
-                M.ground.normalMap = normalTex;
+                const size = 512;
+                const cv = document.createElement('canvas');
+                cv.width = cv.height = size;
+                const ctx = cv.getContext('2d', { willReadFrequently: true });
+                const img = ctx.createImageData(size, size);
+                for (let y = 0; y < size; y++) {
+                    for (let x = 0; x < size; x++) {
+                        const i = (y * size + x) * 4;
+                        const wave = Math.sin(x * 0.071 + Math.sin(y * 0.031) * 2.0) * 2.2
+                                   + Math.cos(y * 0.083 + Math.sin(x * 0.027) * 1.7) * 1.8;
+                        const grain = Math.sin((x * 127.1 + y * 311.7) * 0.017) * 3.0
+                                    + Math.sin((x * 19.19 + y * 73.73) * 0.11) * 1.5;
+                        const v = Math.max(0, Math.min(255, 239 + wave + grain));
+                        img.data[i] = img.data[i + 1] = img.data[i + 2] = v;
+                        img.data[i + 3] = 255;
+                    }
+                }
+                ctx.putImageData(img, 0, 0);
+                const tex = new THREE.CanvasTexture(cv);
+                tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+                tex.repeat.set(22, 22);
+                tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+                tex.colorSpace = THREE.SRGBColorSpace;
+                tex.generateMipmaps = true;
+                tex.minFilter = THREE.LinearMipmapLinearFilter;
+                tex.magFilter = THREE.LinearFilter;
+                const detailTex = tex.clone();
+                detailTex.colorSpace = THREE.NoColorSpace;
+                detailTex.needsUpdate = true;
+                M.ground.map = tex;
+                M.ground.bumpMap = detailTex;
+                M.ground.bumpScale = 0.028;
+                M.ground.roughnessMap = detailTex;
                 M.ground.needsUpdate = true;
-
-                ground.userData.terrainSurfaceTexture = colorTex;
-                ground.userData.terrainNormalTexture = normalTex;
+                ground.userData.terrainSurfaceTexture = tex;
+                ground.userData.terrainDetailTexture = detailTex;
             })();
 
 
