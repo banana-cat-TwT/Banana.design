@@ -5,11 +5,12 @@
  */
 (function () {
     // 维护模式开关：true=维护中（访客跳转 maintenance.html），恢复网站时改成 false
-    var MAINTENANCE = false;
+    var MAINTENANCE = true;
     if (MAINTENANCE) {
         var _maintBypass = false;
         try { _maintBypass = localStorage.getItem('bc_maint_bypass') === '1'; } catch (e) {}
-        if (!_maintBypass && location.pathname.toLowerCase().indexOf('maintenance.html') === -1) {
+        var _path = location.pathname.toLowerCase();
+        if (!_maintBypass && _path.indexOf('maintenance.html') === -1 && _path.indexOf('gate-3d.html') === -1) {
             location.replace('maintenance.html');
             return;
         }
