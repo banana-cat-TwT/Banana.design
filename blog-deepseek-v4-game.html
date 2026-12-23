@@ -365,8 +365,27 @@
             </div>
 
             <div class="blog-section">
+                <h3>🥊 案例：铁拳对决（像素机甲格斗）</h3>
+                <p>第三个案例同样是一句话 prompt 生成的——<strong>街机风格的像素机甲格斗游戏「铁拳对决」</strong>（MECH DUEL / SECTOR 7）。玩家操控机甲在赛场上 1v1 对决，支持<strong>单人挑战（VS AI）</strong>与<strong>双人对战</strong>两种模式。</p>
+
+                <h4>核心系统</h4>
+                <ul>
+                    <li><strong>双角色：</strong>1P 苍隼 FALCON-01（蓝）与 2P 赤虎 TIGER-07（红），各有专属重攻击。</li>
+                    <li><strong>战斗系统：</strong>轻攻击（拳击）、重攻击（腕炮 / 冲刺斩）、防御（护盾）、跳跃；重攻击消耗热能。</li>
+                    <li><strong>护盾与破防：</strong>防御可减免 80% 伤害但消耗护盾，护盾耗尽会破防硬直。</li>
+                    <li><strong>胜负规则：</strong>血量归零即击破、三局两胜，时间结束时血量更高的一方获胜。</li>
+                    <li><strong>像素街机表现：</strong>扫描线、暗角、街机机台外框，480×270 复古画面。</li>
+                </ul>
+
+                <div class="highlight-box">
+                    <h4>🤖 内置 AI 对手：MechAI</h4>
+                    <p>这个案例最有意思的是它的<strong>单人 VS AI</strong>——<strong>ai.js</strong> 里的 MechAI 会<strong>接近、攻击、防御、躲避来袭炮弹、残血时后撤谨慎</strong>，并根据距离与自身热能做出决策。更关键的是：<strong>AI 输出的输入对象与人类玩家完全同构</strong>，所以「单人挑战」和「双人对战」走的是同一套输入接口，AI 与玩家可以无缝互换。这也是 AI 生成游戏里「统一接口」的一次实践。</p>
+                </div>
+            </div>
+
+            <div class="blog-section">
                 <h3>🏃 案例：极简跑酷（2026 年初）</h3>
-                <p>第三个案例要往前追溯到<strong>2026 年年初</strong>——同样是一句话 prompt 生成的<strong>极简风无限跑酷「极简跑酷」</strong>。玩家操控角色在深空背景下自动前进，通过跳跃与滑行躲避障碍，速度随时间逐渐加快，并配有计分与排行榜。</p>
+                <p>第四个案例要往前追溯到<strong>2026 年年初</strong>——同样是一句话 prompt 生成的<strong>极简风无限跑酷「极简跑酷」</strong>。玩家操控角色在深空背景下自动前进，通过跳跃与滑行躲避障碍，速度随时间逐渐加快，并配有计分与排行榜。</p>
 
                 <h4>核心玩法</h4>
                 <ul>
@@ -384,7 +403,7 @@
 
             <div class="blog-section">
                 <h3>🌯 案例：卷饼摊（模拟经营）</h3>
-                <p>第四个案例是一款同样一句话 prompt 生成的<strong>模拟经营游戏「卷饼摊」</strong>。玩家经营自己的卷饼摊位，围绕制作与售卖展开经营循环，是这组案例里偏「休闲经营」方向的代表。</p>
+                <p>第五个案例是一款同样一句话 prompt 生成的<strong>模拟经营游戏「卷饼摊」</strong>。玩家经营自己的卷饼摊位，围绕制作与售卖展开经营循环，是这组案例里偏「休闲经营」方向的代表。</p>
 
                 <h4>类型定位</h4>
                 <ul>
@@ -401,7 +420,7 @@
 
             <div class="blog-section">
                 <h3>⚪ 案例：球球清道夫（低多边形解压）</h3>
-                <p>第五个案例来自 <strong>TapTapAI 一句话生成</strong>——<strong>低多边形第三人称解压游戏「球球清道夫」</strong>。与前面几个 DeepSeek 案例不同，这个由 TapTapAI 生成，进一步验证了「一句话 → 可玩游戏」在不同生成平台上的可迁移性。</p>
+                <p>第六个案例来自 <strong>TapTapAI 一句话生成</strong>——<strong>低多边形第三人称解压游戏「球球清道夫」</strong>。与前面几个 DeepSeek 案例不同，这个由 TapTapAI 生成，进一步验证了「一句话 → 可玩游戏」在不同生成平台上的可迁移性。</p>
 
                 <h4>实现内容</h4>
                 <ul>
