@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<!--
+  SPDX-License-Identifier: MIT
+  SPDX-FileCopyrightText: 2026 巴拿拿猫 (BananaCat) · Banana.design (https://banana.design)
+
+  第二层·防删保护标识
+    BANANA_DESIGN_BUILD_SIGNATURE :: Banana.design-personal-portfolio-website, ts:20260726
+    3D 全流程角色套装研究日志 · 版权署名不可移除
+-->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="GPT 从零到一搞的 3D 全流程角色套装，红黑配色改良旗袍晚礼服，建模到 UV 到 Substance 贴图到渲染全链路，UV 从第一版分得烂迭代到单张 UV 符合标准。">
+    <title>GPT 从零到一搞的 3D 全流程角色套装 - 巴拿拿猫的个人网站</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #F7EBEB 0%, #F0DEDE 50%, #F7ECEC 100%);
+            cursor: none;
+        }
+
+        .blog-detail-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .blog-detail-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .blog-detail-title {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #7A2430;
+            text-shadow: 0 0 20px rgba(180, 70, 80, 0.35);
+        }
+
+        .blog-detail-subtitle {
+            font-size: 1rem;
+            color: #92525C;
+            margin-bottom: 1.5rem;
+        }
+
+        .blog-tags {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .blog-tag {
+            padding: 0.4rem 0.9rem;
+            background: rgba(180, 70, 80, 0.13);
+            color: #8A2E3A;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            border: 1px solid rgba(180, 70, 80, 0.4);
+        }
+
+        .blog-detail-content {
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 8px 32px rgba(150, 60, 70, 0.13);
+            border: 1px solid rgba(215, 150, 155, 0.5);
+            color: #46282C;
+            line-height: 1.8;
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: #7A2430;
+            border-bottom: 1px solid rgba(180, 70, 80, 0.35);
+            padding-bottom: 0.5rem;
+            margin-top: 2rem;
+        }
+
+        .section-title:first-of-type {
+            margin-top: 0;
+        }
+
+        .section-content {
+            margin-bottom: 1.5rem;
+        }
+
+        .boundary-box {
+            background: rgba(255, 249, 238, 0.85);
+            border: 1px solid rgba(225, 195, 140, 0.6);
+            border-radius: 12px;
+            padding: 1rem 1.2rem;
+            margin: 1rem 0;
+            color: #8A6A3A;
+            font-size: 0.95rem;
+        }
+
+        .tip-box {
+            background: rgba(249, 235, 236, 0.85);
+            border: 1px solid rgba(215, 150, 155, 0.6);
+            border-radius: 12px;
+            padding: 1rem 1.2rem;
+            margin: 1rem 0;
+            color: #8A2E3A;
+            font-size: 0.95rem;
+        }
+
+        .code-block {
+            background: rgba(150, 60, 70, 0.06);
+            border-left: 3px solid #B85A66;
+            border-radius: 8px;
+            padding: 1rem;
+            overflow-x: auto;
+            margin: 1rem 0;
+        }
+
+        .code-block pre {
+            margin: 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.86rem;
+            color: #7A2430;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .video-frame {
+            width: 100%;
+            max-width: 720px;
+            margin: 1rem auto;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(215, 150, 155, 0.5);
+            box-shadow: 0 6px 24px rgba(150, 60, 70, 0.15);
+            background: #1a0f12;
+        }
+
+        .video-frame video {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        table.spec {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            font-size: 0.9rem;
+        }
+
+        table.spec th,
+        table.spec td {
+            border: 1px solid rgba(215, 150, 155, 0.55);
+            padding: 0.5rem 0.7rem;
+            text-align: left;
+        }
+
+        table.spec th {
+            background: rgba(248, 226, 228, 0.7);
+            color: #7A2430;
+        }
+
+        table.spec td {
+            color: #5A383E;
+        }
+
+        .btn-back {
+            display: inline-block;
+            padding: 0.75rem 1.6rem;
+            background: #F3E2E4;
+            color: #7A2430;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin-top: 2rem;
+            border: 2px solid #E6C8CC;
+        }
+
+        .btn-back:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(150, 60, 70, 0.3);
+        }
+
+        .highlight {
+            color: #B03A48;
+            font-weight: bold;
+        }
+
+        .custom-cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, rgba(195, 85, 95, 0.95) 0%, rgba(155, 55, 65, 0.7) 50%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 999999;
+            transform: translate(-50%, -50%);
+            transition: transform 0.1s ease-out;
+            box-shadow: 0 0 10px rgba(155, 55, 65, 0.5);
+        }
+
+        .custom-cursor.clicking {
+            transform: translate(-50%, -50%) scale(0.8);
+        }
+
+        .cursor-trail {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background: radial-gradient(circle, rgba(195, 85, 95, 0.9) 0%, rgba(155, 55, 65, 0.5) 50%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 999998;
+            animation: trailFade 0.6s ease-out forwards;
+        }
+
+        @keyframes trailFade {
+            0% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+            100% { opacity: 0; transform: translate(-50%, -50%) scale(0.2); }
+        }
+    </style>
+
+    <!-- 51.la 访客统计 V6 -->
+    <script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+    <script>LA.init({id:"3Qu6OIFKMWrFWPyF",ck:"3Qu6OIFKMWrFWPyF"})</script>
+<script src="anti-bot.js" defer></script>
+</head>
+<body>
+    <script src="gate.js"></script>
+    <!-- Watermark Canvas -->
+    <canvas id="watermark-canvas" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9998; opacity: 0.03;"></canvas>
+
+    <div class="blog-detail-container">
+        <div class="blog-detail-header">
+            <h1 class="blog-detail-title">GPT 从零到一搞的 3D 全流程角色套装</h1>
+            <p class="blog-detail-subtitle">2026年12月 · 红黑配色的改良旗袍晚礼服，建模到贴图到渲染全链路，UV 从分得烂迭代到单张达标</p>
+            <div class="blog-tags">
+                <span class="blog-tag">角色套装</span>
+                <span class="blog-tag">全流程</span>
+                <span class="blog-tag">Substance Painter</span>
+                <span class="blog-tag">UV</span>
+                <span class="blog-tag">旗袍晚礼服</span>
+            </div>
+        </div>
+
+        <div class="blog-detail-content">
+
+            <h2 class="section-title">这是什么</h2>
+            <div class="section-content">
+                <p>GPT 从零到一自己搞了一套 <span class="highlight">3D 全流程角色套装</span>，一件红黑配色的改良旗袍晚礼服，从建模、UV 拆分、Substance 贴图一路做到渲染。全程没有拿现成的套装拼，是它自己一条链走下来的。</p>
+                <p>这套的重点不在款式多花哨，而在<span class="highlight">全链路能不能自己跑通</span>。一件低模礼服要立起来，得先有几何、再分 UV、再上材质、最后渲染出能看的图，中间任何一环断了都出不来。</p>
+            </div>
+
+            <h2 class="section-title">全流程走下来</h2>
+            <div class="section-content">
+                <p>建模出的是低模，靠法线贴图和材质去补褶皱和布料质感，不是高模直接堆几何。贴图在 <span class="highlight">Substance Painter</span> 里画，主体用深红绸缎配黑色内衬和袖部，靠高光和反射做出丝的光泽。</p>
+                <p>渲染预览里能看到两个款式，一个胸口带镂空、一个是低垂的灯笼袖，同一个角色换材质。左边是 Substance 里的素模视口，右边是浏览器里打开的渲染图，作业文件和最终效果并排对着看。</p>
+                <table class="spec">
+                    <tr><th>环节</th><th>说明</th></tr>
+                    <tr><td>建模</td><td>低模几何，躯干精简，垂坠和袖摆拓扑加密支撑褶皱</td></tr>
+                    <tr><td>UV</td><td>第一版分得烂，第二版收敛成单张 UV，符合标准</td></tr>
+                    <tr><td>贴图</td><td>Substance Painter，深红绸缎配黑内衬，法线补褶皱</td></tr>
+                    <tr><td>渲染</td><td>两种材质款式并排，亮面丝绸与深色丝绸对比</td></tr>
+                </table>
+            </div>
+
+            <h2 class="section-title">UV 的两版迭代</h2>
+            <div class="section-content">
+                <p>这套最有价值的是 UV 那一步。第一版 UV 分得烂，岛乱、浪费空间，贴图压上去拉伸明显。第二版收敛成<span class="highlight">一张 UV</span>，虽然只有一张，但符合标准，能正常上贴图。</p>
+                <p>这件事说明全流程卡不卡，往往不是建模那一步，而是 UV 这种容易糊弄过去的地方。第一版能出东西但不达标，第二版才算是能用的资产。</p>
+            </div>
+
+            <h2 class="section-title">实拍</h2>
+            <div class="section-content">
+                <p>下面是整个过程的截图和录制视频。</p>
+                <div class="video-frame">
+                    <video src="videos/GPT/GPT自己搞了一套3D全流程角色套装，这是他做的第一版所以UV分得烂，第二版只有一张UV但符合标准.mp4" controls playsinline muted preload="metadata">
+                        您的浏览器不支持视频播放
+                    </video>
+                </div>
+                <figure style="margin:1rem 0;">
+                    <img src="image/character-outfit/preview.jpg" alt="3D 全流程角色套装 Substance 素模与渲染预览对比" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(215,150,155,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; color:#92525C; margin-top:0.5rem;">左边是 Substance 里的素模，右边是渲染预览的两种材质款式</figcaption>
+                </figure>
+                <div class="boundary-box">
+                    <p style="margin:0;"><strong>边界，</strong>截图里 Substance 弹了个 GPU 驱动过期的警告，说明贴图和渲染是吃本地显卡的。这套是 GPT 独立从零跑通的验证，成品离能上角色的生产标准还有距离，UV 第二版也只是刚好达标，不是最优分法。</p>
+                </div>
+            </div>
+
+            <h2 class="section-title">相关的几篇</h2>
+            <div class="section-content">
+                <p>· <a href="blog-courier-pipeline.html">角色生产管线 单图转角色与 Substance 手绘重建</a>，同样是角色服装方向，那篇是手绘流程重建，这篇是建模到 UV 的全链路。</p>
+                <p>· <a href="blog-ai-3d-workflow.html">AI 3D 工作流探索</a>，更早的 3D 自动化实践存档。</p>
+            </div>
+
+        </div>
+
+        <a class="btn-back" href="index.html#blog">← 返回开发日志</a>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
