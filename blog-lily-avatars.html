@@ -308,6 +308,16 @@ blender -b ...        assemble.py 转出 .blend 和 Unity FBX（未运行）</pr
                 </div>
             </div>
 
+            <h2 class="section-title">Blender 头发梳理</h2>
+            <div class="section-content">
+                <p>这次迭代给 Lily 补了头发梳理。头部和头发底层单独导成 OBJ，头发 8192 个三角面，再走 AnyHair 的 groom 流程生成 UE 用的 Alembic 曲线缓存 Groom.abc，最后回 Blender 里跑一个角色工坊。</p>
+                <p>工坊里做了四块，36 根冠顶导引线用 NURBS 曲线加渐细缎带 loft 成发片，表情控制靠眼睛、眉毛、腮红和嘴唇的形态键，布料用一块网格落在碰撞盒上做解算，灯光用三盏区域光做逆光研究。最后 Cycles 渲一张 512 × 680 的肖像。</p>
+                <figure style="margin:1rem 0;">
+                    <img src="image/lily-avatars/hair-groom.png" alt="Lily 头发梳理渲染肖像" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(220,160,180,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; color:#9A6A7E; margin-top:0.5rem;">Blender 头发梳理工作坊的渲染肖像</figcaption>
+                </figure>
+            </div>
+
             <h2 class="section-title">相关的几篇</h2>
             <div class="section-content">
                 <p>· <a href="blog-tripo3d-ai.html">Tripo AI 生成 3D 模型探索</a>，同样是 AI 3D 角色方向，那篇是云端生成，这篇是程序化重建。</p>
