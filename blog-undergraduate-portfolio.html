@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<!--
+  SPDX-License-Identifier: MIT
+  SPDX-FileCopyrightText: 2026 巴拿拿猫 (BananaCat) · Banana.design (https://banana.design)
+
+  第二层·防删保护标识
+    BANANA_DESIGN_BUILD_SIGNATURE :: Banana.design-personal-portfolio-website, ts:20260726
+    本科游戏角色纯人工作品集日志 · 版权署名不可移除
+-->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="本科期间面向传统游戏角色岗位整理的纯人工作品集，除明确标注 AI 生成的页面外其余均为人工制作，附水印防盗用的 PDF 版本。">
+    <title>本科期间的游戏角色岗位纯人工作品集 - 巴拿拿猫的个人网站</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #FAF4EC 0%, #F3E9DB 50%, #F9F3EA 100%);
+            cursor: none;
+        }
+
+        .blog-detail-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .blog-detail-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .blog-detail-title {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #7A5A32;
+            text-shadow: 0 0 20px rgba(180, 140, 80, 0.35);
+        }
+
+        .blog-detail-subtitle {
+            font-size: 1rem;
+            color: #8E7350;
+            margin-bottom: 1.5rem;
+        }
+
+        .blog-tags {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .blog-tag {
+            padding: 0.4rem 0.9rem;
+            background: rgba(180, 130, 70, 0.13);
+            color: #8A5E28;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            border: 1px solid rgba(180, 130, 70, 0.4);
+        }
+
+        .blog-detail-content {
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 8px 32px rgba(140, 100, 50, 0.13);
+            border: 1px solid rgba(210, 180, 140, 0.5);
+            color: #4A3C2C;
+            line-height: 1.8;
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: #7A5A32;
+            border-bottom: 1px solid rgba(180, 130, 70, 0.35);
+            padding-bottom: 0.5rem;
+            margin-top: 2rem;
+        }
+
+        .section-title:first-of-type {
+            margin-top: 0;
+        }
+
+        .section-content {
+            margin-bottom: 1.5rem;
+        }
+
+        .boundary-box {
+            background: rgba(255, 249, 238, 0.85);
+            border: 1px solid rgba(225, 195, 140, 0.6);
+            border-radius: 12px;
+            padding: 1rem 1.2rem;
+            margin: 1rem 0;
+            color: #8A6A3A;
+            font-size: 0.95rem;
+        }
+
+        .tip-box {
+            background: rgba(249, 242, 228, 0.85);
+            border: 1px solid rgba(210, 180, 140, 0.6);
+            border-radius: 12px;
+            padding: 1rem 1.2rem;
+            margin: 1rem 0;
+            color: #8A5E28;
+            font-size: 0.95rem;
+        }
+
+        .btn-download {
+            display: inline-block;
+            padding: 0.85rem 1.8rem;
+            background: linear-gradient(135deg, #C89A58, #A8792E);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin-top: 0.5rem;
+            border: 1px solid rgba(180, 130, 70, 0.5);
+        }
+
+        .btn-download:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(140, 100, 50, 0.3);
+        }
+
+        .btn-back {
+            display: inline-block;
+            padding: 0.75rem 1.6rem;
+            background: #F0E6D4;
+            color: #7A5A32;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin-top: 2rem;
+            border: 2px solid #E0D0B6;
+        }
+
+        .btn-back:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(140, 100, 50, 0.3);
+        }
+
+        .highlight {
+            color: #B08040;
+            font-weight: bold;
+        }
+
+        .custom-cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, rgba(190, 150, 90, 0.95) 0%, rgba(150, 110, 60, 0.7) 50%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 999999;
+            transform: translate(-50%, -50%);
+            transition: transform 0.1s ease-out;
+            box-shadow: 0 0 10px rgba(150, 110, 60, 0.5);
+        }
+
+        .custom-cursor.clicking {
+            transform: translate(-50%, -50%) scale(0.8);
+        }
+
+        .cursor-trail {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background: radial-gradient(circle, rgba(190, 150, 90, 0.9) 0%, rgba(150, 110, 60, 0.5) 50%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 999998;
+            animation: trailFade 0.6s ease-out forwards;
+        }
+
+        @keyframes trailFade {
+            0% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+            100% { opacity: 0; transform: translate(-50%, -50%) scale(0.2); }
+        }
+    </style>
+
+    <!-- 51.la 访客统计 V6 -->
+    <script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+    <script>LA.init({id:"3Qu6OIFKMWrFWPyF",ck:"3Qu6OIFKMWrFWPyF"})</script>
+<script src="anti-bot.js" defer></script>
+</head>
+<body>
+    <script src="gate.js"></script>
+    <!-- Watermark Canvas -->
+    <canvas id="watermark-canvas" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9998; opacity: 0.03;"></canvas>
+
+    <div class="blog-detail-container">
+        <div class="blog-detail-header">
+            <h1 class="blog-detail-title">本科期间的游戏角色岗位纯人工作品集</h1>
+            <p class="blog-detail-subtitle">2026年7月 · 本科在校期间面向传统游戏角色岗位整理的作品集</p>
+            <div class="blog-tags">
+                <span class="blog-tag">作品集</span>
+                <span class="blog-tag">游戏角色</span>
+                <span class="blog-tag">纯人工</span>
+                <span class="blog-tag">手绘</span>
+                <span class="blog-tag">角色设计</span>
+            </div>
+        </div>
+
+        <div class="blog-detail-content">
+
+            <h2 class="section-title">这是什么</h2>
+            <div class="section-content">
+                <p>这份是<span class="highlight">本科在校期间</span>整理的作品集，方向是传统游戏角色岗位，收录了角色设计、建模、贴图和绘制这一整条链路的手工作品。</p>
+                <p>把它单独放一篇日志，是为了让有需要的人能回看到更早的这批东西。整本 20 页，横版，适合当作角色岗位的求职材料翻阅。</p>
+            </div>
+
+            <h2 class="section-title">关于纯人工</h2>
+            <div class="section-content">
+                <p>这本作品集<span class="highlight">除明确标注 AI 生成的页面外，其余内容均为纯人工制作</span>。建模、贴图、绘制和角色设计都是手工完成的，AI 参与的页面已经在作品集里单独标了出来。</p>
+                <p>把这句话写清楚，是因为作品真实性很重要。手工的部分是实打实画出来、建出来的，不是生成器出的。</p>
+            </div>
+
+            <h2 class="section-title">查看与下载</h2>
+            <div class="section-content">
+                <p>下面是加了水印的 PDF 版本，翻页查看或下载都可以。水印是为了防盗用，不影响阅读内容。</p>
+                <p>
+                    <a class="btn-download" href="files/本科游戏角色作品集-郑婷仪-水印版.pdf" target="_blank" rel="noopener">下载水印版 PDF</a>
+                </p>
+                <figure style="margin:1rem 0;">
+                    <img src="image/portfolio/cover.png" alt="本科游戏角色纯人工作品集封面" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(210,180,140,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; color:#8E7350; margin-top:0.5rem;">作品集封面，已叠加防盗用水印</figcaption>
+                </figure>
+            </div>
+
+            <h2 class="section-title">版权与水印</h2>
+            <div class="section-content">
+                <p>这本作品集全部版权归作者所有。所有页面都加了<span class="highlight">对角水印</span>，禁止未经授权的保存、截屏和转载。需要完整版或进一步沟通的，走页面底部的联系方式。</p>
+            </div>
+
+        </div>
+
+        <a class="btn-back" href="index.html#blog">← 返回开发日志</a>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -235,6 +235,7 @@
             <div class="section-content">
                 <p>这是<span class="highlight">Strata 系列的特效材质库</span>，和之前那套地形 PBR 材质共用同一套线性蒙版约定，但产出的是九套技能特效。整个工程由 ChatGPT 生成，跑在 WebGL2 上，每套特效都是一个可独立调整参数的材质。</p>
                 <p>它不是贴图包，而是自带预览器的完整材质系统。选一个特效，换 Neutral 或 Checker 背景看边缘，用 Mask 看底层贴图，滚轮缩放，Pause 停下拖动做静态对比，还能把当前参数导出成 JSON 预设。</p>
+                <p>这次迭代把预览器拆成了 <span class="highlight">index.html + viewer.js + materials.js</span> 三件套，每个特效还带独立的 GLSL 变体对。顶部多了一个 Terrain 入口，直接打开 Strata Max 1.2 那套地形材质，和 VFX 库来回切换。</p>
             </div>
 
             <h2 class="section-title">九套特效</h2>
@@ -265,6 +266,7 @@ Repeat 控制 Flow 平铺，蒙版 clamp，用三线性 mipmap
 8192² 母版，4096² 和 2048² 用 Lanczos 缩放</pre>
                 </div>
                 <p>这些无光照特效沿用了 Strata 的线性蒙版约定和着色器配色，所以地形那套的 Normal 和 ORM 贴图在这里不需要。</p>
+                <p>第二轮调色把火焰、冲击和星芒里的白色过曝压下去了，热核保留色带、畸变保方向、衰减盖住四边形。色板暂定，等角色参考出来再微调。整套是平面 WebGL 材质，不是引擎原生包。</p>
             </div>
 
             <h2 class="section-title">渲染器怎么接</h2>

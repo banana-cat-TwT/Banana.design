@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<!--
+  SPDX-License-Identifier: MIT
+  SPDX-FileCopyrightText: 2026 巴拿拿猫 (BananaCat) · Banana.design (https://banana.design)
+
+  第二层·防删保护标识
+    BANANA_DESIGN_BUILD_SIGNATURE :: Banana.design-personal-portfolio-website, ts:20260726
+    角色生产管线研究日志 · 版权署名不可移除
+-->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI 角色生产管线，单图转多视角角色工作流加 Substance 3D Painter 手绘流程重建，ComfyUI 加 Blender 生成 36 视角，再从录屏重建金鱼纹样服饰的手绘图层栈。">
+    <title>角色生产管线 单图转角色与 Substance 手绘重建 - 巴拿拿猫的个人网站</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #E6F3F2 0%, #D9ECEA 50%, #E8F4F3 100%);
+            cursor: none;
+        }
+
+        .blog-detail-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .blog-detail-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .blog-detail-title {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #14665F;
+            text-shadow: 0 0 20px rgba(60, 150, 140, 0.35);
+        }
+
+        .blog-detail-subtitle {
+            font-size: 1rem;
+            color: #3F7A74;
+            margin-bottom: 1.5rem;
+        }
+
+        .blog-tags {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .blog-tag {
+            padding: 0.4rem 0.9rem;
+            background: rgba(40, 130, 120, 0.13);
+            color: #13705F;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            border: 1px solid rgba(40, 130, 120, 0.4);
+        }
+
+        .blog-detail-content {
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 8px 32px rgba(40, 110, 100, 0.13);
+            border: 1px solid rgba(130, 190, 180, 0.5);
+            color: #2F4844;
+            line-height: 1.8;
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: #14665F;
+            border-bottom: 1px solid rgba(40, 130, 120, 0.35);
+            padding-bottom: 0.5rem;
+            margin-top: 2rem;
+        }
+
+        .section-title:first-of-type {
+            margin-top: 0;
+        }
+
+        .section-content {
+            margin-bottom: 1.5rem;
+        }
+
+        .boundary-box {
+            background: rgba(255, 249, 238, 0.85);
+            border: 1px solid rgba(225, 195, 140, 0.6);
+            border-radius: 12px;
+            padding: 1rem 1.2rem;
+            margin: 1rem 0;
+            color: #8A6A3A;
+            font-size: 0.95rem;
+        }
+
+        .tip-box {
+            background: rgba(230, 244, 241, 0.85);
+            border: 1px solid rgba(130, 190, 180, 0.6);
+            border-radius: 12px;
+            padding: 1rem 1.2rem;
+            margin: 1rem 0;
+            color: #13705F;
+            font-size: 0.95rem;
+        }
+
+        .code-block {
+            background: rgba(40, 110, 100, 0.06);
+            border-left: 3px solid #2E8C7C;
+            border-radius: 8px;
+            padding: 1rem;
+            overflow-x: auto;
+            margin: 1rem 0;
+        }
+
+        .code-block pre {
+            margin: 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.86rem;
+            color: #14665F;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        table.spec {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            font-size: 0.9rem;
+        }
+
+        table.spec th,
+        table.spec td {
+            border: 1px solid rgba(130, 190, 180, 0.55);
+            padding: 0.5rem 0.7rem;
+            text-align: left;
+        }
+
+        table.spec th {
+            background: rgba(224, 240, 236, 0.7);
+            color: #14665F;
+        }
+
+        table.spec td {
+            color: #35554F;
+        }
+
+        .btn-back {
+            display: inline-block;
+            padding: 0.75rem 1.6rem;
+            background: #DDEFEC;
+            color: #14665F;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin-top: 2rem;
+            border: 2px solid #C3E2DE;
+        }
+
+        .btn-back:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(40, 110, 100, 0.3);
+        }
+
+        .highlight {
+            color: #0E8C74;
+            font-weight: bold;
+        }
+
+        .custom-cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, rgba(40, 160, 140, 0.95) 0%, rgba(20, 110, 95, 0.7) 50%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 999999;
+            transform: translate(-50%, -50%);
+            transition: transform 0.1s ease-out;
+            box-shadow: 0 0 10px rgba(20, 110, 95, 0.5);
+        }
+
+        .custom-cursor.clicking {
+            transform: translate(-50%, -50%) scale(0.8);
+        }
+
+        .cursor-trail {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background: radial-gradient(circle, rgba(40, 160, 140, 0.9) 0%, rgba(20, 110, 95, 0.5) 50%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 999998;
+            animation: trailFade 0.6s ease-out forwards;
+        }
+
+        @keyframes trailFade {
+            0% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+            100% { opacity: 0; transform: translate(-50%, -50%) scale(0.2); }
+        }
+    </style>
+
+    <!-- 51.la 访客统计 V6 -->
+    <script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+    <script>LA.init({id:"3Qu6OIFKMWrFWPyF",ck:"3Qu6OIFKMWrFWPyF"})</script>
+<script src="anti-bot.js" defer></script>
+</head>
+<body>
+    <script src="gate.js"></script>
+    <!-- Watermark Canvas -->
+    <canvas id="watermark-canvas" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9998; opacity: 0.03;"></canvas>
+
+    <div class="blog-detail-container">
+        <div class="blog-detail-header">
+            <h1 class="blog-detail-title">角色生产管线 单图转角色与 Substance 手绘重建</h1>
+            <p class="blog-detail-subtitle">2026年12月 · 从一张图和一段录屏重建 Courier 角色的两条生产流程</p>
+            <div class="blog-tags">
+                <span class="blog-tag">ComfyUI</span>
+                <span class="blog-tag">Blender</span>
+                <span class="blog-tag">Substance Painter</span>
+                <span class="blog-tag">多视角</span>
+                <span class="blog-tag">手绘</span>
+                <span class="blog-tag">流程重建</span>
+            </div>
+        </div>
+
+        <div class="blog-detail-content">
+
+            <h2 class="section-title">这是什么</h2>
+            <div class="section-content">
+                <p>这是给 <span class="highlight">Courier</span> 这个角色补的两条生产流程，一条负责把一张图扩成多视角，一条负责把服饰的手绘过程重建出来。两条都是<span class="highlight">流程重建</span>，不打包任何原始资产、付费工具或私有代码。</p>
+                <p>第一条是 ComfyUI 加 Blender 的单图转角色，第二条是 Substance 3D Painter 的手绘图层栈重建。它们的共同点是照着参考材料反推步骤，参考来源一份是 23 页的工作流复刻 PDF，一份是 36 张软件录屏。</p>
+            </div>
+
+            <h2 class="section-title">单图转角色 CharacterKit</h2>
+            <div class="section-content">
+                <p>先用 <span class="highlight">Qwen-Image-Edit-2509 GGUF</span> 加一个镜头 LoRA，把一张正面立绘往左转 45 度，验过四视图再跑满 36 个视角。角度 LoRA 配 Lightning 四步采样，CFG 1，Euler 简单调度。</p>
+                <p>跑图用本地 Python 循环替代原来没公开的批处理节点，通过 ComfyUI 的 API 顺序提交，<span class="highlight">127.0.0.1</span> 本地跑，图片不发给外部服务。</p>
+                <p>拿到四视图后进 Blender 建模。头发卡片用 Geometry Nodes 把曲线转成网格，曲线从发根到发尖，编辑点对前视和侧视，调整 tilt 让发片朝外。服装用 Simply Cloth Studio 3.1 打板加模拟，然后进分层 3D 绘制，最后给裙摆或发丝做 XPBD 动效。</p>
+                <table class="spec">
+                    <tr><th>阶段</th><th>工具</th><th>要点</th></tr>
+                    <tr><td>多视角生成</td><td>ComfyUI + Qwen GGUF</td><td>一图转 36 视角，角度 LoRA 0.9</td></tr>
+                    <tr><td>头发</td><td>Blender Geometry Nodes</td><td>曲线转网格，逐条编辑 tilt</td></tr>
+                    <tr><td>服装</td><td>Simply Cloth Studio 3.1</td><td>曲线打板 + 碰撞模拟 + 缝线</td></tr>
+                    <tr><td>绘制</td><td>分层 3D 绘制</td><td>四套 4096² 贴图集</td></tr>
+                    <tr><td>动效</td><td>XPBD 或手动 rig</td><td>先稳定再烘焙</td></tr>
+                </table>
+            </div>
+
+            <h2 class="section-title">Substance 手绘重建 Goldfish</h2>
+            <div class="section-content">
+                <p><span class="highlight">Goldfish silk & moon boots</span> 是 Courier 服饰的手绘重建，主题是金鱼纹样配月牙靴。从 36 张 <span class="highlight">sp_texture_step_XX.jpg</span> 录屏里反推绘制顺序、图层栈和笔刷，输出四套 4096² 的 Base Color。</p>
+                <p>四套贴图集分别对应领口串珠、袖口、裙身腰线和靴子。录制里能确认的是 4096²、Base Color、无光照双面显示，大部分可见图层是 Normal 100%，硬圆笔刷 32px。看不到的应用版本、隐藏图层、遮罩和烘焙设置属于不确定项，只能用 Painter 等价操作去逼近。</p>
+                <div class="code-block">
+<pre>Cloth01_BaseColor   领口、串珠、飘带
+Cloth02_BaseColor   肩部、袖口
+Cloth03_BaseColor   裙身、内衬、腰线
+Cloth04_BaseColor   双靴与配件</pre>
+                </div>
+                <p>每套贴图都从一块米白底开始，按部件建文件夹加黑遮罩，再用白色 Polygon Fill 逐块抠出来。金鱼纹样是不对称的，要关掉对称去画。调色板里是一串酒红、珊瑚、杏仁和薄荷色，用来还原丝绸的渐变和反光。</p>
+            </div>
+
+            <h2 class="section-title">实拍</h2>
+            <div class="section-content">
+                <p>下面是 Courier 角色的生成结果，本地软件渲染的参考图。</p>
+                <figure style="margin:1rem 0;">
+                    <img src="image/courier/Courier.png" alt="Courier 角色生成结果" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(130,190,180,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; color:#3F7A74; margin-top:0.5rem;">Courier 角色参考图</figcaption>
+                </figure>
+                <div class="boundary-box">
+                    <p style="margin:0;"><strong>边界，</strong>这两条都是流程重建，不包含模型权重、付费工具、私有代码、原始参考图或渲染成品。手绘的笔刷大小、颜色值和烘焙设置是从录屏里估的，属于不确定项。生成出来的多视角只是近似视角，不能当校准过的相机数据用。</p>
+                </div>
+            </div>
+
+            <h2 class="section-title">相关的几篇</h2>
+            <div class="section-content">
+                <p>· <a href="blog-lily-avatars.html">程序化 VRChat 角色三连 Lily VerseFit Koi</a>，同一批角色研究，那篇是 3D 重建，这篇是生产流程。</p>
+                <p>· <a href="blog-comfyui-guide.html">ComfyUI 入门与速查</a>，多视角生成那半截用的 ComfyUI 基础。</p>
+            </div>
+
+        </div>
+
+        <a class="btn-back" href="index.html#blog">← 返回开发日志</a>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
