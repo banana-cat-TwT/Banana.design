@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<!--
+  SPDX-License-Identifier: MIT
+  SPDX-FileCopyrightText: 2026 巴拿拿猫 (BananaCat) · Banana.design (https://banana.design)
+
+  第二层·防删保护标识
+    BANANA_DESIGN_BUILD_SIGNATURE :: Banana.design-personal-portfolio-website, ts:20260726
+    Lily VerseFit Koi 角色研究日志 · 版权署名不可移除
+-->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="程序化 VRChat PC 角色三连 Lily VerseFit Koi，从粉色系角色设定图出发的独立重建研究，含面部 morph、高密度换装与原创关节机器人，GLB 可编辑，WebGL2 可交互查看。">
+    <title>程序化 VRChat 角色三连 Lily VerseFit Koi - 巴拿拿猫的个人网站</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #FBEEF4 0%, #F5E2EC 50%, #FBF0F5 100%);
+            cursor: none;
+        }
+
+        .blog-detail-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .blog-detail-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .blog-detail-title {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #A84A6C;
+            text-shadow: 0 0 20px rgba(200, 120, 155, 0.35);
+        }
+
+        .blog-detail-subtitle {
+            font-size: 1rem;
+            color: #9A6A7E;
+            margin-bottom: 1.5rem;
+        }
+
+        .blog-tags {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .blog-tag {
+            padding: 0.4rem 0.9rem;
+            background: rgba(190, 90, 120, 0.13);
+            color: #9A4668;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            border: 1px solid rgba(190, 90, 120, 0.4);
+        }
+
+        .blog-detail-content {
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 8px 32px rgba(150, 80, 110, 0.13);
+            border: 1px solid rgba(220, 160, 180, 0.5);
+            color: #4A3640;
+            line-height: 1.8;
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: #A84A6C;
+            border-bottom: 1px solid rgba(190, 90, 120, 0.35);
+            padding-bottom: 0.5rem;
+            margin-top: 2rem;
+        }
+
+        .section-title:first-of-type {
+            margin-top: 0;
+        }
+
+        .section-content {
+            margin-bottom: 1.5rem;
+        }
+
+        .boundary-box {
+            background: rgba(255, 249, 238, 0.85);
+            border: 1px solid rgba(225, 195, 140, 0.6);
+            border-radius: 12px;
+            padding: 1rem 1.2rem;
+            margin: 1rem 0;
+            color: #8A6A3A;
+            font-size: 0.95rem;
+        }
+
+        .tip-box {
+            background: rgba(252, 238, 245, 0.85);
+            border: 1px solid rgba(220, 160, 180, 0.6);
+            border-radius: 12px;
+            padding: 1rem 1.2rem;
+            margin: 1rem 0;
+            color: #9A4668;
+            font-size: 0.95rem;
+        }
+
+        .code-block {
+            background: rgba(150, 80, 110, 0.06);
+            border-left: 3px solid #C06A88;
+            border-radius: 8px;
+            padding: 1rem;
+            overflow-x: auto;
+            margin: 1rem 0;
+        }
+
+        .code-block pre {
+            margin: 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.86rem;
+            color: #A84A6C;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        table.spec {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            font-size: 0.9rem;
+        }
+
+        table.spec th,
+        table.spec td {
+            border: 1px solid rgba(220, 160, 180, 0.55);
+            padding: 0.5rem 0.7rem;
+            text-align: left;
+        }
+
+        table.spec th {
+            background: rgba(250, 230, 238, 0.7);
+            color: #A84A6C;
+        }
+
+        table.spec td {
+            color: #6A4A58;
+        }
+
+        .btn-back {
+            display: inline-block;
+            padding: 0.75rem 1.6rem;
+            background: #F6E4EC;
+            color: #A84A6C;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin-top: 2rem;
+            border: 2px solid #E8CBD7;
+        }
+
+        .btn-back:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(150, 80, 110, 0.3);
+        }
+
+        .highlight {
+            color: #C05A78;
+            font-weight: bold;
+        }
+
+        .custom-cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, rgba(210, 105, 140, 0.95) 0%, rgba(170, 75, 110, 0.7) 50%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 999999;
+            transform: translate(-50%, -50%);
+            transition: transform 0.1s ease-out;
+            box-shadow: 0 0 10px rgba(170, 75, 110, 0.5);
+        }
+
+        .custom-cursor.clicking {
+            transform: translate(-50%, -50%) scale(0.8);
+        }
+
+        .cursor-trail {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background: radial-gradient(circle, rgba(210, 105, 140, 0.9) 0%, rgba(170, 75, 110, 0.5) 50%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 999998;
+            animation: trailFade 0.6s ease-out forwards;
+        }
+
+        @keyframes trailFade {
+            0% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+            100% { opacity: 0; transform: translate(-50%, -50%) scale(0.2); }
+        }
+    </style>
+
+    <!-- 51.la 访客统计 V6 -->
+    <script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+    <script>LA.init({id:"3Qu6OIFKMWrFWPyF",ck:"3Qu6OIFKMWrFWPyF"})</script>
+<script src="anti-bot.js" defer></script>
+</head>
+<body>
+    <script src="gate.js"></script>
+    <!-- Watermark Canvas -->
+    <canvas id="watermark-canvas" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9998; opacity: 0.03;"></canvas>
+
+    <div class="blog-detail-container">
+        <div class="blog-detail-header">
+            <h1 class="blog-detail-title">程序化 VRChat 角色三连 Lily VerseFit Koi</h1>
+            <p class="blog-detail-subtitle">2026年12月 · 从粉色系角色设定图出发的独立重建研究，三个角色一个工程</p>
+            <div class="blog-tags">
+                <span class="blog-tag">VRChat</span>
+                <span class="blog-tag">角色建模</span>
+                <span class="blog-tag">glTF</span>
+                <span class="blog-tag">WebGL2</span>
+                <span class="blog-tag">程序化</span>
+                <span class="blog-tag">换装</span>
+            </div>
+        </div>
+
+        <div class="blog-detail-content">
+
+            <h2 class="section-title">这是什么</h2>
+            <div class="section-content">
+                <p>这是围绕同一个粉色系角色设定图做的<span class="highlight">三个独立角色研究</span>，Lily、VerseFit 和 Koi。它们都是 VRChat PC 角色的原型，从设定图出发程序化重建，没有用原始 FBX 或贴图，产出的 GLB 都能在 DCC 里编辑，也各带一个 WebGL2 查看器。</p>
+                <p>三个角色的共同点是都走程序化生成，albedo 和 ORM 贴图是代码算出来的，参数在 Python 脚本里，随时能改。面部都是风格化几何，没有内部口腔和标定过的面捕。</p>
+            </div>
+
+            <h2 class="section-title">Lily 参考重建</h2>
+            <div class="section-content">
+                <p><span class="highlight">Lily</span> 是粉色系角色的参考重建，正面的比例按设定图逐像素对，深度靠推断，比例尺是每个参考像素 1.8 毫米。服装外壳有重叠，头发是风格化的发丝，关节过渡做了处理。</p>
+                <p>查看器里拖动环绕、滚轮缩放，Portrait 会居中到眼睛。面部有 <span class="highlight">27 个控制</span>，含 15 个 viseme、眨眼和左右单眨眼、表情和视线偏移。Rest、Rose step 和 Reverie 三个姿态用的是重建出来的几何。</p>
+                <p>它不是对原始 FBX 的重拓扑，程序化贴图也不复刻原烘焙细节，外壳拓扑是为后续迭代留的。前端比例对齐的是参考图，没有精确相似度的承诺。</p>
+            </div>
+
+            <h2 class="section-title">VerseFit 高密度换装</h2>
+            <div class="section-content">
+                <p><span class="highlight">VerseFit</span> 是对 Lily 的高密度视觉拟合研究，从多视角板出发，用三维参数化曲面、扫掠发丝、浮雕、镶嵌和切面装甲搭出身体。正面比例对齐 430 像素宽的正视图，深度和遮挡区靠估计。</p>
+                <p>模型拆成<span class="highlight">八组部件</span>供检视，没有拟合约束。材质用基于分组的金属度和粗糙度近似。关掉某块遮盖可能会露出没做完的内表面。这版没有生产级蒙皮、面部 rig、UV 图集、物理或 VRChat 校验。</p>
+            </div>
+
+            <h2 class="section-title">Koi 珊瑚信使</h2>
+            <div class="section-content">
+                <p><span class="highlight">Koi</span> 是原创的关节机器人角色，珊瑚壳、面罩脸、青色飘带和导航灯。设定轮廓只是工作流参考，没有用视频帧、角色美术或舞蹈文件。</p>
+                <p>Koi.glb 里有一个蒙皮网格、一套材质、带手指的人形层级、两条挂链，以及 15 个 viseme、眨眼和单眨眼、四个视线偏移和表情。Rest 是 T-pose，Tide Step 和 Beacon 是两段两秒的原创循环。</p>
+                <p>外壳用刚性关节权重做刻意重叠，UV 复用色板图集，不适合单独的 lightmap 或 AO 烘焙。没有高模雕刻、独立重拓扑或高模到低模的法线烘焙。</p>
+            </div>
+
+            <h2 class="section-title">VF04 动作实验室</h2>
+            <div class="section-content">
+                <p><span class="highlight">VF04</span> 是 VerseFit 的动作实验室，把截图出发的 Lily 研究扩展成带动作的查看器。它和前面的高密度研究是分开的。</p>
+                <p>这版有 <span class="highlight">65 个关节</span> 和 <span class="highlight">27 个面部 morph</span>，两段四秒循环 Wave 和 Dance。Real-time 网格是 PC 开发候选，Studio 资产只用于视觉检视。保存可见姿态只导出当前几何，保存 rig 加 clips 导出完整分辨率、绑定姿态、65 关节、27 面部 morph 和两段循环。</p>
+                <p>所有顶点最多两根骨头的权重，材质用顶点色加程序化高光。头发和装甲在动画里的运动是关键帧的，眨眼是程序化的。</p>
+            </div>
+
+            <h2 class="section-title">技术栈与重建</h2>
+            <div class="section-content">
+                <p>每个角色都能从源码重建，GLB 结构用脚本审计，查看器数学用 mock 图形上下文测试。</p>
+                <div class="code-block">
+<pre>python make.py        用 Pillow 重新生成 GLB、查看器、贴图和 Unity 网格数据
+python audit.py       校验 GLB 数值结构
+node check.cjs        模拟 WebGL API 测查看器数学
+blender -b ...        assemble.py 转出 .blend 和 Unity FBX（未运行）</pre>
+                </div>
+                <p>Unity 侧目标是 <span class="highlight">2022.3.22f1</span>，依赖走 VRChat Creator Companion 解析。SDK 和编辑器二进制是外部的，工程里只有 VPM manifest、包 manifest、编辑器脚本和网格数据。</p>
+                <table class="spec">
+                    <tr><th>角色</th><th>关节</th><th>面部控制</th><th>循环动作</th></tr>
+                    <tr><td>Lily</td><td>人形</td><td>27 控制，15 viseme</td><td>Rest / Rose / Reverie</td></tr>
+                    <tr><td>VerseFit</td><td>参数化</td><td>八组部件</td><td>无</td></tr>
+                    <tr><td>Koi</td><td>人形带手指</td><td>15 viseme，眨眼</td><td>Tide Step / Beacon</td></tr>
+                    <tr><td>VF04</td><td>65 关节</td><td>27 morph，15 viseme</td><td>Wave / Dance</td></tr>
+                </table>
+            </div>
+
+            <h2 class="section-title">实拍</h2>
+            <div class="section-content">
+                <p>下面是四个角色的软件渲染预览，本地用软件光栅化出的，独立于 WebGL 和 Unity。</p>
+                <figure style="margin:1rem 0;">
+                    <img src="image/lily-avatars/Lily-Views.png" alt="Lily 角色多视角渲染" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(220,160,180,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; color:#9A6A7E; margin-top:0.5rem;">Lily 参考重建的多视角软件渲染</figcaption>
+                </figure>
+                <figure style="margin:1rem 0;">
+                    <img src="image/lily-avatars/VerseFit-Lily.png" alt="VerseFit 高密度换装渲染" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(220,160,180,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; color:#9A6A7E; margin-top:0.5rem;">VerseFit 高密度视觉拟合，参数化曲面和装甲</figcaption>
+                </figure>
+                <figure style="margin:1rem 0;">
+                    <img src="image/lily-avatars/Lily-Motion.png" alt="VF04 动作实验室渲染" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(220,160,180,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; color:#9A6A7E; margin-top:0.5rem;">VF04 动作实验室，65 关节与面部 morph</figcaption>
+                </figure>
+                <figure style="margin:1rem 0;">
+                    <img src="image/lily-avatars/Pose.png" alt="Koi 珊瑚信使姿态渲染" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(220,160,180,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; color:#9A6A7E; margin-top:0.5rem;">Koi 珊瑚信使的 Tide Step 姿态</figcaption>
+                </figure>
+                <div class="boundary-box">
+                    <p style="margin:0;"><strong>边界，</strong>GLB 审计和模拟查看器检查都过了，但 Blender 转 FBX、真实 WebGL 渲染、Unity 编译、动画播放、碰撞调参和 SDK 验证都还没运行时跑过。没有做 SDK 构建、上传或托管部署，材质数量也不代表实际 draw call。T-pose 和手指轴向要在 Unity 里人工核对，因为默认 rest 姿态是手臂下垂。</p>
+                </div>
+            </div>
+
+            <h2 class="section-title">相关的几篇</h2>
+            <div class="section-content">
+                <p>· <a href="blog-tripo3d-ai.html">Tripo AI 生成 3D 模型探索</a>，同样是 AI 3D 角色方向，那篇是云端生成，这篇是程序化重建。</p>
+                <p>· <a href="blog-ai-fps-character.html">半人工半 AI 的 3.5 小时 PBR 全流程 FPS 角色</a>，更早的角色建模全流程。</p>
+            </div>
+
+        </div>
+
+        <a class="btn-back" href="index.html#blog">← 返回开发日志</a>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

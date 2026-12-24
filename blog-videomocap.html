@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<!--
+  SPDX-License-Identifier: MIT
+  SPDX-FileCopyrightText: 2026 巴拿拿猫 (BananaCat) · Banana.design (https://banana.design)
+
+  第二层·防删保护标识
+    BANANA_DESIGN_BUILD_SIGNATURE :: Banana.design-personal-portfolio-website, ts:20260726
+    VideoMocap 视频动捕研究日志 · 版权署名不可移除
+-->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="本地离线视频动捕工具 VideoMocap，用 MediaPipe 加 OpenCV 从普通视频生成 BVH 骨骼动画，22 根 Mixamo 命名骨骼，含缺失帧补全、One Euro 平滑与锁脚，可转 FBX。">
+    <title>本地离线视频动捕 VideoMocap - 巴拿拿猫的个人网站</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #E6F0F6 0%, #DCE8F2 50%, #E2EEF5 100%);
+            cursor: none;
+        }
+
+        .blog-detail-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .blog-detail-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .blog-detail-title {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #2A5A78;
+            text-shadow: 0 0 20px rgba(90, 140, 170, 0.35);
+        }
+
+        .blog-detail-subtitle {
+            font-size: 1rem;
+            color: #4F7288;
+            margin-bottom: 1.5rem;
+        }
+
+        .blog-tags {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .blog-tag {
+            padding: 0.4rem 0.9rem;
+            background: rgba(70, 130, 170, 0.13);
+            color: #3A6B8A;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            border: 1px solid rgba(70, 130, 170, 0.4);
+        }
+
+        .blog-detail-content {
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 8px 32px rgba(60, 110, 140, 0.13);
+            border: 1px solid rgba(150, 190, 210, 0.5);
+            color: #33444E;
+            line-height: 1.8;
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: #2A5A78;
+            border-bottom: 1px solid rgba(70, 130, 170, 0.35);
+            padding-bottom: 0.5rem;
+            margin-top: 2rem;
+        }
+
+        .section-title:first-of-type {
+            margin-top: 0;
+        }
+
+        .section-content {
+            margin-bottom: 1.5rem;
+        }
+
+        .boundary-box {
+            background: rgba(255, 249, 238, 0.85);
+            border: 1px solid rgba(225, 195, 140, 0.6);
+            border-radius: 12px;
+            padding: 1rem 1.2rem;
+            margin: 1rem 0;
+            color: #8A6A3A;
+            font-size: 0.95rem;
+        }
+
+        .tip-box {
+            background: rgba(232, 242, 247, 0.85);
+            border: 1px solid rgba(150, 190, 210, 0.6);
+            border-radius: 12px;
+            padding: 1rem 1.2rem;
+            margin: 1rem 0;
+            color: #3A6B8A;
+            font-size: 0.95rem;
+        }
+
+        .code-block {
+            background: rgba(60, 110, 140, 0.06);
+            border-left: 3px solid #5A8FB0;
+            border-radius: 8px;
+            padding: 1rem;
+            overflow-x: auto;
+            margin: 1rem 0;
+        }
+
+        .code-block pre {
+            margin: 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.86rem;
+            color: #2A5A78;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .gif-frame {
+            width: 100%;
+            max-width: 680px;
+            margin: 1rem auto;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(150, 190, 210, 0.5);
+            box-shadow: 0 6px 24px rgba(60, 110, 140, 0.15);
+            background: #10222a;
+        }
+
+        .gif-frame img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        table.spec {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            font-size: 0.9rem;
+        }
+
+        table.spec th,
+        table.spec td {
+            border: 1px solid rgba(160, 195, 215, 0.55);
+            padding: 0.5rem 0.7rem;
+            text-align: left;
+        }
+
+        table.spec th {
+            background: rgba(224, 238, 245, 0.7);
+            color: #2A5A78;
+        }
+
+        table.spec td {
+            color: #3A5563;
+        }
+
+        .btn-back {
+            display: inline-block;
+            padding: 0.75rem 1.6rem;
+            background: #DFEBF2;
+            color: #2A5A78;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin-top: 2rem;
+            border: 2px solid #C4D8E4;
+        }
+
+        .btn-back:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(60, 110, 140, 0.3);
+        }
+
+        .highlight {
+            color: #2E7FA0;
+            font-weight: bold;
+        }
+
+        .custom-cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, rgba(70, 150, 185, 0.95) 0%, rgba(50, 110, 145, 0.7) 50%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 999999;
+            transform: translate(-50%, -50%);
+            transition: transform 0.1s ease-out;
+            box-shadow: 0 0 10px rgba(50, 110, 145, 0.5);
+        }
+
+        .custom-cursor.clicking {
+            transform: translate(-50%, -50%) scale(0.8);
+        }
+
+        .cursor-trail {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background: radial-gradient(circle, rgba(70, 150, 185, 0.9) 0%, rgba(50, 110, 145, 0.5) 50%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 999998;
+            animation: trailFade 0.6s ease-out forwards;
+        }
+
+        @keyframes trailFade {
+            0% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+            100% { opacity: 0; transform: translate(-50%, -50%) scale(0.2); }
+        }
+    </style>
+
+    <!-- 51.la 访客统计 V6 -->
+    <script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+    <script>LA.init({id:"3Qu6OIFKMWrFWPyF",ck:"3Qu6OIFKMWrFWPyF"})</script>
+<script src="anti-bot.js" defer></script>
+</head>
+<body>
+    <script src="gate.js"></script>
+    <!-- Watermark Canvas -->
+    <canvas id="watermark-canvas" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9998; opacity: 0.03;"></canvas>
+
+    <div class="blog-detail-container">
+        <div class="blog-detail-header">
+            <h1 class="blog-detail-title">本地离线视频动捕 VideoMocap</h1>
+            <p class="blog-detail-subtitle">2026年12月 · 用 MediaPipe 加 OpenCV 从普通视频生成 BVH 骨骼动画，无需硬件和订阅</p>
+            <div class="blog-tags">
+                <span class="blog-tag">动作捕捉</span>
+                <span class="blog-tag">MediaPipe</span>
+                <span class="blog-tag">OpenCV</span>
+                <span class="blog-tag">BVH</span>
+                <span class="blog-tag">Python</span>
+                <span class="blog-tag">离线</span>
+            </div>
+        </div>
+
+        <div class="blog-detail-content">
+
+            <h2 class="section-title">这是什么</h2>
+            <div class="section-content">
+                <p>VideoMocap 是一套<span class="highlight">离线视频到骨骼动画</span>的工具，把一段普通视频里的人物动作转成标准的 BVH 或 FBX。没有硬件、没有订阅、没有引擎插件，全靠 Python 加 numpy 在本地跑。</p>
+                <p>转出来的骨骼动画是引擎无关的，能直接进 Unity、UE、Blender 或任意 DCC。姿态模型用的是 MediaPipe 的 heavy 版，30MB 左右，走 CPU 加 LiteRT 和 XNNPACK，不需要 GPU。</p>
+                <p>整套流程已经端到端验证过，60 帧视频转出 22 根骨头的 BVH，通道和数据对齐都核对过。Blender 转 FBX 那一步只做了语法校验，构建环境里没有 Blender。</p>
+            </div>
+
+            <h2 class="section-title">五段流水线</h2>
+            <div class="section-content">
+                <p>转换时按下面几步跑，每步都会在控制台打出来。</p>
+                <div class="code-block">
+<pre>1. 提取 MediaPipe 3D 世界坐标，每帧 33 个关键点
+2. 补全丢姿态的帧，取最近的可用帧
+3. One Euro 平滑，低延迟去抖动
+4. 锁脚，夹住踩地的脚防止滑动
+5. 解算骨骼旋转，写出 BVH</pre>
+                </div>
+                <p>锁脚是启发式的，跑得很快的步法可能需要调阈值或者干脆关掉。整套是离线批处理，不是实时的。</p>
+            </div>
+
+            <h2 class="section-title">骨架规格</h2>
+            <div class="section-content">
+                <p>输出 22 根骨头，用 Mixamo 风格的命名，方便引擎自动映射。</p>
+                <div class="code-block">
+<pre>Hips
+ +-- Spine -> Spine1 -> Spine2 -> Neck -> Head
+ +-- LeftShoulder -> LeftArm -> LeftForeArm -> LeftHand
+ +-- RightShoulder -> RightArm -> RightForeArm -> RightHand
+ +-- LeftUpLeg -> LeftLeg -> LeftFoot -> LeftToeBase
+ +-- RightUpLeg -> RightLeg -> RightFoot -> RightToeBase</pre>
+                </div>
+                <p>BVH 通道里 root 是位置加 ZXY 旋转，其余每个关节是 ZXY 旋转。坐标系是 Y 朝上、右手系、米制。</p>
+                <table class="spec">
+                    <tr><th>参数</th><th>默认</th><th>作用</th></tr>
+                    <tr><td>smooth_min_cutoff</td><td>1.0</td><td>越低越平滑但越滞后，动作快就调高</td></tr>
+                    <tr><td>smooth_beta</td><td>0.02</td><td>速度相关平滑，快速动作降抖动就调高</td></tr>
+                    <tr><td>foot_lock</td><td>true</td><td>开启踩地脚夹持</td></tr>
+                    <tr><td>foot_lock_threshold</td><td>0.35</td><td>低于这个米每秒就视为踩地</td></tr>
+                </table>
+            </div>
+
+            <h2 class="section-title">BVH 转 FBX</h2>
+            <div class="section-content">
+                <p>BVH 大部分工具直接能导入。要 FBX 的话用自带的 <span class="highlight">bvh_to_fbx.py</span> 在 Blender 3.x 或 4.x 里跑，或者把脚本粘进 Blender 的 Scripting 面板改一下路径。</p>
+            </div>
+
+            <h2 class="section-title">三个测试动作</h2>
+            <div class="section-content">
+                <p>产出了三段 BVH，分别对应用三个动作，Dance、Walk-away 和 Walk-toward。下面三张是过程里的对比预览。</p>
+                <p>· <span class="highlight">Dance</span>，一段舞蹈动作，用来压平滑和扭转的表现。</p>
+                <p>· <span class="highlight">Walk-away</span> 和 <span class="highlight">Walk-toward</span>，两个方向的行走进退，用来测锁脚和步态。</p>
+            </div>
+
+            <h2 class="section-title">实拍</h2>
+            <div class="section-content">
+                <p>下面是几张预览 GIF，本地软件渲染的对比图，只验证渲染和动捕结果，不测生产性能。</p>
+                <figure style="margin:1rem 0;">
+                    <img src="image/videomocap/Dance-comparison.gif" alt="VideoMocap 舞蹈动作对比" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(150,190,210,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; color:#4F7288; margin-top:0.5rem;">舞蹈动作的原始视频与骨骼重建对比</figcaption>
+                </figure>
+                <figure style="margin:1rem 0;">
+                    <img src="image/videomocap/Walk-test.gif" alt="VideoMocap 行走测试" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(150,190,210,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; color:#4F7288; margin-top:0.5rem;">行走测试，检查锁脚和步态</figcaption>
+                </figure>
+                <figure style="margin:1rem 0;">
+                    <img src="image/videomocap/Depth-comparison.gif" alt="VideoMocap 深度对比" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(150,190,210,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; color:#4F7288; margin-top:0.5rem;">深度对比，3D 世界坐标的深度重建</figcaption>
+                </figure>
+                <div class="boundary-box">
+                    <p style="margin:0;"><strong>边界，</strong>纯位置类的动捕恢复不了可靠的骨骼扭转，前臂旋前和手腕翻转发不出。侧面视角最弱，MediaPipe 主要是在正面和侧面训练的。只有身体 33 个关键点，没有表情和手指动画。打包出来的 exe 有 164MB，没有入库，仓库只放源码、BVH 和这几张预览图。</p>
+                </div>
+            </div>
+
+            <h2 class="section-title">相关的几篇</h2>
+            <div class="section-content">
+                <p>· <a href="blog-ai-fps-character.html">半人工半 AI 的 3.5 小时 PBR 全流程 FPS 角色</a>，同样是角色方向，那篇是建模全流程，这篇是动作捕捉。</p>
+                <p>· <a href="blog-ai-3d-workflow.html">AI 3D 工作流探索</a>，更早的 3D 自动化实践存档。</p>
+            </div>
+
+        </div>
+
+        <a class="btn-back" href="index.html#blog">← 返回开发日志</a>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
