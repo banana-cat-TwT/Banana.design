@@ -374,6 +374,21 @@
                 <p>④ 移植成几何节点版本，这样在视口里能实时调而不用重跑脚本。</p>
             </div>
 
+            <h2 class="section-title">雪地之外，同一套方法继续生成建筑材质</h2>
+            <div class="section-content">
+                <p>做完雪地之后，又用同一套程序化思路，往建筑方向试了一批材质球。下面是其中两张：一张是带十字接缝的预制混凝土板，一张是做旧红砖墙。和雪地一样，都是参数驱动的材质球，靠法线和粗糙度把颗粒感与接缝深度做出来。</p>
+                <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1rem; margin:1rem 0;">
+                    <figure style="margin:0; text-align:center;">
+                        <img src="image/SDGPTsnow/concrete.jpg" alt="预制混凝土板材质球" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(170,200,225,0.55); display:block;">
+                        <figcaption style="font-size:0.85rem; color:#7C97B0; margin-top:0.5rem;">预制混凝土板，带十字接缝与裸露骨料</figcaption>
+                    </figure>
+                    <figure style="margin:0; text-align:center;">
+                        <img src="image/SDGPTsnow/brick.jpg" alt="做旧红砖墙材质球" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(170,200,225,0.55); display:block;">
+                        <figcaption style="font-size:0.85rem; color:#7C97B0; margin-top:0.5rem;">做旧红砖墙，带风化与盐析</figcaption>
+                    </figure>
+                </div>
+            </div>
+
             <h2 class="section-title">一点感想</h2>
             <div class="section-content">
                 <p>这类脚本最大的价值不是省一次建模，而是<span class="highlight">把「一种质感」变成一组可调的数字</span>。今天要融三成的雪，明天要融七成的雪，改一个数字就行，不用重画。</p>
