@@ -257,12 +257,6 @@
             <div class="section-content">
                 <p><span class="highlight">Goldfish silk & moon boots</span> 是 Courier 服饰的手绘重建，主题是金鱼纹样配月牙靴。从 36 张 <span class="highlight">sp_texture_step_XX.jpg</span> 录屏里反推绘制顺序、图层栈和笔刷，输出四套 4096² 的 Base Color。</p>
                 <p>四套贴图集分别对应领口串珠、袖口、裙身腰线和靴子。录制里能确认的是 4096²、Base Color、无光照双面显示，大部分可见图层是 Normal 100%，硬圆笔刷 32px。看不到的应用版本、隐藏图层、遮罩和烘焙设置属于不确定项，只能用 Painter 等价操作去逼近。</p>
-                <div class="code-block">
-<pre>Cloth01_BaseColor   领口、串珠、飘带
-Cloth02_BaseColor   肩部、袖口
-Cloth03_BaseColor   裙身、内衬、腰线
-Cloth04_BaseColor   双靴与配件</pre>
-                </div>
                 <p>每套贴图都从一块米白底开始，按部件建文件夹加黑遮罩，再用白色 Polygon Fill 逐块抠出来。金鱼纹样是不对称的，要关掉对称去画。调色板里是一串酒红、珊瑚、杏仁和薄荷色，用来还原丝绸的渐变和反光。</p>
             </div>
 

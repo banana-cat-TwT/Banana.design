@@ -272,11 +272,6 @@
                 <p>· <span class="highlight">插件版</span>，装一次，之后在 3D 视图按 N，侧栏出现 POM 工具的页签，选贴图，点「Build POM Material」，材质直接建好并赋给当前物体；如果没选物体，会自动建一个平面。</p>
                 <p>· <span class="highlight">独立脚本版</span>，把脚本贴进脚本编辑器，改开头三行贴图路径，运行即可。用于插件装不上、或者只想跑一次的场景。</p>
                 <p>面板上留了三个可调项，实际调的时候基本只动这三个。</p>
-                <div class="code-block">
-<pre>Scale     视差深度，默认 0.08，砖太深或太浅就在 0.05 到 0.1 之间调
-Steps     光线步进次数，默认 64，视口卡就降到 32
-Flip      视差方向反了勾一下，脚本里对应把 -1.0 改成 1.0</pre>
-                </div>
                 <p>换贴图之后不需要重新装插件，再点一次按钮重建材质就行。</p>
             </div>
 
@@ -284,20 +279,6 @@ Flip      视差方向反了勾一下，脚本里对应把 -1.0 改成 1.0</pre>
             <div class="section-content">
                 <p>UE 有引擎自带的视差遮蔽材质函数，不需要像 Blender 那样自己连 64 个节点，也不需要 .blend 文件。所以这一版换了思路，<span class="highlight">主材质只建一次，之后全部交给配置</span>。</p>
                 <p>工具读一份 JSON，每一条对应一个材质实例，贴图路径、视差深度、平铺次数、步进范围全部写在配置里。想加一套新瓦片，复制一段改名字重跑，不用在编辑器里点。</p>
-                <div class="code-block">
-<pre>{
-  "materials": [
-    {
-      "name": "MI_RoofTile_A",
-      "base_color": "F:/3D/UE_POM/maps/roof_base.png",
-      "height":     "F:/3D/UE_POM/maps/roof_height.png",
-      "normal":     "F:/3D/UE_POM/maps/roof_normal.png",
-      "orm":        "F:/3D/UE_POM/maps/roof_orm.png",
-      "params": { "HeightRatio": 0.09, "Tiling": 4, "MinSteps": 8, "MaxSteps": 48 }
-    }
-  ]
-}</pre>
-                </div>
                 <p>脚本对贴图导入做了两件强制的事，因为这两件事忘了就必定出错。</p>
                 <p>① Height 贴图的 sRGB 必须关掉，否则高度数值会被人为拉伸，视差深度立刻失真；</p>
                 <p>② Normal 和打包的 ORM（R 通道环境光遮蔽、G 通道粗糙度、B 通道金属度）同样必须关闭 sRGB，导入时由脚本统一设置，不靠手点。</p>

@@ -259,27 +259,12 @@
             <h2 class="section-title">五段流水线</h2>
             <div class="section-content">
                 <p>转换时按下面几步跑，每步都会在控制台打出来。</p>
-                <div class="code-block">
-<pre>1. 提取 MediaPipe 3D 世界坐标，每帧 33 个关键点
-2. 补全丢姿态的帧，取最近的可用帧
-3. One Euro 平滑，低延迟去抖动
-4. 锁脚，夹住踩地的脚防止滑动
-5. 解算骨骼旋转，写出 BVH</pre>
-                </div>
                 <p>锁脚是启发式的，跑得很快的步法可能需要调阈值或者干脆关掉。整套是离线批处理，不是实时的。</p>
             </div>
 
             <h2 class="section-title">骨架规格</h2>
             <div class="section-content">
                 <p>输出 22 根骨头，用 Mixamo 风格的命名，方便引擎自动映射。</p>
-                <div class="code-block">
-<pre>Hips
- +-- Spine -> Spine1 -> Spine2 -> Neck -> Head
- +-- LeftShoulder -> LeftArm -> LeftForeArm -> LeftHand
- +-- RightShoulder -> RightArm -> RightForeArm -> RightHand
- +-- LeftUpLeg -> LeftLeg -> LeftFoot -> LeftToeBase
- +-- RightUpLeg -> RightLeg -> RightFoot -> RightToeBase</pre>
-                </div>
                 <p>BVH 通道里 root 是位置加 ZXY 旋转，其余每个关节是 ZXY 旋转。坐标系是 Y 朝上、右手系、米制。</p>
                 <table class="spec">
                     <tr><th>参数</th><th>默认</th><th>作用</th></tr>

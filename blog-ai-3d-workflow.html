@@ -597,23 +597,6 @@
                 <h4>5.4 后处理自动化脚本</h4>
                 <p>使用脚本自动修复常见问题可以节省大量时间：</p>
                 <p><strong>Blender Python示例：</strong></p>
-                <div class="code-block">
-import bpy
-
-# 选择所有非流形几何（五边面等）
-bpy.ops.mesh.select_non_manifold()
-
-# 转换为四边面
-bpy.ops.mesh.quads_convert_to_tris()
-bpy.ops.mesh.tris_convert_to_quads()
-
-# 合并重叠顶点
-bpy.ops.mesh.remove_doubles(threshold=0.001)
-
-# 重新计算法线
-bpy.ops.mesh.normals_make_consistent(inside=False)
-                </div>
-
                 <h4>5.5 多工具协同工作流</h4>
                 <p>结合多个工具的优势可以获得更好的结果：</p>
                 <div class="highlight-box">
@@ -890,30 +873,6 @@ bpy.ops.mesh.normals_make_consistent(inside=False)
                 <h3>九、典型工作流（毕设可参考）</h3>
 
                 <h4>9.1 风格化角色低模工作流</h4>
-                <div class="code-block">
-1. 概念设计
-   - 用SD / Midjourney生成多视图参考图
-2. 高模生成
-   - 用Hunyuan3D / Tripo3D从参考图生成高模
-   - 或直接ZBrush雕刻高模
-3. 自动重拓扑
-   - 高模 → ZRemesher / QuadRemesher出一版低模
-   - 或Tripo3D-RT / Meshy Retopo
-4. 人工精修
-   - 在Blender / Maya里调整环线、对齐骨骼
-5. UV展开
-   - RizomUV / Blender UV Unwrap
-6. 贴图烘焙
-   - 高模法线/AO/曲率 → 低模
-   - Substance Painter绘制
-7. LOD生成
-   - Simplygon / Blender Decimate生成LOD1/LOD2
-8. 引擎导入
-   - Unity / UE5 / Godot测试效果
-9. 优化打磨
-   - 检查穿模、UV接缝、法线
-                </div>
-
                 <h4>9.2 时间分配建议（毕设节奏）</h4>
                 <div class="table-container">
                     <table>

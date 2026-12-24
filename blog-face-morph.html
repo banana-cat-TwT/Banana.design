@@ -256,13 +256,6 @@
                 <p><span class="highlight">两层权重插值。</span>形态键权重用 targets 和 current 两层做 lerp，切预设时是渐变过去而不是硬跳，滑块手感也顺。</p>
                 <p><span class="highlight">解码器全接。</span>示例模型本身带了 KTX2 贴图、meshopt 压缩和量化扩展，所以 KTX2Loader、MeshoptDecoder、DRACOLoader 三个都接好了，换成别的压缩模型也能直接读。</p>
                 <p><span class="highlight">色彩空间。</span>渲染器的 outputColorSpace 设成 SRGB，色调映射用 ACES，不然画面会灰蒙蒙，金属和皮肤都发闷。</p>
-                <div class="code-block">
-<pre>python3 -m http.server 8080
-# 浏览器打开 http://localhost:8080
-
-不要双击 index.html，ES module 不走 file://
-摄像头也强制要求 localhost 或 https</pre>
-                </div>
                 <p>摄像头检测失败时直接 return，不会把权重清成 0，避免脸突然塌成中性表情。</p>
             </div>
 

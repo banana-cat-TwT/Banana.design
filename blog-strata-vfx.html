@@ -260,11 +260,6 @@
             <h2 class="section-title">资产约定</h2>
             <div class="section-content">
                 <p>每套分辨率里有九张线性 8 位单通道蒙版，加一张共享的线性 8 位 RGB 场。导入时不做 sRGB 转换。</p>
-                <div class="code-block">
-<pre>Flow 的 R 和 G 通道在 0.5 附近位移 UV，B 通道加破碎
-Repeat 控制 Flow 平铺，蒙版 clamp，用三线性 mipmap
-8192² 母版，4096² 和 2048² 用 Lanczos 缩放</pre>
-                </div>
                 <p>这些无光照特效沿用了 Strata 的线性蒙版约定和着色器配色，所以地形那套的 Normal 和 ORM 贴图在这里不需要。</p>
                 <p>第二轮调色把火焰、冲击和星芒里的白色过曝压下去了，热核保留色带、畸变保方向、衰减盖住四边形。色板暂定，等角色参考出来再微调。整套是平面 WebGL 材质，不是引擎原生包。</p>
             </div>

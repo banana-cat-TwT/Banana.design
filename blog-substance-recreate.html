@@ -201,12 +201,6 @@
             <h2 class="section-title">网格贴图烘焙</h2>
             <div class="section-content">
                 <p>对每块布料网格都烘焙四张<span class="highlight">网格贴图</span>，都是基于几何算出来的、和 UV 空间对齐的灰度或索引图。</p>
-                <div class="code-block">
-<pre>AmbientOcclusion   环境遮蔽，凹进去的缝更暗
-Curvature          曲率，凸起为正、凹陷为负
-Thickness          厚度，模型内外表面之间的距离
-ComponentID        分量 ID，区分同一网格里的不同部件</pre>
-                </div>
                 <p>这四张图是程序化材质的输入，后面上色、做磨损、做遮罩都依赖它们。Cloth01 到 Cloth04 四套布料各自出了一套。</p>
             </div>
 

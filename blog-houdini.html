@@ -442,22 +442,6 @@
             <h2 class="section-title">VEX入门：别怕代码</h2>
             <div class="section-content">
                 <p>VEX（Vector Expression Language）是Houdini的高性能脚本。你不需要先学编程，只要会几个句式就能做很酷的事。所有VEX写在Attribute Wrangle节点里。</p>
-                <div class="code-block">
-                    <pre>// 让所有点沿Y轴做正弦波动
-@P.y += sin(@ptnum * 0.5) * 0.1;
-
-// 按离原点的距离给点上红→蓝色
-float d = distance(@P, {0,0,0});
-@Cd = set(d, 0, 1 - d);
-
-// 给每个点随机缩放（用于Copy时大小不一）
-@scale = rand(@ptnum);
-
-// 隔一个点染成红色（按序号取模）
-if (@ptnum % 2 == 0) {
-    @Cd = set(1, 0, 0);
-}</pre>
-                </div>
                 <div class="note-box">
                     <p><span class="highlight">心智模型</span>：VEX里你写的代码对「每一个元素」自动循环执行。你不用写for循环，Houdini帮你对每个点跑一遍。不想写代码？用VOP把同样的逻辑用节点连线画出来。</p>
                 </div>

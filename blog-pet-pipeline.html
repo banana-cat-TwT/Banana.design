@@ -314,11 +314,6 @@
 
             <h2 class="section-title">脚本各干哪一段</h2>
             <div class="section-content">
-                <div class="code-block">
-<pre>accept.py     把返回的 base64 图解码成原图，落到 decoded 目录
-standard.py   按 192 x 208 切帧、统一缩放居中，再触发出图与预览
-finish.ps1    收尾串场，拼图集、校验、出接触表、方向 QA、盲测、预览</pre>
-                </div>
                 <p>收尾脚本那一条链是整个流水线里最像工程的部分，一行接一行，任何一步不通过就停下。</p>
                 <p>① 拼接扩展图集，把普通行、已经登记好的视线第九行、第十行合成一张；</p>
                 <p>② 校验图集，强制要求是版本二，不通过直接终止；</p>

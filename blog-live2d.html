@@ -531,24 +531,6 @@
                 </table>
 
                 <h4>变形器层级结构（全身模型参考）</h4>
-                <pre>
-根变形器（整体）
-├── 头部变形器
-│   ├── 面部变形器
-│   │   ├── 眼睛变形器
-│   │   ├── 嘴巴变形器
-│   │   └── 眉毛变形器
-│   ├── 前发变形器
-│   └── 后发变形器
-├── 身体变形器
-│   ├── 左臂变形器
-│   │   ├── 左前臂变形器
-│   │   └── 左手变形器
-│   └── 右臂变形器
-│       ├── 右前臂变形器
-│       └── 右手变形器
-└── 腿部变形器</pre>
-
                 <h3>3.5 参数绑定与动态制作</h3>
                 <p>Live2D 通过<strong>参数（Parameter）</strong>驱动部件运动，常见参数如下：</p>
                 <table class="challenge-table">
@@ -583,28 +565,7 @@
 
             <div class="blog-section">
                 <h2>四、文件格式流转图</h2>
-                <pre>
-2D 立绘（单张）
-    │
-    ▼
-Photoshop / CSP 拆层
-    │
-    ▼
-导出 PSD（分层）
-    │
-    ▼
-Live2D Cubism Editor
-    │  ├── 生成网格（Art Mesh）
-    │  ├── 设置变形器（Deformer）
-    │  ├── 绑定参数（Parameter）
-    │  └── 物理模拟
-    │
-    ▼
-导出
-├── .model3.json → VTube Studio 等直播驱动
-├── 动态图/GIF → 社交平台展示
-└── 视频 → MP4 输出</pre>
-            </div>
+                </div>
 
             <div class="blog-section">
                 <h2>五、注意事项与经验总结</h2>

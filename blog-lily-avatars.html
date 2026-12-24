@@ -268,12 +268,6 @@
             <h2 class="section-title">技术栈与重建</h2>
             <div class="section-content">
                 <p>每个角色都能从源码重建，GLB 结构用脚本审计，查看器数学用 mock 图形上下文测试。</p>
-                <div class="code-block">
-<pre>python make.py        用 Pillow 重新生成 GLB、查看器、贴图和 Unity 网格数据
-python audit.py       校验 GLB 数值结构
-node check.cjs        模拟 WebGL API 测查看器数学
-blender -b ...        assemble.py 转出 .blend 和 Unity FBX（未运行）</pre>
-                </div>
                 <p>Unity 侧目标是 <span class="highlight">2022.3.22f1</span>，依赖走 VRChat Creator Companion 解析。SDK 和编辑器二进制是外部的，工程里只有 VPM manifest、包 manifest、编辑器脚本和网格数据。</p>
                 <table class="spec">
                     <tr><th>角色</th><th>关节</th><th>面部控制</th><th>循环动作</th></tr>

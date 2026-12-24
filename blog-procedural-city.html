@@ -236,18 +236,6 @@
 
             <h2 class="section-title">目录结构，共享层 + 两个实现层</h2>
             <div class="section-content">
-                <div class="code-block">
-<pre>ProceduralCity_Full/
-├── 00_SHARED/              唯一数据源，两个引擎都读它
-│   ├── city.config.json    改城市只改这一个文件
-│   ├── SCHEMA.md           字段表 + 同步三原则 + 随机数的坑
-│   └── ALGORITHM.md        语言无关伪码，两边照抄
-├── 01_UNITY/               Unity 侧
-│   ├── CitySharedConfigLoader.cs   读 share JSON 的适配层
-│   └── ProceduralCity/     Runtime / Editor / Shaders
-└── 02_UE/                  UE 侧
-    └── ProceduralCity/     C++ 插件（uplugin + Source）</pre>
-                </div>
                 <p>00_SHARED 这一层是整个工具的地基。它不含任何一行引擎代码，只有一份参数、一份字段说明、一份伪码。<span class="highlight">谁能读它，谁就能生成同一座城</span>。</p>
             </div>
 
@@ -270,23 +258,6 @@
             <h2 class="section-title">配置长这样</h2>
             <div class="section-content">
                 <p>一共十几个字段，覆盖城市规模、路宽、楼高上限、建楼概率、公园比例和四组颜色。颜色统一用 RGBA 四位浮点数组，不用 hex、也不用各引擎自己的颜色序列化格式，这是跨引擎最稳的表示方式。</p>
-                <div class="code-block">
-<pre>{
-  "schema_version": 1,
-  "generator": "procedural_city",
-  "seed": 2026,
-  "city_blocks": 12,
-  "block_size": 14.0,
-  "road_width": 4.0,
-  "max_building_height": 30.0,
-  "building_density": 0.75,
-  "park_ratio": 0.12,
-  "building_low":  [0.62, 0.68, 0.72, 1.0],
-  "building_high": [0.86, 0.82, 0.72, 1.0],
-  "road_color":    [0.22, 0.23, 0.25, 1.0],
-  "ground_color":  [0.34, 0.38, 0.32, 1.0]
-}</pre>
-                </div>
                 <p>把 city_blocks 从 12 改成 20，把建楼概率从 0.75 压到 0.5，两个引擎里跑出来的城市会一起变密或变稀疏，颜色也会同步跟着变。</p>
             </div>
 
@@ -302,16 +273,6 @@
             <h2 class="section-title">两边各自的渲染层</h2>
             <div class="section-content">
                 <p>算法一致，但两个引擎的性能手段不一样，这一层各管各的。</p>
-                <div class="code-block">
-<pre>合批     Unity  Mesh.CombineMeshes + 顶点色
-         UE     InstancedStaticMeshComponent
-
-上色     Unity  顶点色写进 mesh.colors
-         UE     颜色分桶，多个 ISM 组件 + 材质实例
-
-地面     Unity  单个 Cube
-         UE     单个 Cube / StaticMeshActor</pre>
-                </div>
                 <p>Unity 侧走的是合并网格加顶点色，一次 Draw Call 出整座城。UE 侧走实例化静态网格，颜色按桶分组，每种颜色一个组件。两边都没有去碰「一栋楼一个 Actor」那种最贵的做法。</p>
             </div>
 

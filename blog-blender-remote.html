@@ -238,12 +238,6 @@
             <div class="section-content">
                 <p>核心只有几十行。接收器脚本塞进 Blender 跑起来后，会在本机开一个端口，用一个每 0.05 秒触发一次的定时器轮询套接字。<span class="highlight">收到代码就 exec，然后标记重绘，视口立刻刷新</span>。</p>
                 <p>等于给 Blender 装了一个远程 Python 控制台。相比走 MCP 那类方案，这个做法更轻，不装插件、不依赖第三方库、不用协议约定，发过去的本来就是 bpy 代码。</p>
-                <div class="code-block">
-<pre>接收端    live_server.py    监听 127.0.0.1:55117，bpy.app.timers 轮询
-发送端    send.py            python send.py cmd01_clear.py
-回执      LIVE_OK / LIVE_ERR
-刷新      bpy.context.view_layer.update() + tag_redraw()</pre>
-                </div>
                 <p>回执这件事很关键。每条命令执行完会返回 <span class="highlight">LIVE_OK</span>，出错则把异常原文回传成 <span class="highlight">LIVE_ERR</span>。这样改脚本重发就行，不需要重启 Blender。做过才知道，如果只有静默执行，出错时根本不知道是代码问题还是命令没送到。</p>
                 <p>定时器跑在 Blender 主线程里，所以既不会阻塞界面，也不会因为线程问题炸掉数据。</p>
             </div>

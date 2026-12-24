@@ -345,21 +345,6 @@
             <h2 class="section-title">🧱 Unity 版是怎么搭的</h2>
             <div class="section-content">
                 <p>Unity 版最值得看的是它的组织方式。<span class="highlight">不是手摆场景，而是一个编辑器菜单从零生成整个关卡</span>，点 MYTHVALE 下面的生成垂直切片场景，它会自己建目录、建材质、建地面、围一圈石柱、放神龛、生成玩家、挂相机枢轴、放敌人和四块水晶碎片、建管理器与 HUD、设置灯光和雾，最后存成场景文件。</p>
-                <div class="code-block">
-<pre>Assets/_Mythvale/
-├── Editor/MVVerticalSliceBuilder.cs   一键生成整套场景
-├── Scenes/SC_MV_VerticalSlice.unity
-├── Scripts/
-│   ├── Core/       MVGameManager, MVSaveService
-│   ├── Player/     MVPlayerController, MVPlayerStats,
-│   │               MVProgression, MVInventory
-│   ├── Combat/     MVCombatant, MVAbilitySystem, MVEnemyBrain
-│   ├── World/      MVWorldPickup, MVInteractable
-│   ├── Quests/     MVQuestManager
-│   ├── UI/         MVRuntimeHUD
-│   └── Camera/     MVOrbitCamera
-└── Materials/      草地、古石、旅人、灵体、奥术水晶</pre>
-                </div>
                 <p>系统拆分很干净，管理器负责流程，存档单独一个服务，玩家能力拆成数值、成长、背包三块，战斗拆成受击者、技能、敌人行为三块，世界物件拆成可拾取和可交互。这种拆法的好处是任何一个模块都能单独替换，不用动其它部分。</p>
                 <p>操作和网页版不同，走的是另一套技能命名，Q 脉冲、E 冲刺、R 陨星，F 与神龛交互，F5 存档、F9 读档。美术全是原始几何体，平面当地面、立方体当石柱、胶囊当主角、球体当灵体敌人和水晶，配了方向光、环境光和指数雾。</p>
             </div>

@@ -242,16 +242,7 @@
             <h2 class="section-title">提示词是怎么被理解的</h2>
             <div class="section-content">
                 <p>提示词解析不是套大模型，是关键词匹配加查表，规则都写死在代码里。比如长度有七档。</p>
-                <div class="code-block">
-<pre>short .094   pixie .065   bob .137   chin .14
-shoulder .216   long .36   waist .55</pre>
-                </div>
                 <p>颜色有十三种，每种都对应一个十六进制的 RGB。</p>
-                <div class="code-block">
-<pre>black 221a1b   brown 633626   chestnut 803c22   copper ab5025   auburn 88371c
-blond e5b775   platinum f6e4c9   silver b8b6bf   white efeeee
-red ab3020   pink e782aa   purple 754686   blue 274474</pre>
-                </div>
                 <p>「left / right」决定分缝方向，「wind / swept」触发漂移，「straight / curl / wav」决定卷度，「volum / fluffy / sleek」调体积，「thick / thin」调密度。所以一句「Long auburn hair with soft waves, a center part」会解析成，长度 0.36 米、赤褐色、轻微卷曲、中分。</p>
             </div>
 

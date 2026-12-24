@@ -606,25 +606,9 @@ BANANA_DESIGN_BUILD_SIGNATURE_bananacat_005
                 <p>Godot 用自己的着色语言（语法接近 GLSL），按用途分几类，开头一行声明类型：<strong>spatial</strong>（3D 表面）、<strong>canvas_item</strong>（2D/UI）、<strong>particles</strong>（粒子）、<strong>sky</strong>（天空）。</p>
 
                 <h3>9.1 3D 表面着色最小例子</h3>
-                <div class="code-block"><pre>shader_type spatial;
-
-uniform vec3 albedo_color : source_color = vec3(1.0, 0.5, 0.2);
-uniform float roughness : hint_range(0.0, 1.0) = 0.4;
-
-void fragment() {
-    ALBEDO = albedo_color;
-    ROUGHNESS = roughness;
-}</pre></div>
                 <p>常用内置输出（spatial）：<strong>ALBEDO</strong>（基础色）、<strong>METALLIC</strong>（金属度）、<strong>ROUGHNESS</strong>（粗糙度）、<strong>EMISSION</strong>（自发光）、<strong>NORMAL</strong>（法线）。</p>
 
                 <h3>9.2 2D 着色最小例子</h3>
-                <div class="code-block"><pre>shader_type canvas_item;
-
-uniform vec4 tint : source_color = vec4(1.0);
-
-void fragment() {
-    COLOR = texture(TEXTURE, UV) * tint;
-}</pre></div>
                 <p>常用内置（canvas_item）：<strong>COLOR</strong>（输出颜色）、<strong>TEXTURE</strong>、<strong>UV</strong>、<strong>TIME</strong>、<strong>VERTEX</strong>。</p>
 
                 <h3>9.3 顶点与片元</h3>

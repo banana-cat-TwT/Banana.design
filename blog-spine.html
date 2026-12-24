@@ -503,27 +503,6 @@
                 </ol>
 
                 <h4>角色骨骼参考结构</h4>
-                <pre>
-Root（根骨骼）
-├── Hip（臀部）
-│   ├── Spine（脊柱）
-│   │   ├── Chest（胸部）
-│   │   │   ├── Neck（脖子）
-│   │   │   │   └── Head（头部）
-│   │   │   ├── L_UpperArm（左上臂）
-│   │   │   │   ├── L_Forearm（左前臂）
-│   │   │   │   │   └── L_Hand（左手）
-│   │   │   └── R_UpperArm（右上臂）
-│   │   │       ├── R_Forearm（右前臂）
-│   │   │       │   └── R_Hand（右手）
-│   │   └── ...
-│   ├── L_UpperLeg（左大腿）
-│   │   ├── L_LowerLeg（左小腿）
-│   │   │   └── L_Foot（左脚）
-│   └── R_UpperLeg（右大腿）
-│       ├── R_LowerLeg（右小腿）
-│       │   └── R_Foot（右脚）</pre>
-
                 <h4>场景骨骼绑定</h4>
                 <p>除角色外，也为场景元素添加骨骼以实现动态效果：</p>
                 <table class="challenge-table">
@@ -576,23 +555,7 @@ Root（根骨骼）
 
             <div class="blog-section">
                 <h2>四、文件格式流转图</h2>
-                <pre>
-2D 素材（PSD / PNG序列）
-    │
-    ▼
-Spine Editor
-    │  ├── 骨骼创建与绑定
-    │  ├── 网格变形设置（Pro版）
-    │  ├── IK 约束
-    │  ├── 关键帧动画
-    │  └── 场景骨骼绑定
-    │
-    ▼
-导出
-├── .json + .atlas + PNG → 游戏引擎运行时加载
-├── .skel（二进制） → 正式发布
-└── 视频/GIF → 预览展示</pre>
-            </div>
+                </div>
 
             <div class="blog-section">
                 <h2>五、注意事项与经验总结</h2>

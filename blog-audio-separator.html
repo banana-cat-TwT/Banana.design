@@ -274,87 +274,8 @@
                     <h3>1. 音频分离核心</h3>
                     <p>使用Demucs作为主要的音频分离引擎，它是一个基于深度学习的音频分离模型，具有较高的分离质量。同时提供Spleeter作为备选方案，以应对不同的场景需求。</p>
                     
-                    <div class="code-block">
-                        <pre>def separate_audio_demucs(input_path, output_dir, stems='4stems'):
-    if not DEMUCS_AVAILABLE:
-        raise Exception("Demucs not installed")
-    
-    model_name = get_model_name(stems)
-    logger.info(f"Loading Demucs model: {model_name}")
-    
-    model = pretrained.get_model(model_name)
-    model.eval()
-    
-    if torch.cuda.is_available():
-        model.cuda()
-    
-    audio = AudioFile(input_path)
-    wav = audio.read(streams=0)
-    
-    wav = wav.mean(0)
-    wav = wav.unsqueeze(0)
-    
-    if torch.cuda.is_available():
-        wav = wav.cuda()
-    
-    with torch.no_grad():
-        sources = apply_model(model, wav, shifts=1, split=True)
-    
-    sources = sources.squeeze(0).cpu()
-    
-    track_names = {
-        'htdemucs': ['vocals', 'accompaniment'],
-        'htdemucs_4s': ['vocals', 'drums', 'bass', 'other'],
-        'htdemucs_6s': ['vocals', 'drums', 'bass', 'other']
-    }
-    
-    names = track_names.get(model_name, ['vocals', 'drums', 'bass', 'other'])
-    
-    os.makedirs(output_dir, exist_ok=True)
-    output_files = []
-    
-    for name, source in zip(names, sources):
-        output_path = os.path.join(output_dir, f'{name}.wav')
-        save_audio(source, output_path, audio.samplerate)
-        output_files.append({
-            'name': name,
-            'path': output_path,
-            'filename': f'{name}.wav'
-        })
-    
-    return output_files</pre>
-                    </div>
-                    
                     <h3>2. 格式转换处理</h3>
                     <p>对于非WAV格式的音频文件，使用FFmpeg进行转换，确保Demucs能够正确处理。这是解决M4A等格式无法直接处理的关键步骤。</p>
-                    
-                    <div class="code-block">
-                        <pre># 1. 如果不是WAV，先转为WAV
-working_file = input_file
-converted_wav = os.path.join(out_dir, f"{base_name}_converted.wav")
-
-if not filename.lower().endswith('.wav'):
-    print("\n[1/4] 转换为WAV...")
-    try:
-        cmd = [
-            "ffmpeg", "-y",
-            "-i", input_file,
-            "-ar", "44100",
-            "-ac", "1",
-            "-c:a", "pcm_s16le",
-            converted_wav
-        ]
-        result = subprocess.run(cmd, capture_output=True, text=True)
-        if result.returncode != 0:
-            print("  [警告] ffmpeg失败，尝试直接使用原始文件...")
-        else:
-            working_file = converted_wav
-            print("  ✅ 转换成功！")
-    except FileNotFoundError:
-        print("  [提示] 找不到ffmpeg，尝试直接使用原始文件...")
-    except Exception as e:
-        print(f"  [警告] 转换出错: {e}，尝试直接使用原始文件...")</pre>
-                    </div>
                     
                     <h3>3. 波形图生成</h3>
                     <p>使用Librosa和Matplotlib生成每个音轨的波形图，为不同类型的音频使用不同的颜色，提高可视化效果。</p>
