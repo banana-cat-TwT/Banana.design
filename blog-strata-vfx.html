@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<!--
+  SPDX-License-Identifier: MIT
+  SPDX-FileCopyrightText: 2026 巴拿拿猫 (BananaCat) · Banana.design (https://banana.design)
+
+  第二层·防删保护标识
+    BANANA_DESIGN_BUILD_SIGNATURE :: Banana.design-personal-portfolio-website, ts:20260726
+    VFX 材质库研究日志 · 版权署名不可移除
+-->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI 程序化 VFX 材质库 Strata，ChatGPT 生成的 WebGL2 特效材质系统，九套技能特效材质，线性蒙版约定，GLSL ES 3.00 单通道变体着色器。">
+    <title>AI 程序化 VFX 材质库 Strata - 巴拿拿猫的个人网站</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #F1EDF8 0%, #E7E1F0 50%, #EDE8F5 100%);
+            cursor: none;
+        }
+
+        .blog-detail-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .blog-detail-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .blog-detail-title {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #4C3A6B;
+            text-shadow: 0 0 20px rgba(150, 130, 190, 0.35);
+        }
+
+        .blog-detail-subtitle {
+            font-size: 1rem;
+            color: #6E5F8A;
+            margin-bottom: 1.5rem;
+        }
+
+        .blog-tags {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .blog-tag {
+            padding: 0.4rem 0.9rem;
+            background: rgba(130, 100, 170, 0.13);
+            color: #5A4778;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            border: 1px solid rgba(130, 100, 170, 0.4);
+        }
+
+        .blog-detail-content {
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 8px 32px rgba(90, 70, 130, 0.13);
+            border: 1px solid rgba(185, 165, 210, 0.5);
+            color: #3A3150;
+            line-height: 1.8;
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: #4C3A6B;
+            border-bottom: 1px solid rgba(130, 100, 170, 0.35);
+            padding-bottom: 0.5rem;
+            margin-top: 2rem;
+        }
+
+        .section-title:first-of-type {
+            margin-top: 0;
+        }
+
+        .section-content {
+            margin-bottom: 1.5rem;
+        }
+
+        .boundary-box {
+            background: rgba(255, 249, 238, 0.85);
+            border: 1px solid rgba(225, 195, 140, 0.6);
+            border-radius: 12px;
+            padding: 1rem 1.2rem;
+            margin: 1rem 0;
+            color: #8A6A3A;
+            font-size: 0.95rem;
+        }
+
+        .tip-box {
+            background: rgba(238, 234, 248, 0.85);
+            border: 1px solid rgba(170, 150, 200, 0.6);
+            border-radius: 12px;
+            padding: 1rem 1.2rem;
+            margin: 1rem 0;
+            color: #5A4778;
+            font-size: 0.95rem;
+        }
+
+        .code-block {
+            background: rgba(80, 60, 120, 0.06);
+            border-left: 3px solid #8A72B8;
+            border-radius: 8px;
+            padding: 1rem;
+            overflow-x: auto;
+            margin: 1rem 0;
+        }
+
+        .code-block pre {
+            margin: 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.86rem;
+            color: #4C3A6B;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        table.spec {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            font-size: 0.9rem;
+        }
+
+        table.spec th,
+        table.spec td {
+            border: 1px solid rgba(185, 165, 210, 0.55);
+            padding: 0.5rem 0.7rem;
+            text-align: left;
+        }
+
+        table.spec th {
+            background: rgba(232, 224, 244, 0.7);
+            color: #4C3A6B;
+        }
+
+        table.spec td {
+            color: #55476F;
+        }
+
+        .btn-back {
+            display: inline-block;
+            padding: 0.75rem 1.6rem;
+            background: #E8E2F0;
+            color: #4C3A6B;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin-top: 2rem;
+            border: 2px solid #D5CBE4;
+        }
+
+        .btn-back:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(90, 70, 130, 0.3);
+        }
+
+        .highlight {
+            color: #7A5CA6;
+            font-weight: bold;
+        }
+
+        .custom-cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, rgba(150, 120, 195, 0.95) 0%, rgba(110, 85, 155, 0.7) 50%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 999999;
+            transform: translate(-50%, -50%);
+            transition: transform 0.1s ease-out;
+            box-shadow: 0 0 10px rgba(110, 85, 155, 0.5);
+        }
+
+        .custom-cursor.clicking {
+            transform: translate(-50%, -50%) scale(0.8);
+        }
+
+        .cursor-trail {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background: radial-gradient(circle, rgba(150, 120, 195, 0.9) 0%, rgba(110, 85, 155, 0.5) 50%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 999998;
+            animation: trailFade 0.6s ease-out forwards;
+        }
+
+        @keyframes trailFade {
+            0% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+            100% { opacity: 0; transform: translate(-50%, -50%) scale(0.2); }
+        }
+    </style>
+
+    <!-- 51.la 访客统计 V6 -->
+    <script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+    <script>LA.init({id:"3Qu6OIFKMWrFWPyF",ck:"3Qu6OIFKMWrFWPyF"})</script>
+<script src="anti-bot.js" defer></script>
+</head>
+<body>
+    <script src="gate.js"></script>
+    <!-- Watermark Canvas -->
+    <canvas id="watermark-canvas" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9998; opacity: 0.03;"></canvas>
+
+    <div class="blog-detail-container">
+        <div class="blog-detail-header">
+            <h1 class="blog-detail-title">AI 程序化 VFX 材质库 Strata</h1>
+            <p class="blog-detail-subtitle">2026年12月 · ChatGPT 生成的 WebGL2 特效材质系统，九套技能特效材质配可交互预览器</p>
+            <div class="blog-tags">
+                <span class="blog-tag">VFX 材质</span>
+                <span class="blog-tag">WebGL2</span>
+                <span class="blog-tag">GLSL ES 3.00</span>
+                <span class="blog-tag">程序化纹理</span>
+                <span class="blog-tag">ChatGPT 生成</span>
+            </div>
+        </div>
+
+        <div class="blog-detail-content">
+
+            <h2 class="section-title">这是什么</h2>
+            <div class="section-content">
+                <p>这是<span class="highlight">Strata 系列的特效材质库</span>，和之前那套地形 PBR 材质共用同一套线性蒙版约定，但产出的是九套技能特效。整个工程由 ChatGPT 生成，跑在 WebGL2 上，每套特效都是一个可独立调整参数的材质。</p>
+                <p>它不是贴图包，而是自带预览器的完整材质系统。选一个特效，换 Neutral 或 Checker 背景看边缘，用 Mask 看底层贴图，滚轮缩放，Pause 停下拖动做静态对比，还能把当前参数导出成 JSON 预设。</p>
+            </div>
+
+            <h2 class="section-title">九套特效</h2>
+            <div class="section-content">
+                <table class="spec">
+                    <tr><th>编号</th><th>材质</th><th>蒙版</th><th>动效</th></tr>
+                    <tr><td>0</td><td>Solar Covenant</td><td>Sigil</td><td>反向旋转的环与展开的花瓣</td></tr>
+                    <tr><td>1</td><td>Phoenix Fire</td><td>Flame</td><td>上升畸变、双色火舌与火星</td></tr>
+                    <tr><td>2</td><td>Storm Splitter</td><td>Bolt</td><td>分支、位移的电流丝</td></tr>
+                    <tr><td>3</td><td>Moon Cleave</td><td>Slash</td><td>扫过的月牙与断裂的副刃</td></tr>
+                    <tr><td>4</td><td>Meteor Bloom</td><td>Burst</td><td>径向冲击与消散的光线</td></tr>
+                    <tr><td>5</td><td>Tidal Pulse</td><td>Wave</td><td>扩散的双层波前</td></tr>
+                    <tr><td>6</td><td>Dusk Veil</td><td>Smoke</td><td>漂移的 alpha 烟柱</td></tr>
+                    <tr><td>7</td><td>Jade Aegis</td><td>Ward</td><td>带脉冲边缘的六边形护盾</td></tr>
+                    <tr><td>8</td><td>Wishlight</td><td>Star</td><td>旋转的 UI 闪光与环绕火星</td></tr>
+                </table>
+                <div class="tip-box">
+                    <p style="margin:0;">艺术方向参考了 Hades 那种可读的攻击弧线，和原神那种元素色分离。没有用任何游戏素材或截图，纯程序化生成。</p>
+                </div>
+            </div>
+
+            <h2 class="section-title">资产约定</h2>
+            <div class="section-content">
+                <p>每套分辨率里有九张线性 8 位单通道蒙版，加一张共享的线性 8 位 RGB 场。导入时不做 sRGB 转换。</p>
+                <div class="code-block">
+<pre>Flow 的 R 和 G 通道在 0.5 附近位移 UV，B 通道加破碎
+Repeat 控制 Flow 平铺，蒙版 clamp，用三线性 mipmap
+8192² 母版，4096² 和 2048² 用 Lanczos 缩放</pre>
+                </div>
+                <p>这些无光照特效沿用了 Strata 的线性蒙版约定和着色器配色，所以地形那套的 Normal 和 ORM 贴图在这里不需要。</p>
+            </div>
+
+            <h2 class="section-title">渲染器怎么接</h2>
+            <div class="section-content">
+                <p>用一个空 VAO 和三个顶点的三角形画满全屏，<span class="highlight">VFX.vert</span> 负责输出，<span class="highlight">VFX.frag</span> 按整数 id 选变体。shape 和 flow 绑到纹理单元 0 和 1，size 用帧缓冲像素，zoom 定 0.81，time 用累计秒数乘速度。</p>
+                <p>畸变作用在 UV 上，不影响特效背后的场景。发光在着色器内部生成。要单独抠输出就把背景设成 5，关掉深度写入，加色用 ONE ONE，预乘 alpha 用 ONE ONE_MINUS_SRC_ALPHA，屏幕混合用 ONE ONE_MINUS_SRC_COLOR。</p>
+            </div>
+
+            <h2 class="section-title">实拍</h2>
+            <div class="section-content">
+                <p>下面是九套特效的预览实拍，本地用 Chrome WebGL2 加 SwiftShader 跑的，只验证渲染和交互，不测生产 GPU 性能。</p>
+                <figure style="margin:1rem 0;">
+                    <img src="image/strata-vfx/Preview.png" alt="Strata VFX 材质库九套特效预览" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(185,165,210,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; color:#6E5F8A; margin-top:0.5rem;">九套特效的预览合集，从左上到右下按编号排开</figcaption>
+                </figure>
+                <div class="boundary-box">
+                    <p style="margin:0;"><strong>边界，</strong>原始素材包 Strata-VFX.zip 有 600MB 上下，4K 母版和对应的 JS 包装也没入库，仓库里只放网页预览器和这张截图。预览器要跑在支持 WebGL2 的浏览器里，8K 上传在软件 GPU 上会比较慢。</p>
+                </div>
+            </div>
+
+            <h2 class="section-title">相关的几篇</h2>
+            <div class="section-content">
+                <p>· <a href="blog-strata-pbr.html">AI 程序化地形材质库 Strata</a>，同一套线性蒙版约定的地形 PBR 分支。</p>
+                <p>· <a href="blog-effects-collection.html">视觉效果开发合集</a>，更早的材质与特效开发存档。</p>
+            </div>
+
+        </div>
+
+        <a class="btn-back" href="index.html#blog">← 返回开发日志</a>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

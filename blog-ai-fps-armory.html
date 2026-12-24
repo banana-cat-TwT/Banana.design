@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<!--
+  SPDX-License-Identifier: MIT
+  SPDX-FileCopyrightText: 2026 巴拿拿猫 (BananaCat) · Banana.design (https://banana.design)
+
+  第二层·防删保护标识
+    BANANA_DESIGN_BUILD_SIGNATURE :: Banana.design-personal-portfolio-website, ts:20260726
+    FPS 枪械引擎场景研究日志 · 版权署名不可移除
+-->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI 一轮生成可交互 FPS 枪械引擎场景，ChatGPT 生成的交互式 3D 军械库 FIELDWORK，两把原创枪 Aster 与 Vesper 的爆炸视图展示，Unity 6000 + URP 竖屏检视场景。">
+    <title>AI 一轮生成可交互 FPS 枪械引擎场景 - 巴拿拿猫的个人网站</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #EAF3F4 0%, #DFEBED 50%, #E7F1F2 100%);
+            cursor: none;
+        }
+
+        .blog-detail-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .blog-detail-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .blog-detail-title {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #2C5A63;
+            text-shadow: 0 0 20px rgba(110, 170, 180, 0.35);
+        }
+
+        .blog-detail-subtitle {
+            font-size: 1rem;
+            color: #5D7F86;
+            margin-bottom: 1.5rem;
+        }
+
+        .blog-tags {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .blog-tag {
+            padding: 0.4rem 0.9rem;
+            background: rgba(90, 150, 160, 0.13);
+            color: #3A6B73;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            border: 1px solid rgba(90, 150, 160, 0.4);
+        }
+
+        .blog-detail-content {
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 8px 32px rgba(60, 110, 120, 0.13);
+            border: 1px solid rgba(150, 190, 200, 0.5);
+            color: #2F4A4F;
+            line-height: 1.8;
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: #2C5A63;
+            border-bottom: 1px solid rgba(90, 150, 160, 0.35);
+            padding-bottom: 0.5rem;
+            margin-top: 2rem;
+        }
+
+        .section-title:first-of-type {
+            margin-top: 0;
+        }
+
+        .section-content {
+            margin-bottom: 1.5rem;
+        }
+
+        .boundary-box {
+            background: rgba(255, 249, 238, 0.85);
+            border: 1px solid rgba(225, 195, 140, 0.6);
+            border-radius: 12px;
+            padding: 1rem 1.2rem;
+            margin: 1rem 0;
+            color: #8A6A3A;
+            font-size: 0.95rem;
+        }
+
+        .tip-box {
+            background: rgba(232, 244, 246, 0.85);
+            border: 1px solid rgba(150, 195, 205, 0.6);
+            border-radius: 12px;
+            padding: 1rem 1.2rem;
+            margin: 1rem 0;
+            color: #3A6B73;
+            font-size: 0.95rem;
+        }
+
+        .video-frame {
+            width: 100%;
+            max-width: 720px;
+            margin: 1rem auto;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(150, 190, 200, 0.5);
+            box-shadow: 0 6px 24px rgba(60, 110, 120, 0.15);
+            background: #10222a;
+        }
+
+        .video-frame video {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        table.spec {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            font-size: 0.9rem;
+        }
+
+        table.spec th,
+        table.spec td {
+            border: 1px solid rgba(160, 195, 205, 0.55);
+            padding: 0.5rem 0.7rem;
+            text-align: left;
+        }
+
+        table.spec th {
+            background: rgba(224, 238, 240, 0.7);
+            color: #2C5A63;
+        }
+
+        table.spec td {
+            color: #3A555C;
+        }
+
+        .btn-back {
+            display: inline-block;
+            padding: 0.75rem 1.6rem;
+            background: #DEEBEE;
+            color: #2C5A63;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin-top: 2rem;
+            border: 2px solid #C3DADE;
+        }
+
+        .btn-back:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(60, 110, 120, 0.3);
+        }
+
+        .highlight {
+            color: #2E8C97;
+            font-weight: bold;
+        }
+
+        .custom-cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, rgba(90, 170, 185, 0.95) 0%, rgba(60, 130, 145, 0.7) 50%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 999999;
+            transform: translate(-50%, -50%);
+            transition: transform 0.1s ease-out;
+            box-shadow: 0 0 10px rgba(60, 130, 145, 0.5);
+        }
+
+        .custom-cursor.clicking {
+            transform: translate(-50%, -50%) scale(0.8);
+        }
+
+        .cursor-trail {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background: radial-gradient(circle, rgba(90, 170, 185, 0.9) 0%, rgba(60, 130, 145, 0.5) 50%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 999998;
+            animation: trailFade 0.6s ease-out forwards;
+        }
+
+        @keyframes trailFade {
+            0% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+            100% { opacity: 0; transform: translate(-50%, -50%) scale(0.2); }
+        }
+    </style>
+
+    <!-- 51.la 访客统计 V6 -->
+    <script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+    <script>LA.init({id:"3Qu6OIFKMWrFWPyF",ck:"3Qu6OIFKMWrFWPyF"})</script>
+<script src="anti-bot.js" defer></script>
+</head>
+<body>
+    <script src="gate.js"></script>
+    <!-- Watermark Canvas -->
+    <canvas id="watermark-canvas" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9998; opacity: 0.03;"></canvas>
+
+    <div class="blog-detail-container">
+        <div class="blog-detail-header">
+            <h1 class="blog-detail-title">AI 一轮生成可交互 FPS 枪械引擎场景</h1>
+            <p class="blog-detail-subtitle">2026年12月 · 交互式 3D 军械库 FIELDWORK，两把原创枪 Aster 与 Vesper 的爆炸视图展示</p>
+            <div class="blog-tags">
+                <span class="blog-tag">Unity 6000</span>
+                <span class="blog-tag">URP 17.3</span>
+                <span class="blog-tag">爆炸视图</span>
+                <span class="blog-tag">可交互</span>
+                <span class="blog-tag">3D 军械库</span>
+                <span class="blog-tag">ChatGPT 生成</span>
+            </div>
+        </div>
+
+        <div class="blog-detail-content">
+
+            <h2 class="section-title">这是什么</h2>
+            <div class="section-content">
+                <p>FIELDWORK 是一套<span class="highlight">交互式 3D 军械库场景</span>，代号 Armory。整个工程由 ChatGPT 一轮生成，跑在 Unity 6000.3.27f1 加 Universal RP 17.3 上，做的是一个竖屏的枪械检视台。</p>
+                <p>台面上摆了两把原创枪，Aster 和 Vesper。它们不是拿现成模型拼出来的，而是外部的游戏道具设定，轮廓、配色到分件都是这套工程自己定的。俯视参考图定下了剪影和取景，检视界面借了 Delta Force 那种克制深色的加载栏，近距离镜头和部件列表则参考了 Call of Duty 的检视节奏。</p>
+                <p>核心玩法是<span class="highlight">爆炸视图</span>。点一下枪，整把枪按部件拆开摊在台面上，每个部件都能单独旋转、缩放、查看英文标签，也能一块一块重新装回去。</p>
+            </div>
+
+            <h2 class="section-title">能玩什么</h2>
+            <div class="section-content">
+                <p>· <span class="highlight">视角</span>，拖拽旋转，滚轮缩放，右键平移。触屏上双指平移、捏合缩放。</p>
+                <p>· <span class="highlight">部件</span>，点部件看英文标签，展开视图里打开 PARTS 面板选行，或者直接点网格。再点一下选中的部件，就把这一块装回去，装回去的部件会打上加号。</p>
+                <p>· <span class="highlight">镜头</span>，HERO 恢复选中型号的取景，OVERVIEW 和 MAT EDGE 只换镜头不重置布局，REASSEMBLE 恢复所有本地姿态和广角。</p>
+                <p>· <span class="highlight">切换</span>，NEXT 在整枪状态下循环切换目录里的型号。</p>
+            </div>
+
+            <h2 class="section-title">资产规格</h2>
+            <div class="section-content">
+                <p>两把枪各带 LOD0 到 LOD2 三级，按部件拆成独立的三角网格。</p>
+                <table class="spec">
+                    <tr><th>部件</th><th>LOD0</th><th>LOD1</th><th>LOD2</th></tr>
+                    <tr><td>Aster</td><td>9,316</td><td>4,432</td><td>2,256</td></tr>
+                    <tr><td>Vesper</td><td>8,248</td><td>4,048</td><td>2,112</td></tr>
+                    <tr><td>静态道具簇</td><td>7,956</td><td>固定</td><td>固定</td></tr>
+                </table>
+                <p>· FBX 用二进制 7500，每个部件是单张三角网格，原点在目录锚点，几何局部、变换烘焙，没有骨骼和内部机构。</p>
+                <p>· PBR 贴图三件套，BaseColor（sRGB）、Normal（Unity 法线导入）、ORM（线性，AO 粗糙度 金属度 存 RGB），全部 2048²。</p>
+                <p>· 命名规范 <span class="highlight">SM_</span>（网格）、<span class="highlight">T_</span>（贴图）、<span class="highlight">M_</span>（材质）。UV0 按平面面片打包留保护间距，同一枪族的 LOD 共用。</p>
+                <p>· 材质程序化生成，材料带、微颗粒、划痕加恒定 AO 基线，没有高模法线或 AO 烘焙。</p>
+            </div>
+
+            <h2 class="section-title">验证到什么程度</h2>
+            <div class="section-content">
+                <p>· Windows x64 构建通过，跑在 Unity 6000.3.27f1 + URP 17.3、D3D11、GeForce RTX 5080 Laptop GPU 上，768 × 1024 录制 1536 帧，24 fps，64 秒。</p>
+                <p>· 自动化玩家测试每把枪跑 100 轮，含选中部件回装，加上两次完整录制交互，<span class="highlight">202 次重组全部完成</span>，没有位置或旋转偏差。</p>
+                <p>· 渲染 profiler 采样 12 次 draw call，桌面端落在 33 到 68 之间。</p>
+                <p>· 纹理流预算 64 MiB，12 张 2048² ASTC 6×6 带完整 mip 链约 28.6 MiB。</p>
+                <div class="boundary-box">
+                    <p style="margin:0;"><strong>边界，</strong>移动端还没验收。当前编辑器装不了 Android 和 iOS 构建模块，60 fps 目标、30 fps 底线、设备 draw call 预算、发热、内存驻留、安全区、实际 ASTC 输出都还没验证。上线前要分别在中端 Android 手机和 iPhone 上跑 10 分钟，测轨道、捏合、列表选择和重组的帧时间。</p>
+                </div>
+            </div>
+
+            <h2 class="section-title">实拍</h2>
+            <div class="section-content">
+                <p>下面是爆炸视图界面的几张实拍，以及一段工程内的录制视频。</p>
+                <div class="video-frame">
+                    <video src="videos/GPT/GPT一轮生成可交互FPS枪械引擎场景1.mp4" controls playsinline muted preload="metadata">
+                        您的浏览器不支持视频播放
+                    </video>
+                </div>
+                <figure style="margin:1rem 0;">
+                    <img src="image/armory/Overview.jpg" alt="FIELDWORK 军械库概览界面" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(150,190,200,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; color:#5D7F86; margin-top:0.5rem;">概览界面，两把枪摆在检视台上</figcaption>
+                </figure>
+                <figure style="margin:1rem 0;">
+                    <img src="image/armory/Exploded.jpg" alt="FIELDWORK 爆炸视图展开状态" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(150,190,200,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; color:#5D7F86; margin-top:0.5rem;">爆炸视图，部件拆开摊开</figcaption>
+                </figure>
+                <figure style="margin:1rem 0;">
+                    <img src="image/armory/Inspect.jpg" alt="FIELDWORK 单部件检视界面" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(150,190,200,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; color:#5D7F86; margin-top:0.5rem;">部件检视，英文标签与选择边缘</figcaption>
+                </figure>
+            </div>
+
+            <h2 class="section-title">相关的几篇</h2>
+            <div class="section-content">
+                <p>· <a href="blog-ai-fps-character.html">半人工半 AI 的 3.5 小时 PBR 全流程 FPS 角色</a>，同样是 FPS 方向，那篇是角色全流程，这篇是枪械检视场景。</p>
+                <p>· <a href="blog-strata-pbr.html">AI 程序化地形材质库 Strata</a>，这套枪械的程序化 PBR 贴图走的是同一套线性贴图约定。</p>
+            </div>
+
+        </div>
+
+        <a class="btn-back" href="index.html#blog">← 返回开发日志</a>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

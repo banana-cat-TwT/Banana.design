@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<!--
+  SPDX-License-Identifier: MIT
+  SPDX-FileCopyrightText: 2026 巴拿拿猫 (BananaCat) · Banana.design (https://banana.design)
+
+  第二层·防删保护标识
+    BANANA_DESIGN_BUILD_SIGNATURE :: Banana.design-personal-portfolio-website, ts:20260726
+    水面交互特效研究日志 · 版权署名不可移除
+-->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Unity 水面交互特效 Tidal，ChatGPT 生成的程序化水面交互系统，球体入水激起涟漪、尾迹与泡沫，CPU 阻尼二维波动方程加屏幕空间折射。">
+    <title>Unity 水面交互特效 Tidal - 巴拿拿猫的个人网站</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #E9F2F6 0%, #DFEAEF 50%, #E7F0F4 100%);
+            cursor: none;
+        }
+
+        .blog-detail-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .blog-detail-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .blog-detail-title {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #2A5470;
+            text-shadow: 0 0 20px rgba(110, 170, 200, 0.35);
+        }
+
+        .blog-detail-subtitle {
+            font-size: 1rem;
+            color: #5A7890;
+            margin-bottom: 1.5rem;
+        }
+
+        .blog-tags {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .blog-tag {
+            padding: 0.4rem 0.9rem;
+            background: rgba(90, 150, 190, 0.13);
+            color: #35607A;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            border: 1px solid rgba(90, 150, 190, 0.4);
+        }
+
+        .blog-detail-content {
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 8px 32px rgba(60, 110, 140, 0.13);
+            border: 1px solid rgba(150, 190, 210, 0.5);
+            color: #2F4A5C;
+            line-height: 1.8;
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: #2A5470;
+            border-bottom: 1px solid rgba(90, 150, 190, 0.35);
+            padding-bottom: 0.5rem;
+            margin-top: 2rem;
+        }
+
+        .section-title:first-of-type {
+            margin-top: 0;
+        }
+
+        .section-content {
+            margin-bottom: 1.5rem;
+        }
+
+        .boundary-box {
+            background: rgba(255, 249, 238, 0.85);
+            border: 1px solid rgba(225, 195, 140, 0.6);
+            border-radius: 12px;
+            padding: 1rem 1.2rem;
+            margin: 1rem 0;
+            color: #8A6A3A;
+            font-size: 0.95rem;
+        }
+
+        .tip-box {
+            background: rgba(232, 244, 249, 0.85);
+            border: 1px solid rgba(150, 195, 215, 0.6);
+            border-radius: 12px;
+            padding: 1rem 1.2rem;
+            margin: 1rem 0;
+            color: #35607A;
+            font-size: 0.95rem;
+        }
+
+        .img-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin: 1rem 0;
+        }
+
+        .btn-back {
+            display: inline-block;
+            padding: 0.75rem 1.6rem;
+            background: #DFEBF1;
+            color: #2A5470;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin-top: 2rem;
+            border: 2px solid #C6DAE4;
+        }
+
+        .btn-back:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(60, 110, 140, 0.3);
+        }
+
+        .highlight {
+            color: #2E86A8;
+            font-weight: bold;
+        }
+
+        .custom-cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, rgba(90, 165, 200, 0.95) 0%, rgba(60, 130, 165, 0.7) 50%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 999999;
+            transform: translate(-50%, -50%);
+            transition: transform 0.1s ease-out;
+            box-shadow: 0 0 10px rgba(60, 130, 165, 0.5);
+        }
+
+        .custom-cursor.clicking {
+            transform: translate(-50%, -50%) scale(0.8);
+        }
+
+        .cursor-trail {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background: radial-gradient(circle, rgba(90, 165, 200, 0.9) 0%, rgba(60, 130, 165, 0.5) 50%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 999998;
+            animation: trailFade 0.6s ease-out forwards;
+        }
+
+        @keyframes trailFade {
+            0% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+            100% { opacity: 0; transform: translate(-50%, -50%) scale(0.2); }
+        }
+    </style>
+
+    <!-- 51.la 访客统计 V6 -->
+    <script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+    <script>LA.init({id:"3Qu6OIFKMWrFWPyF",ck:"3Qu6OIFKMWrFWPyF"})</script>
+<script src="anti-bot.js" defer></script>
+</head>
+<body>
+    <script src="gate.js"></script>
+    <!-- Watermark Canvas -->
+    <canvas id="watermark-canvas" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9998; opacity: 0.03;"></canvas>
+
+    <div class="blog-detail-container">
+        <div class="blog-detail-header">
+            <h1 class="blog-detail-title">Unity 水面交互特效 Tidal</h1>
+            <p class="blog-detail-subtitle">2026年12月 · 程序化水面交互系统，球体入水激起涟漪、尾迹与泡沫</p>
+            <div class="blog-tags">
+                <span class="blog-tag">Unity 2022.3</span>
+                <span class="blog-tag">水面交互</span>
+                <span class="blog-tag">波纹</span>
+                <span class="blog-tag">泡沫</span>
+                <span class="blog-tag">焦散</span>
+                <span class="blog-tag">ChatGPT 生成</span>
+            </div>
+        </div>
+
+        <div class="blog-detail-content">
+
+            <h2 class="section-title">这是什么</h2>
+            <div class="section-content">
+                <p>Tidal 是一套<span class="highlight">程序化水面交互系统</span>，整个工程由 ChatGPT 生成，跑在 Unity 2022.3 LTS 的内置渲染管线上。一个球体落进水面，激起扩散的涟漪和尾迹，旧的泡沫慢慢化开，多道波前互相穿过。</p>
+                <p>它做的不是静态水面，而是<span class="highlight">可交互的波动</span>。水面网格在进入 Play Mode 时生成，CPU 解一条带吸收边界的阻尼二维波动方程，把坡度、位移和泡沫实时写进纹理，再交给着色器画出来。</p>
+            </div>
+
+            <h2 class="section-title">怎么玩</h2>
+            <div class="section-content">
+                <p>· 按 1 重复一次垂直冲击，球体接触水面时持续脉冲。</p>
+                <p>· 按 2 让球体走八字轨迹，看旧的泡沫溶解和波前交错。</p>
+                <p>· 在水面上按住鼠标左键拖动来引导球体，松开就停在原地，右键注入一个冲量。</p>
+                <p>· 空格重启当前路径，H 显示或隐藏控制面板。</p>
+            </div>
+
+            <h2 class="section-title">参数面板</h2>
+            <div class="section-content">
+                <p>面板能调<span class="highlight">波速、阻尼、涟漪半径、泡沫强度、焦散和网格质量</span>。改网格质量会清空当前模拟重新算，改完在 Inspector 里把 Water 设成默认值，就能在 Play Mode 外固化。</p>
+                <p>要给新物体加交互，挂一个 WaterContact，把 Water 指到 Surface，Radius 设成世界单位半径，就能让它入水扰动。给物体动画或用物理推动，Pulse Rate 设零就只做运动扰动。每个探针用一个球面和水面静止平面求交，是单向交互，没有浮力，需要自定义冲量就调 WaterSurface.Impact。</p>
+            </div>
+
+            <h2 class="section-title">渲染和开销</h2>
+            <div class="section-content">
+                <p>Surface.shader 用一个具名 GrabPass 做屏幕空间折射。Basin.shader 把动态光纹和焦散叠上去，焦散从局部坡度变化估出来，假接触阴影跟着演示球体走。</p>
+                <p>低、中、高三个档位分别用 129、193、257 个每边采样点，从低档起步。低档降 CPU 和顶点数，波浪更快时可能要加积分步数。喷雾粒子封顶 650 个。</p>
+                <div class="tip-box">
+                    <p style="margin:0;">着色器目标是内置渲染管线，切换到 URP 或 HDRP 需要移植。</p>
+                </div>
+            </div>
+
+            <h2 class="section-title">实拍</h2>
+            <div class="section-content">
+                <p>两条路径都在 Unity 编辑器批处理 Play Mode 里跑过，960 × 600 相机目标模拟 60 Hz 抓帧，含低高两档尾迹和一次关掉焦散的中档冲击。这些只验仿真步长，不代表玩家帧率。</p>
+                <div class="img-grid">
+                    <figure style="margin:0;">
+                        <img src="image/tidal/Impact.png" alt="Tidal 球体入水冲击激起涟漪" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(150,190,210,0.4); display:block;">
+                        <figcaption style="text-align:center; font-size:0.82rem; color:#5A7890; margin-top:0.5rem;">球体入水冲击</figcaption>
+                    </figure>
+                    <figure style="margin:0;">
+                        <img src="image/tidal/Wake.png" alt="Tidal 球体拖出的尾迹与泡沫" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(150,190,210,0.4); display:block;">
+                        <figcaption style="text-align:center; font-size:0.82rem; color:#5A7890; margin-top:0.5rem;">尾迹与泡沫</figcaption>
+                    </figure>
+                </div>
+            </div>
+
+            <h2 class="section-title">相关的几篇</h2>
+            <div class="section-content">
+                <p>· <a href="blog-m4-underwater.html">MiniMax M4 生成 3D 水下场景</a>，另一个水下方向的生成实验。</p>
+                <p>· <a href="blog-effects-collection.html">视觉效果开发合集</a>，更早的水面和特效开发存档。</p>
+            </div>
+
+        </div>
+
+        <a class="btn-back" href="index.html#blog">← 返回开发日志</a>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
