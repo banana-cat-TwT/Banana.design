@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<!--
+  SPDX-License-Identifier: MIT
+  SPDX-FileCopyrightText: 2026 巴拿拿猫 (BananaCat) · Banana.design (https://banana.design)
+
+  第二层·防删保护标识
+    BANANA_DESIGN_BUILD_SIGNATURE :: Banana.design-personal-portfolio-website, ts:20260726
+    面部捕捉形态键研究日志 · 版权署名不可移除
+-->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="three.js 加 MediaPipe 的 ARKit 52 形态键驱动 demo，单文件网页展示面部 blendshape，滑块手调、预设一键切换、摄像头实时驱动三种模式。">
+    <title>ARKit 52 形态键面部驱动 Face Morph - 巴拿拿猫的个人网站</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #E9EDF6 0%, #DDE3F1 50%, #E7EBF5 100%);
+            cursor: none;
+        }
+
+        .blog-detail-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .blog-detail-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .blog-detail-title {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #33456B;
+            text-shadow: 0 0 20px rgba(110, 130, 180, 0.35);
+        }
+
+        .blog-detail-subtitle {
+            font-size: 1rem;
+            color: #5A6A8C;
+            margin-bottom: 1.5rem;
+        }
+
+        .blog-tags {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .blog-tag {
+            padding: 0.4rem 0.9rem;
+            background: rgba(80, 105, 165, 0.13);
+            color: #3E5382;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            border: 1px solid rgba(80, 105, 165, 0.4);
+        }
+
+        .blog-detail-content {
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 8px 32px rgba(70, 90, 140, 0.13);
+            border: 1px solid rgba(155, 175, 215, 0.5);
+            color: #333D52;
+            line-height: 1.8;
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: #33456B;
+            border-bottom: 1px solid rgba(80, 105, 165, 0.35);
+            padding-bottom: 0.5rem;
+            margin-top: 2rem;
+        }
+
+        .section-title:first-of-type {
+            margin-top: 0;
+        }
+
+        .section-content {
+            margin-bottom: 1.5rem;
+        }
+
+        .boundary-box {
+            background: rgba(255, 249, 238, 0.85);
+            border: 1px solid rgba(225, 195, 140, 0.6);
+            border-radius: 12px;
+            padding: 1rem 1.2rem;
+            margin: 1rem 0;
+            color: #8A6A3A;
+            font-size: 0.95rem;
+        }
+
+        .tip-box {
+            background: rgba(234, 238, 248, 0.85);
+            border: 1px solid rgba(155, 175, 215, 0.6);
+            border-radius: 12px;
+            padding: 1rem 1.2rem;
+            margin: 1rem 0;
+            color: #3E5382;
+            font-size: 0.95rem;
+        }
+
+        .code-block {
+            background: rgba(70, 90, 140, 0.06);
+            border-left: 3px solid #5F76A8;
+            border-radius: 8px;
+            padding: 1rem;
+            overflow-x: auto;
+            margin: 1rem 0;
+        }
+
+        .code-block pre {
+            margin: 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.86rem;
+            color: #33456B;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        table.spec {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            font-size: 0.9rem;
+        }
+
+        table.spec th,
+        table.spec td {
+            border: 1px solid rgba(155, 175, 215, 0.55);
+            padding: 0.5rem 0.7rem;
+            text-align: left;
+        }
+
+        table.spec th {
+            background: rgba(228, 234, 246, 0.7);
+            color: #33456B;
+        }
+
+        table.spec td {
+            color: #3E4A63;
+        }
+
+        .btn-back {
+            display: inline-block;
+            padding: 0.75rem 1.6rem;
+            background: #E2E8F5;
+            color: #33456B;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin-top: 2rem;
+            border: 2px solid #CBD5E8;
+        }
+
+        .btn-back:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(70, 90, 140, 0.3);
+        }
+
+        .highlight {
+            color: #4A66A8;
+            font-weight: bold;
+        }
+
+        .custom-cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, rgba(105, 130, 190, 0.95) 0%, rgba(70, 95, 155, 0.7) 50%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 999999;
+            transform: translate(-50%, -50%);
+            transition: transform 0.1s ease-out;
+            box-shadow: 0 0 10px rgba(70, 95, 155, 0.5);
+        }
+
+        .custom-cursor.clicking {
+            transform: translate(-50%, -50%) scale(0.8);
+        }
+
+        .cursor-trail {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background: radial-gradient(circle, rgba(105, 130, 190, 0.9) 0%, rgba(70, 95, 155, 0.5) 50%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 999998;
+            animation: trailFade 0.6s ease-out forwards;
+        }
+
+        @keyframes trailFade {
+            0% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+            100% { opacity: 0; transform: translate(-50%, -50%) scale(0.2); }
+        }
+    </style>
+
+    <!-- 51.la 访客统计 V6 -->
+    <script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+    <script>LA.init({id:"3Qu6OIFKMWrFWPyF",ck:"3Qu6OIFKMWrFWPyF"})</script>
+<script src="anti-bot.js" defer></script>
+</head>
+<body>
+    <script src="gate.js"></script>
+    <!-- Watermark Canvas -->
+    <canvas id="watermark-canvas" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9998; opacity: 0.03;"></canvas>
+
+    <div class="blog-detail-container">
+        <div class="blog-detail-header">
+            <h1 class="blog-detail-title">ARKit 52 形态键面部驱动 Face Morph</h1>
+            <p class="blog-detail-subtitle">2026年12月 · three.js 加 MediaPipe 的最小可跑面部 blendshape 演示，单文件网页</p>
+            <div class="blog-tags">
+                <span class="blog-tag">ARKit 52</span>
+                <span class="blog-tag">three.js</span>
+                <span class="blog-tag">MediaPipe</span>
+                <span class="blog-tag">形态键</span>
+                <span class="blog-tag">面捕</span>
+                <span class="blog-tag">WebGL</span>
+            </div>
+        </div>
+
+        <div class="blog-detail-content">
+
+            <h2 class="section-title">这是什么</h2>
+            <div class="section-content">
+                <p>这是一个 <span class="highlight">ARKit 52 形态键</span>的最小可跑 demo，用 three.js 的 morph target 驱动一张带 52 个 blendshape 的头模。全部代码塞在一个 index.html 里，加起来 17KB，不用构建，起个静态服务器就能看。</p>
+                <p>做它的原因是面部捕捉这块一直很散，各家命名不统一，姿态数据和解算对不上。先把这个最小闭环跑通，后面接角色就只是换模型的事。</p>
+            </div>
+
+            <h2 class="section-title">三种驱动方式</h2>
+            <div class="section-content">
+                <p>同一个模型，三套输入，切换都在右侧面板。</p>
+                <table class="spec">
+                    <tr><th>方式</th><th>说明</th></tr>
+                    <tr><td>形态键滑块</td><td>默认展开 13 个常用键，点「全部 52」看完整列表，手动拖值</td></tr>
+                    <tr><td>预设一键切</td><td>Neutral、Half_Blink、Blink、Smile 四个预设，对应表情四连对比</td></tr>
+                    <tr><td>摄像头实时驱动</td><td>MediaPipe FaceLandmarker 每帧输出 52 个系数，直接写进 morphTargetInfluences</td></tr>
+                </table>
+                <p>拖任一滑块会自动退出摄像头模式切回手动，避免两边抢权重。视角用 OrbitControls，拖拽旋转、滚轮缩放、右键平移。</p>
+            </div>
+
+            <h2 class="section-title">几个实现点</h2>
+            <div class="section-content">
+                <p><span class="highlight">命名归一化。</span>模型的形态键名各家写法不一样，代码做了归一化匹配，<span class="highlight">eyeBlink_L</span> 和 <span class="highlight">eyeBlinkLeft</span> 都能对上 MediaPipe 输出的 eyeBlinkLeft。这样换模型不用改名字。</p>
+                <p><span class="highlight">两层权重插值。</span>形态键权重用 targets 和 current 两层做 lerp，切预设时是渐变过去而不是硬跳，滑块手感也顺。</p>
+                <p><span class="highlight">解码器全接。</span>示例模型本身带了 KTX2 贴图、meshopt 压缩和量化扩展，所以 KTX2Loader、MeshoptDecoder、DRACOLoader 三个都接好了，换成别的压缩模型也能直接读。</p>
+                <p><span class="highlight">色彩空间。</span>渲染器的 outputColorSpace 设成 SRGB，色调映射用 ACES，不然画面会灰蒙蒙，金属和皮肤都发闷。</p>
+                <div class="code-block">
+<pre>python3 -m http.server 8080
+# 浏览器打开 http://localhost:8080
+
+不要双击 index.html，ES module 不走 file://
+摄像头也强制要求 localhost 或 https</pre>
+                </div>
+                <p>摄像头检测失败时直接 return，不会把权重清成 0，避免脸突然塌成中性表情。</p>
+            </div>
+
+            <h2 class="section-title">换自己的模型</h2>
+            <div class="section-content">
+                <p>覆盖 <span class="highlight">assets/facecap.glb</span> 就行，或者改 index.html 顶部的 MODEL_CANDIDATES 列表加自己的路径。</p>
+                <p>要求是 GLB 格式带 morph targets，也就是 Blender 里的 Shape Keys，导出 glTF 时勾上 Morph Targets。表情命名按 ARKit 52 来，像 eyeBlinkLeft、jawOpen、mouthSmileLeft 这些，不严格也认，归一化会兜一下。</p>
+                <div class="tip-box">
+                    <p style="margin:0;">这个 demo 的形态键是纯几何形变，没有内部口腔，也没有绑骨骼和表情骨骼。真要上生产角色还得接 rig 和面部追踪标定。</p>
+                </div>
+            </div>
+
+            <h2 class="section-title">部署</h2>
+            <div class="section-content">
+                <p>纯静态站，把整个 face-morph-demo 目录推到仓库开 GitHub Pages 就行，不用构建。Pages 默认 https，摄像头模式同样能用。</p>
+                <div class="boundary-box">
+                    <p style="margin:0;"><strong>边界，</strong>这个是跑通链路的最小验证，不是成品。摄像头模式首次点击会从 CDN 拉 MediaPipe 的 wasm 和模型，大概 4MB，断网就跑不起来。真实 WebGL 渲染和摄像头驱动我这边没截到运行图，无头浏览器加载 KTX2 解码器会卡住，所以这篇先不放截图。</p>
+                </div>
+            </div>
+
+            <h2 class="section-title">相关的几篇</h2>
+            <div class="section-content">
+                <p>· <a href="blog-lily-avatars.html">程序化 VRChat 角色三连 Lily VerseFit Koi</a>，那边角色已经带了 27 个面部控制，正好能接这套驱动。</p>
+                <p>· <a href="blog-videomocap.html">本地离线视频动捕 VideoMocap</a>，身体动作那半截的离线方案。</p>
+            </div>
+
+        </div>
+
+        <a class="btn-back" href="index.html#blog">← 返回开发日志</a>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
