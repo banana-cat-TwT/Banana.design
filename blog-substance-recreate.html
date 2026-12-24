@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<!--
+  SPDX-License-Identifier: MIT
+  SPDX-FileCopyrightText: 2026 巴拿拿猫 (BananaCat) · Banana.design (https://banana.design)
+
+  第二层·防删保护标识
+    BANANA_DESIGN_BUILD_SIGNATURE :: Banana.design-personal-portfolio-website, ts:20260726
+    TypeScript 重制 Substance Painter 日志 · 版权署名不可移除
+-->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="用 TypeScript 重写 Substance Painter 的贴图烘焙与程序化材质核心，网格贴图 AO 曲率厚度分量 ID，加程序化上色与阴影遮罩。">
+    <title>TypeScript 重制 Substance Painter - 巴拿拿猫的个人网站</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #EFF2F6 0%, #E3E8EE 50%, #EAF0F4 100%);
+            cursor: none;
+        }
+
+        .blog-detail-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .blog-detail-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .blog-detail-title {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #3A4A5A;
+            text-shadow: 0 0 20px rgba(110, 130, 150, 0.35);
+        }
+
+        .blog-detail-subtitle {
+            font-size: 1rem;
+            color: #55667A;
+            margin-bottom: 1.5rem;
+        }
+
+        .blog-tags {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .blog-tag {
+            padding: 0.4rem 0.9rem;
+            background: rgba(100, 120, 145, 0.13);
+            color: #445466;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            border: 1px solid rgba(100, 120, 145, 0.4);
+        }
+
+        .blog-detail-content {
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 8px 32px rgba(80, 100, 120, 0.13);
+            border: 1px solid rgba(165, 180, 195, 0.5);
+            color: #33404E;
+            line-height: 1.8;
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: #3A4A5A;
+            border-bottom: 1px solid rgba(100, 120, 145, 0.35);
+            padding-bottom: 0.5rem;
+            margin-top: 2rem;
+        }
+
+        .section-title:first-of-type {
+            margin-top: 0;
+        }
+
+        .section-content {
+            margin-bottom: 1.5rem;
+        }
+
+        .boundary-box {
+            background: rgba(244, 247, 250, 0.85);
+            border: 1px solid rgba(160, 175, 190, 0.6);
+            border-radius: 12px;
+            padding: 1rem 1.2rem;
+            margin: 1rem 0;
+            color: #55667A;
+            font-size: 0.95rem;
+        }
+
+        .tip-box {
+            background: rgba(238, 242, 246, 0.85);
+            border: 1px solid rgba(140, 160, 180, 0.6);
+            border-radius: 12px;
+            padding: 1rem 1.2rem;
+            margin: 1rem 0;
+            color: #445466;
+            font-size: 0.95rem;
+        }
+
+        .code-block {
+            background: rgba(60, 80, 100, 0.06);
+            border-left: 3px solid #6C8298;
+            border-radius: 8px;
+            padding: 1rem;
+            overflow-x: auto;
+            margin: 1rem 0;
+        }
+
+        .code-block pre {
+            margin: 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.86rem;
+            color: #3A4A5A;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .btn-back {
+            display: inline-block;
+            padding: 0.75rem 1.6rem;
+            background: #E8EDF2;
+            color: #3A4A5A;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin-top: 2rem;
+            border: 2px solid #C9D2DC;
+        }
+
+        .btn-back:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(80, 100, 120, 0.3);
+        }
+
+        .highlight {
+            color: #4A6B8A;
+            font-weight: bold;
+        }
+
+        .custom-cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, rgba(120, 140, 160, 0.95) 0%, rgba(90, 110, 130, 0.7) 50%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 999999;
+            transform: translate(-50%, -50%);
+            transition: transform 0.1s ease-out;
+            box-shadow: 0 0 10px rgba(90, 110, 130, 0.5);
+        }
+
+        .custom-cursor.clicking {
+            transform: translate(-50%, -50%) scale(0.8);
+        }
+    </style>
+
+    <!-- 51.la 访客统计 V6 -->
+    <script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+    <script>LA.init({id:"3Qu6OIFKMWrFWPyF",ck:"3Qu6OIFKMWrFWPyF"})</script>
+<script src="anti-bot.js" defer></script>
+</head>
+<body>
+    <script src="gate.js"></script>
+    <!-- Watermark Canvas -->
+    <canvas id="watermark-canvas" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9998; opacity: 0.03;"></canvas>
+
+    <div class="blog-detail-container">
+        <div class="blog-detail-header">
+            <h1 class="blog-detail-title">TypeScript 重制 Substance Painter</h1>
+            <p class="blog-detail-subtitle">2026年12月 · 用 TypeScript 重写贴图烘焙与程序化材质核心</p>
+            <div class="blog-tags">
+                <span class="blog-tag">TypeScript</span>
+                <span class="blog-tag">贴图烘焙</span>
+                <span class="blog-tag">程序化材质</span>
+                <span class="blog-tag">Mesh Map</span>
+                <span class="blog-tag">Substance</span>
+            </div>
+        </div>
+
+        <div class="blog-detail-content">
+
+            <h2 class="section-title">这是什么</h2>
+            <div class="section-content">
+                <p>这是一个用<span class="highlight">TypeScript 重写 Substance Painter 核心</span>的工程，把烘焙和程序化贴图这两条链路自己做了一遍。给四套布料网格烘焙出 AO、曲率、厚度、分量 ID 这些网格贴图，再用程序化方式生成上色底图和阴影遮罩。</p>
+                <p>它不是贴图库，而是一套<span class="highlight">可运行的材质生成管线</span>，从网格几何出发算贴图，而不是手绘或靠现成素材。</p>
+            </div>
+
+            <h2 class="section-title">网格贴图烘焙</h2>
+            <div class="section-content">
+                <p>对每块布料网格都烘焙四张<span class="highlight">网格贴图</span>，都是基于几何算出来的、和 UV 空间对齐的灰度或索引图。</p>
+                <div class="code-block">
+<pre>AmbientOcclusion   环境遮蔽，凹进去的缝更暗
+Curvature          曲率，凸起为正、凹陷为负
+Thickness          厚度，模型内外表面之间的距离
+ComponentID        分量 ID，区分同一网格里的不同部件</pre>
+                </div>
+                <p>这四张图是程序化材质的输入，后面上色、做磨损、做遮罩都依赖它们。Cloth01 到 Cloth04 四套布料各自出了一套。</p>
+            </div>
+
+            <h2 class="section-title">程序化材质</h2>
+            <div class="section-content">
+                <p>在网格贴图之上，程序化地叠出<span class="highlight">上色底图、带阴影的着色层和阴影遮罩</span>。颜色块先铺底色，再用曲率和 AO 决定哪里加深、哪里保留，阴影遮罩单独输出给后续照明用。</p>
+                <div class="tip-box">
+                    <p style="margin:0;">这套是核心管线的重制，不是完整编辑器，没有手绘笔刷、图层堆栈、智能遮罩这些 Painter 的交互功能。目标是跑通「几何 → 贴图 → 程序化上色」这条自动化链路。</p>
+                </div>
+            </div>
+
+            <h2 class="section-title">实拍</h2>
+            <div class="section-content">
+                <p>下面是程序化预览，验证网格贴图和程序化上色的合成结果。</p>
+                <figure style="margin:1rem 0;">
+                    <img src="image/substance/preview.jpg" alt="TypeScript 重制 Substance 程序化预览" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(165,180,195,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; color:#55667A; margin-top:0.5rem;">程序化材质预览</figcaption>
+                </figure>
+                <div class="boundary-box">
+                    <p style="margin:0;"><strong>边界，</strong>烘焙出来的贴图是程序化生成的中间产物，不是生产级的烘焙结果。Cloth 网格的原始高模和参考没入库，仓库只放预览图和这套管线的源码结构说明。</p>
+                </div>
+            </div>
+
+            <h2 class="section-title">相关的几篇</h2>
+            <div class="section-content">
+                <p>· <a href="blog-pom-texture.html">AI 三通道贴图与 POM 材质工作流</a>，同批贴图与材质方向的产出。</p>
+                <p>· <a href="blog-strata-vfx.html">AI 程序化 VFX 材质库 Strata</a>，另一套程序化材质系统。</p>
+            </div>
+
+        </div>
+
+        <a class="btn-back" href="index.html#blog">← 返回开发日志</a>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

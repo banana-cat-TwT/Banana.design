@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<!--
+  SPDX-License-Identifier: MIT
+  SPDX-FileCopyrightText: 2026 巴拿拿猫 (BananaCat) · Banana.design (https://banana.design)
+
+  第二层·防删保护标识
+    BANANA_DESIGN_BUILD_SIGNATURE :: Banana.design-personal-portfolio-website, ts:20260726
+    VerseFit 服装拟合研究日志 · 版权署名不可移除
+-->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="VerseFit 服装拟合研究，服装与人台贴合的可视化审查工具，多角度拆件、间隙带标注、FBX 检查与贴图变体对比。">
+    <title>VerseFit 服装拟合研究 - 巴拿拿猫的个人网站</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #F6F1E6 0%, #EDE5D3 50%, #F2ECE0 100%);
+            cursor: none;
+        }
+
+        .blog-detail-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .blog-detail-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .blog-detail-title {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #6E5A32;
+            text-shadow: 0 0 20px rgba(180, 150, 90, 0.35);
+        }
+
+        .blog-detail-subtitle {
+            font-size: 1rem;
+            color: #7A6640;
+            margin-bottom: 1.5rem;
+        }
+
+        .blog-tags {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .blog-tag {
+            padding: 0.4rem 0.9rem;
+            background: rgba(180, 150, 90, 0.13);
+            color: #5E4C24;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            border: 1px solid rgba(180, 150, 90, 0.4);
+        }
+
+        .blog-detail-content {
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 8px 32px rgba(120, 100, 60, 0.13);
+            border: 1px solid rgba(205, 185, 145, 0.5);
+            color: #453820;
+            line-height: 1.8;
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: #6E5A32;
+            border-bottom: 1px solid rgba(180, 150, 90, 0.35);
+            padding-bottom: 0.5rem;
+            margin-top: 2rem;
+        }
+
+        .section-title:first-of-type {
+            margin-top: 0;
+        }
+
+        .section-content {
+            margin-bottom: 1.5rem;
+        }
+
+        .boundary-box {
+            background: rgba(255, 249, 238, 0.85);
+            border: 1px solid rgba(225, 195, 140, 0.6);
+            border-radius: 12px;
+            padding: 1rem 1.2rem;
+            margin: 1rem 0;
+            color: #8A6A3A;
+            font-size: 0.95rem;
+        }
+
+        .tip-box {
+            background: rgba(248, 243, 232, 0.85);
+            border: 1px solid rgba(190, 165, 120, 0.6);
+            border-radius: 12px;
+            padding: 1rem 1.2rem;
+            margin: 1rem 0;
+            color: #5E4C24;
+            font-size: 0.95rem;
+        }
+
+        .btn-back {
+            display: inline-block;
+            padding: 0.75rem 1.6rem;
+            background: #F0EADA;
+            color: #6E5A32;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin-top: 2rem;
+            border: 2px solid #DCCBA8;
+        }
+
+        .btn-back:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(120, 100, 60, 0.3);
+        }
+
+        .highlight {
+            color: #A6803A;
+            font-weight: bold;
+        }
+
+        .custom-cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, rgba(190, 160, 110, 0.95) 0%, rgba(150, 120, 80, 0.7) 50%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 999999;
+            transform: translate(-50%, -50%);
+            transition: transform 0.1s ease-out;
+            box-shadow: 0 0 10px rgba(150, 120, 80, 0.5);
+        }
+
+        .custom-cursor.clicking {
+            transform: translate(-50%, -50%) scale(0.8);
+        }
+    </style>
+
+    <!-- 51.la 访客统计 V6 -->
+    <script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+    <script>LA.init({id:"3Qu6OIFKMWrFWPyF",ck:"3Qu6OIFKMWrFWPyF"})</script>
+<script src="anti-bot.js" defer></script>
+</head>
+<body>
+    <script src="gate.js"></script>
+    <!-- Watermark Canvas -->
+    <canvas id="watermark-canvas" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9998; opacity: 0.03;"></canvas>
+
+    <div class="blog-detail-container">
+        <div class="blog-detail-header">
+            <h1 class="blog-detail-title">VerseFit 服装拟合研究</h1>
+            <p class="blog-detail-subtitle">2026年12月 · 服装与人台贴合的可视化审查工具，多角度拆件与 FBX 检查</p>
+            <div class="blog-tags">
+                <span class="blog-tag">服装拟合</span>
+                <span class="blog-tag">人台</span>
+                <span class="blog-tag">FBX 检查</span>
+                <span class="blog-tag">WebGL</span>
+                <span class="blog-tag">拆件</span>
+            </div>
+        </div>
+
+        <div class="blog-detail-content">
+
+            <h2 class="section-title">这是什么</h2>
+            <div class="section-content">
+                <p>这是一个<span class="highlight">服装贴合审查工具</span>，把服装穿到一个 1.80 米的人台上，逐件检查贴合度、间隙带和拆件边界。用 WebGL2 浏览器打开，能轨道旋转、缩放、孤立单件、四视图、导出 OBJ。</p>
+                <p>它分两个版本，<span class="highlight">0.1 只做校准</span>，搭一个覆盖式人台和每件衣服的槽位；<span class="highlight">0.2 做拟合研究</span>，换成了风格化的四边形拟合人台，加了 184 张标注截图、FBX 检查器和贴图变体对比。</p>
+            </div>
+
+            <h2 class="section-title">拟合人台与拆件</h2>
+            <div class="section-content">
+                <p>人台是覆盖式的四边形拟合形体，脖子、手腕、脚踝都标了<span class="highlight">间隙带</span>，侧面、正面单独分件。每个槽位可选不同的面甲、衣领、护腕搭配，Solo 能孤立单件，OBJ 导出保留独立的组边界和 UV。</p>
+                <p>0.2 版加了<span class="highlight">原始二进制 FBX 检查器</span>，直接读本地坐标的三角形或四边形网格，只支持一个网格、一层 UV、Y 或 Z 朝上。场景变换、蒙皮、多装配体和动画都不支持。</p>
+                <div class="tip-box">
+                    <p style="margin:0;">检查阶段会禁用源导出和部件切换。支持读取 PL_376、HP01、HP02 的原始 RGB(A) TGA，以及 ORM 打包材质测试，2K、4K、8K 只影响测试编织生成和导入贴图的 mip 上限。</p>
+                </div>
+            </div>
+
+            <h2 class="section-title">边界</h2>
+            <div class="section-content">
+                <p>这套导出的人台是<span class="highlight">开放重叠的壳、独立 UV 条，没有蒙皮权重</span>，不能直接拿去绑骨骼做生产。头发体积和透视让头皮位置不确定，也没推断出真实世界尺寸。要出生产资产，还得重建在测量过的关键点上、检查接缝连续、逐件核对面片归属。</p>
+            </div>
+
+            <h2 class="section-title">实拍</h2>
+            <div class="section-content">
+                <p>下面是衣柜总览和工作室界面，本地 Chrome 跑的，验证相机、Solo、交换、导出和分辨率分配。</p>
+                <figure style="margin:1rem 0;">
+                    <img src="image/versefit/wardrobe.jpg" alt="VerseFit 衣柜总览" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(205,185,145,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; color:#7A6640; margin-top:0.5rem;">衣柜总览</figcaption>
+                </figure>
+                <figure style="margin:1rem 0;">
+                    <img src="image/versefit/studio.jpg" alt="VerseFit 工作室界面" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(205,185,145,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; color:#7A6640; margin-top:0.5rem;">工作室界面</figcaption>
+                </figure>
+                <div class="boundary-box">
+                    <p style="margin:0;"><strong>边界，</strong>三个 Rare Tier 套件还没处理，库清单在 inventory.tsv 里。没有场景拆分、没有训练数据生成。标签指的是特征和纹样，不是被证明的几何边界。线上部署和最终 PBR 对比都没验证。</p>
+                </div>
+            </div>
+
+            <h2 class="section-title">相关的几篇</h2>
+            <div class="section-content">
+                <p>· <a href="blog-lily-avatars.html">程序化 VRChat 角色三连 Lily VerseFit Koi</a>，VerseFit 这条线的角色侧产出。</p>
+                <p>· <a href="blog-courier-pipeline.html">角色生产管线 Courier</a>，同批角色方向的工作。</p>
+            </div>
+
+        </div>
+
+        <a class="btn-back" href="index.html#blog">← 返回开发日志</a>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
