@@ -333,6 +333,16 @@ Flip      视差方向反了勾一下，脚本里对应把 -1.0 改成 1.0</pre>
                 <p>把省下来的时间放在真正需要人判断的地方，这才是这套工具链的价值。</p>
             </div>
 
+            <h2 class="section-title">独立展示页 UE POM Batch</h2>
+            <div class="section-content">
+                <p>这次迭代给这套工作流补了一个独立的静态展示页，叫 UE POM Batch，专门用来介绍工具本身和放材质图集。整页是单文件，中英文可切，分概览、材质图集、工具介绍三块。</p>
+                <p>图集里放了四组视差材质研究，黑岩带琥珀矿脉、长地衣的旧陶瓦、石缝生苔的粗石、干裂成片的赭土。点任意一块会弹出大图，左右箭头切换，触屏上还能左右滑。整页图片内嵌成 base64，拷走一个 index.html 就能离线打开。</p>
+                <figure style="margin:1rem 0;">
+                    <img src="image/pom/showcase-gallery.jpg" alt="UE POM Batch 材质图集四组视差研究" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(165,195,210,0.45); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; color:#6D8794; margin-top:0.5rem;">展示页里的四组视差材质研究</figcaption>
+                </figure>
+            </div>
+
             <h2 class="section-title">相关的几篇</h2>
             <div class="section-content">
                 <p>· <a href="blog-procedural-city.html" style="color:#2C7A9E;">双引擎程序化城市生成器</a>，同样是「一份配置两边生效」的思路，那套管的是体块，这套管的是表面。</p>
