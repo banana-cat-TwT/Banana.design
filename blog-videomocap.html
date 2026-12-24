@@ -322,6 +322,24 @@
                 </div>
             </div>
 
+            <h2 class="section-title">Web 版动捕工作室</h2>
+            <div class="section-content">
+                <p>这套离线脚本后来又被做成一个网页版动捕工作室，浏览器里直接跑，能看动作序列、逐帧对比，手机也能开。核心是把脚部落地那一步反复打磨，脚掌触地就锁定 XZ 位置、腾空再平滑过渡，避免滑步。</p>
+                <p>脚底解算前后迭代了好几版，从单帧锚定到膝盖过伸约束、触地角度外扩、亚毫米级端点缓动，越改越稳。下面三张是六视角对比、细化结果和脚部落地结果。</p>
+                <figure style="margin:1rem 0;">
+                    <img src="image/videomocap/web-six.jpg" alt="Web 动捕工作室六视角对比" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(150,190,210,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; color:#4F7288; margin-top:0.5rem;">六视角动捕对比</figcaption>
+                </figure>
+                <figure style="margin:1rem 0;">
+                    <img src="image/videomocap/web-refined.jpg" alt="Web 动捕工作室细化结果" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(150,190,210,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; color:#4F7288; margin-top:0.5rem;">细化后的动作序列</figcaption>
+                </figure>
+                <figure style="margin:1rem 0;">
+                    <img src="image/videomocap/web-feet.jpg" alt="Web 动捕工作室脚部落地结果" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(150,190,210,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; color:#4F7288; margin-top:0.5rem;">脚部落地锁定结果</figcaption>
+                </figure>
+            </div>
+
             <h2 class="section-title">相关的几篇</h2>
             <div class="section-content">
                 <p>· <a href="blog-ai-fps-character.html">半人工半 AI 的 3.5 小时 PBR 全流程 FPS 角色</a>，同样是角色方向，那篇是建模全流程，这篇是动作捕捉。</p>
