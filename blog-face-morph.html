@@ -11,7 +11,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="three.js 加 MediaPipe 的 ARKit 52 形态键驱动 demo，单文件网页展示面部 blendshape，滑块手调、预设一键切换、摄像头实时驱动三种模式。">
+    <meta name="description" content="Face Morph Studio 面部驱动面捕，从 ARKit 52 最小 demo 迭代成带内置角色 Rowan 的面捕工作室，卡通渲染、相机驱动、导入导出与时间轴回放全都有，并接到 Lily 角色上。">
     <title>ARKit 52 形态键面部驱动 Face Morph - 巴拿拿猫的个人网站</title>
     <link rel="stylesheet" href="style.css">
     <style>
@@ -218,8 +218,8 @@
 
     <div class="blog-detail-container">
         <div class="blog-detail-header">
-            <h1 class="blog-detail-title">ARKit 52 形态键面部驱动 Face Morph</h1>
-            <p class="blog-detail-subtitle">2026年12月 · three.js 加 MediaPipe 的最小可跑面部 blendshape 演示，单文件网页</p>
+            <h1 class="blog-detail-title">Face Morph Studio 面部驱动面捕</h1>
+            <p class="blog-detail-subtitle">2026年12月 · 从 ARKit 52 最小 demo 迭代成带内置角色 Rowan 的面捕工作室，并接到 Lily 角色上</p>
             <div class="blog-tags">
                 <span class="blog-tag">ARKit 52</span>
                 <span class="blog-tag">three.js</span>
@@ -275,12 +275,32 @@
                 </div>
             </div>
 
+            <h2 class="section-title">这次迭代 从 demo 到工作室</h2>
+            <div class="section-content">
+                <p>最小闭环跑通之后，这次迭代把它做成了一个完整的小工作室 Face Morph Studio，内置了一个程序化生成的角色 <span class="highlight">Rowan</span>。头、头发、眼睛、眼皮、眉毛、嘴巴、耳朵和衣服都是 three.js 里用几何现搭的，不用额外下载模型。</p>
+                <p>渲染加了四套视图，卡通、实体、拓扑和蓝图，跟踪的时候可以随时切。表情预设做成了四格对比，形态键支持搜索和一键归零。导入这边支持照片、视频和带形态键的 GLB，照片视频驱动当前角色，GLB 直接换模型。</p>
+                <p>还加了时间轴回放，内置一段约 11 秒的录制表情，中英文切换，视口上方能直接导出 PNG。然后把这套驱动接到了 <span class="highlight">Lily</span> 身上，就是之前那篇程序化 VRChat 角色里的 Lily，面捕的权重和头眼旋转现在能直接驱动她。</p>
+            </div>
+
             <h2 class="section-title">部署</h2>
             <div class="section-content">
                 <p>纯静态站，把整个 face-morph-demo 目录推到仓库开 GitHub Pages 就行，不用构建。Pages 默认 https，摄像头模式同样能用。</p>
                 <div class="boundary-box">
-                    <p style="margin:0;"><strong>边界，</strong>这个是跑通链路的最小验证，不是成品。摄像头模式首次点击会从 CDN 拉 MediaPipe 的 wasm 和模型，大概 4MB，断网就跑不起来。真实 WebGL 渲染和摄像头驱动我这边没截到运行图，无头浏览器加载 KTX2 解码器会卡住，所以这篇先不放截图。</p>
+                    <p style="margin:0;"><strong>边界，</strong>这个还是本地浏览器应用，没有上传服务，媒体全在浏览器内处理。摄像头模式首次会拉 MediaPipe 的 wasm 和模型，大概 4MB，断网跑不了，远程托管要 HTTPS。</p>
                 </div>
+            </div>
+
+            <h2 class="section-title">实拍</h2>
+            <div class="section-content">
+                <p>下面是工作室的预览图和跟踪画面。</p>
+                <figure style="margin:1rem 0;">
+                    <img src="image/face-morph/preview.png" alt="Face Morph Studio 四段式预览" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(155,175,215,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; color:#5A6A8C; margin-top:0.5rem;">照片、特征点、蓝图和卡通角色四段流水</figcaption>
+                </figure>
+                <figure style="margin:1rem 0;">
+                    <img src="image/face-morph/tracking.png" alt="Face Morph Studio 面部跟踪画面" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(155,175,215,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; color:#5A6A8C; margin-top:0.5rem;">实时面部跟踪画面</figcaption>
+                </figure>
             </div>
 
             <h2 class="section-title">相关的几篇</h2>

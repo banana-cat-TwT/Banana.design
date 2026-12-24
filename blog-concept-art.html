@@ -269,6 +269,17 @@ review.py   生成场景审批 PDF</pre>
                 <p>画里没画清楚的地方，像尺度、镜头光学、床底深度、后院和门后的小路，都标注成推断项，重建时继续往上坡方向补齐木构和挡土墙，旅人的脸保持模糊不点破。</p>
             </div>
 
+            <h2 class="section-title">Windows 构建与性能实测</h2>
+            <div class="section-content">
+                <p>这次迭代把场景真正打成了 Windows 版。UE 5.5 的 64 位 Development 构建，解压后直接跑 WaterGate.exe，不装编辑器也能玩。几何是 18 组共 <span class="highlight">618,912</span> 个三角面，一张 4096 × 2048 的投影颜色贴图加一张 4096 × 4096 的颗粒贴图，Lumen 间接光加体积雾，灯、风、时间和天气都能调。</p>
+                <p>性能在 RTX 5080 笔记本加 Ultra 9 275HX 上测的，1080p、120 帧上限、关 VSync，跑了 90 秒实机。全程平均 <span class="highlight">118.36 帧</span>，1% 低帧 58.39，除了最后回到开场镜头那一下有掉帧，其余段落基本贴着 120 帧。整段录了 2160 帧实机视频，门开合、鸟群起飞、灯笼变暗、落叶、水波、雨这些脚本化动作都录进去了。</p>
+                <p>网页版也补了冷启动实测，15 Mbps 下行、70 毫秒延迟下，首个可交互画面 <span class="highlight">3.37 秒</span>，托管文件总共 9.34 MB。和原画对比，主视角平均 RGB 误差 <span class="highlight">4.0 / 255</span>，大色块基本对齐。</p>
+                <figure style="margin:1rem 0;">
+                    <img src="image/concept-art/Unreal.jpg" alt="秋日水门 UE5 Windows 构建实机截图" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(220,170,130,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; color:#96604A; margin-top:0.5rem;">UE5 Windows 版实机画面</figcaption>
+                </figure>
+            </div>
+
             <h2 class="section-title">实拍</h2>
             <div class="section-content">
                 <p>下面是场景的封面、渲染图和相机规划。</p>
@@ -285,7 +296,7 @@ review.py   生成场景审批 PDF</pre>
                     <figcaption style="text-align:center; font-size:0.85rem; color:#96604A; margin-top:0.5rem;">网页展示封面</figcaption>
                 </figure>
                 <div class="boundary-box">
-                    <p style="margin:0;"><strong>边界，</strong>原画、审批 PDF 和几个大尺寸贴图没入库，仓库只放网页展示封面、渲染图和相机规划这几张图。公开访问、移动端表现、托管时长这些还待验证，UE5 和网页构建没有实际运行时跑过。</p>
+                    <p style="margin:0;"><strong>边界，</strong>原画、审批 PDF、Windows 构建包和源码包这些大文件没入库，仓库只放封面、渲染图、相机规划和实机截图这几张图。性能数字是在本机 RTX 5080 上测的，不代表其他机器，公开托管时长也没建立保证。</p>
                 </div>
             </div>
 
