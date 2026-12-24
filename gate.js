@@ -5,7 +5,7 @@
  */
 (function () {
     // 维护模式开关：true=维护中（访客跳转 maintenance.html），恢复网站时改成 false
-    var MAINTENANCE = true;
+    var MAINTENANCE = false;
     if (MAINTENANCE) {
         var _maintBypass = false;
         try { _maintBypass = localStorage.getItem('bc_maint_bypass') === '1'; } catch (e) {}
