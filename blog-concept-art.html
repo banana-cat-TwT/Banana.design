@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<!--
+  SPDX-License-Identifier: MIT
+  SPDX-FileCopyrightText: 2026 巴拿拿猫 (BananaCat) · Banana.design (https://banana.design)
+
+  第二层·防删保护标识
+    BANANA_DESIGN_BUILD_SIGNATURE :: Banana.design-personal-portfolio-website, ts:20260726
+    概念图重建研究日志 · 版权署名不可移除
+-->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="参考概念图重建，把一张秋日黄昏水门的概念画程序化重建为 3D 场景，一套源场景双端交付，UE5 与 Three.js WebGL2 双构建，附带场景审批 PDF 与相机规划。">
+    <title>参考概念图重建 秋日水门场景 - 巴拿拿猫的个人网站</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #FBF1E8 0%, #F4E4D2 50%, #FAF0E6 100%);
+            cursor: none;
+        }
+
+        .blog-detail-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .blog-detail-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .blog-detail-title {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #8A4A2E;
+            text-shadow: 0 0 20px rgba(190, 120, 70, 0.35);
+        }
+
+        .blog-detail-subtitle {
+            font-size: 1rem;
+            color: #96604A;
+            margin-bottom: 1.5rem;
+        }
+
+        .blog-tags {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .blog-tag {
+            padding: 0.4rem 0.9rem;
+            background: rgba(190, 110, 60, 0.13);
+            color: #9A4A28;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            border: 1px solid rgba(190, 110, 60, 0.4);
+        }
+
+        .blog-detail-content {
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 8px 32px rgba(150, 90, 50, 0.13);
+            border: 1px solid rgba(220, 170, 130, 0.5);
+            color: #4A3828;
+            line-height: 1.8;
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: #8A4A2E;
+            border-bottom: 1px solid rgba(190, 110, 60, 0.35);
+            padding-bottom: 0.5rem;
+            margin-top: 2rem;
+        }
+
+        .section-title:first-of-type {
+            margin-top: 0;
+        }
+
+        .section-content {
+            margin-bottom: 1.5rem;
+        }
+
+        .boundary-box {
+            background: rgba(255, 249, 238, 0.85);
+            border: 1px solid rgba(225, 195, 140, 0.6);
+            border-radius: 12px;
+            padding: 1rem 1.2rem;
+            margin: 1rem 0;
+            color: #8A6A3A;
+            font-size: 0.95rem;
+        }
+
+        .tip-box {
+            background: rgba(250, 240, 228, 0.85);
+            border: 1px solid rgba(220, 170, 130, 0.6);
+            border-radius: 12px;
+            padding: 1rem 1.2rem;
+            margin: 1rem 0;
+            color: #9A4A28;
+            font-size: 0.95rem;
+        }
+
+        .code-block {
+            background: rgba(150, 90, 50, 0.06);
+            border-left: 3px solid #C06A40;
+            border-radius: 8px;
+            padding: 1rem;
+            overflow-x: auto;
+            margin: 1rem 0;
+        }
+
+        .code-block pre {
+            margin: 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.86rem;
+            color: #8A4A2E;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        table.spec {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            font-size: 0.9rem;
+        }
+
+        table.spec th,
+        table.spec td {
+            border: 1px solid rgba(220, 170, 130, 0.55);
+            padding: 0.5rem 0.7rem;
+            text-align: left;
+        }
+
+        table.spec th {
+            background: rgba(250, 232, 216, 0.7);
+            color: #8A4A2E;
+        }
+
+        table.spec td {
+            color: #6A4A38;
+        }
+
+        .btn-back {
+            display: inline-block;
+            padding: 0.75rem 1.6rem;
+            background: #F6E4D4;
+            color: #8A4A2E;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin-top: 2rem;
+            border: 2px solid #E8CDB4;
+        }
+
+        .btn-back:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(150, 90, 50, 0.3);
+        }
+
+        .highlight {
+            color: #C05A30;
+            font-weight: bold;
+        }
+
+        .custom-cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, rgba(200, 120, 70, 0.95) 0%, rgba(160, 90, 50, 0.7) 50%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 999999;
+            transform: translate(-50%, -50%);
+            transition: transform 0.1s ease-out;
+            box-shadow: 0 0 10px rgba(160, 90, 50, 0.5);
+        }
+
+        .custom-cursor.clicking {
+            transform: translate(-50%, -50%) scale(0.8);
+        }
+
+        .cursor-trail {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background: radial-gradient(circle, rgba(200, 120, 70, 0.9) 0%, rgba(160, 90, 50, 0.5) 50%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 999998;
+            animation: trailFade 0.6s ease-out forwards;
+        }
+
+        @keyframes trailFade {
+            0% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+            100% { opacity: 0; transform: translate(-50%, -50%) scale(0.2); }
+        }
+    </style>
+
+    <!-- 51.la 访客统计 V6 -->
+    <script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+    <script>LA.init({id:"3Qu6OIFKMWrFWPyF",ck:"3Qu6OIFKMWrFWPyF"})</script>
+<script src="anti-bot.js" defer></script>
+</head>
+<body>
+    <script src="gate.js"></script>
+    <!-- Watermark Canvas -->
+    <canvas id="watermark-canvas" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9998; opacity: 0.03;"></canvas>
+
+    <div class="blog-detail-container">
+        <div class="blog-detail-header">
+            <h1 class="blog-detail-title">参考概念图重建 秋日水门场景</h1>
+            <p class="blog-detail-subtitle">2026年12月 · 把一张秋日黄昏水门的概念画程序化重建为 3D 场景，一套源场景双端交付</p>
+            <div class="blog-tags">
+                <span class="blog-tag">概念图重建</span>
+                <span class="blog-tag">程序化场景</span>
+                <span class="blog-tag">UE5</span>
+                <span class="blog-tag">Three.js</span>
+                <span class="blog-tag">环境美术</span>
+            </div>
+        </div>
+
+        <div class="blog-detail-content">
+
+            <h2 class="section-title">这是什么</h2>
+            <div class="section-content">
+                <p>从一张 <span class="highlight">3500 × 1650</span> 的概念画出发，重建了一个<span class="highlight">秋日黄昏的水门</span> 3D 场景。画里左边是透亮的天光，右边是层叠的屋顶和深阴影，中间一座带翘角瓦檐的水门立在浅滩上。</p>
+                <p>重建走的是程序化生成，一套 Python 把整个山谷的网格算出来，再往两条实时渲染路线交付，UE5 走 Lumen 和 Nanite，网页端走 Three.js 加 WebGL2。同一套源场景，两份构建。</p>
+            </div>
+
+            <h2 class="section-title">场景构成</h2>
+            <div class="section-content">
+                <p>整个山谷按景深分层，前景是水门和旅人，中景是层叠的厅堂，背景是断崖和山脊。</p>
+                <table class="spec">
+                    <tr><th>层级</th><th>内容</th></tr>
+                    <tr><td>英雄主体</td><td>翘角瓦檐的水门、雕花托梁、石阶、上层望楼、分叉的枫树、带肋的漂浮灯笼</td></tr>
+                    <tr><td>中景</td><td>层叠厅堂、木廊、粉墙砖墙、挡土石、连廊、右岸桥墩和灯笼</td></tr>
+                    <tr><td>背景</td><td>断裂的崖壁、长满树的山脊、远处的左岸塔，用分层山体和长云带撑起纵深</td></tr>
+                    <tr><td>互动道具</td><td>漂浮灯笼、低垂枫枝、水面、成对木门，旅人静止只有衣摆和腰带动</td></tr>
+                </table>
+                <p>程序化脚本用 numpy 直接算顶点，网格、材质索引、烘焙和 FBX 导出都在 <span class="highlight">valley.py</span> 这一套里完成，乱序的岩块、分叉的树枝、芦苇和落叶都是带种子的随机。</p>
+            </div>
+
+            <h2 class="section-title">双端交付</h2>
+            <div class="section-content">
+                <p><span class="highlight">A 端 Windows hero</span> 走 UE5，用 Lumen 间接光、Nanite 岩石和砖石细节、体积雾、软阴影和景深。贴图是 4K PBR 七套，石头、木、瓦、砖、树皮、树叶和水。目标 1080p 60 帧。</p>
+                <p><span class="highlight">B 端公共网页</span> 走 Three.js 加 WebGL2，GLB 用 meshopt 压缩，KTX2 贴图压到 2048，实例化植被加网格 LOD 和烘焙反弹光。目标笔记本 60 帧、首帧 5 秒内、总量 30 到 40 MB。</p>
+                <div class="code-block">
+<pre>valley.py   水门主网格，程序化生成全部几何
+material.py 材质索引与贴图通道
+bake.py     烘焙与法线
+fbx.py      FBX 导出（进 UE5）
+review.py   生成场景审批 PDF</pre>
+                </div>
+            </div>
+
+            <h2 class="section-title">场景审批文档</h2>
+            <div class="section-content">
+                <p>除了场景本身，还带一份<span class="highlight">五页的场景审批 PDF</span>，从视觉方向、布景方案、资产清单、相机交互一路写到交付和工时估算。相机规划单独出了一张图，定下 62 度水平视场、眼高 2.1 米、俯仰 7.8 度这些参数。</p>
+                <p>画里没画清楚的地方，像尺度、镜头光学、床底深度、后院和门后的小路，都标注成推断项，重建时继续往上坡方向补齐木构和挡土墙，旅人的脸保持模糊不点破。</p>
+            </div>
+
+            <h2 class="section-title">实拍</h2>
+            <div class="section-content">
+                <p>下面是场景的封面、渲染图和相机规划。</p>
+                <figure style="margin:1rem 0;">
+                    <img src="image/concept-art/web.png" alt="秋日水门场景渲染" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(220,170,130,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; color:#96604A; margin-top:0.5rem;">程序化重建的水门场景渲染</figcaption>
+                </figure>
+                <figure style="margin:1rem 0;">
+                    <img src="image/concept-art/Camera-Plan.png" alt="秋日水门相机规划" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(220,170,130,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; color:#96604A; margin-top:0.5rem;">布景与相机规划，眼高与视场角标注</figcaption>
+                </figure>
+                <figure style="margin:1rem 0;">
+                    <img src="image/concept-art/cover.jpg" alt="秋日水门网页展示封面" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(220,170,130,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; color:#96604A; margin-top:0.5rem;">网页展示封面</figcaption>
+                </figure>
+                <div class="boundary-box">
+                    <p style="margin:0;"><strong>边界，</strong>原画、审批 PDF 和几个大尺寸贴图没入库，仓库只放网页展示封面、渲染图和相机规划这几张图。公开访问、移动端表现、托管时长这些还待验证，UE5 和网页构建没有实际运行时跑过。</p>
+                </div>
+            </div>
+
+            <h2 class="section-title">相关的几篇</h2>
+            <div class="section-content">
+                <p>· <a href="blog-procedural-city.html">双引擎程序化城市生成器</a>，同样是程序化生成场景，那篇是城市路网，这篇是环境重建。</p>
+                <p>· <a href="blog-ai-fps-armory.html">AI 一轮生成可交互 FPS 枪械引擎场景</a>，另一套带审批和双端考量的场景。</p>
+            </div>
+
+        </div>
+
+        <a class="btn-back" href="index.html#blog">← 返回开发日志</a>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
