@@ -44,7 +44,7 @@
     <div class="blog-detail-container">
         <div class="blog-detail-header">
             <h1 class="blog-detail-title">Forma Head Studio 程序化头像</h1>
-            <p class="blog-detail-subtitle">2026年12月 · 文本生成 3D 头像，52 通道参数空间、三档 LOD 与表情 rig，导出 FBX 与 GLB</p>
+            <p class="blog-detail-subtitle">2026年12月 · 用 MediaPipe 拟合真实照片的肖像重建，52 通道 rig、4K 贴图与语音口型，导出 FBX 与 GLB</p>
             <div class="blog-tags">
                 <span class="blog-tag">程序化</span>
                 <span class="blog-tag">头像</span>
@@ -58,14 +58,14 @@
 
             <h2 class="section-title">这是什么</h2>
             <div class="section-content">
-                <p>这是一个<span class="highlight">程序化头像生成器</span>，网页界面叫 Forma Head Studio，项目代号 HeadForge。在输入框里写一句描述，比如带雀斑的肖像、弯眉和耳钉，一次生成四个候选头像，挑一个再拿表情滑块微调，最后导出 FBX 和 GLB。</p>
+                <p>这是一个<span class="highlight">程序化头像生成器</span>，网页界面叫 Forma Head Studio，现在升到 Forma 2 主打肖像重建。输入一句描述一次生成四个候选头像，也可以用参考图模式拟合真实照片，挑一个再拿表情滑块微调，最后导出 FBX 和 GLB。</p>
                 <p>除了文本，也可以放一张参考图，用 MediaPipe 面部网格的 468 个特征点把五官和表情拟合到参数空间里，生成带同样特征的头部。</p>
             </div>
 
             <h2 class="section-title">参数化与生成</h2>
             <div class="section-content">
                 <p>头像用一个<span class="highlight">52 通道的参数空间</span>描述，对应完整的 ARKit blendshape 集合，从文本意图映射到预设，再生成头部网格。四个候选分别叫 Sienna、Onyx、Pearl 和 Indigo，各有自己的肤色、发色和五官。</p>
-                <p>脸部是对称网格，生成时会自动校验对称误差和背面接缝，LOD 0 到 LOD 2 三档的顶点数、三角面数和精简比例都做了记录，还检查结果能否复现。贴图用 Python 烘焙成图集。</p>
+                <p>脸部是对称网格，生成时会自动校验对称误差和背面接缝，LOD 0 到 LOD 2 三档的顶点数、三角面数和精简比例都做了记录，还检查结果能否复现。拓扑上 sculpt 步骤会移除唇桥、生成确定性的中点细分、眼睑和口腔控制、后头皮、发髻、耳朵、脖子和衣领。贴图用 atlas 投影把源照片按重心插值贴到规范脸型上，输出 4096 平方的 BaseColor、Normal 和 ORM。</p>
             </div>
 
             <h2 class="section-title">表情与导出</h2>
@@ -77,7 +77,12 @@
             <h2 class="section-title">引擎集成</h2>
             <div class="section-content">
                 <p>引擎侧用 Godot 4.4.1，四个角色各有自己的场景，AnimationPlayer 自动播放表情动画，Visemes 是静音口型练习。默认材质走顶点颜色，三张 4096 平方的 PNG 贴图（BaseColor、Normal、ORM）要单独建材质查看。</p>
-                <p>口型参数有明确映射，M、B、P 用 mouthPressLeft 和 mouthPressRight 到 0.74，A 用 jawOpen 到 0.78，O、U 用 mouthPucker 到 0.75 加 jawOpen 到 0.42。命令行导出 ASCII FBX 7.4 和带 EXT_meshopt_compression 的 glTF 2。</p>
+                <p>口型参数有明确映射，M、B、P 用 mouthPressLeft 和 mouthPressRight 到 0.74，A 用 jawOpen 到 0.78，O、U 用 mouthPucker 到 0.75 加 jawOpen 到 0.42。引擎里还加了语音口型同步，Godot 用 speech 脚本按 36 个时间 cue 驱动下巴，配一段 Windows 合成的示例语音。命令行导出 ASCII FBX 7.4 和带 EXT_meshopt_compression、UASTC 贴图的 glTF 2。</p>
+            </div>
+
+            <h2 class="section-title">校验与审计</h2>
+            <div class="section-content">
+                <p>每个头像都做了碰撞和闭合审计，52 个通道逐个在满强度下检查三角形相交、UV 重叠、嘴唇闭合和眨眼。实测嘴唇闭合间隙小于 0.061 毫米、眨眼间隙小于 0.034 毫米。参考图拟合的投影误差，四个样例在 0.94 到 1.36 像素之间，本地重建一个头像平均 46 秒。</p>
             </div>
 
             <h2 class="section-title">实拍</h2>
