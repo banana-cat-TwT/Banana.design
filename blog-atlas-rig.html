@@ -44,13 +44,13 @@
     <div class="blog-detail-container">
         <div class="blog-detail-header">
             <h1 class="blog-detail-title">ATLAS 机械装置绑定实验室</h1>
-            <p class="blog-detail-subtitle">2026年12月 · 数据驱动方式在 Blender 里给齿轮、活塞、炮塔做联动机械绑定，带碰撞验证</p>
+            <p class="blog-detail-subtitle">2026年12月 · 数据驱动方式在 Blender 里给齿轮、活塞、炮塔做联动机械绑定，另有程序化铸造引擎</p>
             <div class="blog-tags">
                 <span class="blog-tag">机械绑定</span>
                 <span class="blog-tag">数据驱动</span>
                 <span class="blog-tag">Blender</span>
                 <span class="blog-tag">碰撞验证</span>
-                <span class="blog-tag">联动机构</span>
+                <span class="blog-tag">程序化铸造</span>
             </div>
         </div>
 
@@ -74,6 +74,12 @@
                 <div class="boundary-box">
                     <p style="margin:0;"><strong>边界，</strong>这只是采样运动，不证明连续间隙、完整包容和工程公差。同一个刚性模块的内部细节算一个装配，不互相测。齿轮耦合是运动学联动，不是力仿真。Blender 的 Python 驱动不执行到引擎里，需要在运行时重实现图或烘焙动画。</p>
                 </div>
+            </div>
+
+            <h2 class="section-title">程序化铸造</h2>
+            <div class="section-content">
+                <p>除了 Blender 绑定，这个项目还做了一个叫 Atlas-Foundry 的<span class="highlight">程序化铸造引擎</span>。用 Node 加 Three.js 的脚本，从导出的 GLB 出发，用板、块、圆盘、环、螺栓、文字、线缆、铆钉这些原语，在机械装置上铸造出装甲传感器盒、陶瓷眉板、冷却进气口、分段复合肩甲、炮管加强、复进轨道、中空炮口和腿部护甲这些细节。</p>
+                <p>铸造用 15 种 PBR 材质，从橡胶、铸铁、镀铬、黄金、骨白、灰烬到橙漆、油墨、发光、玻璃和红漆，各自带金属度和粗糙度，发光件还加了自发光强度。不用在 DCC 里手摆，改脚本就能重生成整台机器的外观。</p>
             </div>
 
             <h2 class="section-title">实拍</h2>
