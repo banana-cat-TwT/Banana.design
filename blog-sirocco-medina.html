@@ -77,7 +77,7 @@
             <h2 class="section-title">性能与引擎兼容</h2>
             <div class="section-content">
                 <p>第 3 版做了<span class="highlight">性能实测和引擎导入</span>。网页端 1920 乘 1080 下，NVIDIA RTX 5080 的 Ultra 档三个预设都在 98 到 100 帧左右，Intel 集显的 Performance 档在 63 到 76 帧之间。GPU 同步回读交叉验证里均值 21 到 23 毫秒，所以中端独立显卡上稳定 60 帧还没验证过。</p>
-                <p>引擎兼容上，<span class="highlight">Unreal 5.5.4</span> 把 156 个静态网格导入、拼了 52 条三级 LOD 链、用一个共享材质，验证了 1069 个实例的变换、HISM 分组和贴图色彩空间。Unity 2022.3 批量导入了同样的 156 个 FBX，UV 和碰撞体都核对过。Ultra 档用 PBR 加 4 倍 MSAA 和 4096 尺寸阴影，Performance 档用 Lambert 加缓存硬阴影，两档都按网格和 LOD 合批、88 米外剔除。</p>
+                <p>引擎兼容上，<span class="highlight">Unreal 5.5.4</span> 把 156 个静态网格导入、拼了 52 条三级 LOD 链、用一个共享材质，验证了 1069 个实例的变换、HISM 分组和贴图色彩空间。Unity 2022.3 批量导入了同样的 156 个 FBX，UV 和碰撞体都核对过。Ultra 档用 PBR 加 4 倍 MSAA 和 4096 尺寸阴影，Performance 档用 Lambert 加缓存硬阴影，两档都按网格和 LOD 合批、88 米外剔除。第 4 版进一步做成了<span class="highlight">可运行的 Unreal C++ 工程</span>，加了游戏模式、控制器、HUD 和测试路线，BP_Medina 里放 1069 个摆放在 23 个层级实例组里。</p>
             </div>
 
             <h2 class="section-title">实拍</h2>
