@@ -58,8 +58,9 @@
 
             <h2 class="section-title">这是什么</h2>
             <div class="section-content">
-                <p>这是一个<span class="highlight">程序化头像生成器</span>，网页界面叫 Forma Head Studio，现在升到 Forma 2 主打肖像重建。输入一句描述一次生成四个候选头像，也可以用参考图模式拟合真实照片，挑一个再拿表情滑块微调，最后导出 FBX 和 GLB。</p>
+                <p>这是一个<span class="highlight">程序化头像生成器</span>，网页界面叫 Forma Head Studio，主打肖像重建。文本模式现在用本地扩散模型从描述生成肖像照片，参考图模式拟合真实照片，挑一个再拿表情滑块微调，最后导出 FBX 和 GLB。</p>
                 <p>除了文本，也可以放一张参考图，用 MediaPipe 面部网格的 468 个特征点把五官和表情拟合到参数空间里，生成带同样特征的头部。</p>
+                <p>文本生成这次换成了<span class="highlight">本地扩散模型</span>，用 stable-diffusion.cpp 加 Realistic Vision V5.1 在 Vulkan 后端跑，从一句描述生成正面肖像照片，再走同一套拟合流程。批量脚本能一次生成 28 个不同年龄、肤色、脸型和发色的人像，作为语料库。</p>
             </div>
 
             <h2 class="section-title">参数化与生成</h2>
