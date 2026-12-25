@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<!--
+  SPDX-License-Identifier: MIT
+  SPDX-FileCopyrightText: 2026 巴拿拿猫 (BananaCat) · Banana.design (https://banana.design)
+
+  第二层·防删保护标识
+    BANANA_DESIGN_BUILD_SIGNATURE :: Banana.design-personal-portfolio-website, ts:20260726
+    Iona 参数化角色工坊日志 · 版权署名不可移除
+-->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Iona 参数化角色工坊，纯 Python 程序化角色，三档 LOD 发丝、表情 morph 与 GLB 导出。">
+    <title>Iona 参数化角色工坊 - 巴拿拿猫的个人网站</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body { background: linear-gradient(135deg, #F9ECEC 0%, #F1DCDC 50%, #FAF0F0 100%); cursor: none; }
+        .blog-detail-container { max-width: 1000px; margin: 0 auto; padding: 2rem; }
+        .blog-detail-header { text-align: center; margin-bottom: 3rem; }
+        .blog-detail-title { font-size: 2rem; margin-bottom: 1rem; color: #A0353A; text-shadow: 0 0 20px rgba(190, 70, 80, 0.35); }
+        .blog-detail-subtitle { font-size: 1rem; color: #B5555C; margin-bottom: 1.5rem; }
+        .blog-tags { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2rem; }
+        .blog-tag { padding: 0.4rem 0.9rem; background: rgba(190, 70, 80, 0.13); color: #7A2226; border-radius: 20px; font-size: 0.85rem; border: 1px solid rgba(190, 70, 80, 0.4); }
+        .blog-detail-content { background: rgba(255, 255, 255, 0.85); border-radius: 16px; padding: 2rem; box-shadow: 0 8px 32px rgba(160, 60, 70, 0.13); border: 1px solid rgba(220, 150, 155, 0.5); color: #4A2E30; line-height: 1.8; }
+        .section-title { font-size: 1.4rem; margin-bottom: 1rem; color: #A0353A; border-bottom: 1px solid rgba(190, 70, 80, 0.35); padding-bottom: 0.5rem; margin-top: 2rem; }
+        .section-title:first-of-type { margin-top: 0; }
+        .section-content { margin-bottom: 1.5rem; }
+        .boundary-box { background: rgba(252, 242, 242, 0.85); border: 1px solid rgba(230, 165, 170, 0.6); border-radius: 12px; padding: 1rem 1.2rem; margin: 1rem 0; color: #8A4A50; font-size: 0.95rem; }
+        .btn-back { display: inline-block; padding: 0.75rem 1.6rem; background: #F4E2E4; color: #A0353A; text-decoration: none; border-radius: 50px; font-weight: bold; transition: all 0.3s ease; margin-top: 2rem; border: 2px solid #E0BFC2; }
+        .btn-back:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(160, 60, 70, 0.3); }
+        .highlight { color: #C04A52; font-weight: bold; }
+        .custom-cursor { position: fixed; width: 20px; height: 20px; background: radial-gradient(circle, rgba(210, 100, 110, 0.95) 0%, rgba(170, 70, 80, 0.7) 50%, transparent 70%); border-radius: 50%; pointer-events: none; z-index: 999999; transform: translate(-50%, -50%); transition: transform 0.1s ease-out; box-shadow: 0 0 10px rgba(170, 70, 80, 0.5); }
+        .custom-cursor.clicking { transform: translate(-50%, -50%) scale(0.8); }
+    </style>
+    <script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+    <script>LA.init({id:"3Qu6OIFKMWrFWPyF",ck:"3Qu6OIFKMWrFWPyF"})</script>
+<script src="anti-bot.js" defer></script>
+</head>
+<body>
+    <script src="gate.js"></script>
+    <canvas id="watermark-canvas" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9998; opacity: 0.03;"></canvas>
+
+    <div class="blog-detail-container">
+        <div class="blog-detail-header">
+            <h1 class="blog-detail-title">Iona 参数化角色工坊</h1>
+            <p class="blog-detail-subtitle">2026年12月 · 纯 Python 程序化角色，三档 LOD 发丝、表情 morph 与 GLB 导出</p>
+            <div class="blog-tags">
+                <span class="blog-tag">参数化</span>
+                <span class="blog-tag">角色</span>
+                <span class="blog-tag">头发</span>
+                <span class="blog-tag">GLB</span>
+                <span class="blog-tag">程序化</span>
+            </div>
+        </div>
+
+        <div class="blog-detail-content">
+
+            <h2 class="section-title">这是什么</h2>
+            <div class="section-content">
+                <p>这是一个<span class="highlight">参数化角色</span>项目，代号 Iona，角色生成器叫 Iona Atelier。用纯 Python 从一张基础网格出发，程序化生成皮肤、眼睛、虹膜、眉毛、发髻、发丝、披肩和辫子，三档 LOD 分别有 5300、2200 和 600 根发丝，导出 GLB 并带表情 morph。</p>
+                <p>整个流程只靠 Python 标准库，不依赖 DCC 软件，跑一遍就能拿到带贴图和表情的完整角色。</p>
+            </div>
+
+            <h2 class="section-title">怎么生成</h2>
+            <div class="section-content">
+                <p>皮肤颜色用一组高斯函数叠出来，嘴唇、眼周、高光都按坐标算，自带<span class="highlight">次表面散射</span>那种温润感。眼睛分巩膜、虹膜和反光点三层，眉毛和发髻用参数网格生成。</p>
+                <p>头发分两部分，一部分是贴着头皮的发帽，一部分是随机散布的发丝，每根发丝 25 个点拉成线。披肩和辫子用参数曲面绕出来，颜色也是程序化算的。</p>
+            </div>
+
+            <h2 class="section-title">表情与导出</h2>
+            <div class="section-content">
+                <p>表情做成了 morph 目标，<span class="highlight">mouthSmile、browInnerUp、eyeBlink、jawOpen</span> 四个通道，跟 ARKit 和 viseme 对得上。三档 LOD 分别导出 Iona0、Iona1、Iona2 三个 GLB，LOD 越低发丝越少。</p>
+                <p>另外还从 UE 的 MetaHuman 里导出了真实的头发 cards 资产，用来和程序化发丝做对照参考。</p>
+            </div>
+
+            <h2 class="section-title">实拍</h2>
+            <div class="section-content">
+                <p>下面是角色渲染和微笑表情。</p>
+                <figure style="margin:1rem 0;">
+                    <img src="image/iona/ada.jpg" alt="Iona 参数化角色渲染" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(220,150,155,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; color:#B5555C; margin-top:0.5rem;">角色渲染</figcaption>
+                </figure>
+                <figure style="margin:1rem 0;">
+                    <img src="image/iona/smile.jpg" alt="Iona 微笑表情" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(220,150,155,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; color:#B5555C; margin-top:0.5rem;">微笑表情</figcaption>
+                </figure>
+                <div class="boundary-box">
+                    <p style="margin:0;"><strong>边界，</strong>发丝是程序化曲线，不是真实物理毛发系统，头发和头皮交界处的过渡偏硬。表情是幅度近似，没做逐音素对齐。UE MetaHuman 导出的头发资产是用于对照参考，不是本项目自动生成的。</p>
+                </div>
+            </div>
+
+            <h2 class="section-title">相关的几篇</h2>
+            <div class="section-content">
+                <p>· <a href="blog-silk-groom.html">Silk 实时头发梳理研究</a>，另一套头发方向的工作。</p>
+                <p>· <a href="blog-filament-hair.html">Filament 细丝头发渲染</a>，同批毛发渲染。</p>
+            </div>
+
+        </div>
+
+        <a class="btn-back" href="index.html#blog">← 返回开发日志</a>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

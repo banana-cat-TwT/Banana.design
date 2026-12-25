@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<!--
+  SPDX-License-Identifier: MIT
+  SPDX-FileCopyrightText: 2026 巴拿拿猫 (BananaCat) · Banana.design (https://banana.design)
+
+  第二层·防删保护标识
+    BANANA_DESIGN_BUILD_SIGNATURE :: Banana.design-personal-portfolio-website, ts:20260726
+    Fibre 程序化纤维材质工作室日志 · 版权署名不可移除
+-->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Fibre 程序化纤维材质工作室，九个毛发材质家族、GPU 扩展锥形导丝、实时预览与可导出的材质包。">
+    <title>Fibre 程序化纤维材质工作室 - 巴拿拿猫的个人网站</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body { background: linear-gradient(135deg, #FBF0E4 0%, #F4E2CC 50%, #FAF0E2 100%); cursor: none; }
+        .blog-detail-container { max-width: 1000px; margin: 0 auto; padding: 2rem; }
+        .blog-detail-header { text-align: center; margin-bottom: 3rem; }
+        .blog-detail-title { font-size: 2rem; margin-bottom: 1rem; color: #A65A24; text-shadow: 0 0 20px rgba(200, 120, 50, 0.35); }
+        .blog-detail-subtitle { font-size: 1rem; color: #B8763C; margin-bottom: 1.5rem; }
+        .blog-tags { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2rem; }
+        .blog-tag { padding: 0.4rem 0.9rem; background: rgba(200, 120, 50, 0.13); color: #7A4414; border-radius: 20px; font-size: 0.85rem; border: 1px solid rgba(200, 120, 50, 0.4); }
+        .blog-detail-content { background: rgba(255, 255, 255, 0.85); border-radius: 16px; padding: 2rem; box-shadow: 0 8px 32px rgba(170, 100, 40, 0.13); border: 1px solid rgba(220, 170, 120, 0.5); color: #4A3524; line-height: 1.8; }
+        .section-title { font-size: 1.4rem; margin-bottom: 1rem; color: #A65A24; border-bottom: 1px solid rgba(200, 120, 50, 0.35); padding-bottom: 0.5rem; margin-top: 2rem; }
+        .section-title:first-of-type { margin-top: 0; }
+        .section-content { margin-bottom: 1.5rem; }
+        .boundary-box { background: rgba(253, 245, 234, 0.85); border: 1px solid rgba(230, 185, 135, 0.6); border-radius: 12px; padding: 1rem 1.2rem; margin: 1rem 0; color: #8A5C34; font-size: 0.95rem; }
+        .btn-back { display: inline-block; padding: 0.75rem 1.6rem; background: #F6E7D4; color: #A65A24; text-decoration: none; border-radius: 50px; font-weight: bold; transition: all 0.3s ease; margin-top: 2rem; border: 2px solid #E3C9A6; }
+        .btn-back:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(170, 100, 40, 0.3); }
+        .highlight { color: #C87028; font-weight: bold; }
+        .custom-cursor { position: fixed; width: 20px; height: 20px; background: radial-gradient(circle, rgba(220, 150, 90, 0.95) 0%, rgba(190, 120, 60, 0.7) 50%, transparent 70%); border-radius: 50%; pointer-events: none; z-index: 999999; transform: translate(-50%, -50%); transition: transform 0.1s ease-out; box-shadow: 0 0 10px rgba(190, 120, 60, 0.5); }
+        .custom-cursor.clicking { transform: translate(-50%, -50%) scale(0.8); }
+    </style>
+    <script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+    <script>LA.init({id:"3Qu6OIFKMWrFWPyF",ck:"3Qu6OIFKMWrFWPyF"})</script>
+<script src="anti-bot.js" defer></script>
+</head>
+<body>
+    <script src="gate.js"></script>
+    <canvas id="watermark-canvas" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9998; opacity: 0.03;"></canvas>
+
+    <div class="blog-detail-container">
+        <div class="blog-detail-header">
+            <h1 class="blog-detail-title">Fibre 程序化纤维材质工作室</h1>
+            <p class="blog-detail-subtitle">2026年12月 · 九个毛发材质家族、GPU 扩展锥形导丝、实时预览与可导出的材质包</p>
+            <div class="blog-tags">
+                <span class="blog-tag">材质</span>
+                <span class="blog-tag">毛发</span>
+                <span class="blog-tag">Three.js</span>
+                <span class="blog-tag">WebGL 2</span>
+                <span class="blog-tag">程序化</span>
+            </div>
+        </div>
+
+        <div class="blog-detail-content">
+
+            <h2 class="section-title">这是什么</h2>
+            <div class="section-content">
+                <p>这是一个<span class="highlight">程序化纤维材质工作室</span>，叫 Fibre，专门做毛发和纤维类材质。九个材质家族覆盖护毛、圈圈毛、短绒、天鹅绒、虎斑毛、染色卡、胡须、分区羊毛和虹膜尖，每个家族都带原生的 GLSL 源码和烘焙函数，在同一个材质球上实时预览。</p>
+                <p>渲染用 Three.js r180 加 WebGL 2，材质是 GLSL 写的 ShaderMaterial，网页端和引擎集成用同一套运行时。</p>
+            </div>
+
+            <h2 class="section-title">九个家族</h2>
+            <div class="section-content">
+                <p>九个家族各有特点。Guard hair 是动物护毛，Bouclé wool 是圈圈羊毛，Short plush 是短绒，Velvet 是天鹅绒，Tabby coat 是虎斑短毛，Dyed cards 是染色发卡，Whiskers 是胡须，Zoned fleece 是分区羊毛，Iris tips 是虹膜尖。</p>
+                <p>每个家族用<span class="highlight">GPU 扩展锥形导丝</span>，53000 根实例在 512 乘 512 的 KTX2 字段上驱动，材质参数里 Length、Comb、Gloss、Parting 都能实时调。</p>
+            </div>
+
+            <h2 class="section-title">交互与导出</h2>
+            <div class="section-content">
+                <p>查看器里选一个材质球，拖拽旋转、滚轮缩放，按 1、2、3 切正面、四分之三和特写。Quad 模式把当前家族和后面三个一起显示，Torus 用来检查曲面转移，Wind 控制风吹，Auto 在慢设备上自动降细节。</p>
+                <p>导出会打包成 .fibre.json，带参数默认值、种子、贴图清单、GLSL 源码和烘焙函数。导入时只绑定匹配的着色器，检查参数上限，<span class="highlight">不执行包里的代码</span>。</p>
+            </div>
+
+            <h2 class="section-title">实拍</h2>
+            <div class="section-content">
+                <p>下面是九个家族的全览和单个材质球的静态预览。</p>
+                <figure style="margin:1rem 0;">
+                    <img src="image/fibre/nine.jpg" alt="Fibre 九个材质家族全览" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(220,170,120,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; color:#B8763C; margin-top:0.5rem;">九个材质家族全览</figcaption>
+                </figure>
+                <figure style="margin:1rem 0;">
+                    <img src="image/fibre/static.jpg" alt="Fibre 单个材质球静态预览" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(220,170,120,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; color:#B8763C; margin-top:0.5rem;">单个材质球静态预览</figcaption>
+                </figure>
+                <div class="boundary-box">
+                    <p style="margin:0;"><strong>边界，</strong>这些是材质球上的展示，没有验证在真实角色网格上的完整贴附。KTX2 是 zlib 压缩的 RGBA8，需要 WebGL2 和 DecompressionStream。M5 的皮肤、眼睛和耳朵是独立材质，球体本身没有面部几何。</p>
+                </div>
+            </div>
+
+            <h2 class="section-title">相关的几篇</h2>
+            <div class="section-content">
+                <p>· <a href="blog-filament-hair.html">Filament 细丝头发渲染</a>，另一套毛发材质方向的工作。</p>
+                <p>· <a href="blog-hair-rendering.html">头发渲染研究</a>，同批毛发渲染。</p>
+            </div>
+
+        </div>
+
+        <a class="btn-back" href="index.html#blog">← 返回开发日志</a>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

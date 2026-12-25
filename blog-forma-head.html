@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<!--
+  SPDX-License-Identifier: MIT
+  SPDX-FileCopyrightText: 2026 巴拿拿猫 (BananaCat) · Banana.design (https://banana.design)
+
+  第二层·防删保护标识
+    BANANA_DESIGN_BUILD_SIGNATURE :: Banana.design-personal-portfolio-website, ts:20260726
+    Forma Head Studio 程序化头像日志 · 版权署名不可移除
+-->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Forma Head Studio 程序化头像生成器，文本生成 3D 头像，52 通道参数空间、三档 LOD 与表情 rig，导出 FBX 与 GLB。">
+    <title>Forma Head Studio 程序化头像 - 巴拿拿猫的个人网站</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body { background: linear-gradient(135deg, #E8F5EC 0%, #DBEEE2 50%, #EAF6EE 100%); cursor: none; }
+        .blog-detail-container { max-width: 1000px; margin: 0 auto; padding: 2rem; }
+        .blog-detail-header { text-align: center; margin-bottom: 3rem; }
+        .blog-detail-title { font-size: 2rem; margin-bottom: 1rem; color: #2E7D52; text-shadow: 0 0 20px rgba(60, 150, 95, 0.35); }
+        .blog-detail-subtitle { font-size: 1rem; color: #4E8F68; margin-bottom: 1.5rem; }
+        .blog-tags { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2rem; }
+        .blog-tag { padding: 0.4rem 0.9rem; background: rgba(60, 150, 95, 0.13); color: #1E5C3A; border-radius: 20px; font-size: 0.85rem; border: 1px solid rgba(60, 150, 95, 0.4); }
+        .blog-detail-content { background: rgba(255, 255, 255, 0.85); border-radius: 16px; padding: 2rem; box-shadow: 0 8px 32px rgba(45, 120, 75, 0.13); border: 1px solid rgba(120, 180, 145, 0.5); color: #2E4638; line-height: 1.8; }
+        .section-title { font-size: 1.4rem; margin-bottom: 1rem; color: #2E7D52; border-bottom: 1px solid rgba(60, 150, 95, 0.35); padding-bottom: 0.5rem; margin-top: 2rem; }
+        .section-title:first-of-type { margin-top: 0; }
+        .section-content { margin-bottom: 1.5rem; }
+        .boundary-box { background: rgba(238, 250, 242, 0.85); border: 1px solid rgba(130, 190, 155, 0.6); border-radius: 12px; padding: 1rem 1.2rem; margin: 1rem 0; color: #3E7058; font-size: 0.95rem; }
+        .btn-back { display: inline-block; padding: 0.75rem 1.6rem; background: #E0F0E6; color: #2E7D52; text-decoration: none; border-radius: 50px; font-weight: bold; transition: all 0.3s ease; margin-top: 2rem; border: 2px solid #BFDCC8; }
+        .btn-back:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(45, 120, 75, 0.3); }
+        .highlight { color: #3E9C63; font-weight: bold; }
+        .custom-cursor { position: fixed; width: 20px; height: 20px; background: radial-gradient(circle, rgba(90, 170, 120, 0.95) 0%, rgba(60, 130, 90, 0.7) 50%, transparent 70%); border-radius: 50%; pointer-events: none; z-index: 999999; transform: translate(-50%, -50%); transition: transform 0.1s ease-out; box-shadow: 0 0 10px rgba(60, 130, 90, 0.5); }
+        .custom-cursor.clicking { transform: translate(-50%, -50%) scale(0.8); }
+    </style>
+    <script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+    <script>LA.init({id:"3Qu6OIFKMWrFWPyF",ck:"3Qu6OIFKMWrFWPyF"})</script>
+<script src="anti-bot.js" defer></script>
+</head>
+<body>
+    <script src="gate.js"></script>
+    <canvas id="watermark-canvas" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9998; opacity: 0.03;"></canvas>
+
+    <div class="blog-detail-container">
+        <div class="blog-detail-header">
+            <h1 class="blog-detail-title">Forma Head Studio 程序化头像</h1>
+            <p class="blog-detail-subtitle">2026年12月 · 文本生成 3D 头像，52 通道参数空间、三档 LOD 与表情 rig，导出 FBX 与 GLB</p>
+            <div class="blog-tags">
+                <span class="blog-tag">程序化</span>
+                <span class="blog-tag">头像</span>
+                <span class="blog-tag">参数化</span>
+                <span class="blog-tag">GLB</span>
+                <span class="blog-tag">表情</span>
+            </div>
+        </div>
+
+        <div class="blog-detail-content">
+
+            <h2 class="section-title">这是什么</h2>
+            <div class="section-content">
+                <p>这是一个<span class="highlight">程序化头像生成器</span>，网页界面叫 Forma Head Studio，项目代号 HeadForge。在输入框里写一句描述，比如带雀斑的肖像、弯眉和耳钉，一次生成四个候选头像，挑一个再拿表情滑块微调，最后导出 FBX 和 GLB。</p>
+                <p>除了文本，也可以放一张参考图，用 pigo 面部检测把五官和表情拟合到参数空间里，生成带同样特征的头部。</p>
+            </div>
+
+            <h2 class="section-title">参数化与生成</h2>
+            <div class="section-content">
+                <p>头像用一个<span class="highlight">52 通道的参数空间</span>描述，从文本意图映射到预设，再生成头部网格。四个候选分别叫 Sienna、Onyx、Pearl 和 Indigo，各有自己的肤色、发色和五官。</p>
+                <p>脸部是对称网格，生成时会自动校验对称误差和背面接缝，LOD 0 到 LOD 2 三档的顶点数、三角面数和精简比例都做了记录，还检查结果能否复现。贴图用 Python 烘焙成图集。</p>
+            </div>
+
+            <h2 class="section-title">表情与导出</h2>
+            <div class="section-content">
+                <p>头部带一整套表情 rig，预设里 Neutral、Blink、Smile、Brow up 一键切换，下面还有 Jaw Open、Mouth Smile、Eye Blink、Brow Inner Up 这些滑块逐通道调，也支持 viseme 口型。</p>
+                <p>导出方面三档 LOD 都写 FBX，LOD 1 写 GLB 并做 morph 往返校验。网页版界面上直接点 Export GLB 就能拿到带表情的模型。</p>
+            </div>
+
+            <h2 class="section-title">实拍</h2>
+            <div class="section-content">
+                <p>下面是生成器界面和微笑表情。</p>
+                <figure style="margin:1rem 0;">
+                    <img src="image/headforge/view.jpg" alt="Forma Head Studio 头像生成界面" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(120,180,145,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; color:#4E8F68; margin-top:0.5rem;">头像生成界面</figcaption>
+                </figure>
+                <figure style="margin:1rem 0;">
+                    <img src="image/headforge/smile.jpg" alt="Forma 头像微笑表情" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(120,180,145,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; color:#4E8F68; margin-top:0.5rem;">微笑表情渲染</figcaption>
+                </figure>
+                <div class="boundary-box">
+                    <p style="margin:0;"><strong>边界，</strong>文本到网格的映射是参数化近似，不保证每句描述都完全还原。表情是幅度近似，没做逐音素对齐。引擎导入只做了网格和 morph 往返校验，第三方引擎的完整兼容还没有验证。</p>
+                </div>
+            </div>
+
+            <h2 class="section-title">相关的几篇</h2>
+            <div class="section-content">
+                <p>· <a href="blog-face-morph.html">Face Morph Studio 面部驱动面捕</a>，同批的面部驱动方向工作。</p>
+                <p>· <a href="blog-lily-avatars.html">Lily 虚拟形象</a>，另一套虚拟角色。</p>
+            </div>
+
+        </div>
+
+        <a class="btn-back" href="index.html#blog">← 返回开发日志</a>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
