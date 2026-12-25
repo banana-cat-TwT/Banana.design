@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<!--
+  SPDX-License-Identifier: MIT
+  SPDX-FileCopyrightText: 2026 巴拿拿猫 (BananaCat) · Banana.design (https://banana.design)
+
+  第二层·防删保护标识
+    BANANA_DESIGN_BUILD_SIGNATURE :: Banana.design-personal-portfolio-website, ts:20260726
+    Silk 实时头发梳理研究日志 · 版权署名不可移除
+-->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Silk 实时头发梳理研究，Unity URP 里用刷子、吹风交互驱动两万多根发丝的实时梳理，带性能实测。">
+    <title>Silk 实时头发梳理研究 - 巴拿拿猫的个人网站</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body { background: linear-gradient(135deg, #F8EAF0 0%, #F0DCE4 50%, #F5E7ED 100%); cursor: none; }
+        .blog-detail-container { max-width: 1000px; margin: 0 auto; padding: 2rem; }
+        .blog-detail-header { text-align: center; margin-bottom: 3rem; }
+        .blog-detail-title { font-size: 2rem; margin-bottom: 1rem; color: #9A4A68; text-shadow: 0 0 20px rgba(200, 120, 150, 0.35); }
+        .blog-detail-subtitle { font-size: 1rem; color: #A46A80; margin-bottom: 1.5rem; }
+        .blog-tags { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2rem; }
+        .blog-tag { padding: 0.4rem 0.9rem; background: rgba(200, 120, 150, 0.13); color: #7A3A50; border-radius: 20px; font-size: 0.85rem; border: 1px solid rgba(200, 120, 150, 0.4); }
+        .blog-detail-content { background: rgba(255, 255, 255, 0.85); border-radius: 16px; padding: 2rem; box-shadow: 0 8px 32px rgba(150, 80, 105, 0.13); border: 1px solid rgba(220, 180, 195, 0.5); color: #4A2430; line-height: 1.8; }
+        .section-title { font-size: 1.4rem; margin-bottom: 1rem; color: #9A4A68; border-bottom: 1px solid rgba(200, 120, 150, 0.35); padding-bottom: 0.5rem; margin-top: 2rem; }
+        .section-title:first-of-type { margin-top: 0; }
+        .section-content { margin-bottom: 1.5rem; }
+        .boundary-box { background: rgba(255, 249, 248, 0.85); border: 1px solid rgba(225, 180, 195, 0.6); border-radius: 12px; padding: 1rem 1.2rem; margin: 1rem 0; color: #8A5060; font-size: 0.95rem; }
+        .btn-back { display: inline-block; padding: 0.75rem 1.6rem; background: #F5E7EC; color: #9A4A68; text-decoration: none; border-radius: 50px; font-weight: bold; transition: all 0.3s ease; margin-top: 2rem; border: 2px solid #E3C8D2; }
+        .btn-back:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(150, 80, 105, 0.3); }
+        .highlight { color: #C05878; font-weight: bold; }
+        .custom-cursor { position: fixed; width: 20px; height: 20px; background: radial-gradient(circle, rgba(210, 140, 160, 0.95) 0%, rgba(170, 100, 125, 0.7) 50%, transparent 70%); border-radius: 50%; pointer-events: none; z-index: 999999; transform: translate(-50%, -50%); transition: transform 0.1s ease-out; box-shadow: 0 0 10px rgba(170, 100, 125, 0.5); }
+        .custom-cursor.clicking { transform: translate(-50%, -50%) scale(0.8); }
+    </style>
+    <script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+    <script>LA.init({id:"3Qu6OIFKMWrFWPyF",ck:"3Qu6OIFKMWrFWPyF"})</script>
+<script src="anti-bot.js" defer></script>
+</head>
+<body>
+    <script src="gate.js"></script>
+    <canvas id="watermark-canvas" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9998; opacity: 0.03;"></canvas>
+
+    <div class="blog-detail-container">
+        <div class="blog-detail-header">
+            <h1 class="blog-detail-title">Silk 实时头发梳理研究</h1>
+            <p class="blog-detail-subtitle">2026年12月 · Unity URP 里用刷子和吹风实时驱动两万多根发丝，带性能实测</p>
+            <div class="blog-tags">
+                <span class="blog-tag">实时头发</span>
+                <span class="blog-tag">Unity URP</span>
+                <span class="blog-tag">交互梳理</span>
+                <span class="blog-tag">Verlet 物理</span>
+                <span class="blog-tag">性能实测</span>
+            </div>
+        </div>
+
+        <div class="blog-detail-content">
+
+            <h2 class="section-title">这是什么</h2>
+            <div class="section-content">
+                <p>这是一个<span class="highlight">实时头发梳理研究</span>，在 Unity URP 里用刷子、吹风这两种交互直接驱动头发，配合轨道视角缩放，做出可以上手玩的发丝。背景是程序化生成的，模型是一个抽象的碰撞胸像，用来演示实时 groom 的交互和渲染。</p>
+                <p>有 Windows 播放器和网页版。网页版选 Enter studio 就能玩，刷子模式在头发上拖拽梳理，吹风模式按住或拖动吹出风向，Cascade 在波纹和剪短两个发型间切换，风和角度控制力场。</p>
+            </div>
+
+            <h2 class="section-title">实时交互与实现</h2>
+            <div class="section-content">
+                <p>头发有<span class="highlight">两档预算</span>，完整档两万四千多根、每根 32 段，紧凑档六千多根、每根 16 段。运行时用阻尼 Verlet 在导引线上解算，配合约束扫掠、静止弹簧、头部偏转惯性、微动、风和局部脉冲。头颈肩用椭圆体把穿透的点在 CPU 和顶点着色器里往外推。</p>
+                <p>渲染用一个 33 乘 192 的 RGBAFloat 导引纹理，网格编码导引线、归一化长度、发丝编号和朝向，顶点扩展插值相邻导引线、加确定性变化，构造锥形朝向视角的几何条带，两个各向异性高光瓣加根尖变化和径向遮蔽。</p>
+            </div>
+
+            <h2 class="section-title">性能实测</h2>
+            <div class="section-content">
+                <p>在 RTX 5080 笔记本、1920 乘 1080 的 D3D11 窗口下实测，完整档平均约 105 帧，紧凑档约 95 帧。完整档每帧平均 9.5 毫秒、GPU 有效时间约 0.8 毫秒，峰值 Unity 分配约 48MB。每次相机提交一次索引头发，四个场景网格加即时模式 UI。</p>
+                <div class="boundary-box">
+                    <p style="margin:0;"><strong>边界，</strong>这只是一次局部观察，编辑 WebGL 时后台还有编译负载。安卓和 iOS 的模块没装、也没真机测过，移动端的帧率、GPU 时间、内存、发热和真实触摸都还没验证。发丝末端可能微闪、紧凑档弯曲会显得棱角，不是最终商业美术标准，Unity 还有试用水印。</p>
+                </div>
+            </div>
+
+            <h2 class="section-title">实拍</h2>
+            <div class="section-content">
+                <p>下面是网页版的静态画面。</p>
+                <figure style="margin:1rem 0;">
+                    <img src="image/silk/still.jpg" alt="Silk 实时头发梳理研究" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(220,180,195,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; color:#A46A80; margin-top:0.5rem;">网页版实时梳理画面</figcaption>
+                </figure>
+            </div>
+
+            <h2 class="section-title">相关的几篇</h2>
+            <div class="section-content">
+                <p>· <a href="blog-filament-hair.html">Filament 发丝生成工作室</a>，另一套程序化头发工具。</p>
+                <p>· <a href="blog-lily-avatars.html">程序化 VRChat 角色三连 Lily VerseFit Koi</a>，里面的 Blender 头发梳理。</p>
+            </div>
+
+        </div>
+
+        <a class="btn-back" href="index.html#blog">← 返回开发日志</a>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<!--
+  SPDX-License-Identifier: MIT
+  SPDX-FileCopyrightText: 2026 巴拿拿猫 (BananaCat) · Banana.design (https://banana.design)
+
+  第二层·防删保护标识
+    BANANA_DESIGN_BUILD_SIGNATURE :: Banana.design-personal-portfolio-website, ts:20260726
+    ATLAS 机械装置绑定实验室日志 · 版权署名不可移除
+-->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ATLAS 机械装置绑定实验室，用数据驱动方式在 Blender 里给齿轮、活塞、炮塔做联动机械绑定，带碰撞验证。">
+    <title>ATLAS 机械装置绑定实验室 - 巴拿拿猫的个人网站</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body { background: linear-gradient(135deg, #EFF2F6 0%, #E3E8EE 50%, #EAF0F4 100%); cursor: none; }
+        .blog-detail-container { max-width: 1000px; margin: 0 auto; padding: 2rem; }
+        .blog-detail-header { text-align: center; margin-bottom: 3rem; }
+        .blog-detail-title { font-size: 2rem; margin-bottom: 1rem; color: #3A4A5A; text-shadow: 0 0 20px rgba(110, 130, 150, 0.35); }
+        .blog-detail-subtitle { font-size: 1rem; color: #55667A; margin-bottom: 1.5rem; }
+        .blog-tags { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2rem; }
+        .blog-tag { padding: 0.4rem 0.9rem; background: rgba(100, 120, 145, 0.13); color: #445466; border-radius: 20px; font-size: 0.85rem; border: 1px solid rgba(100, 120, 145, 0.4); }
+        .blog-detail-content { background: rgba(255, 255, 255, 0.85); border-radius: 16px; padding: 2rem; box-shadow: 0 8px 32px rgba(80, 100, 120, 0.13); border: 1px solid rgba(165, 180, 195, 0.5); color: #33404E; line-height: 1.8; }
+        .section-title { font-size: 1.4rem; margin-bottom: 1rem; color: #3A4A5A; border-bottom: 1px solid rgba(100, 120, 145, 0.35); padding-bottom: 0.5rem; margin-top: 2rem; }
+        .section-title:first-of-type { margin-top: 0; }
+        .section-content { margin-bottom: 1.5rem; }
+        .boundary-box { background: rgba(244, 247, 250, 0.85); border: 1px solid rgba(160, 175, 190, 0.6); border-radius: 12px; padding: 1rem 1.2rem; margin: 1rem 0; color: #55667A; font-size: 0.95rem; }
+        .btn-back { display: inline-block; padding: 0.75rem 1.6rem; background: #E8EDF2; color: #3A4A5A; text-decoration: none; border-radius: 50px; font-weight: bold; transition: all 0.3s ease; margin-top: 2rem; border: 2px solid #C9D2DC; }
+        .btn-back:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(80, 100, 120, 0.3); }
+        .highlight { color: #4A6B8A; font-weight: bold; }
+        .custom-cursor { position: fixed; width: 20px; height: 20px; background: radial-gradient(circle, rgba(120, 140, 160, 0.95) 0%, rgba(90, 110, 130, 0.7) 50%, transparent 70%); border-radius: 50%; pointer-events: none; z-index: 999999; transform: translate(-50%, -50%); transition: transform 0.1s ease-out; box-shadow: 0 0 10px rgba(90, 110, 130, 0.5); }
+        .custom-cursor.clicking { transform: translate(-50%, -50%) scale(0.8); }
+    </style>
+    <script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+    <script>LA.init({id:"3Qu6OIFKMWrFWPyF",ck:"3Qu6OIFKMWrFWPyF"})</script>
+<script src="anti-bot.js" defer></script>
+</head>
+<body>
+    <script src="gate.js"></script>
+    <canvas id="watermark-canvas" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9998; opacity: 0.03;"></canvas>
+
+    <div class="blog-detail-container">
+        <div class="blog-detail-header">
+            <h1 class="blog-detail-title">ATLAS 机械装置绑定实验室</h1>
+            <p class="blog-detail-subtitle">2026年12月 · 数据驱动方式在 Blender 里给齿轮、活塞、炮塔做联动机械绑定，带碰撞验证</p>
+            <div class="blog-tags">
+                <span class="blog-tag">机械绑定</span>
+                <span class="blog-tag">数据驱动</span>
+                <span class="blog-tag">Blender</span>
+                <span class="blog-tag">碰撞验证</span>
+                <span class="blog-tag">联动机构</span>
+            </div>
+        </div>
+
+        <div class="blog-detail-content">
+
+            <h2 class="section-title">这是什么</h2>
+            <div class="section-content">
+                <p>这是一个<span class="highlight">数据驱动的机械装置绑定实验室</span>，在 Blender 里给一台叫 Atlas 的机械装置做联动绑定。选好骨架，拖动 flex、yaw、pitch、slide、fan 这些自定义属性，整个机构的齿轮、活塞、炮塔就跟着联动。</p>
+                <p>绑定的关键是<span class="highlight">一份权威的 JSON 数据契约</span>，所有骨骼偏移、控制骨、链接图、约束关系都写在里面，模型和绑定分离，改数据就能重生成。</p>
+            </div>
+
+            <h2 class="section-title">数据驱动绑定</h2>
+            <div class="section-content">
+                <p>每个骨骼的偏移在父级静止坐标系里定义，单位是米。控制骨数组给出标签、上下限、默认值和单位，六个局部限制是最大最小加静止值的三元组。链接图把一个夹紧的控制映射到通道，经过偏置加增益来驱动。旋转和平移约束是本地 Blender 约束，两连杆 IK 和活塞跟踪是解析解。</p>
+                <p>膝盖屈曲是最典型的一处联动，膝盖弯到 f 度，两侧髋和踝各转负 f 的一半，膝盖转 f，托架下降一定距离，脚掌保持踩实。每个驱动齿轮固定在腿上，随小腿相对转动，惰轮反向转，炮塔带着两个俯仰座再带着各自的滑动炮管一起动。</p>
+            </div>
+
+            <h2 class="section-title">碰撞验证</h2>
+            <div class="section-content">
+                <p>验证跑<span class="highlight">32 组极限组合加四个预设、每个控制 15 个取值含过行程</span>，用网格包围盒再做三角 BVH 重叠测试。第一轮就抓到了齿轮齿干涉，第二轮收窄了齿宽、根圆半径和小腿重叠，接触审计又查了之前豁免的成对部件，最终版去掉所有豁免、钻了套筒、调了枢轴、清了相邻座。</p>
+                <div class="boundary-box">
+                    <p style="margin:0;"><strong>边界，</strong>这只是采样运动，不证明连续间隙、完整包容和工程公差。同一个刚性模块的内部细节算一个装配，不互相测。齿轮耦合是运动学联动，不是力仿真。Blender 的 Python 驱动不执行到引擎里，需要在运行时重实现图或烘焙动画。</p>
+                </div>
+            </div>
+
+            <h2 class="section-title">实拍</h2>
+            <div class="section-content">
+                <p>下面是网页查看器和膝盖联动画面。</p>
+                <figure style="margin:1rem 0;">
+                    <img src="image/atlas/final.jpg" alt="ATLAS 机械装置绑定" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(165,180,195,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; color:#55667A; margin-top:0.5rem;">机械装置绑定视图</figcaption>
+                </figure>
+                <figure style="margin:1rem 0;">
+                    <img src="image/atlas/knee.jpg" alt="ATLAS 膝盖联动" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(165,180,195,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; color:#55667A; margin-top:0.5rem;">膝盖屈曲联动</figcaption>
+                </figure>
+            </div>
+
+            <h2 class="section-title">相关的几篇</h2>
+            <div class="section-content">
+                <p>· <a href="blog-courier-pipeline.html">角色生产管线 Courier</a>，里面的 Blender 程序化角色构建。</p>
+                <p>· <a href="blog-blender-remote.html">Blender 远程工作流</a>，同批 Blender 方向的工作。</p>
+            </div>
+
+        </div>
+
+        <a class="btn-back" href="index.html#blog">← 返回开发日志</a>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

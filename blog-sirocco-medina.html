@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<!--
+  SPDX-License-Identifier: MIT
+  SPDX-FileCopyrightText: 2026 巴拿拿猫 (BananaCat) · Banana.design (https://banana.design)
+
+  第二层·防删保护标识
+    BANANA_DESIGN_BUILD_SIGNATURE :: Banana.design-personal-portfolio-website, ts:20260726
+    Sirocco 程序化麦地那老城日志 · 版权署名不可移除
+-->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sirocco 程序化麦地那老城生成器，46 个模块化部件、三档 LOD，网页实时生成北非老城并导出 GLB 与 FBX。">
+    <title>Sirocco 程序化麦地那老城 - 巴拿拿猫的个人网站</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body { background: linear-gradient(135deg, #F8EFE3 0%, #F0DFC8 50%, #F5E9DA 100%); cursor: none; }
+        .blog-detail-container { max-width: 1000px; margin: 0 auto; padding: 2rem; }
+        .blog-detail-header { text-align: center; margin-bottom: 3rem; }
+        .blog-detail-title { font-size: 2rem; margin-bottom: 1rem; color: #8A5A2E; text-shadow: 0 0 20px rgba(190, 140, 70, 0.35); }
+        .blog-detail-subtitle { font-size: 1rem; color: #96704A; margin-bottom: 1.5rem; }
+        .blog-tags { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2rem; }
+        .blog-tag { padding: 0.4rem 0.9rem; background: rgba(190, 140, 70, 0.13); color: #6B4A24; border-radius: 20px; font-size: 0.85rem; border: 1px solid rgba(190, 140, 70, 0.4); }
+        .blog-detail-content { background: rgba(255, 255, 255, 0.85); border-radius: 16px; padding: 2rem; box-shadow: 0 8px 32px rgba(130, 95, 50, 0.13); border: 1px solid rgba(210, 180, 140, 0.5); color: #4A3420; line-height: 1.8; }
+        .section-title { font-size: 1.4rem; margin-bottom: 1rem; color: #8A5A2E; border-bottom: 1px solid rgba(190, 140, 70, 0.35); padding-bottom: 0.5rem; margin-top: 2rem; }
+        .section-title:first-of-type { margin-top: 0; }
+        .section-content { margin-bottom: 1.5rem; }
+        .boundary-box { background: rgba(255, 249, 238, 0.85); border: 1px solid rgba(225, 195, 140, 0.6); border-radius: 12px; padding: 1rem 1.2rem; margin: 1rem 0; color: #8A6A3A; font-size: 0.95rem; }
+        .btn-back { display: inline-block; padding: 0.75rem 1.6rem; background: #F0E6D8; color: #8A5A2E; text-decoration: none; border-radius: 50px; font-weight: bold; transition: all 0.3s ease; margin-top: 2rem; border: 2px solid #DCC8AE; }
+        .btn-back:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(130, 95, 50, 0.3); }
+        .highlight { color: #B0703A; font-weight: bold; }
+        .custom-cursor { position: fixed; width: 20px; height: 20px; background: radial-gradient(circle, rgba(200, 155, 95, 0.95) 0%, rgba(160, 120, 70, 0.7) 50%, transparent 70%); border-radius: 50%; pointer-events: none; z-index: 999999; transform: translate(-50%, -50%); transition: transform 0.1s ease-out; box-shadow: 0 0 10px rgba(160, 120, 70, 0.5); }
+        .custom-cursor.clicking { transform: translate(-50%, -50%) scale(0.8); }
+    </style>
+    <script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+    <script>LA.init({id:"3Qu6OIFKMWrFWPyF",ck:"3Qu6OIFKMWrFWPyF"})</script>
+<script src="anti-bot.js" defer></script>
+</head>
+<body>
+    <script src="gate.js"></script>
+    <canvas id="watermark-canvas" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9998; opacity: 0.03;"></canvas>
+
+    <div class="blog-detail-container">
+        <div class="blog-detail-header">
+            <h1 class="blog-detail-title">Sirocco 程序化麦地那老城</h1>
+            <p class="blog-detail-subtitle">2026年12月 · 46 个模块化部件、三档 LOD 的北非老城生成器，网页实时生成并导出 GLB 与 FBX</p>
+            <div class="blog-tags">
+                <span class="blog-tag">程序化生成</span>
+                <span class="blog-tag">模块化部件</span>
+                <span class="blog-tag">Three.js</span>
+                <span class="blog-tag">FBX 导出</span>
+                <span class="blog-tag">LOD</span>
+            </div>
+        </div>
+
+        <div class="blog-detail-content">
+
+            <h2 class="section-title">这是什么</h2>
+            <div class="section-content">
+                <p>这是一个<span class="highlight">程序化北非麦地那老城生成器</span>，用一套模块化部件库拼出老城街巷，在网页里实时调参数生成，再把结果导出成 GLB 和 FBX 拿进引擎用。三套预设，Medina 老城、Citadel 堡垒、Oasis 绿洲，也可以手动输入种子重排。</p>
+                <p>部件库有<span class="highlight">46 个模块</span>，每个模块按家族、变体、尺寸分好类，带 LOD 0 到 LOD 2 三档。墙面、门窗、拱券、地基、屋顶、梁柱、栏杆、门叶、路灯、遮阳篷、水缸、楼梯、立柱、树和喷泉都能单独查看和比对。</p>
+            </div>
+
+            <h2 class="section-title">怎么生成</h2>
+            <div class="section-content">
+                <p>打开生成器，选好预设，改<span class="highlight">密度、限高、饰面、街道走向</span>这些参数，或者直接输入种子重排。老城的边界和生活区会显示地块数量、道具概率、全局风向和朝向角度，橙色方块代表被排除的地块，地面始终可以走。</p>
+                <p>生成器用 32 位线性同余序列按列主序铺地块，每个地块拥有自己的地基、每层一个外壳、内缩的地板、屋顶和附件。门沿主街朝向，铺装和雾气会延伸到可建造边界之外，让整片区域看起来完整。</p>
+            </div>
+
+            <h2 class="section-title">资产与导出</h2>
+            <div class="section-content">
+                <p>几何用 Python 一次性定义，把独立的面岛按每米 60 像素铺进图集，输出<span class="highlight">部件库 GLB、图集 PNG 和部件表</span>，FBX 写入器读同一套顶点流。贴图三张，底色是 sRGB、法线是线性加 Y 朝上、ORM 里 R 是遮蔽 G 是粗糙度 B 是金属度。</p>
+                <p>导出用米制、右手系、Y 朝上，FBX 7.4 存厘米。部件命名按家族、变体、尺寸和 LOD 级别，碰撞体用盒形代理，门洞有三个船体。这套是带对齐原点的部件库，运行时直接按网格索引挑需要的 LOD。</p>
+            </div>
+
+            <h2 class="section-title">实拍</h2>
+            <div class="section-content">
+                <p>下面是本地生成的老城视图和部件检查界面。</p>
+                <figure style="margin:1rem 0;">
+                    <img src="image/sirocco/medina.jpg" alt="Sirocco 麦地那老城生成" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(210,180,140,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; color:#96704A; margin-top:0.5rem;">麦地那老城生成视图</figcaption>
+                </figure>
+                <figure style="margin:1rem 0;">
+                    <img src="image/sirocco/check.jpg" alt="Sirocco 部件检查" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(210,180,140,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; color:#96704A; margin-top:0.5rem;">部件库检查界面</figcaption>
+                </figure>
+                <div class="boundary-box">
+                    <p style="margin:0;"><strong>边界，</strong>样例只组装了部件库的一部分，网格和插槽尺寸做了自动校验，但没有验证每一处材质接缝、覆盖替换、植被穿插和第三方引擎导入。</p>
+                </div>
+            </div>
+
+            <h2 class="section-title">相关的几篇</h2>
+            <div class="section-content">
+                <p>· <a href="blog-procedural-city.html">双引擎程序化城市生成器</a>，另一套程序化城市方向的工作。</p>
+                <p>· <a href="blog-concept-art.html">参考概念图重建秋日水门场景</a>，同批程序化场景。</p>
+            </div>
+
+        </div>
+
+        <a class="btn-back" href="index.html#blog">← 返回开发日志</a>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
