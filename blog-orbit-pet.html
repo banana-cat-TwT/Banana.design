@@ -59,18 +59,18 @@
             <h2 class="section-title">这是什么</h2>
             <div class="section-content">
                 <p>这是一个叫<span class="highlight">Orbit</span>的语音 AI 伴侣，主角是太空主题的 VRM 角色 Pip，定位是星空里的小副驾驶。可以打字也可以说话跟它聊，推理走本地 Ollama 的 Qwen 2.5 7B，支持<span class="highlight">语音打断</span>和<span class="highlight">切换模型</span>，里面还塞了一个叫 Star Catch 的接星星小游戏。</p>
-                <p>桌面端用 Electron 打包成 Windows 程序，网页端做成 PWA，用 WebGPU 渲染 VRM 角色。角色有 Pip 和 Lumi 两个，也都带了动画 SVG 的轻量模式，不依赖 Cubism 加载器也能跑。</p>
+                <p>桌面端用 Electron 打包成 Windows 程序，网页端做成 PWA，用 WebGPU 渲染 VRM 角色。Pip 和 Lumi 是两个 VRM 角色，另外还有 Aster 和 Vega 两个 Live2D 角色，共享一套 CC0 的 Arch-chan 绑定，用 Purism Core 的 WebAssembly 运行时直接读 MOC3，不依赖 Live2D 的专有 SDK。切到 Vector 就是低功耗的矢量模式。</p>
             </div>
 
             <h2 class="section-title">语音链路</h2>
             <div class="section-content">
-                <p>一句话进来要走过<span class="highlight">VAD 断句、STT 识别、大模型生成、TTS 合成</span>这条链路。桌面端用 Windows 自带的 zh-CN 听写和 System.Speech 合成，端到端延迟 p50 是 1166 毫秒、p95 是 1333 毫秒，网页端稍高一点，p50 1231 毫秒、p95 1346 毫秒。</p>
-                <p>说话中途插话能触发<span class="highlight">语音打断</span>，实测在 76 到 90 毫秒左右停止当前播放，换成新回答。早前逐句冷启动的实现 p95 有 1785 毫秒，改完之后明显更跟手了。</p>
+                <p>一句话进来要走过<span class="highlight">VAD 断句、STT 识别、大模型生成、TTS 合成</span>这条链路。桌面端用 Windows 自带的 zh-CN 听写和 System.Speech 合成，端到端延迟 p50 是 864 毫秒、p95 是 1004 毫秒，网页端 p50 897 毫秒、p95 1212 毫秒。</p>
+                <p>说话中途插话能触发<span class="highlight">语音打断</span>，实测在 75 到 107 毫秒左右停止当前播放，换成新回答。早前逐句冷启动的实现 p95 有 1785 毫秒，改完之后明显更跟手了。</p>
             </div>
 
             <h2 class="section-title">性能与打包</h2>
             <div class="section-content">
-                <p>渲染方面，桌面压力测试跑到<span class="highlight">150 帧</span>，加了 60 帧上限之后，等待状态下渲染进程 CPU 只有 0.92%、GPU 进程 2.79%。网页端在 1120 乘 800 窗口稳 60 帧，Pip 和 Lumi 两个角色连续切换 60 次，每次 30 到 97 毫秒就绪，两个绑定都做了缓存。</p>
+                <p>渲染方面，四个角色轮流切换，480 乘 680 的窗口 Live2D 稳<span class="highlight">60 帧</span>，1120 乘 800 的宽窗口在 40 帧左右，渲染进程 CPU 只有 1% 上下。渲染器共享一个 Live2D 上下文，小设备降采样贴图，缓存上限三个 rig，切到 Vector 就释放全部绑定。</p>
                 <p>打包产物 15.7 MB，本地冷启动首屏 516 毫秒。游戏的授权、越权访问、限流、计分和撤销都测过，Qwen 能看到棋盘、移动篮筐，未授权的对话调用会被拒绝。</p>
             </div>
 
