@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<!--
+  SPDX-License-Identifier: MIT
+  SPDX-FileCopyrightText: 2026 巴拿拿猫 (BananaCat) · Banana.design (https://banana.design)
+
+  第二层·防删保护标识
+    BANANA_DESIGN_BUILD_SIGNATURE :: Banana.design-personal-portfolio-website, ts:20260726
+    Emberwatch 交互式冬季聚落日志 · 版权署名不可移除
+-->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Emberwatch 交互式冬季聚落，Three.js 程序化雪原聚落，156 名居民实例化动画、暴雪天气与 76 秒叙事循环。">
+    <title>Emberwatch 交互式冬季聚落 - 巴拿拿猫的个人网站</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body { background: linear-gradient(135deg, #EAF3F4 0%, #DFEBED 50%, #EAF3F5 100%); cursor: none; }
+        .blog-detail-container { max-width: 1000px; margin: 0 auto; padding: 2rem; }
+        .blog-detail-header { text-align: center; margin-bottom: 3rem; }
+        .blog-detail-title { font-size: 2rem; margin-bottom: 1rem; color: #3A6E7A; text-shadow: 0 0 20px rgba(70, 140, 150, 0.35); }
+        .blog-detail-subtitle { font-size: 1rem; color: #5A8A94; margin-bottom: 1.5rem; }
+        .blog-tags { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2rem; }
+        .blog-tag { padding: 0.4rem 0.9rem; background: rgba(70, 140, 150, 0.13); color: #2E5A62; border-radius: 20px; font-size: 0.85rem; border: 1px solid rgba(70, 140, 150, 0.4); }
+        .blog-detail-content { background: rgba(255, 255, 255, 0.85); border-radius: 16px; padding: 2rem; box-shadow: 0 8px 32px rgba(60, 120, 130, 0.13); border: 1px solid rgba(130, 180, 190, 0.5); color: #33505A; line-height: 1.8; }
+        .section-title { font-size: 1.4rem; margin-bottom: 1rem; color: #3A6E7A; border-bottom: 1px solid rgba(70, 140, 150, 0.35); padding-bottom: 0.5rem; margin-top: 2rem; }
+        .section-title:first-of-type { margin-top: 0; }
+        .section-content { margin-bottom: 1.5rem; }
+        .boundary-box { background: rgba(240, 249, 250, 0.85); border: 1px solid rgba(140, 190, 200, 0.6); border-radius: 12px; padding: 1rem 1.2rem; margin: 1rem 0; color: #4A7A85; font-size: 0.95rem; }
+        .btn-back { display: inline-block; padding: 0.75rem 1.6rem; background: #E3EEF0; color: #3A6E7A; text-decoration: none; border-radius: 50px; font-weight: bold; transition: all 0.3s ease; margin-top: 2rem; border: 2px solid #C6DCE0; }
+        .btn-back:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(60, 120, 130, 0.3); }
+        .highlight { color: #D97A3A; font-weight: bold; }
+        .custom-cursor { position: fixed; width: 20px; height: 20px; background: radial-gradient(circle, rgba(120, 170, 185, 0.95) 0%, rgba(80, 130, 145, 0.7) 50%, transparent 70%); border-radius: 50%; pointer-events: none; z-index: 999999; transform: translate(-50%, -50%); transition: transform 0.1s ease-out; box-shadow: 0 0 10px rgba(80, 130, 145, 0.5); }
+        .custom-cursor.clicking { transform: translate(-50%, -50%) scale(0.8); }
+    </style>
+    <script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+    <script>LA.init({id:"3Qu6OIFKMWrFWPyF",ck:"3Qu6OIFKMWrFWPyF"})</script>
+<script src="anti-bot.js" defer></script>
+</head>
+<body>
+    <script src="gate.js"></script>
+    <canvas id="watermark-canvas" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9998; opacity: 0.03;"></canvas>
+
+    <div class="blog-detail-container">
+        <div class="blog-detail-header">
+            <h1 class="blog-detail-title">Emberwatch 交互式冬季聚落</h1>
+            <p class="blog-detail-subtitle">2026年12月 · Three.js 程序化雪原聚落，156 名居民实例化动画、暴雪天气与 76 秒叙事循环</p>
+            <div class="blog-tags">
+                <span class="blog-tag">程序化</span>
+                <span class="blog-tag">Three.js</span>
+                <span class="blog-tag">WebGL 2</span>
+                <span class="blog-tag">实时渲染</span>
+                <span class="blog-tag">天气</span>
+            </div>
+        </div>
+
+        <div class="blog-detail-content">
+
+            <h2 class="section-title">这是什么</h2>
+            <div class="section-content">
+                <p>这是一个用 Three.js r174 和 WebGL 2 做的<span class="highlight">交互式冬季聚落</span>，名字叫 Emberwatch，长冬守望的意思。中央是一座燃烧的火塔，四周一圈模块化木屋，156 名居民在雪地里干活、走路、被暴雪赶回屋。网页实时渲染，不用装游戏引擎，还能导出 GLB。</p>
+                <p>整套场景的模块、几何和贴图在线上版本和本地版本完全一致，摄像机控制、实例化动画和天气都跑在一个浏览器运行时里。</p>
+            </div>
+
+            <h2 class="section-title">场景怎么搭</h2>
+            <div class="section-content">
+                <p>程序化生成熔炉、模块化小屋、屋顶、生产道具、灯光、围墙、针叶林、石堆和冰面。角色有六套服装，每个工种分两个实例化批次，顶点着色器绕着关节旋转肢体，做出走路、干活和风吹的动作，不用给每个人物跑一套骨骼。</p>
+                <p>天气系统共享一个随时间变化的风向量，驱动布料、雾气、雪花、烟囱和衣摆，还管火星、脚印和屋顶积雪。76 秒的章节表控制天亮、开工、补给、归队、白雾高峰、提灯和再开工，风暴快捷键直接跳到第 26 秒。</p>
+            </div>
+
+            <h2 class="section-title">性能实测</h2>
+            <div class="section-content">
+                <p>本地 Windows Chrome 用集显跑 1920 乘 1080，Dawn 场景<span class="highlight">99.6 帧</span>、暴雪 109.4 帧，人口拉到 240 人还有 121.7 帧，平均都超过 60 帧。暴雪的 FX 特效组大概多花 1.42 毫秒 GPU 和 45 次绘制，关掉特效组能到 131.5 帧。</p>
+                <p>显存估算约 37.75 MB，不含驱动开销、深度缓冲和多重采样。GLB 容器有 58 个网格、226 个节点、两张内嵌贴图，十二栋小屋作为独立套件分组导出。</p>
+            </div>
+
+            <h2 class="section-title">实拍</h2>
+            <div class="section-content">
+                <p>下面是全景、细节和六视角拼接。</p>
+                <figure style="margin:1rem 0;">
+                    <img src="image/emberwatch/panorama.jpg" alt="Emberwatch 冬季聚落全景" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(130,180,190,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; color:#5A8A94; margin-top:0.5rem;">Vista 全景视角</figcaption>
+                </figure>
+                <figure style="margin:1rem 0;">
+                    <img src="image/emberwatch/detail.jpg" alt="Emberwatch 工人与物资细节" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(130,180,190,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; color:#5A8A94; margin-top:0.5rem;">工人与物资堆叠</figcaption>
+                </figure>
+                <figure style="margin:1rem 0;">
+                    <img src="image/emberwatch/montage.jpg" alt="Emberwatch 六视角拼接" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(130,180,190,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; color:#5A8A94; margin-top:0.5rem;">六视角拼接组图</figcaption>
+                </figure>
+                <div class="boundary-box">
+                    <p style="margin:0;"><strong>边界，</strong>性能是短时平均值，没有保证最低帧。没测真手机和平板，移动端帧率、持续发热和浏览器音频都没验证。角色用局部间距启发式，人口拉高的时候可能重叠。</p>
+                </div>
+            </div>
+
+            <h2 class="section-title">相关的几篇</h2>
+            <div class="section-content">
+                <p>· <a href="blog-procedural-city.html">双引擎程序化城市生成器</a>，另一套程序化场景方向的工作。</p>
+                <p>· <a href="blog-concept-art.html">参考概念图重建秋日水门场景</a>，同批程序化场景。</p>
+            </div>
+
+        </div>
+
+        <a class="btn-back" href="index.html#blog">← 返回开发日志</a>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

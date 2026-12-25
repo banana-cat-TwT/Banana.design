@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<!--
+  SPDX-License-Identifier: MIT
+  SPDX-FileCopyrightText: 2026 巴拿拿猫 (BananaCat) · Banana.design (https://banana.design)
+
+  第二层·防删保护标识
+    BANANA_DESIGN_BUILD_SIGNATURE :: Banana.design-personal-portfolio-website, ts:20260726
+    Orbit 语音 AI 伴侣日志 · 版权署名不可移除
+-->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Orbit 语音 AI 伴侣，太空主题 VRM 角色 Pip，本地大模型推理、语音打断、模型切换与 Star Catch 小游戏。">
+    <title>Orbit 语音 AI 伴侣 - 巴拿拿猫的个人网站</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body { background: linear-gradient(135deg, #F3EDFA 0%, #E7DCF4 50%, #EFE6F8 100%); cursor: none; }
+        .blog-detail-container { max-width: 1000px; margin: 0 auto; padding: 2rem; }
+        .blog-detail-header { text-align: center; margin-bottom: 3rem; }
+        .blog-detail-title { font-size: 2rem; margin-bottom: 1rem; color: #6A4A96; text-shadow: 0 0 20px rgba(150, 110, 200, 0.35); }
+        .blog-detail-subtitle { font-size: 1rem; color: #8A6AAE; margin-bottom: 1.5rem; }
+        .blog-tags { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2rem; }
+        .blog-tag { padding: 0.4rem 0.9rem; background: rgba(150, 110, 200, 0.13); color: #5A3E82; border-radius: 20px; font-size: 0.85rem; border: 1px solid rgba(150, 110, 200, 0.4); }
+        .blog-detail-content { background: rgba(255, 255, 255, 0.85); border-radius: 16px; padding: 2rem; box-shadow: 0 8px 32px rgba(120, 90, 160, 0.13); border: 1px solid rgba(190, 160, 220, 0.5); color: #4A3458; line-height: 1.8; }
+        .section-title { font-size: 1.4rem; margin-bottom: 1rem; color: #6A4A96; border-bottom: 1px solid rgba(150, 110, 200, 0.35); padding-bottom: 0.5rem; margin-top: 2rem; }
+        .section-title:first-of-type { margin-top: 0; }
+        .section-content { margin-bottom: 1.5rem; }
+        .boundary-box { background: rgba(248, 242, 255, 0.85); border: 1px solid rgba(200, 170, 230, 0.6); border-radius: 12px; padding: 1rem 1.2rem; margin: 1rem 0; color: #7A5A9A; font-size: 0.95rem; }
+        .btn-back { display: inline-block; padding: 0.75rem 1.6rem; background: #EFE5F8; color: #6A4A96; text-decoration: none; border-radius: 50px; font-weight: bold; transition: all 0.3s ease; margin-top: 2rem; border: 2px solid #D8C4EA; }
+        .btn-back:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(120, 90, 160, 0.3); }
+        .highlight { color: #8A5CC8; font-weight: bold; }
+        .custom-cursor { position: fixed; width: 20px; height: 20px; background: radial-gradient(circle, rgba(170, 130, 220, 0.95) 0%, rgba(130, 95, 180, 0.7) 50%, transparent 70%); border-radius: 50%; pointer-events: none; z-index: 999999; transform: translate(-50%, -50%); transition: transform 0.1s ease-out; box-shadow: 0 0 10px rgba(130, 95, 180, 0.5); }
+        .custom-cursor.clicking { transform: translate(-50%, -50%) scale(0.8); }
+    </style>
+    <script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+    <script>LA.init({id:"3Qu6OIFKMWrFWPyF",ck:"3Qu6OIFKMWrFWPyF"})</script>
+<script src="anti-bot.js" defer></script>
+</head>
+<body>
+    <script src="gate.js"></script>
+    <canvas id="watermark-canvas" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9998; opacity: 0.03;"></canvas>
+
+    <div class="blog-detail-container">
+        <div class="blog-detail-header">
+            <h1 class="blog-detail-title">Orbit 语音 AI 伴侣</h1>
+            <p class="blog-detail-subtitle">2026年12月 · 太空主题 VRM 角色 Pip 的语音伴侣，本地大模型推理、语音打断与小游戏</p>
+            <div class="blog-tags">
+                <span class="blog-tag">AI 伴侣</span>
+                <span class="blog-tag">语音</span>
+                <span class="blog-tag">VRM</span>
+                <span class="blog-tag">WebGPU</span>
+                <span class="blog-tag">Electron</span>
+            </div>
+        </div>
+
+        <div class="blog-detail-content">
+
+            <h2 class="section-title">这是什么</h2>
+            <div class="section-content">
+                <p>这是一个叫<span class="highlight">Orbit</span>的语音 AI 伴侣，主角是太空主题的 VRM 角色 Pip，定位是星空里的小副驾驶。可以打字也可以说话跟它聊，推理走本地 Ollama 的 Qwen 2.5 7B，支持<span class="highlight">语音打断</span>和<span class="highlight">切换模型</span>，里面还塞了一个叫 Star Catch 的接星星小游戏。</p>
+                <p>桌面端用 Electron 打包成 Windows 程序，网页端做成 PWA，用 WebGPU 渲染 VRM 角色。角色有 Pip 和 Lumi 两个，也都带了动画 SVG 的轻量模式，不依赖 Cubism 加载器也能跑。</p>
+            </div>
+
+            <h2 class="section-title">语音链路</h2>
+            <div class="section-content">
+                <p>一句话进来要走过<span class="highlight">VAD 断句、STT 识别、大模型生成、TTS 合成</span>这条链路。桌面端用 Windows 自带的 zh-CN 听写和 System.Speech 合成，端到端延迟 p50 是 1166 毫秒、p95 是 1333 毫秒，网页端稍高一点，p50 1231 毫秒、p95 1346 毫秒。</p>
+                <p>说话中途插话能触发<span class="highlight">语音打断</span>，实测在 76 到 90 毫秒左右停止当前播放，换成新回答。早前逐句冷启动的实现 p95 有 1785 毫秒，改完之后明显更跟手了。</p>
+            </div>
+
+            <h2 class="section-title">性能与打包</h2>
+            <div class="section-content">
+                <p>渲染方面，桌面压力测试跑到<span class="highlight">150 帧</span>，加了 60 帧上限之后，等待状态下渲染进程 CPU 只有 0.92%、GPU 进程 2.79%。网页端在 1120 乘 800 窗口稳 60 帧，Pip 和 Lumi 两个角色连续切换 60 次，每次 30 到 97 毫秒就绪，两个绑定都做了缓存。</p>
+                <p>打包产物 15.7 MB，本地冷启动首屏 516 毫秒。游戏的授权、越权访问、限流、计分和撤销都测过，Qwen 能看到棋盘、移动篮筐，未授权的对话调用会被拒绝。</p>
+            </div>
+
+            <h2 class="section-title">实拍</h2>
+            <div class="section-content">
+                <p>下面分别是桌面端入口、网页对话界面和移动端的小游戏。</p>
+                <figure style="margin:1rem 0;">
+                    <img src="image/orbit/entry.jpg" alt="Orbit 桌面端入口界面" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(190,160,220,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; color:#8A6AAE; margin-top:0.5rem;">桌面端入口界面</figcaption>
+                </figure>
+                <figure style="margin:1rem 0;">
+                    <img src="image/orbit/chat.jpg" alt="Orbit 网页对话与诊断面板" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(190,160,220,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; color:#8A6AAE; margin-top:0.5rem;">网页对话界面与诊断面板</figcaption>
+                </figure>
+                <figure style="margin:1rem 0;">
+                    <img src="image/orbit/game.jpg" alt="Orbit 移动端 Star Catch 小游戏" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(190,160,220,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; color:#8A6AAE; margin-top:0.5rem;">移动端 Star Catch 小游戏</figcaption>
+                </figure>
+                <div class="boundary-box">
+                    <p style="margin:0;"><strong>边界，</strong>语音测量都在本机跑，没有测真手机、4G、云端推理和真麦克风回声，长回复、首次启动和远端推理可能会超过 1.5 秒。Cubism 加载器需要授权运行时脚本，轻量模式不依赖它。嘴巴张合是幅度近似，没有做逐音素对齐。</p>
+                </div>
+            </div>
+
+            <h2 class="section-title">相关的几篇</h2>
+            <div class="section-content">
+                <p>· <a href="blog-desktop-pet.html">桌面宠物 AI 助手</a>，另一套桌面上会动的 AI 角色。</p>
+                <p>· <a href="blog-lily-avatars.html">Lily 虚拟形象</a>，同批的虚拟角色方向工作。</p>
+            </div>
+
+        </div>
+
+        <a class="btn-back" href="index.html#blog">← 返回开发日志</a>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
