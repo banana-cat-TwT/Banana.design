@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<!--
+  SPDX-License-Identifier: MIT
+  SPDX-FileCopyrightText: 2026 巴拿拿猫 (BananaCat) · Banana.design (https://banana.design)
+
+  第二层·防删保护标识
+    BANANA_DESIGN_BUILD_SIGNATURE :: Banana.design-personal-portfolio-website, ts:20260726
+    Kestrel 07 机械步行平台绑定日志 · 版权署名不可移除
+-->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Kestrel 07 机械步行平台绑定，数据驱动方式在 Blender 里给折叠、转向、俯仰、伸缩、展开做联动，带多轮碰撞验证。">
+    <title>Kestrel 07 机械步行平台绑定 - 巴拿拿猫的个人网站</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body { background: linear-gradient(135deg, #EDF1F0 0%, #DEE6E2 50%, #E7EDEA 100%); cursor: none; }
+        .blog-detail-container { max-width: 1000px; margin: 0 auto; padding: 2rem; }
+        .blog-detail-header { text-align: center; margin-bottom: 3rem; }
+        .blog-detail-title { font-size: 2rem; margin-bottom: 1rem; color: #3F5A50; text-shadow: 0 0 20px rgba(100, 140, 120, 0.35); }
+        .blog-detail-subtitle { font-size: 1rem; color: #5A7268; margin-bottom: 1.5rem; }
+        .blog-tags { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2rem; }
+        .blog-tag { padding: 0.4rem 0.9rem; background: rgba(100, 140, 120, 0.13); color: #3A5046; border-radius: 20px; font-size: 0.85rem; border: 1px solid rgba(100, 140, 120, 0.4); }
+        .blog-detail-content { background: rgba(255, 255, 255, 0.85); border-radius: 16px; padding: 2rem; box-shadow: 0 8px 32px rgba(70, 100, 90, 0.13); border: 1px solid rgba(170, 190, 180, 0.5); color: #2E3A34; line-height: 1.8; }
+        .section-title { font-size: 1.4rem; margin-bottom: 1rem; color: #3F5A50; border-bottom: 1px solid rgba(100, 140, 120, 0.35); padding-bottom: 0.5rem; margin-top: 2rem; }
+        .section-title:first-of-type { margin-top: 0; }
+        .section-content { margin-bottom: 1.5rem; }
+        .boundary-box { background: rgba(246, 250, 248, 0.85); border: 1px solid rgba(165, 185, 175, 0.6); border-radius: 12px; padding: 1rem 1.2rem; margin: 1rem 0; color: #4A6258; font-size: 0.95rem; }
+        .btn-back { display: inline-block; padding: 0.75rem 1.6rem; background: #E9EFEC; color: #3F5A50; text-decoration: none; border-radius: 50px; font-weight: bold; transition: all 0.3s ease; margin-top: 2rem; border: 2px solid #CBD6D1; }
+        .btn-back:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(70, 100, 90, 0.3); }
+        .highlight { color: #3F7A60; font-weight: bold; }
+        .custom-cursor { position: fixed; width: 20px; height: 20px; background: radial-gradient(circle, rgba(120, 160, 140, 0.95) 0%, rgba(90, 130, 110, 0.7) 50%, transparent 70%); border-radius: 50%; pointer-events: none; z-index: 999999; transform: translate(-50%, -50%); transition: transform 0.1s ease-out; box-shadow: 0 0 10px rgba(90, 130, 110, 0.5); }
+        .custom-cursor.clicking { transform: translate(-50%, -50%) scale(0.8); }
+    </style>
+    <script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+    <script>LA.init({id:"3Qu6OIFKMWrFWPyF",ck:"3Qu6OIFKMWrFWPyF"})</script>
+<script src="anti-bot.js" defer></script>
+</head>
+<body>
+    <script src="gate.js"></script>
+    <canvas id="watermark-canvas" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9998; opacity: 0.03;"></canvas>
+
+    <div class="blog-detail-container">
+        <div class="blog-detail-header">
+            <h1 class="blog-detail-title">Kestrel 07 机械步行平台绑定</h1>
+            <p class="blog-detail-subtitle">2026年12月 · 数据驱动方式在 Blender 里给折叠、转向、俯仰、伸缩、展开做联动，带多轮碰撞验证</p>
+            <div class="blog-tags">
+                <span class="blog-tag">机械绑定</span>
+                <span class="blog-tag">数据驱动</span>
+                <span class="blog-tag">Blender</span>
+                <span class="blog-tag">碰撞验证</span>
+                <span class="blog-tag">联动机构</span>
+            </div>
+        </div>
+
+        <div class="blog-detail-content">
+
+            <h2 class="section-title">这是什么</h2>
+            <div class="section-content">
+                <p>这是一个<span class="highlight">数据驱动的机械步行平台绑定</span>，在 Blender 里给一台叫 Kestrel 的步行武器平台做联动。选好 Controls，拖动 fold、slew、elevation、reach、spread 这些属性，膝盖、炮塔、炮管、展开翼和齿轮组就跟着动。运行时不依赖任何外部模型、服务密钥或 AI 推理。</p>
+                <p>配套一个 Three.js 网页查看器，点部件或拖命名滑块操作，1 到 3 键切全景、液压特写和后齿轮视角，Play 循环休息、下蹲、瞄准和展开四套预设，共享的站姿控制跑一个踩实的下蹲。</p>
+            </div>
+
+            <h2 class="section-title">联动控制</h2>
+            <div class="section-content">
+                <p>五个控制各带一套耦合响应。<span class="highlight">fold</span> 让双膝一起转、髋和脚以半程反向转、平台下降保住脚踝位置，范围 0 到 38 度。<span class="highlight">slew</span> 让整个座舱、武器和肩部绕 Z 转，范围负 48 到 48 度。<span class="highlight">elevation</span> 让炮盾绕负 X 转并带着炮管。<span class="highlight">reach</span> 让炮管沿负 Y 滑动最多半米多。<span class="highlight">spread</span> 让双肩向外转、带动两对等齿齿轮。</p>
+                <p>部件分成七类，底盘、炮塔、武器滑动件、腿脚、液压、展开翼和齿轮组。每类有各自的连接关系，比如液压的千斤顶和顶杆做相反的跟踪销，展开翼在座舱上做肩部枢轴，齿轮组是两条后部直齿传动链。</p>
+            </div>
+
+            <h2 class="section-title">数据驱动与验证</h2>
+            <div class="section-content">
+                <p>绑定靠一份<span class="highlight">权威的 JSON 数据契约</span>，层级表列每个部件的名称、枢轴、类别和父级，部件表加材质库和局部倒角基元，绑定表管绑定和运动。这套 AI 循环是可复用的，给一份干净的未绑定网格，用检查脚本打包，再把层级、连接、上下文和绑定样例喂给模型，人工审一遍回复就能生成新绑定。</p>
+                <p>验证跑<span class="highlight">112 个姿态</span>，包含每个输入的 13 个采样、双向超程、全部 32 组端点组合和四套预设。第一轮就抓到 52 度请求超了 45 度的膝盖限位，第二轮把控制限到 38 度、双销距离稳在 1.114 到 1.65 米，第三轮视觉检查后加了叉形支座和后轴。最终版重新加载确认 16 个实时驱动和 24 根骨骼。</p>
+                <div class="boundary-box">
+                    <p style="margin:0;"><strong>边界，</strong>这是采样表面相交检查，不证明每一处连续姿态、完整包容和工程公差。17 组座位配对是刻意排除的，内部配合几何做了简化。FBX 重导入恢复了 20 个网格和 24 根骨骼，但物理触摸硬件和引擎专属 FBX 导入没测过。</p>
+                </div>
+            </div>
+
+            <h2 class="section-title">实拍</h2>
+            <div class="section-content">
+                <p>下面是网页查看器的画面。</p>
+                <figure style="margin:1rem 0;">
+                    <img src="image/kestrel/preview.jpg" alt="Kestrel 机械步行平台" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(170,190,180,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; color:#5A7268; margin-top:0.5rem;">机械步行平台视图</figcaption>
+                </figure>
+            </div>
+
+            <h2 class="section-title">相关的几篇</h2>
+            <div class="section-content">
+                <p>· <a href="blog-atlas-rig.html">ATLAS 机械装置绑定实验室</a>，同一条机械绑定管线的另一个例子。</p>
+                <p>· <a href="blog-courier-pipeline.html">角色生产管线 Courier</a>，里面的 Blender 程序化构建。</p>
+            </div>
+
+        </div>
+
+        <a class="btn-back" href="index.html#blog">← 返回开发日志</a>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

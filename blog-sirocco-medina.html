@@ -74,6 +74,12 @@
                 <p>导出用米制、右手系、Y 朝上，FBX 7.4 存厘米。部件命名按家族、变体、尺寸和 LOD 级别，碰撞体用盒形代理，门洞有三个船体。这套是带对齐原点的部件库，运行时直接按网格索引挑需要的 LOD。</p>
             </div>
 
+            <h2 class="section-title">性能与引擎兼容</h2>
+            <div class="section-content">
+                <p>第 3 版做了<span class="highlight">性能实测和引擎导入</span>。网页端 1920 乘 1080 下，NVIDIA RTX 5080 的 Ultra 档三个预设都在 98 到 100 帧左右，Intel 集显的 Performance 档在 63 到 76 帧之间。GPU 同步回读交叉验证里均值 21 到 23 毫秒，所以中端独立显卡上稳定 60 帧还没验证过。</p>
+                <p>引擎兼容上，<span class="highlight">Unreal 5.5.4</span> 把 156 个静态网格导入、拼了 52 条三级 LOD 链、用一个共享材质，验证了 1069 个实例的变换、HISM 分组和贴图色彩空间。Unity 2022.3 批量导入了同样的 156 个 FBX，UV 和碰撞体都核对过。Ultra 档用 PBR 加 4 倍 MSAA 和 4096 尺寸阴影，Performance 档用 Lambert 加缓存硬阴影，两档都按网格和 LOD 合批、88 米外剔除。</p>
+            </div>
+
             <h2 class="section-title">实拍</h2>
             <div class="section-content">
                 <p>下面是本地生成的老城视图和部件检查界面。</p>
@@ -84,6 +90,10 @@
                 <figure style="margin:1rem 0;">
                     <img src="image/sirocco/check.jpg" alt="Sirocco 部件检查" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(210,180,140,0.4); display:block;">
                     <figcaption style="text-align:center; font-size:0.85rem; color:#96704A; margin-top:0.5rem;">部件库检查界面</figcaption>
+                </figure>
+                <figure style="margin:1rem 0;">
+                    <img src="image/sirocco/plaza.jpg" alt="Sirocco 广场视图" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(210,180,140,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; color:#96704A; margin-top:0.5rem;">广场视图</figcaption>
                 </figure>
                 <div class="boundary-box">
                     <p style="margin:0;"><strong>边界，</strong>样例只组装了部件库的一部分，网格和插槽尺寸做了自动校验，但没有验证每一处材质接缝、覆盖替换、植被穿插和第三方引擎导入。</p>
