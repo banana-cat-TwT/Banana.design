@@ -74,6 +74,12 @@
                 <p>导出方面三档 LOD 都写 FBX，LOD 1 写 GLB 并做 morph 往返校验。网页版界面上直接点 Export GLB 就能拿到带表情的模型。</p>
             </div>
 
+            <h2 class="section-title">引擎集成</h2>
+            <div class="section-content">
+                <p>引擎侧用 Godot 4.4.1，四个角色各有自己的场景，AnimationPlayer 自动播放表情动画，Visemes 是静音口型练习。默认材质走顶点颜色，三张 4096 平方的 PNG 贴图（BaseColor、Normal、ORM）要单独建材质查看。</p>
+                <p>口型参数有明确映射，M、B、P 用 mouthPressLeft 和 mouthPressRight 到 0.74，A 用 jawOpen 到 0.78，O、U 用 mouthPucker 到 0.75 加 jawOpen 到 0.42。命令行导出 ASCII FBX 7.4 和带 EXT_meshopt_compression 的 glTF 2。</p>
+            </div>
+
             <h2 class="section-title">实拍</h2>
             <div class="section-content">
                 <p>下面是生成器界面和微笑表情。</p>
