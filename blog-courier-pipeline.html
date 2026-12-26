@@ -345,6 +345,22 @@
                 </div>
             </div>
 
+            <h2 class="section-title">Portrait II 皮肤研究</h2>
+            <div class="section-content">
+                <p>这一轮单独做皮肤研究，源文件是 Blender 5.3.1 配 Cycles。微笑、转身、眨眼、半眨眼、外套和特写六个匹配视图，每对左边是早前那版 Atelier，右边是 Portrait II，姿态、灯光和构图都对齐。</p>
+                <p>眼睛改成曲面可见的部件，用视线驱动的琥珀纹理加手绘高光，再叠一层光泽涂层，两张虹膜贴图都打包进工程，可以在图像编辑器里改。眼睑用射线投射在满强度下拟合，改了比例就要在 32 帧和 78 帧重新核对，必要时同时修眼睑基形和眨眼键。</p>
+                <p>被否的是宽角的下巴、过亮的眼白、过重的眉毛纤维，还有眼睑面跟脸颊交界处一条显眼的线。发丝加了 592 根，总共 2800 根细发曲线，里面 40 根是太阳穴的碎发。原来的海军蓝轮廓和琥珀凝视保留下来，橙色外套、金色发夹、相机灯光和既有的 XPBD 关键帧都没动。</p>
+                <p>皮肤上把底色、程序化腮红和次表面响应分开处理，参考光谱 BSSRDF 那篇，用 Principled BSDF 做艺术近似。眼睛的分离处理参考迪士尼的眼睛捕获，发丝高光变化参考头发的散射模型。</p>
+                <p>重新打开成品文件，跑了 108 帧时间线，检查了 32 骨骼绑定，扫完得到 171 个有效的形态键和着色器驱动，两张打包贴图没有任何外部路径。六个渲染视角都看过。</p>
+                <figure style="margin:1rem 0;">
+                    <img src="image/courier/portrait-ii.jpg" alt="Courier Portrait II 皮肤研究特写" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(130,190,180,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; margin-top:0.5rem;">第 94 帧的 900 方形特写，皮肤、虹膜与发丝的高光都按参考调整过</figcaption>
+                </figure>
+                <div class="boundary-box">
+                    <p style="margin:0;"><strong>边界，</strong>这仍是风格化肖像，眼睛和嘴是分离的部件，没有完整的解剖眼球或牙弓，底层发绺的形状仍可见。连续动画、其他视角、极端控制，以及把旧高斯预览套到新几何上，都还没有验证。</p>
+                </div>
+            </div>
+
             <h2 class="section-title">相关的几篇</h2>
             <div class="section-content">
                 <p>· <a href="blog-lily-avatars.html">程序化 VRChat 角色三连 Lily VerseFit Koi</a>，同一批角色研究，那篇是 3D 重建，这篇是生产流程。</p>
