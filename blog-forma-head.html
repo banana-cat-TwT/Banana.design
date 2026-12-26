@@ -104,6 +104,18 @@
                 </div>
             </div>
 
+            <h2 class="section-title">Forma 4 本地扩散工作室</h2>
+            <div class="section-content">
+                <p>这一版把头像重建做成了完整工作室。描述面板里可以选本地扩散，一次请求顺序渲四个独立种子，再把它们的面部几何拟合到一起。缓存里留着源图、每次尝试和提示词日志，回放一份已保存的规格不需要再跑模型。</p>
+                <p>模型用的是 Realistic Vision V5.1 的原始检查点，2.13GB，用一个安装脚本拉取并校验 SHA-256，安装器保留分块以便断点续传，压缩包本身不带权重。默认走 896 像素的精修通道，想上 1024 要先把显存调上去。检测到独立显卡时默认用它，也可以手动指定 Vulkan 设备。</p>
+                <p>控制侧一共 52 个系数，前七个控件和展开列表共用这套系数。拖动一个滑块会高亮受影响的顶点，导出 headSpec 就是一份重建配方，里面会带一张肖像副本，所以只能私有保存。</p>
+                <p>导出之后在 Godot 4.4.1 里打开场景，每颗头都带一个动画播放器，表情和口型各一条片段，语音场景按 F6 直接演示口型。<span class="highlight">M_ 前缀的材质要和场景放在一起</span>，否则会丢材质。</p>
+                <figure style="margin:1rem 0;">
+                    <img src="image/headforge/studio4.jpg" alt="Forma 4 工作室四联肖像" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(120,180,145,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; margin-top:0.5rem;">四颗重建头像，同一套拟合流程下的不同种子</figcaption>
+                </figure>
+            </div>
+
             <h2 class="section-title">相关的几篇</h2>
             <div class="section-content">
                 <p>· <a href="blog-face-morph.html">Face Morph Studio 面部驱动面捕</a>，同批的面部驱动方向工作。</p>

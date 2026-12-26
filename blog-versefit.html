@@ -221,6 +221,21 @@
                 </div>
             </div>
 
+            <h2 class="section-title">Lily 05 与道具二轮</h2>
+            <div class="section-content">
+                <p>Lily 05 是一个自包含的 HTML，两档细节、表情菜单、姿态导出、动作时间轴、部件开关、缩放与轨道都从上一版 Motion Lab 04 继承下来。另有一份独立评审页，把两档细节的对应帧和被否的试验并排放。</p>
+                <p>这一轮所有改动都由参考驱动。虹膜微距照片和 Disney Research 的眼睛捕获论文，决定了内圈边缘的不规则形状和分离的径向几何，加上上眼睑阴影与更小的反光点。发丝部分参考 Marschner 的光纤散射论文，但只用它指导分区高光的表现，没有做物理纤维散射。彩宝切工资料决定了较大的红宝石用十六个三角面，强明暗对照出现在相邻切面之间。导出侧按 glTF 2.0 规范把显示色转成线性 COLOR_0，三角面预算参照 VRChat 的 PC 性能分级。</p>
+                <p>被否的三处都记了下来。第一版把面片闪点叠在底层三角上，出现噪点质感，直接删掉改成单面高光。发根位移一度过猛，把发夹整个挡住，还在冠部拉出一个楔形，改成贴合帽加重新排布发绺。第一版帽体在浮点转换后出现塌面，通过在两个极点关闭位移解决，三角面测试没有放宽。</p>
+                <p>道具侧第二轮处理了风车、椰壳饮料杯和滑板桥。照片只用来确认构造细节，配色、轮廓和比例以提供的画稿为准。物理尺寸、目标角色、关节归属和动画净空都还没有验证。</p>
+                <figure style="margin:1rem 0;">
+                    <img src="image/versefit/lily05.jpg" alt="VerseFit Lily 05 工作室视角" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(205,185,145,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; margin-top:0.5rem;">Lily 05 在高细节档下的工作室视图</figcaption>
+                </figure>
+                <div class="boundary-box">
+                    <p style="margin:0;"><strong>边界，</strong>浏览器里的 WebGL、真实用户输入、Unity、Blender、VRChat SDK、运行期 draw call、PhysBone 碰撞和构建测试都没有验证。材质数量不等于 draw call 数量。这不是可直接上架的 VRChat 成品，近景仍能看到一些风格化发绺、硬折角和穿插件。</p>
+                </div>
+            </div>
+
             <h2 class="section-title">相关的几篇</h2>
             <div class="section-content">
                 <p>· <a href="blog-lily-avatars.html">程序化 VRChat 角色三连 Lily VerseFit Koi</a>，VerseFit 这条线的角色侧产出。</p>

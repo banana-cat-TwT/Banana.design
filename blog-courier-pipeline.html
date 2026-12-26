@@ -299,6 +299,21 @@
                 </figure>
             </div>
 
+            <h2 class="section-title">动态与材质质量轮</h2>
+            <div class="section-content">
+                <p>这一轮盯的是袖口口袋、发丝反射，以及转身收尾处的余振。机位、灯光和输出尺寸全部锁死，640×768 一边，24 帧每秒，108 帧长度，左半是上一版，右半是这一版，帧号一一对应。</p>
+                <p>上臂两个口袋各加了十条可编辑的管线与缝线曲线，跟着袖子的格点走，原来的袋盖、配色和轮廓都没动，也没有引入任何品牌标。四份靛蓝材质的粗糙度从 0.39 降到 0.345，高光在扫过的发绺上更窄。0.26 试过被否，因为冠部反射变得又硬又亮，与参考不符。</p>
+                <p>最终渲的 Cycles 采样从 5 提到 10。采样提高后时域噪点是否真的下降，这一点标为未验证，只记录了参数变化。</p>
+                <p>求解器保持 5 子步 6 迭代。同样约束次数下试过 10 子步 3 迭代，运动粗糙度指标反而升高 13.5%，停下的位置离静止姿态更远，所以被否。最终只在第 86 到 97 帧之间加了一段末端阻尼，那是针对这一个镜头的时间，不通用。末端最大偏移从 0.016354 降到 0.000964，单位是 Blender 单位，按控制骨骼的局部坐标系量。</p>
+                <figure style="margin:1rem 0;">
+                    <img src="image/courier/polish.jpg" alt="Courier 第 55 帧左右对比" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(130,190,180,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; margin-top:0.5rem;">第 55 帧，左侧是 10 子步 3 迭代的被否方案，右侧是最终方案</figcaption>
+                </figure>
+                <div class="boundary-box">
+                    <p style="margin:0;"><strong>边界，</strong>这一轮是艺术控制在已有 XPBD 烘焙上做调整，不是新的碰撞求解器。渲染噪点的改善属于主观判断，没有做客观指标测量。</p>
+                </div>
+            </div>
+
             <h2 class="section-title">相关的几篇</h2>
             <div class="section-content">
                 <p>· <a href="blog-lily-avatars.html">程序化 VRChat 角色三连 Lily VerseFit Koi</a>，同一批角色研究，那篇是 3D 重建，这篇是生产流程。</p>

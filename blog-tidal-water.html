@@ -242,6 +242,18 @@
                 </div>
             </div>
 
+            <h2 class="section-title">v4 与接触探针</h2>
+            <div class="section-content">
+                <p>这一版在 Unity 2022.3 LTS 的内置管线下验证，实测版本 2022.3.62f3c1。打开 Assets/Tidal/Playground.unity 按播放，水面网格在进播放模式时即时生成，演示盆地保持水平、居中、不缩放。</p>
+                <p>交互侧加了 <span class="highlight">WaterContact</span> 组件。移动物体挂上以后，按世界坐标米的半径做球面求交，输出扰动和泡沫量，脉冲频率归零就只留运动扰动。这是单向交互，没有浮力。要自定义冲量可以直接调 Surface 的 Impact 接口，传世界点、速度、泡沫量和半径倍率。</p>
+                <p>模拟仍然是 CPU 上积分阻尼二维波方程，边界吸收，算完把坡度、位移和泡沫写进一张纹理。低中高三档分别用 129、193 和 257 的边长采样，默认从中档起步。水花粒子封顶 650 个。波速调快时可能需要额外积分步数。</p>
+                <p>表面用命名 GrabPass 做屏幕空间折射，所以屏幕外的物体不会出现在折射里。着色器只针对内置管线，换 URP 或 HDRP 需要重写，这一步没做，标为未验证。</p>
+                <figure style="margin:1rem 0;">
+                    <img src="image/tidal/impact-v4.jpg" alt="Tidal v4 垂直冲击涟漪" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(150,190,210,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; margin-top:0.5rem;">垂直冲击下的同心涟漪与泡沫扩散</figcaption>
+                </figure>
+            </div>
+
             <h2 class="section-title">相关的几篇</h2>
             <div class="section-content">
                 <p>· <a href="blog-m4-underwater.html">MiniMax M4 生成 3D 水下场景</a>，另一个水下方向的生成实验。</p>

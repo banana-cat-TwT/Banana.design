@@ -96,6 +96,20 @@
                 </figure>
             </div>
 
+            <h2 class="section-title">液压杆镀铬高光轮</h2>
+            <div class="section-content">
+                <p>这一轮只动两根液压杆的镀铬表面。材质克隆只作用在两根杆的铬面上，静止不动的硬件保留原来那套磨损处理，所以新旧对比要盯的是杆件在弯折时的反光走向。</p>
+                <p>参考用了四份材料。液压缸的实拍确定了圆筒面高光的宽窄与端部倒角的收边，Three.js 的 MeshStandardMaterial 文档和 r170 的粗糙度着色器片段确认了粗糙度在着色里怎么参与，Filament 的标准材质模型用来对照金属表面的能量分配。</p>
+                <p>六张捕获统一用 Linkage 机位、39 度膝屈角和 1240×800 的视口，对比页把杆件放大两倍展示，并且每一组都能点回原始捕获帧。模型文件和录制的视频都没有改。</p>
+                <div class="boundary-box">
+                    <p style="margin:0;"><strong>边界，</strong>这次选的数值是视觉调整，不是实测得到的材质参数。参考链接只用于署名，查看器和对比页都不会去请求外部资源。</p>
+                </div>
+                <figure style="margin:1rem 0;">
+                    <img src="image/atlas/foundry-chrome.jpg" alt="Atlas Foundry 液压杆镀铬对比" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(165,180,195,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; margin-top:0.5rem;">三组匹配帧的前后对比，杆件按两倍尺寸展示</figcaption>
+                </figure>
+            </div>
+
             <h2 class="section-title">相关的几篇</h2>
             <div class="section-content">
                 <p>· <a href="blog-courier-pipeline.html">角色生产管线 Courier</a>，里面的 Blender 程序化角色构建。</p>

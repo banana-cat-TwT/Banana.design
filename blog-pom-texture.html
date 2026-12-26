@@ -335,6 +335,18 @@
                 </figure>
             </div>
 
+            <h2 class="section-title">Surface Lab 四套程序化表面</h2>
+            <div class="section-content">
+                <p>把展示里那四张插画表面做成了程序化版本，火山岩、赤陶瓦、苔石和龟裂土，四套都是非金属。源图是带透视和烘焙光照的插画，没法直接切出可用的平铺贴图，所以每一套都重新造了周期高度场，颜色、法线、粗糙度和环境光遮蔽按同一套坐标对齐。</p>
+                <p>预览页可以在球面和平板之间切。看 POM 效果要用赤陶瓦，倾到 55 度再开关 POM，沿着瓦边能看到接缝被前面的瓦挡住。角度回到 0 度是正俯视，视差本身就消失了，看不出差别是正常的。</p>
+                <p>查接缝有一个专门按钮，会切成正视平板，做四次纵向重复，打开随机变化同时关掉 POM，用来看平铺是否真的接得上。球面视图在极区附近因为混合插值，规整的瓦石纹会被轻微弯折，所以判断接缝要用平板视图。</p>
+                <p>预览的着色是拿射线和球面求交后，用程序化的贴图去算，不依赖外部资源，每个 HTML 都可以单独丢到静态托管上。</p>
+                <figure style="margin:1rem 0;">
+                    <img src="image/pom/surface-lab.jpg" alt="Surface Lab 赤陶瓦高度场与 NRA 打包贴图" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(205,175,130,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; margin-top:0.5rem;">赤陶瓦的周期高度场，右侧是把法线、粗糙度和环境光遮蔽打包进一张的 NRA</figcaption>
+                </figure>
+            </div>
+
             <h2 class="section-title">相关的几篇</h2>
             <div class="section-content">
                 <p>· <a href="blog-procedural-city.html" style="color:#2C7A9E;">双引擎程序化城市生成器</a>，同样是「一份配置两边生效」的思路，那套管的是体块，这套管的是表面。</p>

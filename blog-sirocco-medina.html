@@ -109,6 +109,18 @@
                 </div>
             </div>
 
+            <h2 class="section-title">Edition 4 与 Windows 可执行包</h2>
+            <div class="section-content">
+                <p>网页版的喷泉又做了一轮质量改进，逐项对比和评审单独成页。Edition 4 的归档早于这次改动，所以两者不能当成同一版看。</p>
+                <p>Windows 包是 Win64 的 Development 构建，跑 Direct3D 11。解压到一个可写目录，Engine 和 Sirocco 两个文件夹要和 Sirocco.exe 放在同级，然后启动最外层那个可执行文件。机器上没有 Unreal 运行前置的话可能要装 x64 的 Visual C++ 运行库。低配机器用 Fast.cmd 起。</p>
+                <p>操作是 1 切天际线、2 切广场、3 切入口，移动鼠标绕行，滚轮缩放，WASD 平移。走到入口按 E 推开最近的门，按 L 开关最近的灯，H 调帮助，Esc 退出。这是自由相机环境，相机可以穿过景物。种子 387 已经烘进关卡里。</p>
+                <p>程序化编辑器、其它种子和风场控制只存在于网页版，Windows 包里没有。包内自带的测试脚本会覆盖上一次的测试文件，重跑之前要先复制出来。</p>
+                <figure style="margin:1rem 0;">
+                    <img src="image/sirocco/edition4-dusk.jpg" alt="Sirocco Edition 4 黄昏视角" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(210,180,140,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; margin-top:0.5rem;">Edition 4 的黄昏视角，喷泉水面与巷道尽头的光</figcaption>
+                </figure>
+            </div>
+
             <h2 class="section-title">相关的几篇</h2>
             <div class="section-content">
                 <p>· <a href="blog-procedural-city.html">双引擎程序化城市生成器</a>，另一套程序化城市方向的工作。</p>
