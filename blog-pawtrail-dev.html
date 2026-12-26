@@ -418,6 +418,51 @@
                         </ul>
                     </div>
 
+                    <div class="tech-block">
+                        <p class="tech-block-title">营地系统（CampSystem）</p>
+                        <ul>
+                            <li>运行时接线、零场景污染。扫描场景里名字带「帐篷」的物体自动挂 CampTent，1号帐篷开局搭好作起点、其余收着等玩家去搭，删掉脚本即全部回退。</li>
+                            <li>状态机按「收着 → 搭营 → 整理 → 睡一觉 → 收营迁走」推进，收营后自动报出最近一处没收营地的方向和距离（东南西北），作为珠链推进的最小骨架。</li>
+                            <li>睡觉点随帐篷一起生效，收营时只拆自己运行时加的、不碰手动配置；帐篷上旧的 E 键对话让位，交互统一报名 EArbiter 仲裁，避免和篝火、对话重合。</li>
+                        </ul>
+                    </div>
+
+                    <div class="tech-block">
+                        <p class="tech-block-title">做饭与喂狗（CookSystem）</p>
+                        <ul>
+                            <li>名字带「苹果 / 蘑菇 / 浆果」的模型自动挂 PickupItem（祖先链去重，避免一棵树上每个果子都单独可摘），这些模型早就在岛上、只是一直没挂拾取脚本。</li>
+                            <li>绑定空闲篝火（避开被「点篝火门」占用的那堆），按 E 消耗背包食材做饭，配方一比一，小鱼、鲫鱼、海鲈鱼进烤鱼，蘑菇进烤蘑菇，苹果进烤苹果，浆果进烤浆果。</li>
+                            <li>喂狗优先。狗在篝火旁且背包有熟食时按 E 分它一半，一局一次，加1枚碎片、涨好感、回一点理智，让「照顾好自己和狗狗」直接通向更好的结局。</li>
+                        </ul>
+                    </div>
+
+                    <div class="tech-block">
+                        <p class="tech-block-title">小狗主动陪伴（DogCompanion）</p>
+                        <ul>
+                            <li>补齐简介里承诺的四件主动行为。找食物和水源，每隔一阵跑到最近的资源点旁抽鼻子再回头看你，同一点只提示一次、玩家赶路时不打断。</li>
+                            <li>帮忙搬运，捡到食物时三成概率叼起来得意转一圈再还给你，纯演出。守夜，你睡觉时走过来趴在你身边守到醒来，清晨再伸个懒腰。</li>
+                            <li>饿昏唤醒，隐藏计时，太久没进食会触发，狗跑去叼来果子塞进你手心，果子真进背包、能下锅也能喂狗，睡觉会清空这个计时。</li>
+                            <li>做主动动作时临时关掉 DogFollow、做完再交还，避免和跟随逻辑打架；深夜站定几秒，狗会去最近的篝火边打盹，你一动或天亮就回。</li>
+                        </ul>
+                    </div>
+
+                    <div class="tech-block">
+                        <p class="tech-block-title">中文字体与多语言（CjkFont + GameI18n + LanguageToggleUI）</p>
+                        <ul>
+                            <li>WebGL 没有系统字体、内置字体又没汉字，于是内置一套 CjkFont 解决中文字形，替代原先的 SIMSUN。</li>
+                            <li>常驻右上角的语言切换按钮，简中、EN、繁體三档循环，独立顶层 Canvas（sortingOrder 3000）加 DontDestroyOnLoad 全程保活，任何界面都点得到。</li>
+                            <li>台词沿用「中文|英文」双行存储，GameI18n 统一切换，_gen_i18n.py 生成多语言表；按钮文案用当前语言显示三种语言名，玩家永远看得懂怎么切回去。</li>
+                        </ul>
+                    </div>
+
+                    <div class="tech-block">
+                        <p class="tech-block-title">换狗模型与跨平台构建（SwapDogModel + Build Profiles）</p>
+                        <ul>
+                            <li>编辑器工具 SwapDogModel 一键切换小狗模型，接入小狗走路、小狗跳跳两段 FBX 动画，替换原本的占位表现。</li>
+                            <li>新增 Web 与 macOS 两套 Build Profiles 构建配置，让游戏从 Windows 桌面扩展到网页和 Mac 平台。</li>
+                        </ul>
+                    </div>
+
                     <p style="color:#7A5A38; line-height:1.9; margin:1.25rem 0 0;">这些脚本连同打包输出（场景列表加全的 exe + _Data + UnityPlayer.dll）已随 Demo 交付，游戏现上线 <a href="https://bananacatonl1.itch.io/pawtrail" target="_blank" rel="noopener" style="color:#A85F1C; font-weight:bold; text-decoration:underline;">itch.io（Paw&amp;Trail）</a>，可免费游玩。</p>
                 </div>
 
