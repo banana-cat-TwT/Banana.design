@@ -189,6 +189,17 @@
                 </div>
             </div>
 
+            <h2 class="section-title">卡通道具与挂点</h2>
+            <div class="section-content">
+                <p>后来又做了一组<span class="highlight">十件卡通道具</span>，企鹅书包、星光锤、风车、肉垫刷、椰子饮、胡萝卜、香菇串、棱镜翼、滑板、花枝仗，全部程序化重建，每件都带 BaseColor、AO、Height、Normal、Metallic、Roughness 和打包好的 ORM 七张图，加 glTF 和 bin 各一份，十件一共十套完整通道。</p>
+                <p>重建流程是一条 node 流水线，先算表面再烘 AO，再打包通道、导出、校验、出预览。最后一件带挂点解算，把道具按关节局部空间的采样面算分离平面，自动抬高到设定间隙，超差就直接断言失败，所以挂上去不会穿模。</p>
+                <p>整包打成自包含单文件，附一份 package.json，reconstruct 和 test 两条脚本能完整复跑。校验阶段会数清楚每种后缀正好十份，并确认每个 glTF 引用的 buffer 和贴图都在包内，避免拿到一个看着完整实际缺件的包。</p>
+                <figure style="margin:1rem 0;">
+                    <img src="image/versefit/cartoon.jpg" alt="VerseFit 卡通道具十件" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(205,185,145,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; color:#7A6640; margin-top:0.5rem;">十件卡通道具，编号与名称对应</figcaption>
+                </figure>
+            </div>
+
             <h2 class="section-title">边界</h2>
             <div class="section-content">
                 <p>这套导出的人台是<span class="highlight">开放重叠的壳、独立 UV 条，没有蒙皮权重</span>，不能直接拿去绑骨骼做生产。头发体积和透视让头皮位置不确定，也没推断出真实世界尺寸。要出生产资产，还得重建在测量过的关键点上、检查接缝连续、逐件核对面片归属。</p>

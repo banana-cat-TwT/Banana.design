@@ -588,6 +588,13 @@
                 </table>
             </div>
 
+            <div class="section-title">附录 D：一键装好这套环境</div>
+            <div class="section-content">
+                <p>手工照着前面几部分装一遍挺费时间，后来写了个安装脚本，一条命令把这套环境装齐。核心是把 <span class="highlight">mcp-for-blender 固定到 2.5.2</span> 并按 sha256 校验，避免哪天上游更新把整条链路弄坏。</p>
+                <p>脚本会拉三个开源技能仓库，一共装十四个技能，覆盖建模、毛发梳理、风格化三渲二、资产质检、雕刻、重拓扑 UV、面部形态键、角色绑定，还有图像转三维和手绘质感那几套。每个目录都会检查有没有 SKILL.md、头部元数据格式对不对、有没有符号链接，缺的就跳过而不是装一半。</p>
+                <p>配置那一步是先写再读回来比对。把新的 TOML 解析一遍，删掉刚加的那段，如果和原文件一模一样才真正落盘，端口默认 9876、遥测关闭。装之前还会检查已有的 MCP 列表里有没有 Blender，有就停下，免得装出两份互相抢端口。</p>
+            </div>
+
             <div class="section-content" style="text-align: center; color: #B8C5E0; font-size: 0.9rem; margin-top: 2rem;">
                 *整理日期：2026-07-17 · 资料来源：B 站「设计门外憨」系列视频 + blender-mcp、Hunyuan3D-2GP-for-blender-mcp 官方文档及公开教程。*
             </div>

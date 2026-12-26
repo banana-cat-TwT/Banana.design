@@ -270,6 +270,20 @@
                 <p>畸变作用在 UV 上，不影响特效背后的场景。发光在着色器内部生成。要单独抠输出就把背景设成 5，关掉深度写入，加色用 ONE ONE，预乘 alpha 用 ONE ONE_MINUS_SRC_ALPHA，屏幕混合用 ONE ONE_MINUS_SRC_COLOR。</p>
             </div>
 
+            <h2 class="section-title">原生 8K 与逐帧比对</h2>
+            <div class="section-content">
+                <p>后面补了<span class="highlight">原生 8K 的离屏渲染链路</span>，在 Unreal 5.5 里用命令行起引擎，7680 乘 4320 全分辨率、关垂直同步、关各种遥测和直播通道，跑 70 秒定长基准再把帧吐出来。三个效果各出一套，分别是 Riptide 涌潮、Keyline 描边和 Signal 信号。</p>
+                <p>比对用的是逐帧的 8 位平均绝对误差，量级在万分之二到万分之四之间，说明渲染是稳定的、重复跑不会漂。max abs difference 在个别帧能到 20 到 40，集中在高亮的细小水沫和裂纹边缘，属于亚像素抖动，不是系统性偏差。</p>
+                <figure style="margin:1rem 0;">
+                    <img src="image/strata-vfx/native8k.jpg" alt="Riptide 涌潮特效在两种底色上的渲染" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(185,165,210,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; color:#6E5F8A; margin-top:0.5rem;">Riptide 涌潮在深色底与石框底的渲染</figcaption>
+                </figure>
+                <figure style="margin:1rem 0;">
+                    <img src="image/strata-vfx/signal.jpg" alt="Signal 信号特效渲染" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(185,165,210,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; color:#6E5F8A; margin-top:0.5rem;">Signal 信号效果的 8K 输出局部</figcaption>
+                </figure>
+            </div>
+
             <h2 class="section-title">实拍</h2>
             <div class="section-content">
                 <p>下面是九套特效的预览实拍，本地用 Chrome WebGL2 加 SwiftShader 跑的，只验证渲染和交互，不测生产 GPU 性能。</p>
