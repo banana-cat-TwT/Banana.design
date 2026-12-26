@@ -90,6 +90,22 @@
                 </div>
             </div>
 
+            <h2 class="section-title">M10 与 M11 两个新家族</h2>
+            <div class="section-content">
+                <p>材质库扩到 <span class="highlight">11 个独立着色器家族</span>，8 个命名变体，静态目录 20.87MB。新增的两支是 M10 墨与象牙和 M11 玫瑰云，各自带一份离线预览页、源码、场数据、参数和仍图，单独加载与合并进总览都没有报 WebGL 错误。</p>
+                <table class="spec">
+                    <tr><th>家族</th><th>绘制调用</th><th>Ultra 三角面</th><th>中位 GPU</th><th>帧率</th><th>贴图含环境</th></tr>
+                    <tr><td>M10 墨与象牙</td><td>2</td><td>3,627,360</td><td>12.91 ms</td><td>49.7</td><td>5.58 MiB</td></tr>
+                    <tr><td>M11 玫瑰云</td><td>2</td><td>5,952,360</td><td>15.59 ms</td><td>39.0</td><td>1.58 MiB</td></tr>
+                </table>
+                <p>测量口径和三.js 版本都记了。Three.js r180 跑 WebGL2，无头 Chrome 配 ANGLE 的 Intel 核显，1920×1080 的绘制缓冲，开了抗锯齿。GPU 时间取七次非共享计时查询的中位数，帧率另跑 32 帧统计，两组是独立采样。不含界面、传输和编译耗时，短时运行会受负载影响。</p>
+                <p>结论要照实说。<span class="highlight">Intel 核显在 Ultra 档没有全案例跑到 60 帧</span>，中高端显卡的 60 帧目标仍未验证。Compact 档靠降低发丝密度、段数和壳层深度换速度，画面上能看出差别。</p>
+                <figure style="margin:1rem 0;">
+                    <img src="image/fibre/rose-cloud.jpg" alt="Fibre M11 玫瑰云材质" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(220,170,120,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; margin-top:0.5rem;">M11 玫瑰云，Ultra 档近景</figcaption>
+                </figure>
+            </div>
+
             <h2 class="section-title">相关的几篇</h2>
             <div class="section-content">
                 <p>· <a href="blog-filament-hair.html">Filament 细丝头发渲染</a>，另一套毛发材质方向的工作。</p>
