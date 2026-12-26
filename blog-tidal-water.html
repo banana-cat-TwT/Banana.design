@@ -254,6 +254,17 @@
                 </figure>
             </div>
 
+            <h2 class="section-title">v5 泡沫结构</h2>
+            <div class="section-content">
+                <p>第五版只动泡沫的细节。新增的 Filament detail 控制海洋遮罩的贡献，保存值是 0.76，把它设成 0 就能复现上一版纯程序化的泡沫外观。泡沫强度和半衰期保持独立，不互相牵扯。</p>
+                <p>泡沫结构来自一张 FoamCells 贴图，1024 见方的灰度衍生图，只用来给泡沫加细胞状的纹路，源图不打包进工程，运行时也不需要那个素材库。每个片元多读两次纹理采样，没有新增粒子发射器，也没有加模拟网格。</p>
+                <p>对比视频用固定低机位和正常播放速度，左右两个面板渲染同一帧模拟，前两秒是冲击，后面八秒是行进。公开前要先确认那张泡沫源图的分发权。</p>
+                <figure style="margin:1rem 0;">
+                    <img src="image/tidal/foam-v5.jpg" alt="Tidal v5 泡沫细胞贴图" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(150,190,210,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; margin-top:0.5rem;">1024 见方的泡沫细胞灰度贴图，只用于给泡沫加纹路</figcaption>
+                </figure>
+            </div>
+
             <h2 class="section-title">相关的几篇</h2>
             <div class="section-content">
                 <p>· <a href="blog-m4-underwater.html">MiniMax M4 生成 3D 水下场景</a>，另一个水下方向的生成实验。</p>

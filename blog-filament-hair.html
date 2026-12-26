@@ -312,6 +312,21 @@
                 </div>
             </div>
 
+            <h2 class="section-title">十款发型合集</h2>
+            <div class="section-content">
+                <p>Jade 之后把发型扩展成一个十款的合集。女性五款是双卷发髻、双辫、法式波波头、层叠波浪和高马尾，男性五款是纹理短发、侧分刘海、卷曲渐层、中分和武士结。每款一个文件夹，里面是密集的 USDC 发束、USD 引导文件和 Maya ASCII 引导场景，统一用厘米、Y 向上、正 Z 朝前，中性头只是预览辅助。</p>
+                <p>七种发色走同一个颜色变体集，白金色、午夜蓝、咖啡、铜、蜂蜜、玫瑰和冰川，逐根存显示颜色。双卷发髻那款在换色时还会联动发带的绸缎材质。查看器里点 View all 能并排对比十个轮廓，选中一个再单独检查，拖拽旋转、滚轮缩放，或者用四个相机视角。</p>
+                <p>这些还是静态头发资产，接进角色前要重新拟合和绑定。双卷发髻的几何和引导文件保持原样没动，双辫复用了原版的中分、刘海、太阳穴弧、颈后和侧发，波波头用了刘海，波浪用了中分锚点和太阳穴碎发，马尾保留了碎发和颈后细节，其余轮廓靠新的引导线搭出来。</p>
+                <p>另外整理了一份旧的项目库。索引记录了 15 个原始 OBJ、181 张贴图路径和 45 张预览图，库本身只读，没有打包原始分辨率贴图或网格。HC 系列做成了可移植的 USD 引导集，中心线按每张连通发卡逐行平均顶点，保留源坐标，所以拟合前要先核对缩放和原点。</p>
+                <figure style="margin:1rem 0;">
+                    <img src="image/hair/collection.jpg" alt="Filament 十款发型合集" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(160,190,150,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; margin-top:0.5rem;">十款发型的画廊缩略，左边女性五款，右边男性五款</figcaption>
+                </figure>
+                <div class="boundary-box">
+                    <p style="margin:0;"><strong>边界，</strong>OpenUSD 回读了十款的发束分组、逐顶点宽度和颜色变体，Maya 控制坐标也对照过源引导线。但 Maya 在构建时起不来，所以打开场景和在 Maya 里跑导出脚本都还没有验证。</p>
+                </div>
+            </div>
+
             <h2 class="section-title">相关的几篇</h2>
             <div class="section-content">
                 <p>· <a href="blog-strata-pbr.html">AI 程序化地形材质库 Strata</a>，同样是 ChatGPT 生成的程序化资产工具，那篇是材质，这篇是毛发。</p>
