@@ -330,6 +330,21 @@
                 </div>
             </div>
 
+            <h2 class="section-title">Atelier 肖像工作室</h2>
+            <div class="section-content">
+                <p>这一轮把肖像做成了一套工作室。四个匹配视图是微笑、转身、眨眼和外套，左侧放原版，右侧放修订后的场景，每一对都用相同的相机、姿态和像素尺寸，光照、背景、着色和几何是一起改的。基线用 16 Cycles 采样，成品用 24，所以对比里带着采样差异。试做文件放低分辨率材质测试，中间结果单独存档，唇部修正图记录了一次被否的上唇穿模调整。</p>
+                <p>纤维发束是 2208 根可编辑的样条发丝，从发绺上采样出来，共享同一套头发晶格。手动移动过引导线以后，要连它对应的独立纤维对象一起调。肖像这层装了嘴唇、眨眼连动的睫毛、眉毛、背景，还有 606 针跟随外套晶格的缝线，斜纹用着色节点去调对角线的编织方向。原来的 XPBD 次级运动和 32 骨骼绑定都保留，干净渲染走 Cycles。</p>
+                <p>参考是六张基准图。水下和花园特写定发丝打散、唇线、腮红和眼睛高光，带角的肖像和着色通道定雕刻审查和金属响应，兔耳服装和线框视图定边缘光和可以单独编辑的服装细节。奇幻配饰和对快递员服装的改动都排除在外。</p>
+                <p>这一轮实际动的是四处。把斑驳的皮肤变化减下来，把鹅卵石外套浮雕压平，把过亮的发丝条纹和虹膜对比软化，再把之前内陷的唇位回退。成品文件重新打开评估了四个关键姿态，报出 151 个有效的形态键驱动，没有任何外部文件依赖。</p>
+                <figure style="margin:1rem 0;">
+                    <img src="image/courier/atelier.jpg" alt="Courier Atelier 微笑视图对比" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(130,190,180,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; margin-top:0.5rem;">第 94 帧的微笑视图，左侧原版，右侧修订后的工作室场景</figcaption>
+                </figure>
+                <div class="boundary-box">
+                    <p style="margin:0;"><strong>边界，</strong>这是风格化肖像研究，没有扫描或训练重建。连续播放、任意面部姿态、照片写实，以及把上一版高斯脚本套到这套新几何上，都还没有验证。</p>
+                </div>
+            </div>
+
             <h2 class="section-title">相关的几篇</h2>
             <div class="section-content">
                 <p>· <a href="blog-lily-avatars.html">程序化 VRChat 角色三连 Lily VerseFit Koi</a>，同一批角色研究，那篇是 3D 重建，这篇是生产流程。</p>
