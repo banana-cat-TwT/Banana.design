@@ -80,6 +80,7 @@
             <div class="section-content">
                 <p>后来把 Silk 和 Kestrel 合成了一个<span class="highlight">本地工作室</span>。一个启动脚本起本地服务，首页是双栏入口，左边头发、右边机械绑定，点进去各自是独立页面。两边共用一套着色调色和排版样式，金属和发丝分别有自己的 finish 模块。</p>
                 <p>离线优先，不连外网也不加载远端资源，本地服务只回环监听，目录列表和越权路径都直接拒绝。按 1、2、3 切机位，R 复位，按方向键下能导出一张 3200 乘 2000 的静帧。</p>
+                <p>工作室里另外加了<span class="highlight">离线渲染</span>，用 Blender Cycles 走 CUDA 把机位逐张出图，Kestrel 摆了站立和近景两个姿势，发丝这边出一张完整背部视图，用来对比网页版和离线渲染的差别。</p>
             </div>
 
             <h2 class="section-title">实拍</h2>
@@ -92,6 +93,10 @@
                 <figure style="margin:1rem 0;">
                     <img src="image/studio/hub.jpg" alt="统一工作室八视图" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(220,180,195,0.4); display:block;">
                     <figcaption style="text-align:center; font-size:0.85rem; color:#A46A80; margin-top:0.5rem;">统一工作室八视图，上半为 Kestrel，下半为 Silk</figcaption>
+                </figure>
+                <figure style="margin:1rem 0;">
+                    <img src="image/studio/silk-render.jpg" alt="Silk 发丝离线渲染" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(220,180,195,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; color:#A46A80; margin-top:0.5rem;">发丝离线渲染背部视图</figcaption>
                 </figure>
             </div>
 
