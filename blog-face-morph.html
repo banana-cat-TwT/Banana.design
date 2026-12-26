@@ -342,6 +342,25 @@
                 </figure>
             </div>
 
+            <h2 class="section-title">Ada Wong 面部 Revision 06</h2>
+            <div class="section-content">
+                <p>这一版是私有构建，头身网格、面部控制、灯光、相机和服装设计都不动，只换材质，变化在工作室里可见。原始游戏网格仍拿不到，相似度继续是对正面和侧面参考图的解读。</p>
+                <p>皮肤改从团队库里的 SWAN 微法线、粗糙度、反照率和发丝透明图取材，眼睛的 8K 血管图和径向虹膜变化单独拆开。针织和皮革的破碎感用一张 2048 的平铺图补充，两张 4000 乘 6000 的布光参考只用来判断纹理皮肤上的高光过渡，脸型差异大，那个头、肤色和年龄位移都没有采用。</p>
+                <p>正面的立领罗纹保留，压低了峰谷对比，领口和躯干仍是分开的纹路方向。四分之三视角转入了局部肤色变化和粗糙度，去掉了捐赠者脸上的独特印记和发际线附近的第二处。侧面保留短发，加了 60 条透明映射的丝带，沿五组发绺分布，降低透明度和延迟淡入，避免发根过重。眼睛否掉了偏蓝的淡虹膜和过强的血丝，保留不规则的深色外圈、偏暖的中心和更安静的血丝。</p>
+                <p>次表面是可分离散射近似，两个 11 抽头的轴会避开深度跳变大的地方，红绿蓝通道宽度分别是 2.26mm、1.19mm 和 0.77mm。远距离的罗纹用屏幕导数抑制闪烁，极细的罗纹仍可能出现锯齿。可导出三档 GLB，8K 眼图共用，浏览器专用材质和额外发卡留在工作室脚本里。</p>
+                <figure style="margin:1rem 0;">
+                    <img src="image/face-morph/ada-quality06.jpg" alt="Ada Wong Revision 06 正面" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(155,175,215,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; margin-top:0.5rem;">Revision 06 的正面，立领罗纹压低对比，皮肤从团队库重取</figcaption>
+                </figure>
+                <figure style="margin:1rem 0;">
+                    <img src="image/face-morph/ada-quality06-profile.jpg" alt="Ada Wong Revision 06 侧面" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(155,175,215,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; margin-top:0.5rem;">侧面保留短发并加入透明映射的丝带发绺</figcaption>
+                </figure>
+                <div class="boundary-box">
+                    <p style="margin:0;"><strong>边界，</strong>眼形、鬓角发根、耳际过渡和面部轮廓仍与游戏参考有差，表情幅度、布料厚度、动态和特写发丝行为都还有差距，60 帧目标仍未达成。</p>
+                </div>
+            </div>
+
             <h2 class="section-title">相关的几篇</h2>
             <div class="section-content">
                 <p>· <a href="blog-lily-avatars.html">程序化 VRChat 角色三连 Lily VerseFit Koi</a>，那边角色已经带了 27 个面部控制，正好能接这套驱动。</p>

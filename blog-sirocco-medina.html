@@ -121,6 +121,28 @@
                 </figure>
             </div>
 
+            <h2 class="section-title">Edition 6 市场道具与 Windows 性能</h2>
+            <div class="section-content">
+                <p>市场这一版补全了北非集市该有的陈列。两个原味香料锥留作地标，三只浅篮码着阶梯状的橙子、梨和苹果，旁边压着几颗小南瓜。靠里的深架摆上塔吉锅和油瓶，对应的沙龙用中央底座、嵌盘、盖碗、茶具、两张边桌、印花坐垫和织边围起来，门洞吊了一只圆环，陶罐画上菱形纹，放射和菱形格栅顺着拱窗排开。</p>
+                <p>道具来自 Kenney 的食物套件，九个 OBJ 都按 CC0 授权，橙子、梨、苹果、南瓜、油瓶、塔吉锅、锅盖、茶杯和茶托。草稿里过大的油瓶去掉了，水果堆压低，好让货架更清楚也更贴地。门环里多余的星形删掉、挂件缩短，边桌落了地，长凳下面透出来的后侧地毯菱形也一并去掉。</p>
+                <p>Windows 侧做成了 Win64 的 Development 构建，Play-1080p.cmd 会套用实测过的 90 帧和 RHI 同步档。RTX 5080 笔记本显卡上，8637 帧里 0 帧超时，最差间隔 16.04 毫秒，Intel 集显没达到预算。中端独立显卡还没在这台机器上验证过，所以硬件的性能结论仍待补。</p>
+                <figure style="margin:1rem 0;">
+                    <img src="image/sirocco/edition6-wares.jpg" alt="Sirocco Edition 6 市场水果篮与塔吉锅" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(210,180,140,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; margin-top:0.5rem;">市场里的水果篮、南瓜与塔吉锅陈列</figcaption>
+                </figure>
+                <figure style="margin:1rem 0;">
+                    <img src="image/sirocco/edition6-souq.jpg" alt="Sirocco Edition 6 集市全景" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(210,180,140,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; margin-top:0.5rem;">集市全景，香料锥与拱窗格栅保持原位</figcaption>
+                </figure>
+                <figure style="margin:1rem 0;">
+                    <img src="image/sirocco/edition6-native.jpg" alt="Sirocco Edition 6 Windows 原生广场视角" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(210,180,140,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; margin-top:0.5rem;">Edition 6 Windows 包里的原生广场捕获</figcaption>
+                </figure>
+                <div class="boundary-box">
+                    <p style="margin:0;"><strong>边界，</strong>交互窗口和实体输入没有测，Unreal 的诊断监听在测试时上报了 TCP 1985，中端独立显卡的性能声明仍待实机验证。</p>
+                </div>
+            </div>
+
             <h2 class="section-title">相关的几篇</h2>
             <div class="section-content">
                 <p>· <a href="blog-procedural-city.html">双引擎程序化城市生成器</a>，另一套程序化城市方向的工作。</p>

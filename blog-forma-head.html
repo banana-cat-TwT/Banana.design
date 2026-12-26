@@ -116,6 +116,25 @@
                 </figure>
             </div>
 
+            <h2 class="section-title">Forma 5 本地库版</h2>
+            <div class="section-content">
+                <p>这一版把扫描库做成了本地播放的研究。解压到一个可写目录，双击 Launch.cmd 就能开一个只回环、随机端口的本地服务，关掉控制台即停，不需要装原 3D 库、扩散运行时或 Python 图像包，只要有 WebGL 2 和 8192 尺寸贴图上限的桌面浏览器。</p>
+                <p>从 Final 档开始，切到 Base 档能单独看梳理、表面起伏和打光。拖拽旋转，滚轮缩放，也可以选 Detail。选表情或单独调通道，Reset 还原相机，Neutral 还原表情，导出的肖像 PNG 有 3200 像素宽。</p>
+                <p>数据来自 G 盘 TexturingXYZ VFace 的 030 目录。头部网格两个，各 17070 个顶点，三角化后 34064 个三角面；贴图是 16384 见方的线性反照率和标定置换，转成 8192 见方的预览图。眉毛、睫毛、眼白、泪管和泪线单独一层，巩膜用 2048 见方的角度图，虹膜是巩膜上的程序着色器。</p>
+                <p>本地研究用 Three.js 的 MeshPhysicalMaterial，方向主光和轮廓光加实时阴影。它和生成器是两套资产，拓扑不同、51 个预览控制独立，不替换生成器模型，也不把扫描身份加进训练集。只有眨眼直接来自实测网格对，其余动作是近似，大张合不会露出建好的口腔。</p>
+                <figure style="margin:1rem 0;">
+                    <img src="image/headforge/forma5.jpg" alt="Forma 5 本地库肖像渲染" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(120,180,145,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; margin-top:0.5rem;">本地研究的 3200 像素宽肖像导出</figcaption>
+                </figure>
+                <figure style="margin:1rem 0;">
+                    <img src="image/headforge/forma5-neutral.jpg" alt="Forma 5 中性表情研究" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(120,180,145,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; margin-top:0.5rem;">中性表情下从 Final 档切到 Base 档的比对</figcaption>
+                </figure>
+                <div class="boundary-box">
+                    <p style="margin:0;"><strong>边界，</strong>真实移动设备、Safari、低显存显卡、其他扫描、睫毛精细接触、同时极端表情和生产用途都还没有验证，商用几何和贴图在权限确认前应保持私有。</p>
+                </div>
+            </div>
+
             <h2 class="section-title">相关的几篇</h2>
             <div class="section-content">
                 <p>· <a href="blog-face-morph.html">Face Morph Studio 面部驱动面捕</a>，同批的面部驱动方向工作。</p>
