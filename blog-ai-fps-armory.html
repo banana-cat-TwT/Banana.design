@@ -295,6 +295,21 @@
                 </figure>
             </div>
 
+            <h2 class="section-title">R93 维什戴尔</h2>
+            <div class="section-content">
+                <p>工作台加了第二个模型 R93 维什戴尔。工程用 Unity 6000.3.27f1 配 URP 17.3.0，2.17 比 1 的横屏视口对齐参考构图，模型在运行时从 R93 数据文件实例化。R93 目录里是 39 个二进制 FBX，每个独立部件都带三个 LOD 等级，另有装配层级和插槽、可选盒体代理各一份。</p>
+                <p>R93.json 描述部件、名称、枢轴、显示向量、错开顺序和本地碰撞边界，场景用盒体射线检测。三视图是正 Z、Y 向上、长枪身沿 X 展开，Unity 用米，FBX 文件单位是厘米。Enamel.shader 用局部位置和保存的枢轴把供图投影到每块会动的网格上，这样插画的表面跟着部件走，原始 FBX 本身是不带贴图的。</p>
+                <p>查看部件会分离 13 个展示对象，点面板里的部件或直接选网格都能单独就位，再点一次只装回那一块。跳过开场动画进交互检查后，点组装好的整枪也能打开这个视图。装备外观的状态会本地保存，重新打开时按钮会显示当前状态。</p>
+                <p>背景是重建的静态板加移动的前景微粒，标签图集、材质和展示控制器都在 R93 目录里。整枪几何、相机移动、开场和部件过渡都是实时跑的，没有武器功能，也没有真实的拆解顺序。</p>
+                <figure style="margin:1rem 0;">
+                    <img src="image/armory/r93.jpg" alt="R93 维什戴尔重建背景" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(170,180,200,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; margin-top:0.5rem;">R93 的重建背景板，前景微粒在展示时缓慢移动</figcaption>
+                </figure>
+                <div class="boundary-box">
+                    <p style="margin:0;"><strong>边界，</strong>可见侧和图形位置基于一张供图，深度、背面、端部、金属响应、时序和遮挡细节都是视觉解读。对面复用了同一份插画，所以字母从背面看可能是反的。工程只有展示几何，没有武器功能和真实拆解序列，也没有账号、社交、库存、个人标识或设备状态栏。</p>
+                </div>
+            </div>
+
             <h2 class="section-title">相关的几篇</h2>
             <div class="section-content">
                 <p>· <a href="blog-ai-fps-character.html">半人工半 AI 的 3.5 小时 PBR 全流程 FPS 角色</a>，同样是 FPS 方向，那篇是角色全流程，这篇是枪械检视场景。</p>

@@ -297,6 +297,21 @@
                 </div>
             </div>
 
+            <h2 class="section-title">Jade 双卷发髻</h2>
+            <div class="section-content">
+                <p>这一版出了一个完整的双卷发髻。Jade.usdc 里是 33470 根锥形的非周期 Catmull-Rom 发丝，按 21 个命名组挂在 Jade 的头发下，发带单独是 12 个网格，包含系结、蝴蝶结环、结和尾巴。整体约 40.7×23.9×25.2 厘米，Y 向上，前面朝正 Z。绿金发色用逐根显示颜色，发带有 USD 预览表面，灰色的头只是渲染时的取景辅助，不含在模型里。</p>
+                <p>调整走引导线。Roll 和 Return 一起动外轮廓，Fold 和 Tuck 填内部，Part 和 Nape 从中缝流进系结，Sweep 和 Swoop 形成太阳穴两侧的弧，Fringe 管分段的刘海，Wisp 和 Baby 管长发尾和颈后的飞发。Maya 里的三次 NURBS 插值会比 Catmull-Rom 显得软一些，所以 Maya 文件只放 396 条控制多边形。</p>
+                <p>改形状的路径是复制一份包，把 Jade_Guides.ma 导进空的厘米场景，只动控制点不改曲线名和点数，再用导出脚本把世界空间控制点写进 edits.json，最后跑 build.py 重建三个 USD 文件。发带是另一套 silk.py 生成的，移动系结要单独去那里改。查看器里的预览和参考渲染是交付版的快照，不会自动更新。</p>
+                <p>预览页可以在浏览器里拖拽旋转、滚轮缩放，在发丝预览和 396 条引导线之间切换，也能在菜单里单独隔离某一段或隐藏发带。</p>
+                <figure style="margin:1rem 0;">
+                    <img src="image/hair/jade.jpg" alt="Jade 双卷发髻正面" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(160,190,150,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; margin-top:0.5rem;">Jade 的正面，双卷轮廓和发带的蝴蝶结环</figcaption>
+                </figure>
+                <div class="boundary-box">
+                    <p style="margin:0;"><strong>边界，</strong>这是从供图做的静态重建，卷的内部和深度是推断的，没有角色头皮绑定、动力学或 XGen 依赖，接进角色前要先重新拟合。OpenUSD 回读了发丝分组、宽度、引导线和网格索引，但 Maya 2024 在这台机器上起不来，所以 Maya 加载和 app 内的导出脚本都还没验证。</p>
+                </div>
+            </div>
+
             <h2 class="section-title">相关的几篇</h2>
             <div class="section-content">
                 <p>· <a href="blog-strata-pbr.html">AI 程序化地形材质库 Strata</a>，同样是 ChatGPT 生成的程序化资产工具，那篇是材质，这篇是毛发。</p>
