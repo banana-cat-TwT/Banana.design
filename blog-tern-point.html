@@ -280,6 +280,28 @@
                 </figure>
             </div>
 
+            <h2 class="section-title">Runup 冲滩特写</h2>
+            <div class="section-content">
+                <p>第四版把镜头推到滩头，做一条 <span class="highlight">Runup</span> 冲滩特写，1920×1080、8秒、24fps，相机从潮间带岩石上方看浪头冲上来，声音还是之前那版 Tern Point 的立体海浪。</p>
+                <p>水用的是有限体积浅水方程，算一块 15.33×19.17米的区域，网格3厘米，床底用地形加14块大岩石的上表面。进来的脉冲在浅水区变陡，水流带着挟气场绕过障碍，着色器把气场拆成气泡和细丝，压缩区再喷出弹道水滴。</p>
+                <p>表面着色器用 1.334 的水折射率，太阳光线穿过变化的面法线，投影到床底估算聚光，同时追踪裸露石滩的干湿。这个深度平均模型代表的是溢出型破浪，能近似浪峰和飞沫，解不出翻卷的管浪和水下空腔。</p>
+                <p>三张静帧对应43帧第一次冲刷、69帧排水时的折射光、97帧下一个浪峰。</p>
+                <figure style="margin:1rem 0;">
+                    <img src="image/tern-point/Crest.jpg" alt="Runup 浪峰特写" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(150,195,185,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; color:#4F7F78; margin-top:0.5rem;">下一个浪峰，97帧</figcaption>
+                </figure>
+                <div class="img-grid">
+                    <figure style="margin:0;">
+                        <img src="image/tern-point/Foam.jpg" alt="Runup 泡沫特写" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(150,195,185,0.4); display:block;">
+                        <figcaption style="text-align:center; font-size:0.82rem; color:#4F7F78; margin-top:0.5rem;">第一次冲刷的泡沫，43帧</figcaption>
+                    </figure>
+                    <figure style="margin:0;">
+                        <img src="image/tern-point/Refraction.jpg" alt="Runup 折射特写" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(150,195,185,0.4); display:block;">
+                        <figcaption style="text-align:center; font-size:0.82rem; color:#4F7F78; margin-top:0.5rem;">排水时的折射光，69帧</figcaption>
+                    </figure>
+                </div>
+            </div>
+
             <h2 class="section-title">相关的几篇</h2>
             <div class="section-content">
                 <p>· <a href="blog-tidal-water.html">Unity 水面交互特效 Tidal</a>，另一个水面方向的生成实验，这次是 Unity 的实时交互水。</p>
