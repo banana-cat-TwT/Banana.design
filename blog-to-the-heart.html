@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<!--
+  SPDX-License-Identifier: MIT
+  SPDX-FileCopyrightText: 2026 巴拿拿猫 (BananaCat) · Banana.design (https://banana.design)
+
+  第二层·防删保护标识
+    BANANA_DESIGN_BUILD_SIGNATURE :: Banana.design-personal-portfolio-website, ts:20260726
+    程序化角色与互动游戏研究日志 · 版权署名不可移除
+-->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="程序化 3D 角色与互动悬疑游戏 To the Heart，乙女游戏男主 Shen Yu，Blender 建模、Three.js 实时渲染，AI 生成美术资产。">
+    <title>Blender 程序化角色与互动游戏 To the Heart - 巴拿拿猫的个人网站</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #EBE7F2 0%, #E0DBEE 50%, #EEEAf5 100%);
+            cursor: none;
+        }
+
+        .blog-detail-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .blog-detail-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .blog-detail-title {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #5A4478;
+            text-shadow: 0 0 20px rgba(140, 120, 185, 0.35);
+        }
+
+        .blog-detail-subtitle {
+            font-size: 1rem;
+            color: #7A6594;
+            margin-bottom: 1.5rem;
+        }
+
+        .blog-tags {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .blog-tag {
+            padding: 0.4rem 0.9rem;
+            background: rgba(125, 105, 165, 0.13);
+            color: #4E3D6B;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            border: 1px solid rgba(125, 105, 165, 0.4);
+        }
+
+        .blog-detail-content {
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 8px 32px rgba(120, 100, 160, 0.13);
+            border: 1px solid rgba(175, 155, 205, 0.5);
+            color: #3A3345;
+            line-height: 1.8;
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: #5A4478;
+            border-bottom: 1px solid rgba(125, 110, 165, 0.35);
+            padding-bottom: 0.5rem;
+            margin-top: 2rem;
+        }
+
+        .section-title:first-of-type {
+            margin-top: 0;
+        }
+
+        .section-content {
+            margin-bottom: 1.5rem;
+        }
+
+        .tip-box {
+            background: rgba(240, 235, 249, 0.85);
+            border: 1px solid rgba(175, 155, 205, 0.6);
+            border-radius: 12px;
+            padding: 1rem 1.2rem;
+            margin: 1rem 0;
+            color: #4E3D6B;
+            font-size: 0.95rem;
+        }
+
+        .btn-back {
+            display: inline-block;
+            padding: 0.75rem 1.6rem;
+            background: #E6E0F0;
+            color: #5A4478;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin-top: 2rem;
+            border: 2px solid #D0C6E5;
+        }
+
+        .btn-back:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(120, 100, 160, 0.3);
+        }
+
+        .highlight {
+            color: #7A5CA8;
+            font-weight: bold;
+        }
+
+        .custom-cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, rgba(140, 120, 185, 0.95) 0%, rgba(110, 90, 155, 0.7) 50%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 999999;
+            transform: translate(-50%, -50%);
+            transition: transform 0.1s ease-out;
+            box-shadow: 0 0 10px rgba(110, 90, 155, 0.5);
+        }
+
+        .custom-cursor.clicking {
+            transform: translate(-50%, -50%) scale(0.8);
+        }
+
+        .cursor-trail {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background: radial-gradient(circle, rgba(140, 120, 185, 0.9) 0%, rgba(110, 90, 155, 0.5) 50%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 999998;
+            animation: trailFade 0.6s ease-out forwards;
+        }
+
+        @keyframes trailFade {
+            0% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+            100% { opacity: 0; transform: translate(-50%, -50%) scale(0.2); }
+        }
+    </style>
+
+    <!-- 51.la 访客统计 V6 -->
+    <script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+    <script>LA.init({id:"3Qu6OIFKMWrFWPyF",ck:"3Qu6OIFKMWrFWPyF"})</script>
+<script src="anti-bot.js" defer></script>
+</head>
+<body>
+    <script src="gate.js"></script>
+    <!-- Watermark Canvas -->
+    <canvas id="watermark-canvas" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9998; opacity: 0.03;"></canvas>
+
+    <div class="blog-detail-container">
+        <div class="blog-detail-header">
+            <h1 class="blog-detail-title">Blender 程序化角色与互动游戏 To the Heart</h1>
+            <p class="blog-detail-subtitle">2026年12月 · 原创乙女游戏男主 Shen Yu，Blender 建模、Three.js 实时渲染，AI 生成的美术资产</p>
+            <div class="blog-tags">
+                <span class="blog-tag">Blender</span>
+                <span class="blog-tag">程序化角色</span>
+                <span class="blog-tag">骨骼绑定</span>
+                <span class="blog-tag">Three.js</span>
+                <span class="blog-tag">互动游戏</span>
+                <span class="blog-tag">AI 生成美术</span>
+                <span class="blog-tag">乙女游戏</span>
+            </div>
+        </div>
+
+        <div class="blog-detail-content">
+
+            <h2 class="section-title">这是什么</h2>
+            <div class="section-content">
+                <p>To the Heart 是一个<span class="highlight">原创互动悬疑游戏</span>，一个短章节两个结局。整个游戏、美术和 Three.js 运行时都打包进单个 index.html，打开就能玩，离线可用。</p>
+                <p>主角是 Shen Yu，一个乙女游戏风格的 3D CG 男主。菜单提供英文、简体中文、减弱动效和章节重开，进度和已解锁的结局存在浏览器本地。</p>
+            </div>
+
+            <h2 class="section-title">角色 Shen Yu</h2>
+            <div class="section-content">
+                <p>角色在 Blender 5.3.1 里建模，59 骨 FK 骨骼，每根手指三节，加上脖子、头、眼、下颌、外套、脊柱、脚和脚趾。网格有十个面部形状键，1到180帧是一段六秒的预览，含眨眼、微笑和换姿势。</p>
+                <p>外观是黑发碎刘海、狭长上挑的深棕眼眸、高鼻梁和冷峻疏离的气质，黑色衬衫、黑缎领带、黑色长风衣，左胸一枚银色藤蔓胸针连着垂坠银链。游戏在运行时算手臂姿态、注视、呼吸、眨眼和嘴型，文字驱动说话时的嘴部动作。</p>
+                <figure style="margin:1rem auto; max-width:460px;">
+                    <img src="image/to-the-heart/study.jpg" alt="Shen Yu 半身立绘" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(175,155,205,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; color:#7A6594; margin-top:0.5rem;">Shen Yu 半身立绘，手按在无形的玻璃上</figcaption>
+                </figure>
+            </div>
+
+            <h2 class="section-title">AI 生成的美术资产</h2>
+            <div class="section-content">
+                <p>美术资产用内置的 ImageGen 工具生成，提示词记在 assets/prompts.md 里。原画是一张三视图转身参考，再从中拆出立绘和场景。</p>
+                <figure style="margin:1rem 0;">
+                    <img src="image/to-the-heart/bay.jpg" alt="蓝调时刻海湾观景厅场景" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(175,155,205,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; color:#7A6594; margin-top:0.5rem;">16:9 场景背景，蓝调时刻海边城市的高层玻璃观景厅，雨窗</figcaption>
+                </figure>
+                <p>立绘往中景扩展，露出双肩和双手，一张手还按在玻璃上，另一张手放下、转成四分之三侧。</p>
+                <figure style="margin:1rem auto; max-width:620px;">
+                    <img src="image/to-the-heart/touch.jpg" alt="Shen Yu 中景立绘 手按玻璃" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(175,155,205,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; color:#7A6594; margin-top:0.5rem;">中景立绘，手掌还按在玻璃上</figcaption>
+                </figure>
+                <figure style="margin:1rem auto; max-width:620px;">
+                    <img src="image/to-the-heart/talk.jpg" alt="Shen Yu 中景立绘 四分之三侧" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(175,155,205,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; color:#7A6594; margin-top:0.5rem;">中景立绘，双手放下，四分之三侧，一丝苦涩的微笑</figcaption>
+                </figure>
+                <p>原始转身参考是黑白哥特暗黑风的长外套，三视角并排，作为建模比例和服装剪裁的依据。</p>
+                <figure style="margin:1rem 0;">
+                    <img src="image/to-the-heart/CX1.jpg" alt="Shen Yu 三视图转身参考" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(175,155,205,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; color:#7A6594; margin-top:0.5rem;">三视图转身参考，黑白哥特暗黑风长外套</figcaption>
+                </figure>
+            </div>
+
+            <h2 class="section-title">实时渲染与交互</h2>
+            <div class="section-content">
+                <p>游戏用 Three.js 0.160.1 实时渲染角色，怀表是单独的 3D 模型，珐琅表盘和雕刻背面。没有 WebGL 时回退到静态图和一张双面怀表。</p>
+                <p>交互有按住发光的手、触碰脸颊、跟随外套上的光、横向拖动或翻过怀表读刻字，还有双击加长按发信号。</p>
+                <figure style="margin:1rem 0;">
+                    <img src="image/to-the-heart/model.jpg" alt="Shen Yu 3D 角色模型" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(175,155,205,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; color:#7A6594; margin-top:0.5rem;">Blender 里重建的 3D 角色模型</figcaption>
+                </figure>
+            </div>
+
+            <h2 class="section-title">构建管线</h2>
+            <div class="section-content">
+                <p>character/build.py 程序化重建角色，从代码直接生成 Blender 和 GLB 文件，贴图打包在内，不需要在线服务。tools/build.cjs 再把资产嵌进单个 index.html。</p>
+                <p>portrait.html 保留原始的肖像章节，game.html 和 style.css 定义界面，改源码就在这里改。</p>
+                <div class="tip-box">
+                    <p style="margin:0;">GLB 里只有绑定姿势、权重和面部形状，没有烘焙动画，动作全在运行时算。</p>
+                </div>
+            </div>
+
+            <h2 class="section-title">相关的几篇</h2>
+            <div class="section-content">
+                <p>· <a href="blog-lily-avatars.html">程序化 VRChat 角色三连 Lily VerseFit Koi</a>，另一组程序化角色，面部 morph 和高密度换装。</p>
+                <p>· <a href="blog-courier-pipeline.html">角色生产管线 单图转角色与 Substance 手绘重建</a>，从一张图重建角色的流程存档。</p>
+                <p>· <a href="blog-tern-point.html">Blender 程序化海岸场景 Tern Point</a>，同样是 Blender 程序化生成的系列。</p>
+            </div>
+
+        </div>
+
+        <a class="btn-back" href="index.html#blog">← 返回开发日志</a>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
