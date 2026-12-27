@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<!--
+  SPDX-License-Identifier: MIT
+  SPDX-FileCopyrightText: 2026 巴拿拿猫 (BananaCat) · Banana.design (https://banana.design)
+
+  第二层·防删保护标识
+    BANANA_DESIGN_BUILD_SIGNATURE :: Banana.design-personal-portfolio-website, ts:20260726
+    程序化海岸场景研究日志 · 版权署名不可移除
+-->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Blender 程序化港口场景 Blackwater，暴雨夜黑水港口，巨型机甲与深海海怪对撞，13秒单镜头 312帧。">
+    <title>Blender 程序化港口场景 Blackwater - 巴拿拿猫的个人网站</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #E3E9F0 0%, #D9E1EA 50%, #E9EEF3 100%);
+            cursor: none;
+        }
+
+        .blog-detail-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .blog-detail-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .blog-detail-title {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #3A5A75;
+            text-shadow: 0 0 20px rgba(110, 140, 170, 0.35);
+        }
+
+        .blog-detail-subtitle {
+            font-size: 1rem;
+            color: #5A7A94;
+            margin-bottom: 1.5rem;
+        }
+
+        .blog-tags {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .blog-tag {
+            padding: 0.4rem 0.9rem;
+            background: rgba(100, 130, 160, 0.13);
+            color: #33526B;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            border: 1px solid rgba(100, 130, 160, 0.4);
+        }
+
+        .blog-detail-content {
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 8px 32px rgba(90, 115, 145, 0.13);
+            border: 1px solid rgba(150, 170, 190, 0.5);
+            color: #33424F;
+            line-height: 1.8;
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: #3A5A75;
+            border-bottom: 1px solid rgba(100, 130, 160, 0.35);
+            padding-bottom: 0.5rem;
+            margin-top: 2rem;
+        }
+
+        .section-title:first-of-type {
+            margin-top: 0;
+        }
+
+        .section-content {
+            margin-bottom: 1.5rem;
+        }
+
+        .tip-box {
+            background: rgba(228, 238, 246, 0.85);
+            border: 1px solid rgba(150, 175, 200, 0.6);
+            border-radius: 12px;
+            padding: 1rem 1.2rem;
+            margin: 1rem 0;
+            color: #33526B;
+            font-size: 0.95rem;
+        }
+
+        .img-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin: 1rem 0;
+        }
+
+        .btn-back {
+            display: inline-block;
+            padding: 0.75rem 1.6rem;
+            background: #DCE6EE;
+            color: #3A5A75;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin-top: 2rem;
+            border: 2px solid #C3D3E0;
+        }
+
+        .btn-back:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(90, 115, 145, 0.3);
+        }
+
+        .highlight {
+            color: #3E7FA8;
+            font-weight: bold;
+        }
+
+        .custom-cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, rgba(110, 150, 185, 0.95) 0%, rgba(80, 120, 150, 0.7) 50%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 999999;
+            transform: translate(-50%, -50%);
+            transition: transform 0.1s ease-out;
+            box-shadow: 0 0 10px rgba(80, 120, 150, 0.5);
+        }
+
+        .custom-cursor.clicking {
+            transform: translate(-50%, -50%) scale(0.8);
+        }
+
+        .cursor-trail {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background: radial-gradient(circle, rgba(110, 150, 185, 0.9) 0%, rgba(80, 120, 150, 0.5) 50%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 999998;
+            animation: trailFade 0.6s ease-out forwards;
+        }
+
+        @keyframes trailFade {
+            0% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+            100% { opacity: 0; transform: translate(-50%, -50%) scale(0.2); }
+        }
+    </style>
+
+    <!-- 51.la 访客统计 V6 -->
+    <script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+    <script>LA.init({id:"3Qu6OIFKMWrFWPyF",ck:"3Qu6OIFKMWrFWPyF"})</script>
+<script src="anti-bot.js" defer></script>
+</head>
+<body>
+    <script src="gate.js"></script>
+    <!-- Watermark Canvas -->
+    <canvas id="watermark-canvas" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9998; opacity: 0.03;"></canvas>
+
+    <div class="blog-detail-container">
+        <div class="blog-detail-header">
+            <h1 class="blog-detail-title">Blender 程序化港口场景 Blackwater</h1>
+            <p class="blog-detail-subtitle">2026年12月 · 暴雨夜的黑水港口，巨型机甲与深海海怪对撞，13秒单镜头 312帧</p>
+            <div class="blog-tags">
+                <span class="blog-tag">Blender 4.3</span>
+                <span class="blog-tag">程序化场景</span>
+                <span class="blog-tag">几何节点</span>
+                <span class="blog-tag">海面</span>
+                <span class="blog-tag">机甲</span>
+                <span class="blog-tag">海怪</span>
+                <span class="blog-tag">ChatGPT 生成</span>
+            </div>
+        </div>
+
+        <div class="blog-detail-content">
+
+            <h2 class="section-title">这是什么</h2>
+            <div class="section-content">
+                <p>Blackwater 是一个<span class="highlight">程序化搭建的港口遭遇场景</span>，整个工程打包进单个 .blend，打开就能渲染，不需要任何插件或外部素材。13秒、24fps、312帧，2.39:1 宽画幅 3840×1608，48kHz 立体声。</p>
+                <p>画面是暴雨夜的黑水港口，一台巨型机甲和一头上浮的深海海怪在船坞对撞，暖橙的反应堆光和冷蓝的闪电拉开冷暖对比，蒸汽、雨幕和火星铺满整个画面。</p>
+            </div>
+
+            <h2 class="section-title">场景构成</h2>
+            <div class="section-content">
+                <p>四个集合分工明确，按编号摆好。</p>
+                <p>· <span class="highlight">01 BREAKER</span> 是 Mark VII 机甲。胸腔、肋笼、聚变核心反应堆、涡轮、带琥珀色面罩的头盔、装甲和四肢，胸口编号70，材质是刮痕海军珐琅、蓝钢、碳装甲、阳极黄铜和红氧化漆。</p>
+                <p>· <span class="highlight">03 LOCK 07</span> 是龙门吊港口，干船坞、龙门吊、起重机、甲板和防波堤。</p>
+                <p>· <span class="highlight">04 OUTER MOLE</span> 是外防波堤上的飑，暴雨、闪电、雾气和海风。</p>
+                <p>· <span class="highlight">05 RIFT</span> 是深水海怪，胸腔、镰刀臂、头骨和下颌锯齿，用 Luciferin 荧光素做生物发光。</p>
+            </div>
+
+            <h2 class="section-title">镜头与分镜</h2>
+            <div class="section-content">
+                <p>时间线上有六组相机机位，用标记切分。</p>
+                <p>· 1到54帧，干船坞，颈部耦合下降，检修臂松开。</p>
+                <p>· 55到110帧，点火，琥珀色光学亮起，涡轮起转。</p>
+                <p>· 111到156帧，双人，两名带头盔的驾驶员在闪电中操作控制台。</p>
+                <p>· 157到222帧，裂隙，海怪升起在船坞上方咆哮。</p>
+                <p>· 223到267帧，接触，机甲把拳套砸进海怪的撞击。</p>
+                <p>· 268到312帧，余震，拉远到起重机和后坐力。</p>
+            </div>
+
+            <h2 class="section-title">渲染与后期</h2>
+            <div class="section-content">
+                <p>渲染用 Cycles，OPTIX 降噪，AgX 色彩管理，每段镜头内部开运动模糊，切镜边界关掉。</p>
+                <p>后期是单独的一遍 finish.cpp，加光学辉光、镜头纹理、雨痕、空中的火星、浪花、撞击震动、颗粒和最终调色，雾和蒸汽用动画程序化图层。</p>
+                <p>重建管线是一串脚本。build.py 从 Python 模块搭场景，master.ps1 在本地 NVIDIA 上渲染并跳过已完成帧，effects.py 合成音效，encode.py 把调色后的帧送进 FFmpeg，check.py 校验成片。</p>
+                <div class="tip-box">
+                    <p style="margin:0;">成片里的音效是逐个在 effects.py 里合成的，没有用任何源素材音轨。</p>
+                </div>
+            </div>
+
+            <h2 class="section-title">实拍</h2>
+            <div class="section-content">
+                <p>下面是最终调色后的静帧和压到 720p 的成片预览，都是本地跑出来的。</p>
+                <figure style="margin:1rem 0;">
+                    <img src="image/blackwater/Blackwater-254.jpg" alt="Blackwater 机甲与海怪对撞" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(150,170,190,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; color:#5A7A94; margin-top:0.5rem;">机甲与海怪对撞，254帧</figcaption>
+                </figure>
+                <figure style="margin:1rem 0;">
+                    <img src="image/blackwater/Blackwater-279.jpg" alt="Blackwater 拉远到起重机" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(150,170,190,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; color:#5A7A94; margin-top:0.5rem;">拉远到起重机和后坐力，279帧</figcaption>
+                </figure>
+                <figure style="margin:1rem 0; max-width:320px;">
+                    <img src="image/blackwater/check.jpg" alt="Blackwater 检查图" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(150,170,190,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.82rem; color:#5A7A94; margin-top:0.5rem;">检查图</figcaption>
+                </figure>
+                <p>成片 3840×1608 这里压成 720p，312帧、24fps，闪电和撞击声保留。</p>
+                <video src="videos/blackwater/Blackwater.mp4" controls playsinline preload="metadata" style="width:100%; border-radius:12px; border:1px solid rgba(150,170,190,0.4); display:block; margin:1rem 0;"></video>
+            </div>
+
+            <h2 class="section-title">相关的几篇</h2>
+            <div class="section-content">
+                <p>· <a href="blog-tern-point.html">Blender 程序化海岸场景 Tern Point</a>，同一个海岸场景研究系列里更早的一篇，六个版本从海面到冲滩。</p>
+                <p>· <a href="blog-tidal-water.html">Unity 水面交互特效 Tidal</a>，另一个水面方向的生成实验，这次是 Unity 的实时交互水。</p>
+                <p>· <a href="blog-m4-underwater.html">MiniMax M4 生成 3D 水下场景</a>，更早的水下场景生成存档。</p>
+            </div>
+
+        </div>
+
+        <a class="btn-back" href="index.html#blog">← 返回开发日志</a>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
