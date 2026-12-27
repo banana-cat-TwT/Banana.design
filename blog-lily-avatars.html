@@ -242,6 +242,7 @@
             <div class="section-content">
                 <p><span class="highlight">Lily</span> 是粉色系角色的参考重建，正面的比例按设定图逐像素对，深度靠推断，比例尺是每个参考像素 1.8 毫米。服装外壳有重叠，头发是风格化的发丝，关节过渡做了处理。</p>
                 <p>查看器里拖动环绕、滚轮缩放，Portrait 会居中到眼睛。面部有 <span class="highlight">27 个控制</span>，含 15 个 viseme、眨眼和左右单眨眼、表情和视线偏移。Rest、Rose step 和 Reverie 三个姿态用的是重建出来的几何。</p>
+                <p>查看器还支持直接读本地的 ZIP 或 FBX 加贴图，在内存里解析，三角化、猜垂直轴、读第一套 UV，贴图按文件名（tripo_rgb、tripo_normal、metallic、roughness）匹配，不上传、也不需要服务器。Unity 侧 LilySetup.cs 写了四条模拟挂链和五组碰撞设置，重点核对 T-pose、手指映射和裙摆间隙。</p>
                 <p>它不是对原始 FBX 的重拓扑，程序化贴图也不复刻原烘焙细节，外壳拓扑是为后续迭代留的。前端比例对齐的是参考图，没有精确相似度的承诺。</p>
             </div>
 
@@ -255,6 +256,7 @@
             <div class="section-content">
                 <p><span class="highlight">Koi</span> 是原创的关节机器人角色，珊瑚壳、面罩脸、青色飘带和导航灯。设定轮廓只是工作流参考，没有用视频帧、角色美术或舞蹈文件。</p>
                 <p>Koi.glb 里有一个蒙皮网格、一套材质、带手指的人形层级、两条挂链，以及 15 个 viseme、眨眼和单眨眼、四个视线偏移和表情。Rest 是 T-pose，Tide Step 和 Beacon 是两段两秒的原创循环。</p>
+                <p>Unity 里没有 Koi.fbx 时，KoiNative 会从 KoiData.json 重建网格并搭人形 Avatar，两条挂链在代码里给了胸和肩的碰撞设置，检视时重点核对 T-pose、手指和肩部，以及面罩视点、口型同步。</p>
                 <p>外壳用刚性关节权重做刻意重叠，UV 复用色板图集，不适合单独的 lightmap 或 AO 烘焙。没有高模雕刻、独立重拓扑或高模到低模的法线烘焙。</p>
             </div>
 
