@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<!--
+  SPDX-License-Identifier: MIT
+  SPDX-FileCopyrightText: 2026 巴拿拿猫 (BananaCat) · Banana.design (https://banana.design)
+
+  第二层·防删保护标识
+    BANANA_DESIGN_BUILD_SIGNATURE :: Banana.design-personal-portfolio-website, ts:20260726
+    程序化海岸场景研究日志 · 版权署名不可移除
+-->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Blender 程序化海岸场景 Tern Point，ChatGPT 生成的完全程序化海岸场景，灯塔、木屋、海鸟与涌浪，单镜头 192帧。">
+    <title>Blender 程序化海岸场景 Tern Point - 巴拿拿猫的个人网站</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #DDEFF0 0%, #D9E8E5 50%, #E8F1EA 100%);
+            cursor: none;
+        }
+
+        .blog-detail-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .blog-detail-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .blog-detail-title {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #2A6B63;
+            text-shadow: 0 0 20px rgba(90, 160, 145, 0.35);
+        }
+
+        .blog-detail-subtitle {
+            font-size: 1rem;
+            color: #4F7F78;
+            margin-bottom: 1.5rem;
+        }
+
+        .blog-tags {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .blog-tag {
+            padding: 0.4rem 0.9rem;
+            background: rgba(80, 155, 140, 0.13);
+            color: #2F6B61;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            border: 1px solid rgba(80, 155, 140, 0.4);
+        }
+
+        .blog-detail-content {
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 8px 32px rgba(70, 135, 125, 0.13);
+            border: 1px solid rgba(150, 195, 185, 0.5);
+            color: #2C4A45;
+            line-height: 1.8;
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: #2A6B63;
+            border-bottom: 1px solid rgba(80, 155, 140, 0.35);
+            padding-bottom: 0.5rem;
+            margin-top: 2rem;
+        }
+
+        .section-title:first-of-type {
+            margin-top: 0;
+        }
+
+        .section-content {
+            margin-bottom: 1.5rem;
+        }
+
+        .boundary-box {
+            background: rgba(255, 249, 238, 0.85);
+            border: 1px solid rgba(225, 195, 140, 0.6);
+            border-radius: 12px;
+            padding: 1rem 1.2rem;
+            margin: 1rem 0;
+            color: #8A6A3A;
+            font-size: 0.95rem;
+        }
+
+        .tip-box {
+            background: rgba(228, 244, 240, 0.85);
+            border: 1px solid rgba(150, 195, 180, 0.6);
+            border-radius: 12px;
+            padding: 1rem 1.2rem;
+            margin: 1rem 0;
+            color: #2F6B61;
+            font-size: 0.95rem;
+        }
+
+        .img-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin: 1rem 0;
+        }
+
+        .btn-back {
+            display: inline-block;
+            padding: 0.75rem 1.6rem;
+            background: #DCEBE6;
+            color: #2A6B63;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin-top: 2rem;
+            border: 2px solid #C3DBD4;
+        }
+
+        .btn-back:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(70, 135, 125, 0.3);
+        }
+
+        .highlight {
+            color: #2E9E8F;
+            font-weight: bold;
+        }
+
+        .custom-cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, rgba(90, 170, 155, 0.95) 0%, rgba(70, 140, 128, 0.7) 50%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 999999;
+            transform: translate(-50%, -50%);
+            transition: transform 0.1s ease-out;
+            box-shadow: 0 0 10px rgba(70, 140, 128, 0.5);
+        }
+
+        .custom-cursor.clicking {
+            transform: translate(-50%, -50%) scale(0.8);
+        }
+
+        .cursor-trail {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background: radial-gradient(circle, rgba(90, 170, 155, 0.9) 0%, rgba(70, 140, 128, 0.5) 50%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 999998;
+            animation: trailFade 0.6s ease-out forwards;
+        }
+
+        @keyframes trailFade {
+            0% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+            100% { opacity: 0; transform: translate(-50%, -50%) scale(0.2); }
+        }
+    </style>
+
+    <!-- 51.la 访客统计 V6 -->
+    <script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+    <script>LA.init({id:"3Qu6OIFKMWrFWPyF",ck:"3Qu6OIFKMWrFWPyF"})</script>
+<script src="anti-bot.js" defer></script>
+</head>
+<body>
+    <script src="gate.js"></script>
+    <!-- Watermark Canvas -->
+    <canvas id="watermark-canvas" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9998; opacity: 0.03;"></canvas>
+
+    <div class="blog-detail-container">
+        <div class="blog-detail-header">
+            <h1 class="blog-detail-title">Blender 程序化海岸场景 Tern Point</h1>
+            <p class="blog-detail-subtitle">2026年12月 · 完全程序化的海岸场景，灯塔、木屋、海鸟与涌浪，单镜头 192帧</p>
+            <div class="blog-tags">
+                <span class="blog-tag">Blender 4.3</span>
+                <span class="blog-tag">程序化场景</span>
+                <span class="blog-tag">几何节点</span>
+                <span class="blog-tag">海面</span>
+                <span class="blog-tag">天空</span>
+                <span class="blog-tag">ChatGPT 生成</span>
+            </div>
+        </div>
+
+        <div class="blog-detail-content">
+
+            <h2 class="section-title">这是什么</h2>
+            <div class="section-content">
+                <p>Tern Point 是一个<span class="highlight">完全程序化的海岸场景</span>，整个工程打包进单个 .blend，打开就能渲染，不需要任何插件或外部素材。场景里有动画相机、海面、天空、海鸟和一条立体声音轨。</p>
+                <p>它做的不是静态海景，而是会动的一条镜头。八个 Wash 形变键推动涌浪，Shallows 着色器用 Phase 和 Offshore 两个属性算泡沫线，是一片没有流体缓存的纯程序化海面。</p>
+            </div>
+
+            <h2 class="section-title">场景构成</h2>
+            <div class="section-content">
+                <p>六个集合分工明确，按编号摆好。</p>
+                <p>· <span class="highlight">01</span> 是太阳、云层和 38mm 相机。云是打包进去的 EXR 贴图，贴在一张远处的移动平面上，构图就是为这条相机轨迹设计的。</p>
+                <p>· <span class="highlight">02</span> 是海岸和海面。八个 Wash 形变键动画涌浪，Shallows 着色器用 Phase 和 Offshore 属性驱动泡沫线，是纯程序化表面。</p>
+                <p>· <span class="highlight">03</span> 是灯塔、木屋和步道标志。</p>
+                <p>· <span class="highlight">04</span> 和 <span class="highlight">05</span> 用几何节点摆放石头和植被，点网格上的 Dimensions 和 Attitude 控制缩放和朝向。</p>
+                <p>· <span class="highlight">06</span> 是三只动画海鸟，隐藏这个集合就能渲染出干净的天空。</p>
+            </div>
+
+            <h2 class="section-title">镜头与渲染</h2>
+            <div class="section-content">
+                <p>镜头从第1帧跑到第192帧，24fps，电影预设写 H.264 加 AAC 音频，192张无损 PNG 帧单独编码成片。</p>
+                <p>重建管线是一串 Python 脚本。sky.py 和 surf.py 生成天空和海浪数据，build.py 搭场景，finish.py 用 Cycles 的 OPTIX 跑最终渲染，package_scene.py 打包，validate.py 校验，最后 encode.py 和 breakdown.py 出片和制作分解。</p>
+                <div class="tip-box">
+                    <p style="margin:0;">没有 NVIDIA GPU 时把 OPTIX 换成 CPU，就能在没有支持的显卡上渲染。</p>
+                </div>
+            </div>
+
+            <h2 class="section-title">Tern Point II 资产迭代</h2>
+            <div class="section-content">
+                <p>第二次迭代专注资产和贴图。给海岸岩石、沙滩、鹅卵石、海岩、稀疏草地和巨石补了 Diffuse、Displacement、Rough 三套贴图，换了两张 HDRI（kloofendal 多云、qwantani 清晨），再用 models、textures、hdris 三份 JSON 清单管理资产。</p>
+            </div>
+
+            <h2 class="section-title">实拍</h2>
+            <div class="section-content">
+                <p>下面是最终渲染和两张白模阶段的预览，都是本地用 Cycles 跑出来的。</p>
+                <figure style="margin:1rem 0;">
+                    <img src="image/tern-point/Tern-Point.jpg" alt="Tern Point 程序化海岸场景最终渲染" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(150,195,185,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; color:#4F7F78; margin-top:0.5rem;">Tern Point 最终渲染，海岸、灯塔与海鸟</figcaption>
+                </figure>
+                <div class="img-grid">
+                    <figure style="margin:0;">
+                        <img src="image/tern-point/pass2.jpg" alt="Tern Point 白模阶段预览 2" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(150,195,185,0.4); display:block;">
+                        <figcaption style="text-align:center; font-size:0.82rem; color:#4F7F78; margin-top:0.5rem;">白模阶段预览，石头与植被布局</figcaption>
+                    </figure>
+                    <figure style="margin:0;">
+                        <img src="image/tern-point/pass5.jpg" alt="Tern Point 白模阶段预览 5" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(150,195,185,0.4); display:block;">
+                        <figcaption style="text-align:center; font-size:0.82rem; color:#4F7F78; margin-top:0.5rem;">白模阶段预览，海面与天空细化</figcaption>
+                    </figure>
+                </div>
+            </div>
+
+            <h2 class="section-title">相关的几篇</h2>
+            <div class="section-content">
+                <p>· <a href="blog-tidal-water.html">Unity 水面交互特效 Tidal</a>，另一个水面方向的生成实验，这次是 Unity 的实时交互水。</p>
+                <p>· <a href="blog-m4-underwater.html">MiniMax M4 生成 3D 水下场景</a>，更早的水下场景生成存档。</p>
+            </div>
+
+        </div>
+
+        <a class="btn-back" href="index.html#blog">← 返回开发日志</a>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
