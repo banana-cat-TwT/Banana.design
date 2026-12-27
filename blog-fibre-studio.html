@@ -106,6 +106,25 @@
                 </figure>
             </div>
 
+            <h2 class="section-title">Gravity Studio 重力交互</h2>
+            <div class="section-content">
+                <p>新的 <span class="highlight">Gravity Studio</span> 是一个 WebGL2 查看器，专门做毛发的重力模拟。18个预设共用 1200根固定四连杆导丝，重力、弹簧恢复、阻力、风、惯性和长度约束在 120Hz 的模拟时间步里推进，每帧最多补偿 100ms。</p>
+                <p>界面上能选兔子和泰迪，切换 0g 和 1g 看毛发飘起和落下，Shake 给一个冲量，松开就从拟合好的造型开始。重量改变柔顺度，半浮点贴图驱动着色器，根部附近分辨率更高。</p>
+                <p>皮肤接触用局部切平面近似，地面钳制把发丝顶点挡在网格下面，阴影是近似值，没有完整网格碰撞和发丝自接触。素材导出保持原来的着色器和贴图格式，原来的兔子工作室保留修剪对比，这个查看器把那个控制换成了角色选择。</p>
+                <figure style="margin:1rem 0; max-width:480px;">
+                    <img src="image/fibre/gravity-fitting.jpg" alt="Fibre Gravity Studio 重力拟合对比" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(220,170,120,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; margin-top:0.5rem;">重力拟合对比，静止造型和 1g 模拟一秒</figcaption>
+                </figure>
+                <figure style="margin:1rem 0;">
+                    <img src="image/fibre/gravity-motion.jpg" alt="Fibre Gravity Studio 抖动响应" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(220,170,120,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.82rem; margin-top:0.5rem;">Shake 抖动响应</figcaption>
+                </figure>
+                <figure style="margin:1rem 0;">
+                    <img src="image/fibre/gravity-comparison.jpg" alt="Fibre Gravity Studio 多档对比" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(220,170,120,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.82rem; margin-top:0.5rem;">多档重力与重量对比</figcaption>
+                </figure>
+            </div>
+
             <h2 class="section-title">相关的几篇</h2>
             <div class="section-content">
                 <p>· <a href="blog-filament-hair.html">Filament 细丝头发渲染</a>，另一套毛发材质方向的工作。</p>

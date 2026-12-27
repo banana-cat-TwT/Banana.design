@@ -269,6 +269,17 @@
                 </div>
             </div>
 
+            <h2 class="section-title">Crosswind 流体模拟</h2>
+            <div class="section-content">
+                <p>第三版叫 <span class="highlight">Crosswind</span>，把海面从几何节点换成了自写的 C++ 求解器。coastwater.cpp 算海岸水，spectrum.h 管波浪谱，simulate.cmd 一键跑模拟。</p>
+                <p>结果落到三套缓存里，Swash 冲岸流 277MB、Spray 飞沫 9.7MB，再加一串潮汐位移帧，跟之前的无缓存程序化海面是完全两条路。</p>
+                <p>现在只有一张检查用的预览图，二版三版的成片视频还没叠上来，后面再补。</p>
+                <figure style="margin:1rem 0; max-width:320px;">
+                    <img src="image/tern-point/Crosswind.jpg" alt="Crosswind 海岸水模拟预览" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(150,195,185,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.82rem; color:#4F7F78; margin-top:0.5rem;">Crosswind 模拟检查预览</figcaption>
+                </figure>
+            </div>
+
             <h2 class="section-title">相关的几篇</h2>
             <div class="section-content">
                 <p>· <a href="blog-tidal-water.html">Unity 水面交互特效 Tidal</a>，另一个水面方向的生成实验，这次是 Unity 的实时交互水。</p>
