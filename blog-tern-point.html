@@ -223,9 +223,12 @@
                 </div>
             </div>
 
-            <h2 class="section-title">Tern Point II 资产迭代</h2>
+            <h2 class="section-title">Westerly / Tern Point II</h2>
             <div class="section-content">
-                <p>第二次迭代专注资产和贴图。给海岸岩石、沙滩、鹅卵石、海岩、稀疏草地和巨石补了 Diffuse、Displacement、Rough 三套贴图，换了两张 HDRI（kloofendal 多云、qwantani 清晨），再用 models、textures、hdris 三份 JSON 清单管理资产。</p>
+                <p>第二版取名 <span class="highlight">Westerly</span>，是一条八秒的 Cycles 镜头，同样 1到192帧、24fps。原版 Tern Point 的文件都留在上一级目录，没有动。</p>
+                <p>海面进了长岸流，六条风带和两组浅水区各有一组独立的正余弦形变键。Littoral 材质读离岸距离、水面高度、波向和到扫描礁石的距离，透射随离岸变远而淡出，是带着色器泡沫的动画表面，没有流体缓存和体积水雾。</p>
+                <p>风通过几何节点给 Marram 草丛吹一个三维噪声场，风速靠 Scene Time 驱动的乘法节点，每簇草还有自己的叶弯曲动画，位移往叶尖递增。云是 Marine 天光世界用 Mapping 和 Vector Math 节点动画一张摄影全景，相机和反射光共享漂移，没有体积云模拟。</p>
+                <p>灯塔塔楼、附属建筑、护栏和停机坪按截图构图摆好，参考了美国国家公园管理局对 Point Reyes 灯塔的文化景观清单，35英尺塔高、十六边形板式结构、两层画廊和10×11英尺混凝土变压器房，尺寸和视觉比例都照这个来。资产用了 Poly Haven 的 CC0 扫描贴图和两张 HDRI。</p>
             </div>
 
             <h2 class="section-title">实拍</h2>
@@ -243,6 +246,25 @@
                     <figure style="margin:0;">
                         <img src="image/tern-point/pass5.jpg" alt="Tern Point 白模阶段预览 5" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(150,195,185,0.4); display:block;">
                         <figcaption style="text-align:center; font-size:0.82rem; color:#4F7F78; margin-top:0.5rem;">白模阶段预览，海面与天空细化</figcaption>
+                    </figure>
+                </div>
+            </div>
+
+            <h2 class="section-title">Westerly 局部渲染</h2>
+            <div class="section-content">
+                <p>工程里除了主镜头，还有三台相机出局部特写，浅滩和灯塔各有一张静帧。</p>
+                <figure style="margin:1rem 0;">
+                    <img src="image/tern-point/Westerly.jpg" alt="Westerly 越过沙丘主镜头渲染" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(150,195,185,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; color:#4F7F78; margin-top:0.5rem;">Westerly 主镜头，越过沙丘望向海岸</figcaption>
+                </figure>
+                <div class="img-grid">
+                    <figure style="margin:0;">
+                        <img src="image/tern-point/Shallows.jpg" alt="Westerly 浅滩特写渲染" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(150,195,185,0.4); display:block;">
+                        <figcaption style="text-align:center; font-size:0.82rem; color:#4F7F78; margin-top:0.5rem;">浅滩特写，Littoral 材质的透射</figcaption>
+                    </figure>
+                    <figure style="margin:0;">
+                        <img src="image/tern-point/Station.jpg" alt="Westerly 灯塔特写渲染" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(150,195,185,0.4); display:block;">
+                        <figcaption style="text-align:center; font-size:0.82rem; color:#4F7F78; margin-top:0.5rem;">灯塔特写，Point Reyes 参考</figcaption>
                     </figure>
                 </div>
             </div>
