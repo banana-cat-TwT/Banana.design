@@ -362,6 +362,31 @@
                 <p>校验也加严了。42 个预览逐个采样，除了判像素有没有变，还要确认画面在旋转时确实在继续转，两次采样间隔 350 毫秒、变化点少于 60 个就报错，避免出现一张静止的假通过。</p>
             </div>
 
+            <h2 class="section-title">Surface Lab 展示页</h2>
+            <div class="section-content">
+                <p>后来把展示做成了独立的静态网页 <span class="highlight">Surface Lab</span>，材质从八套精简成四套，火山岩、赤陶瓦、苔藓石、龟裂大地，并在 Unreal 5.3 和 Unity 2022.3 两个引擎里跑了 POM 视差遮蔽对比。</p>
+                <p>对比只用同一平面、相机、贴图缩放和两盏方向光，唯一变量是 POM 开关。八次关闭的重复完全一致，开启的都和各自对照不同。视角 55°、8到32步、1440×960。</p>
+                <p>高度图又单独做了一轮 HeightReview，把原始高度和降低后的高度并排，陡峭切口的垂直拉伸明显变短。四套材质的原始高度和降后高度分别是火山岩 4.5%到0.8%、赤陶瓦 6.5%到1.2%、苔藓石 5.5%到1.2%、龟裂大地 3.5%到0.8%。</p>
+                <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin:1rem 0;">
+                    <figure style="margin:0;">
+                        <img src="image/strata/surfacelab-pom.jpg" alt="POM 视差遮蔽开关全景对比" loading="lazy" style="width:100%; border-radius:8px; border:1px solid rgba(190,175,145,0.4); display:block;">
+                        <figcaption style="text-align:center; font-size:0.78rem; color:#8A7A5C; margin-top:0.3rem;">POM 开关全景对比，十六张渲染</figcaption>
+                    </figure>
+                    <figure style="margin:0;">
+                        <img src="image/strata/surfacelab-engines.jpg" alt="双引擎高度图渲染全景" loading="lazy" style="width:100%; border-radius:8px; border:1px solid rgba(190,175,145,0.4); display:block;">
+                        <figcaption style="text-align:center; font-size:0.78rem; color:#8A7A5C; margin-top:0.3rem;">双引擎渲染全景</figcaption>
+                    </figure>
+                    <figure style="margin:0;">
+                        <img src="image/strata/surfacelab-edges.jpg" alt="高度图边缘细节" loading="lazy" style="width:100%; border-radius:8px; border:1px solid rgba(190,175,145,0.4); display:block;">
+                        <figcaption style="text-align:center; font-size:0.78rem; color:#8A7A5C; margin-top:0.3rem;">边缘细节</figcaption>
+                    </figure>
+                    <figure style="margin:0;">
+                        <img src="image/strata/surfacelab-viewer.jpg" alt="Surface Lab Web 预览" loading="lazy" style="width:100%; border-radius:8px; border:1px solid rgba(190,175,145,0.4); display:block;">
+                        <figcaption style="text-align:center; font-size:0.78rem; color:#8A7A5C; margin-top:0.3rem;">Web 预览</figcaption>
+                    </figure>
+                </div>
+            </div>
+
             <h2 class="section-title">相关的几篇</h2>
             <div class="section-content">
                 <p>· <a href="blog-pom-texture.html">AI 三通道贴图与 POM 材质工作流</a>，同样是 AI 出贴图，那篇是 POM 视差，这篇是标准 PBR。</p>
