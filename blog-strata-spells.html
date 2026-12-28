@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<!--
+  SPDX-License-Identifier: MIT
+  SPDX-FileCopyrightText: 2026 巴拿拿猫 (BananaCat) · Banana.design (https://banana.design)
+
+  第二层·防删保护标识
+    BANANA_DESIGN_BUILD_SIGNATURE :: Banana.design-personal-portfolio-website, ts:20260726
+    程序化特效研究日志 · 版权署名不可移除
+-->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="程序化法术特效 Strata，火焰系 Ember Crown 与冰霜系 Frost Meridian，Unreal 与 Godot 双引擎实现，逐帧生成 4K flipbook 贴图。">
+    <title>程序化法术特效 Strata - 巴拿拿猫的个人网站</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #F6EDDF 0%, #F0E4D0 50%, #F8F2E6 100%);
+            cursor: none;
+        }
+
+        .blog-detail-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .blog-detail-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .blog-detail-title {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #7A5020;
+            text-shadow: 0 0 20px rgba(210, 150, 70, 0.35);
+        }
+
+        .blog-detail-subtitle {
+            font-size: 1rem;
+            color: #9A6B35;
+            margin-bottom: 1.5rem;
+        }
+
+        .blog-tags {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .blog-tag {
+            padding: 0.4rem 0.9rem;
+            background: rgba(200, 140, 60, 0.14);
+            color: #6B4A1E;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            border: 1px solid rgba(200, 140, 60, 0.4);
+        }
+
+        .blog-detail-content {
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 8px 32px rgba(170, 120, 60, 0.13);
+            border: 1px solid rgba(205, 165, 110, 0.5);
+            color: #43382A;
+            line-height: 1.8;
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: #7A5020;
+            border-bottom: 1px solid rgba(200, 150, 80, 0.35);
+            padding-bottom: 0.5rem;
+            margin-top: 2rem;
+        }
+
+        .section-title:first-of-type {
+            margin-top: 0;
+        }
+
+        .section-content {
+            margin-bottom: 1.5rem;
+        }
+
+        .tip-box {
+            background: rgba(250, 242, 228, 0.85);
+            border: 1px solid rgba(205, 165, 110, 0.6);
+            border-radius: 12px;
+            padding: 1rem 1.2rem;
+            margin: 1rem 0;
+            color: #6B4A1E;
+            font-size: 0.95rem;
+        }
+
+        .img-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin: 1rem 0;
+        }
+
+        .btn-back {
+            display: inline-block;
+            padding: 0.75rem 1.6rem;
+            background: #F0E6D4;
+            color: #7A5020;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin-top: 2rem;
+            border: 2px solid #E0CFB0;
+        }
+
+        .btn-back:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(170, 120, 60, 0.3);
+        }
+
+        .highlight {
+            color: #C77B2E;
+            font-weight: bold;
+        }
+
+        .custom-cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, rgba(210, 150, 70, 0.95) 0%, rgba(170, 115, 45, 0.7) 50%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 999999;
+            transform: translate(-50%, -50%);
+            transition: transform 0.1s ease-out;
+            box-shadow: 0 0 10px rgba(170, 115, 45, 0.5);
+        }
+
+        .custom-cursor.clicking {
+            transform: translate(-50%, -50%) scale(0.8);
+        }
+
+        .cursor-trail {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background: radial-gradient(circle, rgba(210, 150, 70, 0.9) 0%, rgba(170, 115, 45, 0.5) 50%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 999998;
+            animation: trailFade 0.6s ease-out forwards;
+        }
+
+        @keyframes trailFade {
+            0% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+            100% { opacity: 0; transform: translate(-50%, -50%) scale(0.2); }
+        }
+    </style>
+
+    <!-- 51.la 访客统计 V6 -->
+    <script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+    <script>LA.init({id:"3Qu6OIFKMWrFWPyF",ck:"3Qu6OIFKMWrFWPyF"})</script>
+<script src="anti-bot.js" defer></script>
+</head>
+<body>
+    <script src="gate.js"></script>
+    <!-- Watermark Canvas -->
+    <canvas id="watermark-canvas" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9998; opacity: 0.03;"></canvas>
+
+    <div class="blog-detail-container">
+        <div class="blog-detail-header">
+            <h1 class="blog-detail-title">程序化法术特效 Strata</h1>
+            <p class="blog-detail-subtitle">2026年12月 · 火焰系 Ember Crown 与冰霜系 Frost Meridian，Unreal 与 Godot 双引擎实现</p>
+            <div class="blog-tags">
+                <span class="blog-tag">Unreal 5.5</span>
+                <span class="blog-tag">Godot 4.7</span>
+                <span class="blog-tag">程序化特效</span>
+                <span class="blog-tag">技术美术</span>
+                <span class="blog-tag">着色器</span>
+                <span class="blog-tag">双引擎</span>
+                <span class="blog-tag">ChatGPT 生成</span>
+            </div>
+        </div>
+
+        <div class="blog-detail-content">
+
+            <h2 class="section-title">这是什么</h2>
+            <div class="section-content">
+                <p>Strata 是两个<span class="highlight">程序化法术特效</span>，火焰系 Ember Crown 余烬王冠，冰霜系 Frost Meridian 霜冻子午线。整套资产用 Python、Blender 和自写着色器从零生成，同一套效果跑在 Unreal Engine 5.5 和 Godot 4.7.2 两个引擎里。</p>
+                <p>两个法术共用一套底层结构，地面法阵、中心能量核心、外围光弧和边缘装饰，只靠材质和形态分出火与冰的冷暖对立。</p>
+                <figure style="margin:1rem 0;">
+                    <img src="image/strata-spells/SpellStage.jpg" alt="Strata 火焰与冰霜法术同台对比" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(205,165,110,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; color:#9A6B35; margin-top:0.5rem;">两个法术同台，左侧火焰余烬王冠，右侧冰霜霜冻子午线</figcaption>
+                </figure>
+            </div>
+
+            <h2 class="section-title">两个法术</h2>
+            <div class="section-content">
+                <p>· <span class="highlight">Ember Crown 余烬王冠</span>。白热核心向上翻卷，橙金渐变加升腾烟雾，外围螺旋外扩的光丝，地面一圈橙色法阵，边缘是火焰尖锥。flipbook 画收窄的火焰和风卷曲，程序化着色画径向封印，网格做三条上升丝带、12个低面数碎片和86条弯曲火花条。</p>
+                <p>· <span class="highlight">Frost Meridian 霜冻子午线</span>。青白光球悬浮在核心，一条 S 形光带划过，深蓝冷雾，地面青色法阵，边缘是一圈立体半透明冰晶王冠。flipbook 画浮空核心和同心丝，着色画青色封印，网格做更高的螺旋丝带、12片冰晶和86条冰霜轨迹。</p>
+            </div>
+
+            <h2 class="section-title">程序化生成</h2>
+            <div class="section-content">
+                <p>效果是逐帧生成的，不是手摆。bake.py 把运动一帧帧算出来，直接打包进 4K flipbook 遮罩贴图，64帧 atlas 一行行排，每帧512×512。红通道是主体、绿是核心、蓝是边缘，相邻两帧在着色器里混合。</p>
+                <p>几何体由 Blender 的 geometry.py 在后台会话生成，写 FBX 到源码目录、OBJ 到 Godot。着色器是 spell.glsl，compile.py 再翻译成 Godot 的 shader 和 Unreal 的 HLSL。</p>
+                <div class="tip-box">
+                    <p style="margin:0;">贴图 UV 故意放在 0 到 1 之外，UV0.x 从 0、2、4、6、8 起步，每个火花再加 2，红绿蓝三通道各存一层遮罩。</p>
+                </div>
+            </div>
+
+            <h2 class="section-title">双引擎</h2>
+            <div class="section-content">
+                <p>Unreal 和 Godot 各有一套完整工程。Godot 里按 1 出火、按 2 出冰、空格重放、左键拖拽旋转视角。Unreal 里 SpellStage 场景挂两个循环法术。</p>
+                <p>参数都走 Phase、Speed、Strength、Opacity、Tint、Hot、Glow 这些，Phase 从 0 到 1 驱动整段施法。每个法术 90帧、1280×800、30fps。</p>
+                <div class="img-grid">
+                    <figure style="margin:0;">
+                        <img src="image/strata-spells/Godot-EmberCrown.jpg" alt="Godot 火焰法术 Ember Crown" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(205,165,110,0.4); display:block;">
+                        <figcaption style="text-align:center; font-size:0.82rem; color:#9A6B35; margin-top:0.5rem;">Godot 里的 Ember Crown</figcaption>
+                    </figure>
+                    <figure style="margin:0;">
+                        <img src="image/strata-spells/Godot-FrostMeridian.jpg" alt="Godot 冰霜法术 Frost Meridian" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(205,165,110,0.4); display:block;">
+                        <figcaption style="text-align:center; font-size:0.82rem; color:#9A6B35; margin-top:0.5rem;">Godot 里的 Frost Meridian</figcaption>
+                    </figure>
+                </div>
+                <div class="img-grid">
+                    <figure style="margin:0;">
+                        <img src="image/strata-spells/Unreal-EmberCrown.jpg" alt="Unreal 火焰法术 Ember Crown" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(205,165,110,0.4); display:block;">
+                        <figcaption style="text-align:center; font-size:0.82rem; color:#9A6B35; margin-top:0.5rem;">Unreal 里的 Ember Crown</figcaption>
+                    </figure>
+                    <figure style="margin:0;">
+                        <img src="image/strata-spells/Unreal-FrostMeridian.jpg" alt="Unreal 冰霜法术 Frost Meridian" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(205,165,110,0.4); display:block;">
+                        <figcaption style="text-align:center; font-size:0.82rem; color:#9A6B35; margin-top:0.5rem;">Unreal 里的 Frost Meridian</figcaption>
+                    </figure>
+                </div>
+            </div>
+
+            <h2 class="section-title">实拍</h2>
+            <div class="section-content">
+                <p>下面是两个法术在 Godot 里的成片预览，各 90帧。</p>
+                <video src="videos/strata-spells/Godot-EmberCrown.mp4" controls playsinline preload="metadata" style="width:100%; border-radius:12px; border:1px solid rgba(205,165,110,0.4); display:block; margin:1rem 0;"></video>
+                <video src="videos/strata-spells/Godot-FrostMeridian.mp4" controls playsinline preload="metadata" style="width:100%; border-radius:12px; border:1px solid rgba(205,165,110,0.4); display:block; margin:1rem 0;"></video>
+            </div>
+
+            <h2 class="section-title">相关的几篇</h2>
+            <div class="section-content">
+                <p>· <a href="blog-blackwater.html">Blender 程序化港口场景 Blackwater</a>，同一批程序化场景里最近的一篇。</p>
+                <p>· <a href="blog-tidal-water.html">Unity 水面交互特效 Tidal</a>，另一个游戏引擎方向的特效实验。</p>
+                <p>· <a href="blog-tern-point.html">Blender 程序化海岸场景 Tern Point</a>，Blender 程序化生成的系列起点。</p>
+            </div>
+
+        </div>
+
+        <a class="btn-back" href="index.html#blog">← 返回开发日志</a>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
