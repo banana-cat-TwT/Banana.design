@@ -316,6 +316,16 @@
                         <figcaption style="text-align:center; font-size:0.82rem; color:#4F7F78; margin-top:0.5rem;">晚霞余晖光照，light137</figcaption>
                     </figure>
                 </div>
+                <p>这版还出了一条 3840×2160 的 4K 成片，把两张 4K 静帧和压到 720p 的预览一起补上。</p>
+                <figure style="margin:1rem 0;">
+                    <img src="image/tern-point/Afterglow.jpg" alt="Afterglow 晚霞余晖 4K 静帧" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(150,195,185,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; color:#4F7F78; margin-top:0.5rem;">Afterglow 4K 静帧</figcaption>
+                </figure>
+                <figure style="margin:1rem 0;">
+                    <img src="image/tern-point/First-light.jpg" alt="Afterglow 第一缕光静帧" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(150,195,185,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; color:#4F7F78; margin-top:0.5rem;">第一缕光静帧</figcaption>
+                </figure>
+                <video src="videos/tern-point/Afterglow-4K.mp4" controls playsinline preload="metadata" style="width:100%; border-radius:12px; border:1px solid rgba(150,195,185,0.4); display:block; margin:1rem 0;"></video>
             </div>
 
             <h2 class="section-title">Sunwash 低机位阳光冲刷</h2>
@@ -333,6 +343,66 @@
                 </figure>
                 <p>成片是 4K 渲染，这里压成 720p 的版本，192帧、24fps，海浪声保留。</p>
                 <video src="videos/tern-point/Sunwash.mp4" controls playsinline preload="metadata" style="width:100%; border-radius:12px; border:1px solid rgba(150,195,185,0.4); display:block; margin:1rem 0;"></video>
+            </div>
+
+            <h2 class="section-title">Spindrift 金色时刻岸线特写</h2>
+            <div class="section-content">
+                <p>第七版叫 <span class="highlight">Spindrift</span>，是金色时刻的岸线特写，8秒、24fps、3840×2160，57mm镜头沿水边跟拍，自带原来 Tern Point 的立体海浪声。</p>
+                <p>静帧用4096样本上限的自适应采样，成片用自适应128样本上限，粒子全量几何，波浪开渲染细分，12次总弹射加最多10次透射和8次光泽弹射，OptiX 降噪配合反照率和法线。</p>
+                <p>Swash 缓存是 512×640、3厘米网格的浅水表面，浪峰用 Catmull-Clark 细分一次。Froth 缓存最多74000个表面气泡沿流成簇，Spray 缓存最多32000个弹道水滴，每个活动粒子实例一个320面的光滑球。</p>
+                <figure style="margin:1rem 0;">
+                    <img src="image/tern-point/Spindrift.jpg" alt="Spindrift 金色时刻岸线特写静帧" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(150,195,185,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; color:#4F7F78; margin-top:0.5rem;">Spindrift 4K 静帧，金色时刻岸线</figcaption>
+                </figure>
+                <figure style="margin:1rem 0;">
+                    <img src="image/tern-point/Spindrift-preview.jpg" alt="Spindrift 成片预览" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(150,195,185,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; color:#4F7F78; margin-top:0.5rem;">Spindrift 成片预览</figcaption>
+                </figure>
+                <p>成片 3840×2160 这里压成 720p，192帧、24fps，海浪声保留。</p>
+                <video src="videos/tern-point/Spindrift.mp4" controls playsinline preload="metadata" style="width:100%; border-radius:12px; border:1px solid rgba(150,195,185,0.4); display:block; margin:1rem 0;"></video>
+            </div>
+
+            <h2 class="section-title">Headland 金色时刻广角</h2>
+            <div class="section-content">
+                <p>第八版叫 <span class="highlight">Headland</span>，是同一金色时刻的广角镜头，8秒、24fps、3840×2160，灯塔和步道透过山脊植物的间隙可见，最大的一批树按不均匀的团簇摆。</p>
+                <p>07号集合负责海岬的风和种植，七个可编辑点网格，移动点就移动实例，Dimensions 和 Attitude 属性控制缩放和朝向。向岸风弯曲树冠，Leaf tremor 再加一层更短的抖动，原来的草用单独的移动阵风。</p>
+                <p>这批植被加了迎风和背风树165、灌丛399、低矮地被556、结晶冰叶449、勋章菊230、花岗岩露头80，树用两棵源树的 LOD1 减面模型，约901000顶点。</p>
+                <figure style="margin:1rem 0;">
+                    <img src="image/tern-point/Headland.jpg" alt="Headland 金色时刻广角静帧" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(150,195,185,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; color:#4F7F78; margin-top:0.5rem;">Headland 广角静帧，80帧</figcaption>
+                </figure>
+            </div>
+
+            <h2 class="section-title">Tide Studies 潮汐研究</h2>
+            <div class="section-content">
+                <p>这组是水石材质的研究变体，两个独立的 8 秒 Blender 变化加一条俯拍短片，原版 Spindrift 和 Headland 的 4K 交付按原计划进行。</p>
+                <p><span class="highlight">Phosphor</span> 是夜浪荧光版本，俯拍八秒 1920×1080，用独立渲染器算水面、泡沫、飞沫轨迹和湿深度图，在压缩和破水的区域加一圈短促的发光余晖，材质里的 Blue tears 节点控制浪峰强度，是现有浅水模拟上对生物发光的艺术近似。</p>
+                <p><span class="highlight">Silvergrass</span> 是银草版本，保留原广角相机，08号集合的 Plumes 有4874簇、十种植物形态，秆绕根弯曲，穗头独立回弹，移动噪声场改变沙丘上的倾斜，十二块花岗岩用坡度和表面变化摆了14742块苔藓垫。</p>
+                <p><span class="highlight">Whitewater</span> 是白水版本，两个 16bit 预览分别看广角第93帧和特写第25帧，全粒子层和生产材质，每滴用实例化的1280三角面光滑球，运动模糊关掉避免复用粒子槽时拉出条纹。</p>
+                <figure style="margin:1rem 0;">
+                    <img src="image/tern-point/Phosphor-overhead.jpg" alt="Phosphor 夜浪荧光俯拍" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(150,195,185,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; color:#4F7F78; margin-top:0.5rem;">Phosphor 夜浪荧光俯拍</figcaption>
+                </figure>
+                <figure style="margin:1rem 0;">
+                    <img src="image/tern-point/Phosphor.jpg" alt="Phosphor 荧光近景" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(150,195,185,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; color:#4F7F78; margin-top:0.5rem;">Phosphor 荧光近景</figcaption>
+                </figure>
+                <p>Phosphor 俯拍八秒，这里压成 720p，海浪声保留。</p>
+                <video src="videos/tern-point/Phosphor-overhead.mp4" controls playsinline preload="metadata" style="width:100%; border-radius:12px; border:1px solid rgba(150,195,185,0.4); display:block; margin:1rem 0;"></video>
+                <div class="img-grid">
+                    <figure style="margin:0;">
+                        <img src="image/tern-point/Silvergrass.jpg" alt="Silvergrass 银草特写" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(150,195,185,0.4); display:block;">
+                        <figcaption style="text-align:center; font-size:0.82rem; color:#4F7F78; margin-top:0.5rem;">Silvergrass 银草特写</figcaption>
+                    </figure>
+                    <figure style="margin:0;">
+                        <img src="image/tern-point/Whitewater.jpg" alt="Whitewater 白水特写预览" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(150,195,185,0.4); display:block;">
+                        <figcaption style="text-align:center; font-size:0.82rem; color:#4F7F78; margin-top:0.5rem;">Whitewater 白水特写，25帧</figcaption>
+                    </figure>
+                </div>
+                <figure style="margin:1rem 0;">
+                    <img src="image/tern-point/Headland-Whitewater.jpg" alt="Headland 白水广角预览" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(150,195,185,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; color:#4F7F78; margin-top:0.5rem;">Headland 白水广角，93帧</figcaption>
+                </figure>
             </div>
 
             <h2 class="section-title">相关的几篇</h2>
