@@ -350,6 +350,27 @@
                             <span class="timeline-date">2026年11月8日 · 手帐系统落地 + Demo 结项</span>
                             <p>实现手帐系统，把《手帐文案池》的 30 条文案全部落地：J 打开/合上手帐、C 拍照贴进手帐、走进新区域自动记一篇「地方」、开宝箱记「收集」、摸小狗记「今天的小小犬」、睡觉记「睡前」。采用「静态内存 + 一局一命」的设计，两个新脚本零场景污染、全部运行时接线。当天下午3点，Demo 正式结项，原型进入已结项状态，项目命运未知。</p>
                         </li>
+                        <li>
+                            <span class="timeline-date">2026年12月26日～29日 · 岛屿年鉴大更新</span>
+                            <p>Demo 结项后项目没有停摆，转而进入新一轮内容扩充。这一轮引入了四季系统，一年共112天、每季28天，由 MeadowYear.cs 配合 URP 材质按季节生成不同地貌，草地、石头、水面会随季节切换外观。</p>
+                            <img src="image/Trip/seasons.jpg" alt="四季地貌对比" style="width:100%; max-width:640px; border-radius:10px; border:2px solid #EAD3A2; margin-top:0.75rem; display:block;">
+                            <p style="margin-top:0.75rem;">游戏里加了一份岛屿年鉴，点任意日期能看到当天对应的地点与活动，左右箭头切换季节，睡眠推进日期。</p>
+                            <img src="image/Trip/island-almanac.jpg" alt="岛屿年鉴界面" style="width:100%; max-width:640px; border-radius:10px; border:2px solid #EAD3A2; margin-top:0.75rem; display:block;">
+                        </li>
+                        <li>
+                            <span class="timeline-date">2026年12月29日 · 双岛、渡轮与市场码头</span>
+                            <p>新增 Bell Isle 和 Peach Isle 两座可步行岛屿，Bell Isle 住着守灯塔的兔子 Pip，Peach Isle 住着做烘焙的猫 Mio，免费渡轮把三地串起来。</p>
+                            <img src="image/Trip/crossings.jpg" alt="渡轮与双岛" style="width:100%; max-width:640px; border-radius:10px; border:2px solid #EAD3A2; margin-top:0.75rem; display:block;">
+                            <p style="margin-top:0.75rem;">市场码头随之落地，支持卖出、寄售、接单、打包、种植与修缮，作物有 radish、berries、pumpkin、kale 四种，还引入了码头基金与年度结算。</p>
+                            <img src="image/Trip/final-market.jpg" alt="市场码头" style="width:100%; max-width:640px; border-radius:10px; border:2px solid #EAD3A2; margin-top:0.75rem; display:block;">
+                        </li>
+                        <li>
+                            <span class="timeline-date">2026年12月29日 · 十二个年度庆典与新角色</span>
+                            <p>一年十二个庆典小游戏落地，涵盖 Petal parade、Kite day、Seed swap、Surf relay、Firefly night、Ice cart、Leaf march、Harvest feast、Home sails、Snow post、Aurora、Star loaves，首个胜场给印章、星星和贝壳。</p>
+                            <img src="image/Trip/festival-table.jpg" alt="年度庆典表" style="width:100%; max-width:640px; border-radius:10px; border:2px solid #EAD3A2; margin-top:0.75rem; display:block;">
+                            <p style="margin-top:0.75rem;">这一轮还加入了水獭测绘员 Rue、小熊猫陶艺家 Jun，柯基的陪伴系统（PupPlay.cs）也正式接进来。</p>
+                            <img src="image/Trip/yearbook.jpg" alt="年度年鉴" style="width:100%; max-width:640px; border-radius:10px; border:2px solid #EAD3A2; margin-top:0.75rem; display:block;">
+                        </li>
                     </ul>
 
                     <p style="color:#98641F; text-align:center; margin:1.5rem 0 0; padding:0.8rem 1rem; background:#FAEFD2; border:1px dashed #E3A54E; border-radius:8px;">（制作日志还在持续更新中，后续开发进展会继续补记。）</p>
@@ -463,18 +484,42 @@
                         </ul>
                     </div>
 
+                    <div class="tech-block">
+                        <p class="tech-block-title">四季地貌与年鉴（MeadowYear + Almanac）</p>
+                        <ul>
+                            <li>四季系统用一年112天、每季28天的时间轴驱动，MeadowYear 负责推进季节与天数，配合 URP 材质参数让草地、石头、水面在四季切换时同步改变外观，不用为每个季节单独铺场景。</li>
+                            <li>年鉴 Almanac 把整年日历做成可点选界面，点任意日期显示当天地点与活动，左右箭头切换季节，睡眠统一推进日期，原八天小日历仍保留在 N → Friends & dates 里。</li>
+                        </ul>
+                    </div>
+
+                    <div class="tech-block">
+                        <p class="tech-block-title">年度庆典与码头基金（GalaDays + GalaTable + WharfLedger）</p>
+                        <ul>
+                            <li>十二个庆典小游戏按 5日、15日、27日 分布到四季，每个都是独立的计时外小玩法，首个胜场发印章、星星和贝壳，收齐十二个再给额外奖励。</li>
+                            <li>市场码头用 WharfLedger 记一本账，卖出、寄售、接单、打包、种植、修缮与码头基金都走同一套账目，跨年结算时把收支滚入上一期净额，钱包、床位、修缮、好友与未完成故事全部保留。</li>
+                        </ul>
+                    </div>
+
+                    <div class="tech-block">
+                        <p class="tech-block-title">双岛渡轮与旅行书（IslandFerries + TripBook）</p>
+                        <ul>
+                            <li>免费渡轮串起主岛、Bell Isle 与 Peach Isle，岛屿图、摊位、旗子、钟都在运行时由脚本接线，沿用已有的角色控制器、对话与背包系统。</li>
+                            <li>旅行书 TripBook 连同 TrailAtlas、TrailWildlife、TrailCraft 等脚本记录岛屿图鉴、野生动物与手作，柯基陪伴 PupPlay 让小狗在岛上主动跟随和互动。</li>
+                        </ul>
+                    </div>
+
                     <p style="color:#7A5A38; line-height:1.9; margin:1.25rem 0 0;">这些脚本连同打包输出（场景列表加全的 exe + _Data + UnityPlayer.dll）已随 Demo 交付，游戏现上线 <a href="https://bananacatonl1.itch.io/pawtrail" target="_blank" rel="noopener" style="color:#A85F1C; font-weight:bold; text-decoration:underline;">itch.io（Paw&amp;Trail）</a>，可免费游玩。</p>
                 </div>
 
                 <h2 class="section-title">总结与展望</h2>
                 <div class="section-content">
-                    <p>Paw&amp;Trail 是一个仍在持续迭代的小团队项目。目前基础玩法原型已经连通——移动、镜头、交互、携带、营地、采集、烹饪、状态、休息与小狗基础可以在同一场景里连续使用，独立运行的 Windows 测试包也已构建成功；而手帐系统、剧情演出（开场/进场/结局 + 双语）、钓鱼与背包等玩法也逐步接入，形成了相对完整的 Demo。</p>
-                    <p>后续方向包括：</p>
+                    <p>Paw&amp;Trail 是一个仍在持续迭代的小团队项目。基础玩法原型早已连通，手帐系统、剧情演出、钓鱼与背包也逐步接入，独立运行的测试包稳定可用；Demo 结项后项目继续往内容方向扩充，最新一轮加入四季系统、双岛渡轮、市场码头与十二个年度庆典，把旅行从单一海岸线扩展到一片有季节、有节庆、有往来的小世界。</p>
+                    <p>后续方向包括</p>
                     <ul>
-                        <li>接入正式角色与小狗资源、动画与声音，替换现有占位表现；</li>
-                        <li>继续补充手帐文案与探索发现内容，完善治愈叙事；</li>
-                        <li>细化竹林、浆果植株、叶包料理、装备包等正式美术造型；</li>
-                        <li>持续优化手感、节奏与资源密度平衡。</li>
+                        <li>继续打磨四季地貌与庆典小游戏的手感与节奏；</li>
+                        <li>为新增角色 Rue、Jun 与柯基补齐更完整的动画与声音；</li>
+                        <li>扩充市场作物与码头修缮的内容深度；</li>
+                        <li>持续优化跨季节、跨岛屿的旅行体验与资源平衡。</li>
                     </ul>
                 </div>
 
