@@ -286,7 +286,21 @@
                         </ul>
                     </div>
 
-                    <h2 class="section-title">3D 咖啡馆原型</h2>
+                    <h2 class="section-title">初版策划案</h2>
+                    <div class="section-content">
+                        <p>这份策划案是我大一大二写的，单人全栈，从画风到玩法到数值都覆盖到了，也是这个项目最早的起点。</p>
+                        <p><strong>定位与画风</strong> 可爱像素风、偏暖色，三头身QQ人，主要面向喜欢可爱画风的小孩和休闲玩家，类型是模拟经营，每天30到60分钟的消遣体量，店铺方向是西点烘焙加咖啡厅。</p>
+                        <p><strong>界面与流程</strong> 除了开始结束界面，主要界面有店铺大厅、天台、厨房、菜单开发、地区切换、采购大厅和物品栏，从开始、加载、设置到大厅、厨房、工作台、店铺外观、菜单、菜谱、结算、换装、员工招聘和信息展示，每一块都留了参考图位。</p>
+                        <p><strong>地区系统</strong> 地区从乡村到国际分成5种，拼在一张地图里，也准备拆成5张地图用spine做2D折叠动效。店铺搬迁要从起始地图往发达地区搬，越发达金额越高，5张地图里再分关卡，类似overcook的关卡机制。</p>
+                        <p><strong>采购大街</strong> 想做成跑图形式，到街上采购，可以开装饰店、超市、水果店、家具店、装修公司、人才中心，设置几块租地之后做扩展玩法。</p>
+                        <p><strong>设施与装饰</strong> 店内店外都有桌椅和装饰物，桌椅按木制、塑料、皮革、沙发区分，装饰有挂画、植物、带鸟的鸟笼、喷泉。节日和季节有限定装饰，中国节日有春节的春联鞭炮年兽、元宵汤圆、中秋月饼、端午粽子艾草龙舟、七夕牵牛织女，日本有夏日庆典，西方有圣诞树、情人节丘比特、黑色星期五，季节上春季樱花桃花、夏季西瓜阳伞风扇、秋季枫叶、冬季雪花。</p>
+                        <p><strong>菜谱体系</strong> 菜单分鸡尾酒、咖啡、无酒精饮料、面包、蛋糕甜品、糕点饼干6大类，菜谱按星级、国家地区、名称、偏好人群和相关简介记录，甜点再按国家分，中国奶酪小方、英国布丁、奥地利萨赫蛋糕、法国木材蛋糕慕斯巴斯克、德国年轮蛋糕、日本雪媚娘、美国布朗尼波士顿派、意大利提拉米苏，面包有完整的九步工艺流程。</p>
+                        <p><strong>员工系统</strong> 职员技能有咖啡调酒、糕点面包、味觉、嗅觉、审美5项，招聘咖啡师和糕点师，各有岗位职责和任职要求，晋升走专业方向或管理方向两条路线，还有每日上班流程和规章制度参考。</p>
+                        <p><strong>顾客系统</strong> 顾客按男女和年龄分小孩、青少年、上班族、老年人，各有携带金额，从普通小孩的20G到爱吃甜品的上班族300G到400G，女性因网络热评更愿意消费，还有隐藏顾客敲诈犯（触发战斗，输了掉钱或掉客流）和美食评论家（正反馈报道加客流）。</p>
+                        <p><strong>其他系统</strong> 工作台可加重力代码，判定在完美、良好、普通、差劲区域对应星级加减，大厅天台地区做昼夜更替，天气影响客流量，店外设等候区解决排队，成就分厨房菜单开发和店铺装扮两类，时间只设月日和季节不设年份，主角可换性别年龄、服装、发型、五官，人物背景三种选择类似2077开局出身。</p>
+                    </div>
+
+                    <h2 class="section-title" id="devlog">3D 咖啡馆原型</h2>
                     <div class="section-content">
                         <p>概念定稿后，用 <strong>Three.js</strong> 在浏览器里搭出了可交互的 WebGL 3D 咖啡馆原型，从像素版走向 3D 场景。场景资产分四套、各自打包：3D 补给站、3D 村庄、3D 装饰、3D 客人。</p>
                         <p>功能模块拆成甜品、餐厅、菜谱、工坊、工作室、服务、街区、拜访等，用脚本化方式组装。客人系统做了店内、游玩、工作室、小镇四类行为，客人数据由 Python 脚本生成。</p>
@@ -362,6 +376,48 @@
                                 <figcaption style="text-align:center; font-size:0.82rem; margin-top:0.5rem; opacity:0.7;">冬季</figcaption>
                             </figure>
                         </div>
+                    </div>
+
+                    <h2 class="section-title">宠物系统</h2>
+                    <div class="section-content">
+                        <p>策划案里提过养只猫猫狗狗，实现的时候扩展成了完整的宠物系统，出了四只宠物形象，还有进食和互动玩法。</p>
+                        <div style="display:flex; gap:1rem; margin:1rem 0; flex-wrap:wrap;">
+                            <figure style="flex:1; min-width:200px; margin:0;">
+                                <img src="image/sugar-supply-pet-0.jpg" alt="糖分补给站宠物 1" loading="lazy" style="width:100%; border-radius:12px; display:block;">
+                                <figcaption style="text-align:center; font-size:0.82rem; margin-top:0.5rem; opacity:0.7;">宠物形象 1</figcaption>
+                            </figure>
+                            <figure style="flex:1; min-width:200px; margin:0;">
+                                <img src="image/sugar-supply-pet-1.jpg" alt="糖分补给站宠物 2" loading="lazy" style="width:100%; border-radius:12px; display:block;">
+                                <figcaption style="text-align:center; font-size:0.82rem; margin-top:0.5rem; opacity:0.7;">宠物形象 2</figcaption>
+                            </figure>
+                            <figure style="flex:1; min-width:200px; margin:0;">
+                                <img src="image/sugar-supply-pet-2.jpg" alt="糖分补给站宠物 3" loading="lazy" style="width:100%; border-radius:12px; display:block;">
+                                <figcaption style="text-align:center; font-size:0.82rem; margin-top:0.5rem; opacity:0.7;">宠物形象 3</figcaption>
+                            </figure>
+                            <figure style="flex:1; min-width:200px; margin:0;">
+                                <img src="image/sugar-supply-pet-3.jpg" alt="糖分补给站宠物 4" loading="lazy" style="width:100%; border-radius:12px; display:block;">
+                                <figcaption style="text-align:center; font-size:0.82rem; margin-top:0.5rem; opacity:0.7;">宠物形象 4</figcaption>
+                            </figure>
+                        </div>
+                        <div style="display:flex; gap:1rem; margin:1rem 0; flex-wrap:wrap;">
+                            <figure style="flex:1; min-width:240px; margin:0;">
+                                <img src="image/sugar-supply-pet-game.jpg" alt="糖分补给站宠物互动" loading="lazy" style="width:100%; border-radius:12px; display:block;">
+                                <figcaption style="text-align:center; font-size:0.82rem; margin-top:0.5rem; opacity:0.7;">宠物互动</figcaption>
+                            </figure>
+                            <figure style="flex:1; min-width:240px; margin:0;">
+                                <img src="image/sugar-supply-pet-eat.jpg" alt="糖分补给站宠物进食" loading="lazy" style="width:100%; border-radius:12px; display:block;">
+                                <figcaption style="text-align:center; font-size:0.82rem; margin-top:0.5rem; opacity:0.7;">宠物进食</figcaption>
+                            </figure>
+                        </div>
+                        <p>Coffee Lake 还出了两张主题全景，好友合影和宠物伙伴。</p>
+                        <figure style="margin:1rem 0;">
+                            <img src="image/sugar-supply-lake-friends.jpg" alt="糖分补给站 Coffee Lake 好友合影" loading="lazy" style="width:100%; border-radius:12px; display:block;">
+                            <figcaption style="text-align:center; font-size:0.85rem; margin-top:0.5rem; opacity:0.7;">Coffee Lake 好友合影</figcaption>
+                        </figure>
+                        <figure style="margin:1rem 0;">
+                            <img src="image/sugar-supply-lake-petpals.jpg" alt="糖分补给站 Coffee Lake 宠物伙伴" loading="lazy" style="width:100%; border-radius:12px; display:block;">
+                            <figcaption style="text-align:center; font-size:0.85rem; margin-top:0.5rem; opacity:0.7;">Coffee Lake 宠物伙伴</figcaption>
+                        </figure>
                     </div>
 
                     <div class="gallery-container">
