@@ -1,4 +1,11 @@
-<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lily II</title><style>body{margin:0}</style><body><div id="lily-rig">
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><!--
+  SPDX-License-Identifier: MIT
+  SPDX-FileCopyrightText: 2026 巴拿拿猫 (BananaCat) · Banana.design (https://banana.design)
+
+  第二层·防删保护标识
+    BANANA_DESIGN_BUILD_SIGNATURE :: Banana.design-personal-portfolio-website, ts:20260726
+    Lily II Live2D 立绘工作台 · 版权署名不可移除
+--><title>Lily II</title><style>body{margin:0}</style><script src="anti-bot.js" defer></script><body><script src="gate.js"></script><canvas id="watermark-canvas" style="position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9998;opacity:.03"></canvas><script>(function(){function d(){var c=document.getElementById('watermark-canvas');if(!c)return;var x=c.getContext('2d');c.width=window.innerWidth;c.height=window.innerHeight;var t='BananaCat Portfolio | '+new Date().toLocaleDateString();x.font='24px Arial';x.fillStyle='#000';x.globalAlpha=.5;for(var i=-200;i<c.width+200;i+=120){for(var j=-200;j<c.height+200;j+=120){x.save();x.translate(i,j);x.rotate(-Math.PI/8);x.fillText(t,0,0);x.restore();}}}if(document.readyState!=='loading'){d();}else{document.addEventListener('DOMContentLoaded',d);}window.addEventListener('resize',function(){setTimeout(d,150);});})();</script><div id="lily-rig">
 <style>
 #lily-rig{--f:var(--foreground,CanvasText);--c:var(--background,Canvas);--line:color-mix(in srgb,var(--f) 16%,transparent);--rose:color-mix(in srgb,#d33c5a 64%,var(--f));font:14px/1.45 system-ui,sans-serif;color:var(--f);display:grid;grid-template-columns:minmax(0,1.4fr) minmax(218px,1fr);border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--c)}
 #lily-rig *{box-sizing:border-box}
