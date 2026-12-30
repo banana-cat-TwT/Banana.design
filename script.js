@@ -5373,6 +5373,15 @@ function isMobileViewport() {
 }
 
 function setupVideoLazyLoad() {
+    // 首屏 2D 背景视频：桌面与手机都要自动循环播放
+    var heroVideo = document.querySelector('#dim2d .background-video');
+    if (heroVideo) {
+        heroVideo.muted = true;
+        heroVideo.loop = true;
+        if (heroVideo.readyState < 2) heroVideo.load();
+        var hp = heroVideo.play();
+        if (hp && hp.catch) hp.catch(function(){});
+    }
     // 手机端：不强制自动播放；并暂停角色/道具卡片背面的装饰视频，避免滑动或翻卡时视频突然弹出
     if (isMobileViewport()) {
         document.querySelectorAll('.character-back video, .item-back video').forEach(function(v) {
@@ -5420,6 +5429,14 @@ function setupVideoLazyLoad() {
 // 用户第一次触摸/点击时强制触发所有视频播放（绕过微信限制）
 // 手机端禁用，避免首次触摸（开始滑动）时所有视频一起弹出
 function onFirstVideoInteraction() {
+    // 首屏 2D 背景视频在部分移动端浏览器需要一次交互才允许播放
+    var heroVideo = document.querySelector('#dim2d .background-video');
+    if (heroVideo && heroVideo.paused) {
+        heroVideo.muted = true;
+        heroVideo.loop = true;
+        var hp = heroVideo.play();
+        if (hp && hp.catch) hp.catch(function(){});
+    }
     if (isMobileViewport()) {
         document.removeEventListener('touchstart', onFirstVideoInteraction);
         document.removeEventListener('click', onFirstVideoInteraction);
