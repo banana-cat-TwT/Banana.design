@@ -11,9 +11,9 @@
         }
 
         .game-detail-container {
-            max-width: 1200px;
+            width: 100%;
             margin: 0 auto;
-            padding: 2rem;
+            padding: 2rem 4rem;
         }
 
         .game-detail-header {
@@ -210,7 +210,7 @@
             <div class="game-detail-header">
                 <h1 class="game-detail-title">糖分补给站</h1>
                 <p class="game-detail-subtitle">烘焙甜品店 + 咖啡厅的完美结合</p>
-                <img src="image/tianpindian.png" alt="糖分补给站" class="game-detail-cover">
+                <img src="image/甜点/初版封面1.jpg" alt="糖分补给站" class="game-detail-cover">
             </div>
 
             <div class="game-detail-content">
@@ -288,16 +288,7 @@
 
                     <h2 class="section-title">初版策划案</h2>
                     <div class="section-content">
-                        <p>这份策划案是我大一大二写的，单人全栈，从画风到玩法到数值都覆盖到了，也是这个项目最早的起点。</p>
-                        <p><strong>定位与画风</strong> 可爱像素风、偏暖色，三头身QQ人，主要面向喜欢可爱画风的小孩和休闲玩家，类型是模拟经营，每天30到60分钟的消遣体量，店铺方向是西点烘焙加咖啡厅。</p>
-                        <p><strong>界面与流程</strong> 除了开始结束界面，主要界面有店铺大厅、天台、厨房、菜单开发、地区切换、采购大厅和物品栏，从开始、加载、设置到大厅、厨房、工作台、店铺外观、菜单、菜谱、结算、换装、员工招聘和信息展示，每一块都留了参考图位。</p>
-                        <p><strong>地区系统</strong> 地区从乡村到国际分成5种，拼在一张地图里，也准备拆成5张地图用spine做2D折叠动效。店铺搬迁要从起始地图往发达地区搬，越发达金额越高，5张地图里再分关卡，类似overcook的关卡机制。</p>
-                        <p><strong>采购大街</strong> 想做成跑图形式，到街上采购，可以开装饰店、超市、水果店、家具店、装修公司、人才中心，设置几块租地之后做扩展玩法。</p>
-                        <p><strong>设施与装饰</strong> 店内店外都有桌椅和装饰物，桌椅按木制、塑料、皮革、沙发区分，装饰有挂画、植物、带鸟的鸟笼、喷泉。节日和季节有限定装饰，中国节日有春节的春联鞭炮年兽、元宵汤圆、中秋月饼、端午粽子艾草龙舟、七夕牵牛织女，日本有夏日庆典，西方有圣诞树、情人节丘比特、黑色星期五，季节上春季樱花桃花、夏季西瓜阳伞风扇、秋季枫叶、冬季雪花。</p>
-                        <p><strong>菜谱体系</strong> 菜单分鸡尾酒、咖啡、无酒精饮料、面包、蛋糕甜品、糕点饼干6大类，菜谱按星级、国家地区、名称、偏好人群和相关简介记录，甜点再按国家分，中国奶酪小方、英国布丁、奥地利萨赫蛋糕、法国木材蛋糕慕斯巴斯克、德国年轮蛋糕、日本雪媚娘、美国布朗尼波士顿派、意大利提拉米苏，面包有完整的九步工艺流程。</p>
-                        <p><strong>员工系统</strong> 职员技能有咖啡调酒、糕点面包、味觉、嗅觉、审美5项，招聘咖啡师和糕点师，各有岗位职责和任职要求，晋升走专业方向或管理方向两条路线，还有每日上班流程和规章制度参考。</p>
-                        <p><strong>顾客系统</strong> 顾客按男女和年龄分小孩、青少年、上班族、老年人，各有携带金额，从普通小孩的20G到爱吃甜品的上班族300G到400G，女性因网络热评更愿意消费，还有隐藏顾客敲诈犯（触发战斗，输了掉钱或掉客流）和美食评论家（正反馈报道加客流）。</p>
-                        <p><strong>其他系统</strong> 工作台可加重力代码，判定在完美、良好、普通、差劲区域对应星级加减，大厅天台地区做昼夜更替，天气影响客流量，店外设等候区解决排队，成就分厨房菜单开发和店铺装扮两类，时间只设月日和季节不设年份，主角可换性别年龄、服装、发型、五官，人物背景三种选择类似2077开局出身。</p>
+                        <p>这个项目最早的起点是一份大一大二写的策划案，画风、玩法、地区、菜谱、员工、顾客这些系统都在里面。细节不在这里展开，只留一句说明这是项目落地的第一份文档。</p>
                     </div>
 
                     <h2 class="section-title" id="devlog">3D 咖啡馆原型</h2>
@@ -306,8 +297,8 @@
                         <p>功能模块拆成甜品、餐厅、菜谱、工坊、工作室、服务、街区、拜访等，用脚本化方式组装。客人系统做了店内、游玩、工作室、小镇四类行为，客人数据由 Python 脚本生成。</p>
                         <p>组装、整合、细化、姿势、配色、菜品分别交给 assemble.py、integrate.py、refine.py、pose.py、colors.py、dishes.py，再用 check3d.cjs、inspect3d.py、finalcheck.py 做 3D 结构检查。</p>
                         <figure style="margin:1rem 0;">
-                            <img src="image/sugar-supply-lake.jpg" alt="糖分补给站 3D 咖啡馆渲染" loading="lazy" style="width:100%; border-radius:12px; display:block;">
-                            <figcaption style="text-align:center; font-size:0.85rem; margin-top:0.5rem; opacity:0.7;">3D 咖啡馆场景渲染</figcaption>
+                            <img src="image/sugar-supply-lake.jpg" alt="糖分补给站 3D 咖啡馆原型" loading="lazy" style="width:100%; border-radius:12px; display:block;">
+                            <figcaption style="text-align:center; font-size:0.85rem; margin-top:0.5rem; opacity:0.7;">3D 咖啡馆场景原型</figcaption>
                         </figure>
                     </div>
 
@@ -320,7 +311,7 @@
                     <h2 class="section-title">常客与派对</h2>
                     <div class="section-content">
                         <p>又补了两个模块。<strong>常客</strong>（Regulars）打包成 Sugar-Supply-Regulars-3D.zip，配套一份独立的 Regulars.html 查看器和 checkregulars.cjs 校验。<strong>派对</strong>（Parties）加上派对蛋糕、切片和蜡烛装饰，linkparty.py 负责链接，partytests.cjs 跑测试。</p>
-                        <p>新增三张装饰渲染图，开花、切片和蜡烛，raster.cjs 和 poser.js 处理光栅和摆放。</p>
+                        <p>新增三张装饰预览图，开花、切片和蜡烛，raster.cjs 和 poser.js 处理光栅和摆放。</p>
                         <figure style="margin:1rem 0;">
                             <img src="image/sugar-supply-bloom.jpg" alt="糖分补给站派对蛋糕装饰" loading="lazy" style="width:100%; border-radius:12px; display:block;">
                             <figcaption style="text-align:center; font-size:0.85rem; margin-top:0.5rem; opacity:0.7;">派对蛋糕开花装饰</figcaption>
@@ -341,38 +332,38 @@
                     <div class="section-content">
                         <p>这一轮加了季节系统。year.py 挂上 seasons.js 和 seasons.css，四款当季甜品跟着四季轮换，樱花兔慕斯、芒果海滩圣代、枫糖南瓜挞、雪人奶油蛋糕，供应当季甜品能拿故事爱心，点时钟旁的季节可以换天气、试穿服装、装饰店铺。</p>
                         <p>四种甜品在 four-sweets.js 里做成迷你模型，从展示柜到订单托盘再到菜谱查看器共用一套。派对也出了独立版，Parties.html 加 Parties-3D.zip 单独打包，packparties.py 打包、checkparties.cjs 校验。</p>
-                        <p>渲染这边加了 renderHQ.cjs、poserHQ.js 和 makeHQ.py，光栅提到 2260×1220 再用 2×2 子采样输出，消掉锯齿，出了一张生日派对的高质量预览。</p>
+                        <p>渲染这边加了 renderHQ.cjs、poserHQ.js 和 makeHQ.py，出了一张生日派对的预览。</p>
                         <figure style="margin:1rem 0;">
-                            <img src="image/sugar-supply-birthday.jpg" alt="糖分补给站生日派对高分辨率渲染" loading="lazy" style="width:100%; border-radius:12px; display:block;">
-                            <figcaption style="text-align:center; font-size:0.85rem; margin-top:0.5rem; opacity:0.7;">生日派对高质量渲染</figcaption>
+                            <img src="image/sugar-supply-birthday.jpg" alt="糖分补给站生日派对预览" loading="lazy" style="width:100%; border-radius:12px; display:block;">
+                            <figcaption style="text-align:center; font-size:0.85rem; margin-top:0.5rem; opacity:0.7;">生日派对预览</figcaption>
                         </figure>
                     </div>
 
                     <h2 class="section-title">季节独立版</h2>
                     <div class="section-content">
                         <p>季节系统也出了独立版，Seasons.html 加 Seasons-3D.zip 单独打包，四季的天气、换装和装饰能单独跑起来。</p>
-                        <p>下面一张是 Coffee Lake 的四季全景，春夏秋冬各出一张渲染图，yearbook.cjs 出图，pngYear.py 转成 PNG。</p>
+                        <p>下面一张是 Coffee Lake 的四季全景，春夏秋冬各出一张预览图，yearbook.cjs 出图，pngYear.py 转成 PNG。</p>
                         <figure style="margin:1rem 0;">
                             <img src="image/sugar-supply-seasons.jpg" alt="糖分补给站 Coffee Lake 四季全景" loading="lazy" style="width:100%; border-radius:12px; display:block;">
                             <figcaption style="text-align:center; font-size:0.85rem; margin-top:0.5rem; opacity:0.7;">Coffee Lake 四季全景</figcaption>
                         </figure>
                         <div style="display:flex; gap:1rem; margin:1rem 0; flex-wrap:wrap;">
                             <figure style="flex:1; min-width:240px; margin:0;">
-                                <img src="image/sugar-supply-spring.jpg" alt="糖分补给站春季渲染" loading="lazy" style="width:100%; border-radius:12px; display:block;">
+                                <img src="image/sugar-supply-spring.jpg" alt="糖分补给站春季" loading="lazy" style="width:100%; border-radius:12px; display:block;">
                                 <figcaption style="text-align:center; font-size:0.82rem; margin-top:0.5rem; opacity:0.7;">春季</figcaption>
                             </figure>
                             <figure style="flex:1; min-width:240px; margin:0;">
-                                <img src="image/sugar-supply-summer.jpg" alt="糖分补给站夏季渲染" loading="lazy" style="width:100%; border-radius:12px; display:block;">
+                                <img src="image/sugar-supply-summer.jpg" alt="糖分补给站夏季" loading="lazy" style="width:100%; border-radius:12px; display:block;">
                                 <figcaption style="text-align:center; font-size:0.82rem; margin-top:0.5rem; opacity:0.7;">夏季</figcaption>
                             </figure>
                         </div>
                         <div style="display:flex; gap:1rem; margin:1rem 0; flex-wrap:wrap;">
                             <figure style="flex:1; min-width:240px; margin:0;">
-                                <img src="image/sugar-supply-autumn.jpg" alt="糖分补给站秋季渲染" loading="lazy" style="width:100%; border-radius:12px; display:block;">
+                                <img src="image/sugar-supply-autumn.jpg" alt="糖分补给站秋季" loading="lazy" style="width:100%; border-radius:12px; display:block;">
                                 <figcaption style="text-align:center; font-size:0.82rem; margin-top:0.5rem; opacity:0.7;">秋季</figcaption>
                             </figure>
                             <figure style="flex:1; min-width:240px; margin:0;">
-                                <img src="image/sugar-supply-winter.jpg" alt="糖分补给站冬季渲染" loading="lazy" style="width:100%; border-radius:12px; display:block;">
+                                <img src="image/sugar-supply-winter.jpg" alt="糖分补给站冬季" loading="lazy" style="width:100%; border-radius:12px; display:block;">
                                 <figcaption style="text-align:center; font-size:0.82rem; margin-top:0.5rem; opacity:0.7;">冬季</figcaption>
                             </figure>
                         </div>
@@ -528,16 +519,22 @@
                         <h3>游戏截图</h3>
                         <div class="gallery-grid">
                             <div class="gallery-item">
-                                <img src="image/sugar-supply-lake.jpg" alt="3D 咖啡馆场景渲染" loading="lazy">
+                                <img src="image/甜点/dessert-shop.jpg" alt="糖分补给站店铺原型" loading="lazy">
                             </div>
                             <div class="gallery-item">
-                                <img src="image/sugar-supply-city.jpg" alt="城市街区" loading="lazy">
+                                <img src="image/甜点/dessert-map.jpg" alt="糖分补给站城镇地图" loading="lazy">
                             </div>
                             <div class="gallery-item">
-                                <img src="image/sugar-supply-festival.jpg" alt="糖街节庆" loading="lazy">
+                                <img src="image/甜点/dessert-farm.jpg" alt="糖分补给站农场" loading="lazy">
                             </div>
                             <div class="gallery-item">
-                                <img src="image/sugar-supply-birthday.jpg" alt="生日派对高质量渲染" loading="lazy">
+                                <img src="image/甜点/dessert-workshop.jpg" alt="糖分补给站加工坊" loading="lazy">
+                            </div>
+                            <div class="gallery-item">
+                                <img src="image/甜点/dessert-room.jpg" alt="糖分补给站卧室" loading="lazy">
+                            </div>
+                            <div class="gallery-item">
+                                <img src="image/甜点/dessert-fishing.jpg" alt="糖分补给站海边钓鱼" loading="lazy">
                             </div>
                         </div>
                     </div>
