@@ -135,6 +135,34 @@
                 </div>
             </div>
 
+            <h2 class="section-title">Forma 8 扫描对比研究</h2>
+            <div class="section-content">
+                <p>这一轮把本地扫描库推到了第八版，做了一套 <span class="highlight">Faces in motion</span> 对比画廊，同一机位、同一表情、同一提示词下并排比对两次扫描的差异，点任意一侧能放大查看完整捕捉。Scan 030 保持私有发布，只出现在本地方向研究里。</p>
+                <p>对比页右侧把每项超参数摊开，松紧镜头、肖像取景、凝视方向、语音口型、眨眼和眼部反射逐条列出。这一版调的是关键光与轮廓光、眼部反射、阴影分辨率和皮肤温度，口腔内部仍保持近似。</p>
+                <p>底栏留了 52 个控制通道的性能入口，几何导出后回 Godot 4.4.1 验证，三颗重建头像 Jade、Rowan 和 Iris 一并列入对照。</p>
+                <figure style="margin:1rem 0;">
+                    <img src="image/headforge/studio8-gallery.jpg" alt="Forma 8 Faces in motion 对比画廊" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(120,180,145,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; color:#4E8F68; margin-top:0.5rem;">Faces in motion 对比画廊</figcaption>
+                </figure>
+                <div style="display:flex; gap:1rem; margin:1rem 0; flex-wrap:wrap;">
+                    <figure style="flex:1; min-width:200px; margin:0;">
+                        <img src="image/headforge/studio8-jade.jpg" alt="Jade 重建头像" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(120,180,145,0.4); display:block;">
+                        <figcaption style="text-align:center; font-size:0.82rem; color:#4E8F68; margin-top:0.5rem;">Jade</figcaption>
+                    </figure>
+                    <figure style="flex:1; min-width:200px; margin:0;">
+                        <img src="image/headforge/studio8-iris.jpg" alt="Iris 重建头像" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(120,180,145,0.4); display:block;">
+                        <figcaption style="text-align:center; font-size:0.82rem; color:#4E8F68; margin-top:0.5rem;">Iris</figcaption>
+                    </figure>
+                    <figure style="flex:1; min-width:200px; margin:0;">
+                        <img src="image/headforge/studio8-rowan.jpg" alt="Rowan 重建头像" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(120,180,145,0.4); display:block;">
+                        <figcaption style="text-align:center; font-size:0.82rem; color:#4E8F68; margin-top:0.5rem;">Rowan</figcaption>
+                    </figure>
+                </div>
+                <div class="boundary-box">
+                    <p style="margin:0;"><strong>边界，</strong>对比画廊仍是本地研究界面，真实移动设备、Safari、低显存显卡和商用几何贴图的权限都还没验证。</p>
+                </div>
+            </div>
+
             <h2 class="section-title">相关的几篇</h2>
             <div class="section-content">
                 <p>· <a href="blog-face-morph.html">Face Morph Studio 面部驱动面捕</a>，同批的面部驱动方向工作。</p>
