@@ -247,6 +247,20 @@
                 <video src="videos/strata-spells/Godot-FrostMeridian.mp4" controls playsinline preload="metadata" style="width:100%; border-radius:12px; border:1px solid rgba(205,165,110,0.4); display:block; margin:1rem 0;"></video>
             </div>
 
+            <h2 class="section-title">围城对决 Siege</h2>
+            <div class="section-content">
+                <p>两个法术做完之后，又加了一个<span class="highlight">围城对决 Siege</span>的压力基准，把术士放进一个周长33.6米的环形城墙里，四路敌群从四面围上来，阵亡后从外圈复活，每个敌人150点生命，会追玩家、受击反馈、贴身攻击。Ember Crown 打四段范围脉冲，Frost Meridian 三连击并减速，每个法术存活3秒。</p>
+                <p>基准在原生8K下跑，目标是60帧的16.67毫秒预算，分32、64、128三个敌位档，各跑1800帧。Godot 4.7.2 用 Vulkan Mobile 加 4 倍 MSAA，Unreal 5.5 用 Direct3D 11。128位、32个活跃法术这一档，Godot 的 GPU 均值3.70毫秒，Unreal 是11.60毫秒，Godot 全部达标，Unreal 有10个 GPU 超预算样本。两边都稳过的上限是64位、16个活跃法术。</p>
+                <figure style="margin:1rem 0;">
+                    <img src="image/strata-spells/Siege-Godot.jpg" alt="围城对决 Godot 8K 基准" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(205,165,110,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; color:#9A6B35; margin-top:0.5rem;">Godot 8K 基准，123敌对</figcaption>
+                </figure>
+                <figure style="margin:1rem 0;">
+                    <img src="image/strata-spells/Siege-Unreal.jpg" alt="围城对决 Unreal 8K 基准" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(205,165,110,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; color:#9A6B35; margin-top:0.5rem;">Unreal 8K 基准，同场景</figcaption>
+                </figure>
+            </div>
+
             <h2 class="section-title">相关的几篇</h2>
             <div class="section-content">
                 <p>· <a href="blog-blackwater.html">Blender 程序化港口场景 Blackwater</a>，同一批程序化场景里最近的一篇。</p>

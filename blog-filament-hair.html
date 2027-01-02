@@ -336,6 +336,20 @@
                 </figure>
             </div>
 
+            <h2 class="section-title">发丝运动与蒙皮</h2>
+            <div class="section-content">
+                <p>这一轮把发型从静态转向了<span class="highlight">蒙皮运动</span>。十款发型的发片网格挂到一个蒙皮的上半身假人上，头、颈、脊柱带动四秒的转头和点头，每个文件按 LOD 拆成三套 glTF 场景，动画时钟共享。</p>
+                <p>材质也从原来的网格加高光换成<span class="highlight">羽化 alpha 加更柔和的高光</span>。T_Lace 是 4096 的 RGBA 贴图，RGB 调发色，alpha 通道做侧向渐变、发根衰减和长短不一的发梢。T_Satin 是 2048 的粗糙度图。逐通道采样241个旋转做闭环校验，三角面数和 FBX 记录对齐。</p>
+                <figure style="margin:1rem 0;">
+                    <img src="image/hair/MotionHair-Overview.jpg" alt="十款发型羽化 alpha 材质对比" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(160,190,150,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; margin-top:0.5rem;">十款发型材质对比，左旧网格高光，右羽化 alpha 软高光</figcaption>
+                </figure>
+                <figure style="margin:1rem 0;">
+                    <img src="image/hair/MotionHair-PriorFit.jpg" alt="Silk Loop 动画姿态检查" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(160,190,150,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; margin-top:0.5rem;">Silk Loop 的动画 GLB 姿态检查，三个视角 LOD 0</figcaption>
+                </figure>
+            </div>
+
             <h2 class="section-title">相关的几篇</h2>
             <div class="section-content">
                 <p>· <a href="blog-strata-pbr.html">AI 程序化地形材质库 Strata</a>，同样是 ChatGPT 生成的程序化资产工具，那篇是材质，这篇是毛发。</p>

@@ -517,6 +517,20 @@
                     </div>
                 </div>
 
+                <h2 class="section-title">ArtQA Studio 1.7 落地成桌面工具</h2>
+                <div class="section-content">
+                    <p>这套判据已经落成了一个<span class="highlight">ArtQA Studio 1.7</span>桌面工具，本地跑，不需要联网。分诊把基线 A 和候选 B 摆在一起，按阻断、需复核、无告警筛任务，一屏看清每个资产的形体、材质、UV 结论，导出 CSV、JSON 和报告 HTML。</p>
+                    <p>对照视图支持并排、擦拭和像素变化三种看差异，候选缺了把手、少了开口、法线断连这类问题会被直接标记出来。这一版做了277项离线浏览器检查，评审校验器六组数据零分歧，桌面抽取结果和网页版完全一致。</p>
+                    <figure style="margin:1rem 0;">
+                        <img src="image/GPT/ArtQA17-triage.jpg" alt="ArtQA Studio 1.7 分诊界面" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(43,108,156,0.3); display:block;">
+                        <figcaption style="text-align:center; font-size:0.85rem; color:#7C8F9C; margin-top:0.5rem;">分诊界面，阻断与需复核任务一屏列清</figcaption>
+                    </figure>
+                    <figure style="margin:1rem 0;">
+                        <img src="image/GPT/ArtQA17-compare.jpg" alt="ArtQA Studio 1.7 对照视图" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(43,108,156,0.3); display:block;">
+                        <figcaption style="text-align:center; font-size:0.85rem; color:#7C8F9C; margin-top:0.5rem;">对照视图，杯子候选 B 少了把手，676面降到468面</figcaption>
+                    </figure>
+                </div>
+
                 <h2 class="section-title">一句话总结</h2>
                 <div class="section-content">
                     <p>评测不是「我觉得不行」，而是<span class="highlight">把「不行」拆成可以被别人复现、被工程师执行、被流程签收的东西</span>：按层找问题（数据 / 形体 / 表现 / 任务），按档给结论（可用 / 可修复 / 不可用），按四要素写描述（位置 / 现象 / 量级 / 归因），用对照实验证明它是稳定偏差而不是偶发。</p>
