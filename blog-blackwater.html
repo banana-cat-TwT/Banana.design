@@ -294,6 +294,24 @@
                 </figure>
             </div>
 
+            <h2 class="section-title">浪花版 Spindrift</h2>
+            <div class="section-content">
+                <p>浪花版是防波堤版之后的最新一版，重点重做了浪花。七个冲击扇网格一共<span class="highlight">10810颗水滴</span>，形变键保留它们原本的弹道轨迹，每颗水滴的长轴都顺着飞行方向摆正，细分修改器把轮廓修圆。岩石材质换成了库里的石头，加上不规则裂隙、矿物色差和一层单独控制粗糙度的湿涂层。</p>
+                <p>浪花可见性靠动起来的海洋深度缓冲和796个岸边物体来判定，边缘采样补掉了旧的水滴多边形脚印。渲染器把弯曲水滴铺在11个快门采样上积分，再叠上更小的被风吹散的碎滴，矿物纹理跟着镜头在场景空间里移动。整套是艺术导向的光学近似，不模拟每颗石头之间的流体交互。</p>
+                <figure style="margin:1rem 0;">
+                    <img src="image/blackwater/Spindrift-Drop-172.jpg" alt="Blackwater 浪花版 水滴弹道" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(150,170,190,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; color:#5A7A94; margin-top:0.5rem;">悬浮在半空的水滴与浪花，172帧</figcaption>
+                </figure>
+                <figure style="margin:1rem 0;">
+                    <img src="image/blackwater/Spindrift-Check-172.jpg" alt="Blackwater 浪花版 172帧校验" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(150,170,190,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; color:#5A7A94; margin-top:0.5rem;">172帧校验，第一波涌浪</figcaption>
+                </figure>
+                <figure style="margin:1rem 0;">
+                    <img src="image/blackwater/Spindrift-Check-284.jpg" alt="Blackwater 浪花版 284帧校验" loading="lazy" style="width:100%; border-radius:12px; border:1px solid rgba(150,170,190,0.4); display:block;">
+                    <figcaption style="text-align:center; font-size:0.85rem; color:#5A7A94; margin-top:0.5rem;">284帧校验，回涌与最外层的软过渡</figcaption>
+                </figure>
+            </div>
+
             <h2 class="section-title">点火开场 Ignition</h2>
             <div class="section-content">
                 <p>点火是一段5秒的启动开场，被防波堤版引用为片头，画面是琥珀色光学亮起、涡轮起转、面罩点亮的那一段，暖橙光扫过磨损的钢铁。</p>
